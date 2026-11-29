@@ -32,7 +32,7 @@ The source files are append only and keep every value as written. Everything bel
 
 ## 3. Place spellings
 
-`data/reference/civil_place_aliases.csv` holds one row for each spelling that is not a townland's own name. A row is `proposed`, `verified` or `rejected`. Only the user verifies a row. Five rows are held (Stranass, Leghowney, Clarlougheske, Drumadowney, Aughlin), all `verified` by the user on 2026-11-29, who verified every variant in the McCadden study.
+`data/reference/civil_place_aliases.csv` holds one row for each spelling that is not a townland's own name. A row is `proposed`, `verified` or `rejected`. Only the user verifies a row. Six rows are held (Stranass, Leghowney, Clarlougheske, Drumadowney, Aughlin, Auchlin), all `verified` by the user on 2026-11-29, who verified every variant in the McCadden study.
 
 ## 4. The townland story
 

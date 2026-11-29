@@ -202,6 +202,15 @@ class CommittedStoryTests(unittest.TestCase):
             self.assertEqual(b['evidence']['certainty'] == 'possible', marriage, b['caption'])
             self.assertEqual(b['caption'].count('possibly'), 1 if marriage else 0, b['caption'])
 
+    def test_a_marriage_read_from_an_image_is_stated_and_one_from_the_study_is_possible(self):
+        beats = {b['time']['label']: b for c in self.story('aghlem')['chapters'] for b in c['beats'] if b['kind'] == 'familycivil'}
+        image = beats['16 February 1878']
+        self.assertEqual(image['evidence']['certainty'], 'stated')
+        self.assertNotIn('possibly', image['caption'])
+        study = beats['25 February 1905']
+        self.assertEqual(study['evidence']['certainty'], 'possible')
+        self.assertEqual(study['caption'].count('possibly'), 1)
+
     def test_no_civil_beat_names_a_person_under_the_privacy_rule(self):
         for name in ('aghlem', 'straness'):
             for c in self.story(name)['chapters']:

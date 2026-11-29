@@ -124,7 +124,10 @@ def events_for(name, today=None, observations=None):
             surname = (o.get('surname_as_recorded') or '').strip()
             if not surname:
                 continue
-            stated = o['place_status'] in PLACE_STATUS_STATED and kind != 'marriage'
+            # a marriage's place is a residence. From a register image the residence is written on the entry, so it is
+            # stated; from a study table it is read as the residence of the party named, an assumption, so it is possible
+            stated = o['place_status'] in PLACE_STATUS_STATED and (
+                kind != 'marriage' or o['provenance'] in ('image_read', 'image_checked'))
             subject = _name(o)
             civil = {'kind': kind, 'row_id': row_id, 'role': role, 'subject': subject, 'forename': o.get('forename', ''),
                      'family_key': vr.key(surname), 'date_label': date['label'], 'precise': precise,
