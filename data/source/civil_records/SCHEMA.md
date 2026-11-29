@@ -102,7 +102,7 @@ One row for each sourcing session: `batch_id`, `date`, `added_by`, `method`, `se
 - **Source manifest.** These files are not entered in `data/source/manifest.csv`, because they change with every batch and a checksum would fail each time. `batches.csv` is their log.
 - **Validation.** `tools/civil_records.py` (run by `tools/validate.py`) confirms that the columns match this schema, that every row has a unique, well formed ID that agrees with its entry number, a known provenance (a row read from an image needs an `image_id`) and a known batch, that each batch's `rows_added` and `files` agree with the rows that carry its ID, that a previous ID is never a current one, and that the 100/75/50 rule holds for every dated row.
 - **Study rows.** A row with provenance `study_note` that comes from a table of forenames (the McCadden study) keeps each cell as the study gives it. The study's own row is quoted in `comment`. Where the study table does not say something the schema needs (which party is the groom, what its Location column means), the row carries an assumption and says so in `comment`.
-- **Surnames.** Variant spellings such as McAdden for McCadden go through `data/reference/surname_variants.csv` as proposed rows. The user verifies them.
+- **Surnames.** Variant spellings such as McAdden for McCadden go through `data/reference/surname_variants.csv` as proposed rows. The user verifies them (McCadden, McAdden and McAdam were verified on 2026-11-29).
 
 ## 10. Open items
 

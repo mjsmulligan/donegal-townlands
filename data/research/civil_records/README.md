@@ -14,4 +14,4 @@ Columns: `item`, `gedcom_person` and `gedcom_ptr` (the person as the tree files 
 - `check`: a difference or a gap held open.
 - `differs_hold_open`: a difference that follows from the source hierarchy and is left open.
 
-A match here is a proposal by name, place, parents and informant. It is not a link between records. Absence of a person from a study table is not evidence. A place written Stranass is matched to Straness through a spelling the user verified on 2026-11-29.
+A match here is a proposal by name, place, parents and informant. It is not a link between records. Absence of a person from a study table is not evidence. Place spellings and the McCadden surname row were verified by the user on 2026-11-29, so a place written Stranass is matched to Straness and McAdden and McAdam are grouped with McCadden.
