@@ -92,11 +92,11 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(vr.warnings(), [])
         verified = [r["family_id"] for r in vr.load() if r["status"] == "verified"]
         # An assistant adds rows only as proposed (CLAUDE.md). McCadden was proposed on 2026-11-28 with the first
-        # civil record, and stays proposed until the user verifies it; verifying it means removing it from this list.
+        # civil record and verified by the user on 2026-11-29; a new proposed row goes in this list.
         proposed = [r["family_id"] for r in vr.load() if r["status"] == "proposed"]
-        self.assertEqual(proposed, ["mccadden"])
+        self.assertEqual(proposed, [])
         self.assertEqual(len(verified) + len(proposed), len(vr.load()))
-        self.assertEqual(len(verified), 21)
+        self.assertEqual(len(verified), 22)
         self.assertEqual([r["family_id"] for r in vr.lookup("McKenna")], ["mcanaw"])
 
 

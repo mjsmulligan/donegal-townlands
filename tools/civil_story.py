@@ -1,0 +1,192 @@
+"""Civil events for the townland story (WP24, docs/TOWNLAND_STORY_SPEC.md, decision D5).
+
+Reads the derived observations (tools/civil_observations.py) and gives the story one event for each birth, marriage
+or death that places a named person at a townland. Not run on its own; it reads files and writes nothing.
+
+Who the event is about:
+  birth      the child, in the family of the child's surname
+  death      the person who died
+  marriage   each party whose residence is this townland, in that party's family
+
+How sure the place is (D5):
+  stated     the place is a townland's own name, or a verified alias, and the place is where the person was born or
+             died. The beat is told plainly.
+  possible   the place matches only through a proposed alias (an unverified spelling), or a marriage's place is a
+             residence read from a study table that does not say whose it is. The beat says "possibly", once.
+
+Nothing here is linked across records: each event stands on its own, as a stage 1 source does. A family is a surname
+as recorded, grouped only through verified rows of the dictionary; a proposed row changes nothing here. The event's
+`family_key` is the surname as recorded, in the dictionary's key form, and the story matches it to a thread.
+
+Privacy (CLAUDE.md, 100/75/50): a birth is told only when it is 100 or more years old, a marriage 75, a death 50.
+"""
+import datetime
+import functools
+import json
+import pathlib
+
+try:
+    from tools import civil_observations as co, civil_records as cr, events as bt, variants_reference as vr
+except ImportError:                  # run from the tools folder
+    import civil_observations as co
+    import civil_records as cr
+    import events as bt
+    import variants_reference as vr
+
+ROOT = cr.ROOT
+LIMIT = cr.LIMIT
+SUBJECT = {'birth': ('child',), 'death': ('deceased',), 'marriage': ('groom', 'bride')}
+SOURCE_URL = 'https://civilrecords.irishgenealogy.ie/'
+SOURCE_LABEL = {
+    'study_note': 'Civil registration of births, marriages and deaths, from a McCadden surname study',
+    'site_transcript': 'Civil registration of births, marriages and deaths, from the irishgenealogy.ie index',
+    'image_read': 'Civil registration of births, marriages and deaths, from the register image',
+    'image_checked': 'Civil registration of births, marriages and deaths, from the register image',
+}
+PLACE_STATUS_STATED = ('exact', 'alias_verified')
+NONE_WORDS = ('', 'n/a', 'na', 'none')
+
+
+@functools.lru_cache(maxsize=1)
+def _observations():
+    return co.observations()
+
+
+def clear_cache():
+    _observations.cache_clear()
+
+
+def logainm_id(name):
+    path = ROOT / 'townlands' / name / 'place.json'
+    if path.is_file():
+        return str(json.loads(path.read_text(encoding='utf-8')).get('logainm_id', ''))
+    return ''
+
+
+def _name(o):
+    """Forename and the surname as recorded (or as the study gives it), as one name."""
+    forename = (o.get('forename') or '').strip()
+    surname = (o.get('surname_as_recorded') or '').strip()
+    if not forename and not surname:
+        return (o.get('name_as_written') or '').strip()
+    full = (o.get('name_as_written') or '').strip()
+    return full if surname and surname.casefold() in full.casefold() else ' '.join(x for x in (forename, surname) if x)
+
+
+def _real(name):
+    return name if name.strip().casefold() not in NONE_WORDS else ''
+
+
+def _date(o):
+    """(date dict, sort, precise) for the event, or None when the date cannot be placed."""
+    iso, precision = o.get('event_date_iso', ''), o.get('date_precision', '')
+    if precision == 'day':
+        d = datetime.date.fromisoformat(iso)
+        return {'kind': 'exact', 'label': bt.long_date(d), 'iso': iso}, iso, True
+    if precision == 'month':
+        y, m = iso.split('-')
+        return {'kind': 'month', 'label': f'{bt.MONTH_NAMES[int(m) - 1]} {y}', 'iso': iso}, iso + '-01', False
+    if precision == 'year' and iso.isdigit():
+        return {'kind': 'year', 'label': iso, 'iso': iso}, iso + '-01-01', False
+    return None
+
+
+def _age(text):
+    t = (text or '').strip()
+    if not t or t == '0':          # a 0 is not told as an age
+        return ''
+    return t if t.isdigit() else ''
+
+
+def events_for(name, today=None, observations=None):
+    """The civil events of the townland `name` (its folder name), in time order. A person under the privacy rule is
+    left out. Each event has `civil`, the data its beat is told from."""
+    today = today or datetime.date.today()
+    lid = logainm_id(name)
+    if not lid:
+        return []
+    rows = {}
+    for o in (observations if observations is not None else _observations()):
+        rows.setdefault(o['row_id'], {})[o['role']] = o
+    out = []
+    for row_id, roles in rows.items():
+        kind = next(iter(roles.values()))['record_type']
+        for role in SUBJECT.get(kind, ()):
+            o = roles.get(role)
+            if not o or o.get('logainm_id') != lid or o.get('public') != 'yes':
+                continue
+            when = _date(o)
+            if not when:
+                continue
+            date, sort, precise = when
+            if today.year - int(sort[:4]) < LIMIT[kind + 's']:
+                continue
+            surname = (o.get('surname_as_recorded') or '').strip()
+            if not surname:
+                continue
+            # a marriage's place is a residence. From a register image the residence is written on the entry, so it is
+            # stated; from a study table it is read as the residence of the party named, an assumption, so it is possible
+            stated = o['place_status'] in PLACE_STATUS_STATED and (
+                kind != 'marriage' or o['provenance'] in ('image_read', 'image_checked'))
+            subject = _name(o)
+            civil = {'kind': kind, 'row_id': row_id, 'role': role, 'subject': subject, 'forename': o.get('forename', ''),
+                     'family_key': vr.key(surname), 'date_label': date['label'], 'precise': precise,
+                     'day_month': date['label'].rsplit(' ', 1)[0] if precise else '', 'year': int(sort[:4]),
+                     'doubt': not stated, 'place_status': o['place_status']}
+            if kind == 'birth':
+                civil['father'] = _real(_name(roles['father'])) if 'father' in roles else ''
+                civil['mother'] = _real(_name(roles['mother'])) if 'mother' in roles else ''
+                title = 'Birth of ' + subject
+                parts = [f'{subject} was born on {date["label"]}.' if precise else f'{subject} was born in {date["label"]}.']
+                if civil['father'] and civil['mother']:
+                    parts.append(f'{civil["father"]} and {civil["mother"]} were the parents.')
+                elif civil['father'] or civil['mother']:
+                    parts.append(f'{civil["father"] or civil["mother"]} was the {"father" if civil["father"] else "mother"}.')
+            elif kind == 'death':
+                civil['age'] = _age(o.get('age_as_written'))
+                title = 'Death of ' + subject
+                parts = [f'{subject} died on {date["label"]}' if precise else f'{subject} died in {date["label"]}']
+                parts[0] += (f', aged {civil["age"]}.' if civil['age'] else '.')
+            else:
+                other = roles.get('bride' if role == 'groom' else 'groom')
+                civil['spouse'] = _real(_name(other)) if other else ''
+                title = 'Marriage of ' + subject + (' and ' + civil['spouse'] if civil['spouse'] else '')
+                parts = [(f'{subject} married {civil["spouse"]} on {date["label"]}.' if civil['spouse'] else f'{subject} married on {date["label"]}.')
+                         if precise else f'{subject} married in {date["label"]}.']
+            basis = ('civil_place' if not civil['doubt'] else
+                     'civil_residence_assumed' if kind == 'marriage' and o['place_status'] in PLACE_STATUS_STATED
+                     else 'civil_place_alias_proposed')
+            label = {'civil_place': 'The place is given in the record.',
+                     'civil_residence_assumed': 'The study table gives a place for the couple, read as the residence of the party named.',
+                     'civil_place_alias_proposed': 'The place is spelt differently from the townland, and the spelling is not yet verified.'}[basis]
+            out.append({
+                'id': f'{name.lower()}:civil:{row_id}:{role}', 'type': 'civil', 'milestone': False,
+                'date': date, 'sort': sort, 'approximate_sort': not precise,
+                'title': title, 'text': ' '.join(parts),
+                'people': [{'name': subject, 'role': role if kind != 'birth' else 'child'}], 'media': [],
+                'association': {'basis': basis, 'label': label},
+                'source': {'label': SOURCE_LABEL.get(o['provenance'], SOURCE_LABEL['study_note']), 'url': SOURCE_URL,
+                           'reference': row_id},
+                'civil': civil,
+            })
+    return sorted(out, key=lambda e: (e['sort'], e['id']))
+
+
+def attach(threads, civil_events):
+    """Give each family thread the civil events of its surname. Returns (attached, left): the events that joined a
+    thread, and the (id, reason) of those with no family to tell them in. Only threads told by the records alone
+    (`auto`) take civil events; a family the user wrote is left as written."""
+    by_key = {}
+    for t in threads:
+        if t.get('auto') and t.get('presence'):
+            for k in t.get('spellings', ()):
+                by_key.setdefault(k, t)
+    attached, left = [], []
+    for e in civil_events:
+        t = by_key.get(e['civil']['family_key'])
+        if t is None:
+            left.append((e['id'], 'no family of that surname in this townland story, so not told'))
+            continue
+        t.setdefault('civil', []).append(e)
+        attached.append(e)
+    return attached, left

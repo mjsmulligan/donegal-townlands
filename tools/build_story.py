@@ -17,14 +17,15 @@ fails, naming the beat.
 import datetime, hashlib, json, pathlib, re, shutil, sys
 
 try:
-    from tools import events as bt, story_families as sf, credits
+    from tools import events as bt, story_families as sf, credits, civil_story as cs
 except ImportError:                  # run as a script: python tools/build_story.py
     import events as bt, story_families as sf, credits
+    import civil_story as cs
 
 ROOT = bt.ROOT
 SCHEMA = 1
 BAPTISM_MIN_AGE = bt.BAPTISM_MIN_AGE
-KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyintro': 0, 'familyhead': 1, 'family': 2, 'baptism': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'photo': 5, 'closing': 9}
+KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyintro': 0, 'familyhead': 1, 'family': 2, 'baptism': 2, 'familycivil': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'photo': 5, 'closing': 9}
 CERTAINTY = ('stated', 'accepted', 'possible')
 CAMERAS = ('parish', 'townland', 'household')
 
@@ -280,6 +281,68 @@ def baptism_beats(events, place, media=()):
                 cap += f' {who} {"was" if len(names) == 1 else "were"} possibly from {town}.'
             out.append(beat('baptism', f'{year}', chapter, group[0], cap, place, certainty=cert, media=media,
                             basis=group[0]['association']['basis'], events=ids))
+    return out
+
+
+def civil_beats(thread, place):
+    """One family's births, marriages and deaths in the townland, told in the family's own thread (WP24). Children
+    of the same parents are one beat, as a family; other events of one kind in one year make one beat. A place that
+    matches only through an unverified spelling, or a marriage's place read as a residence, is told with
+    "possibly", once in the beat (D5). The level of certainty is never mixed within a beat."""
+    town, slug, n = place['name'], place['townland'], thread['id'].rsplit(':', 1)[1]
+    cert_word = lambda doubt: 'possible' if doubt else 'stated'
+    batches, by_parents, by_year = [], {}, {}
+    for e in sorted(thread.get('civil', []), key=lambda e: (e['sort'], e['id'])):
+        c = e['civil']
+        if c['kind'] == 'birth' and (c['father'] or c['mother']):
+            by_parents.setdefault((c['father'], c['mother'], c['doubt']), []).append(e)
+        else:
+            by_year.setdefault((c['year'], c['kind'], c['doubt']), []).append(e)
+    for (father, mother, doubt), group in by_parents.items():
+        batches.append(('family', doubt, group, (father, mother)))
+    for (year, kind, doubt), group in by_year.items():
+        batches.append((kind, doubt, group, None))
+    out = []
+    for kind, doubt, group, parents in sorted(batches, key=lambda b: (b[2][0]['sort'], b[0], b[2][0]['id'])):
+        first = group[0]
+        ids = [e['id'] for e in group]
+        one = len(group) == 1
+        if one:
+            cap = first['text']
+        elif kind == 'family':
+            bits = [f"{e['civil']['forename'] or e['civil']['subject']} in {e['civil']['year']}" for e in group[:6]]
+            listed = ', '.join(bits[:-1]) + ' and ' + bits[-1]
+            if len(group) > 6:
+                listed += f', and {num(len(group) - 6)} more'
+            who = ' and '.join(x for x in parents if x)
+            cap = f'{who} had {num(len(group))} children: {listed}.'
+        else:
+            year = first['civil']['year']
+            bits = []
+            for e in group[:4]:
+                c = e['civil']
+                bit = c['subject'] + (' and ' + c['spouse'] if kind == 'marriage' and c.get('spouse') else '') if kind == 'marriage' \
+                    else (c['forename'] or c['subject'])
+                if c['day_month']:
+                    bit += ' on ' + c['day_month']
+                if kind == 'death' and c.get('age'):
+                    bit += ', aged ' + c['age']
+                bits.append(bit)
+            if len(group) > 4:
+                bits.append(f'{num(len(group) - 4)} more')
+            lead = {'birth': f'{capital(num(len(group)))} children were born in {year}',
+                    'death': f'{capital(num(len(group)))} people died in {year}',
+                    'marriage': f'{capital(num(len(group)))} marriages took place in {year}'}[kind]
+            cap = f'{lead}: ' + '; '.join(bits) + '.'
+        if doubt:
+            sub = 'birth' if kind == 'family' else kind
+            who1 = first['civil']['forename'] or first['civil']['subject']
+            cap += {'birth': f' The birth was possibly at {town}.' if one else f' The births were possibly at {town}.',
+                    'death': f' The death was possibly at {town}.' if one else f' The deaths were possibly at {town}.',
+                    'marriage': f' {who1} was possibly living in {town}.' if one else f' The couples were possibly living in {town}.'}[sub]
+        key = f"{n}-{first['civil']['year']}-{kind}-{first['civil']['row_id'].lower()}-{cert_word(doubt)}"
+        out.append(beat('familycivil', key, f"{slug}:ch:{thread['key']}", first, cap, place,
+                        certainty=cert_word(doubt), basis=first['association']['basis'], events=ids))
     return out
 
 
@@ -603,6 +666,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
             x.setdefault('key', 'family-' + x['id'].rsplit(':', 1)[1])
         if added:
             nm = dict(nm, families=nm.get('families', 0) + added)
+        refused = refused + join_civil(threads, fam.get('civil') or [])
     beats = [title_beat(display, place_record.get('name_ga', ''), events, place, header,
                         later['date']['label'] if later else '', nm.get('families', 0), parish, barony)]
     tbeats = {}
@@ -643,6 +707,9 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                     tbeats[home['id']].append(bb)
             else:
                 left.append(e)
+        for t in threads:
+            if t['id'] in tbeats and t.get('civil'):
+                tbeats[t['id']] += civil_beats(t, place)
         reg = fam.get('register')
         if reg:
             beats.append(register_beat(reg, place))
@@ -683,7 +750,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         intro['thread'] = dict(first['thread'])
         told[0].insert(0, intro)
     beats = beats + [b for tb in told for b in tb] + closing + [b for tb in rest for b in tb]
-    extra_events = [x for t in threads for x in t['events'] + ([t['presence']] if t.get('presence') else [])] + ([fam['register']] if fam.get('register') else [])
+    extra_events = [x for t in threads for x in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + ([fam['register']] if fam.get('register') else [])
     by_id = {e['id']: e for e in events + extra_events}
     known = set(by_id)
     years = {int(b['time']['sort'][:4]) for b in dated_beats} | {nm.get('families', 0)}
@@ -769,7 +836,7 @@ def explore_block(doc):
     tells and the record sources it draws on, each pointing at the first beat that tells it."""
     families, sources, seen = [], [], set()
     names = {'estate': 'Estate records', 'valuation': "Griffith's Valuation", 'register': 'Parish register',
-             'baptism': 'Parish baptisms', 'census': 'Census returns'}
+             'baptism': 'Parish baptisms', 'familycivil': 'Civil records', 'census': 'Census returns'}
     for c in doc['chapters']:
         for b in c['beats']:
             if b['kind'] in ('familyhead', 'family') and (b.get('thread') or {}).get('id') not in {f['thread'] for f in families}:
@@ -882,7 +949,18 @@ def family_inputs(base, name, today=None, display=None):
     found = sf.threads(base, name)
     reg = sf.register_event(name, today or datetime.date.today(), display or name.title())
     return {'names': sf.names(base), 'threads': found, 'highlights': sf.highlights(found, base) if found else [],
-            'register': reg}
+            'register': reg, 'civil': cs.events_for(name, today or datetime.date.today())}
+
+
+def join_civil(threads, civil_events):
+    """Give the families of a townland their civil events and widen where each family appears to take them in.
+    Returns the (id, reason) of the events no family can tell. Only families told by the records alone take them."""
+    attached, left = cs.attach(threads, civil_events)
+    for t in threads:
+        years = [e['civil']['year'] for e in t.get('civil', [])]
+        if years:
+            sf.add_register_years(t, years)
+    return left
 
 
 def threads_with_register(name, today=None):
@@ -894,13 +972,14 @@ def threads_with_register(name, today=None):
     if found and all(x.get('auto') for x in found):
         baps = [e for e in bt.events_for(name, today or datetime.date.today())['events'] if e['type'] == 'baptism']
         added = register_families(found, baps, sf.names(base)['labels'], name)
+        join_civil(found, cs.events_for(name, today or datetime.date.today()))
     return found, added
 
 
 def thread_events(name, today=None, display=None):
     reg = sf.register_event(name, today or datetime.date.today(), display or name.title())
     found, _ = threads_with_register(name, today)
-    return [e for t in found for e in t['events'] + ([t['presence']] if t.get('presence') else [])] + ([reg] if reg else [])
+    return [e for t in found for e in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + ([reg] if reg else [])
 
 
 def census_files_by_year(rows):
@@ -983,7 +1062,7 @@ def _build(name, today, only_story, written):
     if _num(place.get('latitude')) is None or _num(place.get('longitude')) is None:
         print('  no usable coordinates, so no page was built.')      # RO-01
     else:
-        written.append(str(write_page(name, doc, found, feed['events'] + [e for t in (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', []) for e in t['events'] + ([t['presence']] if t.get('presence') else [])] + [r for r in [(inputs['args'][10] if len(inputs['args']) > 10 else {}).get('register')] if r]).relative_to(ROOT)))
+        written.append(str(write_page(name, doc, found, feed['events'] + [e for t in (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', []) for e in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + [r for r in [(inputs['args'][10] if len(inputs['args']) > 10 else {}).get('register')] if r]).relative_to(ROOT)))
     for row_id, why in refused + [(r, w) for r, w in feed['skipped']]:
         print('  left out ' + row_id + ': ' + why)
     return 0

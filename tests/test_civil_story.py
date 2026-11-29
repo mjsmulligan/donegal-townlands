@@ -1,0 +1,223 @@
+"""Tests for tools/civil_story.py and the civil beats in tools/build_story.py (WP24)."""
+import datetime
+import json
+import unittest
+from unittest import mock
+
+from tools import build_story as bs
+from tools import civil_story as cs
+
+TODAY = datetime.date(2026, 11, 29)
+PLACE = {'townland': 'aghlem', 'name': 'Aghlem'}
+
+
+def obs(row_id, kind, role, name, **kw):
+    forename, _, surname = name.rpartition(' ')
+    base = dict(row_id=row_id, record_type=kind, role=role, provenance='study_note', name_as_written=name,
+                forename=forename or name, surname_as_recorded=surname if forename else '', public='yes',
+                event_date_iso='1905-02-25', date_precision='day', logainm_id='14271', place_status='exact',
+                age_as_written='')
+    base.update(kw)
+    return base
+
+
+def birth(n, child, date, father='Owen McCadden', mother='Mary Kelly', **kw):
+    d = dict(event_date_iso=date, **kw)
+    return [obs(f'CIV-B-prov-{n:03d}', 'birth', 'child', child, **d),
+            obs(f'CIV-B-prov-{n:03d}', 'birth', 'father', father, **d),
+            obs(f'CIV-B-prov-{n:03d}', 'birth', 'mother', mother, **d)]
+
+
+def death(n, who, date, age='', **kw):
+    return [obs(f'CIV-D-prov-{n:03d}', 'death', 'deceased', who, event_date_iso=date, age_as_written=age, **kw)]
+
+
+def marriage(n, groom, bride, date, groom_place='14271', **kw):
+    return [obs(f'CIV-M-prov-{n:03d}', 'marriage', 'groom', groom, event_date_iso=date, logainm_id=groom_place, **kw),
+            obs(f'CIV-M-prov-{n:03d}', 'marriage', 'bride', bride, event_date_iso=date, logainm_id='', place_status='')]
+
+
+def events(rows, today=TODAY):
+    with mock.patch.object(cs, 'logainm_id', return_value='14271'):
+        return cs.events_for('aghlem', today, observations=rows)
+
+
+def thread(label='McCadden', spellings=('mccadden',), auto=True, i=7):
+    return {'id': f'aghlem:family:{i:02d}', 'key': f'family-{i:02d}', 'label': label, 'auto': auto,
+            'spellings': list(spellings), 'presence': {'first': 1901, 'last': 1926}, 'labels': [label], 'events': []}
+
+
+class EventTests(unittest.TestCase):
+    def test_a_birth_is_told_by_the_child_and_a_stated_place_is_not_doubtful(self):
+        ev = events(birth(1, 'Mary McCadden', '1879-09-20'))
+        self.assertEqual(len(ev), 1)
+        e = ev[0]
+        self.assertEqual(e['id'], 'aghlem:civil:CIV-B-prov-001:child')
+        self.assertEqual(e['text'], 'Mary McCadden was born on 20 September 1879. Owen McCadden and Mary Kelly were the parents.')
+        self.assertFalse(e['civil']['doubt'])
+        self.assertEqual(e['civil']['family_key'], 'mccadden')
+
+    def test_a_proposed_place_spelling_makes_the_event_doubtful(self):
+        ev = events(birth(1, 'Mary McCadden', '1879-09-20', place_status='alias_proposed'))
+        self.assertTrue(ev[0]['civil']['doubt'])
+        self.assertEqual(ev[0]['association']['basis'], 'civil_place_alias_proposed')
+
+    def test_a_verified_alias_is_not_doubtful(self):
+        ev = events(birth(1, 'Mary McCadden', '1879-09-20', place_status='alias_verified'))
+        self.assertFalse(ev[0]['civil']['doubt'])
+
+    def test_a_marriage_place_is_always_doubtful_and_the_party_at_the_townland_tells_it(self):
+        ev = events(marriage(1, 'John McCadden', 'Mary Logue', '1909-12-30'))
+        self.assertEqual(len(ev), 1)
+        self.assertTrue(ev[0]['civil']['doubt'])
+        self.assertEqual(ev[0]['association']['basis'], 'civil_residence_assumed')
+        self.assertEqual(ev[0]['text'], 'John McCadden married Mary Logue on 30 December 1909.')
+
+    def test_an_age_of_nought_is_not_told(self):
+        ev = events(death(1, 'Anthony McCadden', '1891-06-16', '0') + death(2, 'Patrick McCadden', '1933-01-06', '71'))
+        self.assertEqual(ev[0]['text'], 'Anthony McCadden died on 16 June 1891.')
+        self.assertEqual(ev[1]['text'], 'Patrick McCadden died on 6 January 1933, aged 71.')
+
+    def test_other_townlands_and_non_public_rows_are_left_out(self):
+        rows = birth(1, 'Mary McCadden', '1879-09-20', logainm_id='99') + birth(2, 'Ann McCadden', '1880-01-02', public='no')
+        self.assertEqual(events(rows), [])
+
+    def test_the_privacy_rule_holds_for_each_kind(self):
+        rows = (birth(1, 'Ann McCadden', '1927-01-02') + birth(2, 'Bea McCadden', '1926-01-02')
+                + death(3, 'Cal McCadden', '1977-01-02') + death(4, 'Dan McCadden', '1976-01-02')
+                + marriage(5, 'Eoin McCadden', 'Fay Kelly', '1952-01-02') + marriage(6, 'Gus McCadden', 'Hal Kelly', '1951-01-02'))
+        got = {e['civil']['row_id'] for e in events(rows)}
+        self.assertEqual(got, {'CIV-B-prov-002', 'CIV-D-prov-004', 'CIV-M-prov-006'})
+
+    def test_a_row_with_no_placeable_date_is_left_out(self):
+        self.assertEqual(events(death(1, 'Ann McCadden', '', '70', date_precision='none')), [])
+
+    def test_a_year_only_date_is_told_as_a_year(self):
+        ev = events(death(1, 'Ann McCadden', '1867', '', date_precision='year'))
+        self.assertEqual(ev[0]['text'], 'Ann McCadden died in 1867.')
+        self.assertTrue(ev[0]['approximate_sort'])
+
+
+class AttachTests(unittest.TestCase):
+    def test_events_join_the_thread_of_their_surname(self):
+        t = thread()
+        got, left = cs.attach([t], events(birth(1, 'Mary McCadden', '1879-09-20')))
+        self.assertEqual(len(got), 1)
+        self.assertEqual(left, [])
+        self.assertEqual(len(t['civil']), 1)
+
+    def test_a_surname_with_no_family_is_listed_and_not_given_a_new_family(self):
+        t = thread()
+        got, left = cs.attach([t], events(birth(1, 'Mary Breslin', '1879-09-20', father='Owen Breslin')))
+        self.assertEqual(got, [])
+        self.assertEqual(len(left), 1)
+        self.assertIn('no family', left[0][1])
+        self.assertNotIn('civil', t)
+
+    def test_a_family_the_user_wrote_takes_no_civil_events(self):
+        t = thread(auto=False)
+        got, left = cs.attach([t], events(birth(1, 'Mary McCadden', '1879-09-20')))
+        self.assertEqual(got, [])
+        self.assertEqual(len(left), 1)
+
+
+class BeatTests(unittest.TestCase):
+    def beats(self, rows, **tkw):
+        t = thread(**tkw)
+        cs.attach([t], events(rows))
+        out = bs.civil_beats(t, PLACE)
+        by_id = {e['id']: e for e in t.get('civil', [])}
+        for b in out:
+            self.assertEqual(bs.check_beat(b, by_id, set(by_id)), [], b['caption'])
+        return out
+
+    def test_children_of_the_same_parents_are_one_beat_told_as_a_family(self):
+        rows = birth(1, 'Mary McCadden', '1879-09-20') + birth(2, 'Joseph McCadden', '1890-02-07')
+        out = self.beats(rows)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]['caption'], 'Owen McCadden and Mary Kelly had two children: Mary in 1879 and Joseph in 1890.')
+        self.assertEqual(out[0]['evidence']['certainty'], 'stated')
+        self.assertEqual(len(out[0]['evidence']['events']), 2)
+
+    def test_a_doubtful_place_says_possibly_once_and_the_beat_is_possible(self):
+        rows = (birth(1, 'Mary McCadden', '1879-09-20', place_status='alias_proposed')
+                + birth(2, 'Joseph McCadden', '1890-02-07', place_status='alias_proposed'))
+        out = self.beats(rows)
+        self.assertEqual(out[0]['evidence']['certainty'], 'possible')
+        self.assertEqual(out[0]['caption'].count('possibly'), 1)
+        self.assertTrue(out[0]['caption'].endswith('The births were possibly at Aghlem.'))
+
+    def test_a_single_marriage_names_the_party_who_possibly_lived_there(self):
+        out = self.beats(marriage(1, 'John McCadden', 'Mary Logue', '1909-12-30'))
+        self.assertEqual(out[0]['caption'], 'John McCadden married Mary Logue on 30 December 1909. John was possibly living in Aghlem.')
+
+    def test_certainty_is_never_mixed_in_one_beat(self):
+        rows = (birth(1, 'Mary McCadden', '1879-09-20') + birth(2, 'Joseph McCadden', '1890-02-07', place_status='alias_proposed'))
+        out = self.beats(rows)
+        self.assertEqual(sorted(b['evidence']['certainty'] for b in out), ['possible', 'stated'])
+
+    def test_deaths_of_one_year_are_one_beat(self):
+        rows = death(1, 'Andrew McCadden', '1904-01-07') + death(2, 'Patrick McCadden', '1904-11-01', '96')
+        out = self.beats(rows)
+        self.assertEqual(out[0]['caption'], 'Two people died in 1904: Andrew on 7 January; Patrick on 1 November, aged 96.')
+
+    def test_a_long_family_lists_six_and_counts_the_rest(self):
+        rows = []
+        for i in range(8):
+            rows += birth(i + 1, f'Child{i} McCadden', f'{1880 + i}-03-01')
+        out = self.beats(rows)
+        self.assertIn('eight children', out[0]['caption'])
+        self.assertTrue(out[0]['caption'].endswith(', and two more.'))
+
+    def test_beat_ids_are_unique_and_the_beats_keep_time_order(self):
+        rows = (birth(1, 'Mary McCadden', '1879-09-20') + death(2, 'Patrick McCadden', '1933-01-06', '71')
+                + marriage(3, 'John McCadden', 'Mary Logue', '1909-12-30'))
+        out = self.beats(rows)
+        ids = [b['id'] for b in out]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual([b['time']['sort'] for b in out], sorted(b['time']['sort'] for b in out))
+
+
+class CommittedStoryTests(unittest.TestCase):
+    """The Aghlem and Straness stories as built from the committed civil files."""
+
+    def story(self, name):
+        path = bs.ROOT / 'townlands' / name / 'records' / 'story.json'
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_aghlem_tells_its_mccadden_births_plainly_and_marriages_as_possible(self):
+        beats = [b for c in self.story('aghlem')['chapters'] for b in c['beats'] if b['kind'] == 'familycivil']
+        self.assertTrue(beats)
+        self.assertTrue(all(b['thread']['label'] == 'McCadden' for b in beats))
+        for b in beats:
+            self.assertEqual('possibly' in b['caption'], b['evidence']['certainty'] == 'possible')
+
+    def test_straness_births_and_deaths_are_stated_now_the_spelling_is_verified(self):
+        """Stranass is a verified alias of Straness (the user, 2026-11-29), so a birth or death there is stated.
+        Only a marriage stays possible, because the study's place is read as a residence, an assumption."""
+        beats = [b for c in self.story('straness')['chapters'] for b in c['beats'] if b['kind'] == 'familycivil']
+        self.assertTrue(beats)
+        for b in beats:
+            marriage = ' married ' in b['caption']
+            self.assertEqual(b['evidence']['certainty'] == 'possible', marriage, b['caption'])
+            self.assertEqual(b['caption'].count('possibly'), 1 if marriage else 0, b['caption'])
+
+    def test_a_marriage_read_from_an_image_is_stated_and_one_from_the_study_is_possible(self):
+        beats = {b['time']['label']: b for c in self.story('aghlem')['chapters'] for b in c['beats'] if b['kind'] == 'familycivil'}
+        image = beats['16 February 1878']
+        self.assertEqual(image['evidence']['certainty'], 'stated')
+        self.assertNotIn('possibly', image['caption'])
+        study = beats['25 February 1905']
+        self.assertEqual(study['evidence']['certainty'], 'possible')
+        self.assertEqual(study['caption'].count('possibly'), 1)
+
+    def test_no_civil_beat_names_a_person_under_the_privacy_rule(self):
+        for name in ('aghlem', 'straness'):
+            for c in self.story(name)['chapters']:
+                for b in c['beats']:
+                    if b['kind'] == 'familycivil':
+                        self.assertLess(int(b['time']['sort'][:4]), 2027 - 50)
+
+
+if __name__ == '__main__':
+    unittest.main()
