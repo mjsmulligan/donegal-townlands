@@ -79,13 +79,17 @@ These follow the nine columns of the marriage register form. The groom's and bri
 | `witness_1`, `witness_2` | The two witnesses |
 | `signed_by_mark` | Which of groom, bride, witness_1 and witness_2 signed by mark |
 
-## 7. Birth and death columns (draft)
+## 7. Birth and death columns (confirmed 2026-11-29)
 
-These follow the registers' columns as I understand them, and are confirmed against the first birth and the first death image before any row is loaded.
+Confirmed against a full death register page (Laghey, 1930, entries 324 to 333, image number printed top right as 04332987) and against two birth entries (1874 and 1879) supplied by the user as crops. Two points the draft missed: the page heads give a superintendent registrar's district as well as the registrar's district and the union, and the informant's column is one cell that holds the informant's name (or mark), qualification and residence. A birth entry's father's cell holds his residence under his name.
 
-`births.csv` adds: `registrar_district`, `union`, `county`, `date_born`, `place_born`, `child_name`, `sex`, `father_name`, `father_rank`, `mother_name` (as written, including maiden surname where given), `informant`, `date_registered`, `registered_by`, `baptismal_name_added`.
+A cell is kept as written. Where one printed column holds several things (the date and the place of birth or death, or the informant's name, qualification and residence), each gets its own CSV column, in the order written.
 
-`deaths.csv` adds: `registrar_district`, `union`, `county`, `date_died`, `place_died`, `name`, `sex`, `condition`, `age`, `rank`, `cause`, `informant`, `informant_qualification` (the relationship or standing the informant states, for example Son), `date_registered`, `registered_by`.
+`births.csv` adds, in this order: `superintendent_district`, `registrar_district`, `union`, `county`, `date_born` (the year is written above the day and month in the cell; keep it with them), `place_born` (the last line of that cell), `child_name` (a forename only on the register, so no surname is written there), `sex`, `father_name`, `father_residence`, `mother_name` (as written, including "formerly" and the maiden surname), `father_rank`, `informant` (the name or mark as written), `informant_qualification` (for example "Present at Birth" or "Father"), `informant_residence`, `date_registered`, `registered_by`, `baptismal_name_added`.
+
+`deaths.csv` adds, in this order: `superintendent_district`, `registrar_district`, `union`, `county`, `date_died` (as for births), `place_died`, `name`, `sex`, `condition`, `age` (as written, for example "74 years"), `rank`, `cause` (with the duration and "Certified" where written), `informant`, `informant_qualification` (for example "Son of Deceased, Present at Death"), `informant_residence`, `date_registered`, `registered_by`.
+
+A note written beside an entry (for example "error in copy only") goes in `comment`, with any word the clerk struck through or wrote over. The marriage form has not been checked for a superintendent registrar's district; `marriages.csv` does not carry one (section 10).
 
 ## 8. Batches (`batches.csv`)
 
@@ -96,12 +100,15 @@ One row for each sourcing session: `batch_id`, `date`, `added_by`, `method`, `se
 - **Privacy** is applied by the source. The registers withhold births under 100 years, marriages under 75 and deaths under 50. The repo's own privacy validator still applies to anything built from these files.
 - **Images** are not committed to the repo. `image_id` and `source_url` point at them. The user keeps the originals.
 - **Source manifest.** These files are not entered in `data/source/manifest.csv`, because they change with every batch and a checksum would fail each time. `batches.csv` is their log.
-- **Validation.** A later `tools/` check should confirm that every row has a unique key, a known provenance and a known batch, and that the columns match this schema. It is not built yet.
+- **Validation.** `tools/civil_records.py` (run by `tools/validate.py`) confirms that the columns match this schema, that every row has a unique, well formed ID that agrees with its entry number, a known provenance (a row read from an image needs an `image_id`) and a known batch, that each batch's `rows_added` and `files` agree with the rows that carry its ID, that a previous ID is never a current one, and that the 100/75/50 rule holds for every dated row.
+- **Study rows.** A row with provenance `study_note` that comes from a table of forenames (the McCadden study) keeps each cell as the study gives it. The study's own row is quoted in `comment`. Where the study table does not say something the schema needs (which party is the groom, what its Location column means), the row carries an assumption and says so in `comment`.
 - **Surnames.** Variant spellings such as McAdden for McCadden go through `data/reference/surname_variants.csv` as proposed rows. The user verifies them.
 
 ## 10. Open items
 
-1. Confirm the birth and death columns against a real image of each.
-2. Confirm that the number printed on the image identifies it (marriage 6 of 1878, Mountcharles, shows 06058320).
+1. Done 2026-11-29: the birth and death columns are confirmed (section 7).
+2. The number printed top right of an image appears to identify it: the 1930 death page prints 04332987 and its file is named 4332987, as the 1878 marriage page prints 06058320. Treated as the `image_id`, and still to be confirmed by the user.
 3. Decide how irishgenealogy.ie page copies are loaded in bulk once the user has several.
-4. Build the validation check and the stage 2 observation file.
+4. Check the marriage form for a superintendent registrar's district, and add the column to `marriages.csv` if it prints one.
+5. Whether the study's "Donegal district" is the superintendent registrar's district (the page head for Laghey names Donegal there) or the union. Held open; no district is written on the study rows.
+6. Done 2026-11-29: the validation check (`tools/civil_records.py`) and the stage 2 observation file (`tools/civil_observations.py`, `docs/CIVIL_RECORDS_DERIVED.md`).
