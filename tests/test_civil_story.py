@@ -131,21 +131,32 @@ class BeatTests(unittest.TestCase):
             self.assertEqual(bs.check_beat(b, by_id, set(by_id)), [], b['caption'])
         return out
 
-    def test_children_of_the_same_parents_are_one_beat_told_as_a_family(self):
+    def test_each_child_is_a_beat_at_its_own_date(self):
         rows = birth(1, 'Mary McCadden', '1879-09-20') + birth(2, 'Joseph McCadden', '1890-02-07')
         out = self.beats(rows)
+        self.assertEqual(len(out), 2)
+        self.assertEqual([b['time']['label'] for b in out], ['20 September 1879', '7 February 1890'])
+        self.assertEqual(out[0]['caption'], 'Mary McCadden was born on 20 September 1879. Owen McCadden and Mary Kelly were the parents.')
+        for b in out:
+            self.assertEqual(b['evidence']['certainty'], 'stated')
+            self.assertEqual(len(b['evidence']['events']), 1)
+
+    def test_children_born_on_one_day_to_the_same_parents_are_one_beat(self):
+        rows = birth(1, 'Joseph McCadden', '1886-11-24') + birth(2, 'Andrew McCadden', '1886-11-24')
+        out = self.beats(rows)
         self.assertEqual(len(out), 1)
-        self.assertEqual(out[0]['caption'], 'Owen McCadden and Mary Kelly had two children: Mary in 1879 and Joseph in 1890.')
-        self.assertEqual(out[0]['evidence']['certainty'], 'stated')
+        self.assertEqual(out[0]['caption'], 'Joseph and Andrew were born on 24 November 1886. Owen McCadden and Mary Kelly were the parents.')
         self.assertEqual(len(out[0]['evidence']['events']), 2)
 
-    def test_a_doubtful_place_says_possibly_once_and_the_beat_is_possible(self):
+    def test_a_doubtful_place_says_possibly_once_in_each_beat_and_the_beat_is_possible(self):
         rows = (birth(1, 'Mary McCadden', '1879-09-20', place_status='alias_proposed')
                 + birth(2, 'Joseph McCadden', '1890-02-07', place_status='alias_proposed'))
         out = self.beats(rows)
-        self.assertEqual(out[0]['evidence']['certainty'], 'possible')
-        self.assertEqual(out[0]['caption'].count('possibly'), 1)
-        self.assertTrue(out[0]['caption'].endswith('The births were possibly at Aghlem.'))
+        self.assertEqual(len(out), 2)
+        for b in out:
+            self.assertEqual(b['evidence']['certainty'], 'possible')
+            self.assertEqual(b['caption'].count('possibly'), 1)
+            self.assertTrue(b['caption'].endswith('The birth was possibly at Aghlem.'))
 
     def test_a_single_marriage_names_the_party_who_possibly_lived_there(self):
         out = self.beats(marriage(1, 'John McCadden', 'Mary Logue', '1909-12-30'))
@@ -156,18 +167,17 @@ class BeatTests(unittest.TestCase):
         out = self.beats(rows)
         self.assertEqual(sorted(b['evidence']['certainty'] for b in out), ['possible', 'stated'])
 
-    def test_deaths_of_one_year_are_one_beat(self):
+    def test_deaths_of_one_year_are_a_beat_each(self):
         rows = death(1, 'Andrew McCadden', '1904-01-07') + death(2, 'Patrick McCadden', '1904-11-01', '96')
         out = self.beats(rows)
-        self.assertEqual(out[0]['caption'], 'Two people died in 1904: Andrew on 7 January; Patrick on 1 November, aged 96.')
+        self.assertEqual([b['caption'] for b in out], ['Andrew McCadden died on 7 January 1904.',
+                                                       'Patrick McCadden died on 1 November 1904, aged 96.'])
 
-    def test_a_long_family_lists_six_and_counts_the_rest(self):
+    def test_a_long_family_is_a_beat_for_each_child(self):
         rows = []
         for i in range(8):
             rows += birth(i + 1, f'Child{i} McCadden', f'{1880 + i}-03-01')
-        out = self.beats(rows)
-        self.assertIn('eight children', out[0]['caption'])
-        self.assertTrue(out[0]['caption'].endswith(', and two more.'))
+        self.assertEqual(len(self.beats(rows)), 8)
 
     def test_beat_ids_are_unique_and_the_beats_keep_time_order(self):
         rows = (birth(1, 'Mary McCadden', '1879-09-20') + death(2, 'Patrick McCadden', '1933-01-06', '71')
@@ -176,6 +186,23 @@ class BeatTests(unittest.TestCase):
         ids = [b['id'] for b in out]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual([b['time']['sort'] for b in out], sorted(b['time']['sort'] for b in out))
+
+
+class SummaryTests(unittest.TestCase):
+    def test_the_overview_counts_each_record_once_and_says_how_many_are_only_possible(self):
+        evs = events(birth(1, 'Mary McCadden', '1879-09-20') + death(2, 'Patrick McCadden', '1933-01-06', '71')
+                     + marriage(3, 'John McCadden', 'Mary Logue', '1909-12-30'))
+        ev = cs.summary_event('aghlem', evs, 'Aghlem')
+        self.assertEqual(ev['counts'], {'births': 1, 'marriages': 1, 'deaths': 1})
+        self.assertEqual(ev['doubtful'], 1)
+        b = bs.civil_summary_beat(ev, PLACE)
+        self.assertEqual(b['caption'], 'The civil records gathered so far name Aghlem in one birth, one marriage and one death, '
+                                       'between 1879 and 1933. One of them is possibly at Aghlem.')
+        self.assertEqual(b['evidence']['certainty'], 'possible')
+        self.assertEqual(bs.check_beat(b, {ev['id']: ev}, {ev['id']}), [])
+
+    def test_no_events_make_no_overview(self):
+        self.assertIsNone(cs.summary_event('aghlem', [], 'Aghlem'))
 
 
 class CommittedStoryTests(unittest.TestCase):

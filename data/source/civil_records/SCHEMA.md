@@ -108,7 +108,7 @@ One row for each sourcing session: `batch_id`, `date`, `added_by`, `method`, `se
 
 1. Done 2026-11-29: the birth and death columns are confirmed (section 7).
 2. The number printed top right of an image appears to identify it: the 1930 death page prints 04332987 and its file is named 4332987, as the 1878 marriage page prints 06058320. Treated as the `image_id`, and still to be confirmed by the user.
-3. Decide how irishgenealogy.ie page copies are loaded in bulk once the user has several.
+3. Done 2026-11-29: adding records, moving a study row up and renaming a provisional row go through `tools/civil_add.py` (`docs/CIVIL_RECORDS_SESSION.md`). Still to decide: how irishgenealogy.ie page copies are loaded in bulk once the user has several.
 4. Check the marriage form for a superintendent registrar's district, and add the column to `marriages.csv` if it prints one.
 5. Whether the study's "Donegal district" is the superintendent registrar's district (the page head for Laghey names Donegal there) or the union. Held open; no district is written on the study rows.
 6. Done 2026-11-29: the validation check (`tools/civil_records.py`) and the stage 2 observation file (`tools/civil_observations.py`, `docs/CIVIL_RECORDS_DERIVED.md`).
