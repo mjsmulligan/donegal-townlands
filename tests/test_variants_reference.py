@@ -87,11 +87,15 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(vr.page_families(["Dc"], rows), [])
         self.assertEqual(vr.page_families(["Zz"], rows), [])
 
-    def test_the_real_reference_is_valid_and_every_row_is_verified(self):
+    def test_the_real_reference_is_valid_and_only_the_known_rows_are_unverified(self):
         self.assertEqual(vr.check(), [])
         self.assertEqual(vr.warnings(), [])
         verified = [r["family_id"] for r in vr.load() if r["status"] == "verified"]
-        self.assertEqual(verified, [r["family_id"] for r in vr.load()])
+        # An assistant adds rows only as proposed (CLAUDE.md). McCadden was proposed on 2026-11-28 with the first
+        # civil record, and stays proposed until the user verifies it; verifying it means removing it from this list.
+        proposed = [r["family_id"] for r in vr.load() if r["status"] == "proposed"]
+        self.assertEqual(proposed, ["mccadden"])
+        self.assertEqual(len(verified) + len(proposed), len(vr.load()))
         self.assertEqual(len(verified), 21)
         self.assertEqual([r["family_id"] for r in vr.lookup("McKenna")], ["mcanaw"])
 
