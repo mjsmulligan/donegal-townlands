@@ -22,3 +22,4 @@ townland. Evidence can be added incrementally as sources are researched.
 - Confirm historical spellings and any relevant variations.
 - Establish historical place relationships where the evidence permits.
 - Add historical records with references to their original sources.
+- Civil records (WP24, 2026-11-29). The McCadden study writes the townland Stranass; the user verified it as Straness on 2026-11-29. The study's civil rows give seventeen beats in the McCadden family of the Straness story. The study's "Location" is the only place it gives, so a marriage is told with "possibly" for the McCadden party's residence. The study lists only McCadden entries; the absence of another family from it is not evidence.

@@ -112,3 +112,4 @@ One row for each sourcing session: `batch_id`, `date`, `added_by`, `method`, `se
 4. Check the marriage form for a superintendent registrar's district, and add the column to `marriages.csv` if it prints one.
 5. Whether the study's "Donegal district" is the superintendent registrar's district (the page head for Laghey names Donegal there) or the union. Held open; no district is written on the study rows.
 6. Done 2026-11-29: the validation check (`tools/civil_records.py`) and the stage 2 observation file (`tools/civil_observations.py`, `docs/CIVIL_RECORDS_DERIVED.md`).
+7. Done 2026-11-29: civil events in the townland story (`tools/civil_story.py`, Aghlem and Straness first) and the McCadden corrections list (`data/research/civil_records/mccadden_gedcom_corrections.csv`).
