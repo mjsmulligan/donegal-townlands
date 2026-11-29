@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1878-01-01",
       "approximate": true
      },
      "place": {
@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Greaghs. Here is the story of Greaghs and its thirteen families, from 1901 to 1926.",
+     "caption": "Greaghs. Here is the story of Greaghs and its fourteen families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -47,6 +47,47 @@
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "greaghs:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "greaghs:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "greaghs:ch:civil",
+     "time": {
+      "label": "1878 to 1886",
+      "iso": "1878",
+      "sort": "1878-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Greaghs in one marriage and one death, between 1878 and 1886. One of them is possibly at Greaghs.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "possible"
+     },
+     "duration_ms": 10000,
      "audio": null
     }
    ]
@@ -579,6 +620,132 @@
      },
      "duration_ms": 4000,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "greaghs:ch:family-14",
+   "title": "The McCadden family",
+   "beats": [
+    {
+     "id": "greaghs:beat:familyhead:14",
+     "kind": "familyhead",
+     "chapter": "greaghs:ch:family-14",
+     "time": {
+      "label": "The McCadden family",
+      "iso": "1878",
+      "sort": "1878-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:familypresence:14"
+     },
+     "caption": "The McCadden family appear in the records from 1878 to 1886.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:familypresence:14"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "greaghs:family:14",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "greaghs:beat:familycivil:14-1878-marriage-civ-m-prov-006-possible",
+     "kind": "familycivil",
+     "chapter": "greaghs:ch:family-14",
+     "time": {
+      "label": "16 July 1878",
+      "iso": "1878-07-16",
+      "sort": "1878-07-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:civil:CIV-M-prov-006:bride"
+     },
+     "caption": "Hanna McCadden married James McManus on 16 July 1878. Hanna was possibly living in Greaghs.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:civil:CIV-M-prov-006:bride"
+      ],
+      "basis": "civil_residence_assumed",
+      "certainty": "possible"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "greaghs:family:14",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "greaghs:beat:familycivil:14-1886-death-civ-d-prov-008-stated",
+     "kind": "familycivil",
+     "chapter": "greaghs:ch:family-14",
+     "time": {
+      "label": "22 January 1886",
+      "iso": "1886-01-22",
+      "sort": "1886-01-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:civil:CIV-D-prov-008:deceased"
+     },
+     "caption": "Margaret McCadden died on 22 January 1886, aged 70.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:civil:CIV-D-prov-008:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "greaghs:family:14",
+      "label": "McCadden",
+      "run": false
+     }
     }
    ]
   },

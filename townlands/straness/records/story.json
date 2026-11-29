@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1869-01-01",
       "approximate": true
      },
      "place": {
@@ -47,6 +47,47 @@
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "straness:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "straness:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "straness:ch:civil",
+     "time": {
+      "label": "1869 to 1953",
+      "iso": "1869",
+      "sort": "1869-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Straness in 27 births, five marriages and ten deaths, between 1869 and 1953. Five of them are possibly at Straness.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "possible"
+     },
+     "duration_ms": 10800,
      "audio": null
     }
    ]
@@ -232,7 +273,7 @@
      }
     },
     {
-     "id": "straness:beat:familycivil:02-1869-family-civ-b-prov-048-stated",
+     "id": "straness:beat:familycivil:02-1869-birth-civ-b-prov-048-stated",
      "kind": "familycivil",
      "chapter": "straness:ch:family-02",
      "time": {
@@ -253,20 +294,137 @@
       "stage": "map",
       "open_card": "straness:civil:CIV-B-prov-048:child"
      },
-     "caption": "Denis McCadden and Rose Quinn had four children: Alice in 1869, James in 1872, Joseph in 1875 and Biddy in 1877.",
+     "caption": "Alice McCadden was born on 18 June 1869. Denis McCadden and Rose Quinn were the parents.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "straness:civil:CIV-B-prov-048:child",
-       "straness:civil:CIV-B-prov-049:child",
-       "straness:civil:CIV-B-prov-050:child",
+       "straness:civil:CIV-B-prov-048:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1872-birth-civ-b-prov-049-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "21 April 1872",
+      "iso": "1872-04-21",
+      "sort": "1872-04-21",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-049:child"
+     },
+     "caption": "James McCadden was born on 21 April 1872. Denis McCadden and Rose Quinn were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-049:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1875-birth-civ-b-prov-050-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "10 November 1875",
+      "iso": "1875-11-10",
+      "sort": "1875-11-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-050:child"
+     },
+     "caption": "Joseph McCadden was born on 10 November 1875. Denis McCadden and Rose Quinn were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-050:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1877-birth-civ-b-prov-051-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "10 March 1877",
+      "iso": "1877-03-10",
+      "sort": "1877-03-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-051:child"
+     },
+     "caption": "Biddy McCadden was born on 10 March 1877. Denis McCadden and Rose Quinn were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
        "straness:civil:CIV-B-prov-051:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 8400,
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "straness:family:02",
@@ -395,7 +553,7 @@
      }
     },
     {
-     "id": "straness:beat:familycivil:02-1893-family-civ-b-prov-052-stated",
+     "id": "straness:beat:familycivil:02-1893-birth-civ-b-prov-052-stated",
      "kind": "familycivil",
      "chapter": "straness:ch:family-02",
      "time": {
@@ -416,28 +574,57 @@
       "stage": "map",
       "open_card": "straness:civil:CIV-B-prov-052:child"
      },
-     "caption": "John McCadden and Catherine Devlin had twelve children: Mary in 1893, Bridget in 1895, Sarah in 1896, Margaret in 1897, John in 1900 and Patrick in 1901, and six more.",
+     "caption": "Mary McCadden was born on 30 January 1893. John McCadden and Catherine Devlin were the parents.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "straness:civil:CIV-B-prov-052:child",
-       "straness:civil:CIV-B-prov-053:child",
-       "straness:civil:CIV-B-prov-054:child",
-       "straness:civil:CIV-B-prov-055:child",
-       "straness:civil:CIV-B-prov-056:child",
-       "straness:civil:CIV-B-prov-057:child",
-       "straness:civil:CIV-B-prov-058:child",
-       "straness:civil:CIV-B-prov-059:child",
-       "straness:civil:CIV-B-prov-060:child",
-       "straness:civil:CIV-B-prov-061:child",
-       "straness:civil:CIV-B-prov-062:child",
-       "straness:civil:CIV-B-prov-063:child"
+       "straness:civil:CIV-B-prov-052:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 12000,
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1895-birth-civ-b-prov-053-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "4 February 1895",
+      "iso": "1895-02-04",
+      "sort": "1895-02-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-053:child"
+     },
+     "caption": "Bridget McCadden was born on 4 February 1895. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-053:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "straness:family:02",
@@ -486,7 +673,47 @@
      }
     },
     {
-     "id": "straness:beat:familycivil:02-1897-family-civ-b-prov-064-stated",
+     "id": "straness:beat:familycivil:02-1896-birth-civ-b-prov-054-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "2 December 1896",
+      "iso": "1896-12-02",
+      "sort": "1896-12-02",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-054:child"
+     },
+     "caption": "Sarah McCadden was born on 2 December 1896. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-054:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1897-birth-civ-b-prov-064-stated",
      "kind": "familycivil",
      "chapter": "straness:ch:family-02",
      "time": {
@@ -507,27 +734,17 @@
       "stage": "map",
       "open_card": "straness:civil:CIV-B-prov-064:child"
      },
-     "caption": "Patrick McCadden and Ellen Cassidy had eleven children: Cecelia in 1897, Mary in 1898, Denis in 1900, Patrick in 1902, Bridget in 1904 and Rose in 1906, and five more.",
+     "caption": "Cecelia McCadden was born on 8 January 1897. Patrick McCadden and Ellen Cassidy were the parents.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "straness:civil:CIV-B-prov-064:child",
-       "straness:civil:CIV-B-prov-065:child",
-       "straness:civil:CIV-B-prov-066:child",
-       "straness:civil:CIV-B-prov-067:child",
-       "straness:civil:CIV-B-prov-068:child",
-       "straness:civil:CIV-B-prov-069:child",
-       "straness:civil:CIV-B-prov-070:child",
-       "straness:civil:CIV-B-prov-071:child",
-       "straness:civil:CIV-B-prov-072:child",
-       "straness:civil:CIV-B-prov-073:child",
-       "straness:civil:CIV-B-prov-074:child"
+       "straness:civil:CIV-B-prov-064:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 12000,
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "straness:family:02",
@@ -576,6 +793,46 @@
      }
     },
     {
+     "id": "straness:beat:familycivil:02-1897-birth-civ-b-prov-055-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "23 November 1897",
+      "iso": "1897-11-23",
+      "sort": "1897-11-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-055:child"
+     },
+     "caption": "Margaret McCadden was born on 23 November 1897. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-055:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
      "id": "straness:beat:familycivil:02-1898-death-civ-d-prov-031-stated",
      "kind": "familycivil",
      "chapter": "straness:ch:family-02",
@@ -608,6 +865,126 @@
       "certainty": "stated"
      },
      "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1898-birth-civ-b-prov-065-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "15 August 1898",
+      "iso": "1898-08-15",
+      "sort": "1898-08-15",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-065:child"
+     },
+     "caption": "Mary McCadden was born on 15 August 1898. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-065:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1900-birth-civ-b-prov-056-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "14 January 1900",
+      "iso": "1900-01-14",
+      "sort": "1900-01-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-056:child"
+     },
+     "caption": "John McCadden was born on 14 January 1900. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-056:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1900-birth-civ-b-prov-066-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "7 August 1900",
+      "iso": "1900-08-07",
+      "sort": "1900-08-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-066:child"
+     },
+     "caption": "Denis McCadden was born on 7 August 1900. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-066:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "straness:family:02",
@@ -656,6 +1033,126 @@
      }
     },
     {
+     "id": "straness:beat:familycivil:02-1901-birth-civ-b-prov-057-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "14 September 1901",
+      "iso": "1901-09-14",
+      "sort": "1901-09-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-057:child"
+     },
+     "caption": "Patrick McCadden was born on 14 September 1901. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-057:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1902-birth-civ-b-prov-067-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "10 July 1902",
+      "iso": "1902-07-10",
+      "sort": "1902-07-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-067:child"
+     },
+     "caption": "Patrick McCadden was born on 10 July 1902. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-067:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1903-birth-civ-b-prov-058-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "9 November 1903",
+      "iso": "1903-11-09",
+      "sort": "1903-11-09",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-058:child"
+     },
+     "caption": "Andrew McCadden was born on 9 November 1903. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-058:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
      "id": "straness:beat:familycivil:02-1904-death-civ-d-prov-032-stated",
      "kind": "familycivil",
      "chapter": "straness:ch:family-02",
@@ -677,18 +1174,137 @@
       "stage": "map",
       "open_card": "straness:civil:CIV-D-prov-032:deceased"
      },
-     "caption": "Two people died in 1904: Andrew on 7 January; Patrick on 1 November, aged 96.",
+     "caption": "Andrew McCadden died on 7 January 1904.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "straness:civil:CIV-D-prov-032:deceased",
+       "straness:civil:CIV-D-prov-032:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1904-birth-civ-b-prov-068-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "28 May 1904",
+      "iso": "1904-05-28",
+      "sort": "1904-05-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-068:child"
+     },
+     "caption": "Bridget McCadden was born on 28 May 1904. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-068:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1904-death-civ-d-prov-033-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "1 November 1904",
+      "iso": "1904-11-01",
+      "sort": "1904-11-01",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-D-prov-033:deceased"
+     },
+     "caption": "Patrick McCadden died on 1 November 1904, aged 96.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
        "straness:civil:CIV-D-prov-033:deceased"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 6000,
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1905-birth-civ-b-prov-059-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "20 September 1905",
+      "iso": "1905-09-20",
+      "sort": "1905-09-20",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-059:child"
+     },
+     "caption": "Cassie McCadden was born on 20 September 1905. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-059:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "straness:family:02",
@@ -729,6 +1345,166 @@
       "certainty": "stated"
      },
      "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1906-birth-civ-b-prov-069-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "23 June 1906",
+      "iso": "1906-06-23",
+      "sort": "1906-06-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-069:child"
+     },
+     "caption": "Rose McCadden was born on 23 June 1906. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-069:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1907-birth-civ-b-prov-060-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "6 June 1907",
+      "iso": "1907-06-06",
+      "sort": "1907-06-06",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-060:child"
+     },
+     "caption": "Andrew McCadden was born on 6 June 1907. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-060:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1908-birth-civ-b-prov-070-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "27 September 1908",
+      "iso": "1908-09-27",
+      "sort": "1908-09-27",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-070:child"
+     },
+     "caption": "Joseph McCadden was born on 27 September 1908. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-070:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1910-birth-civ-b-prov-061-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "2 January 1910",
+      "iso": "1910-01-02",
+      "sort": "1910-01-02",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-061:child"
+     },
+     "caption": "Anthony McCadden was born on 2 January 1910. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-061:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "straness:family:02",
@@ -809,6 +1585,246 @@
       "certainty": "accepted"
      },
      "duration_ms": 4800,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1911-birth-civ-b-prov-071-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "14 February 1911",
+      "iso": "1911-02-14",
+      "sort": "1911-02-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-071:child"
+     },
+     "caption": "Francis McCadden was born on 14 February 1911. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-071:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1912-birth-civ-b-prov-062-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "1 May 1912",
+      "iso": "1912-05-01",
+      "sort": "1912-05-01",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-062:child"
+     },
+     "caption": "James McCadden was born on 1 May 1912. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-062:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1913-birth-civ-b-prov-072-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "19 October 1913",
+      "iso": "1913-10-19",
+      "sort": "1913-10-19",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-072:child"
+     },
+     "caption": "Alicia McCadden was born on 19 October 1913. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-072:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1916-birth-civ-b-prov-073-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "23 June 1916",
+      "iso": "1916-06-23",
+      "sort": "1916-06-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-073:child"
+     },
+     "caption": "John McCadden was born on 23 June 1916. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-073:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1918-birth-civ-b-prov-063-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "14 February 1918",
+      "iso": "1918-02-14",
+      "sort": "1918-02-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-063:child"
+     },
+     "caption": "Connel McCadden was born on 14 February 1918. John McCadden and Catherine Devlin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-063:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden",
+      "run": true
+     }
+    },
+    {
+     "id": "straness:beat:familycivil:02-1918-birth-civ-b-prov-074-stated",
+     "kind": "familycivil",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "24 May 1918",
+      "iso": "1918-05-24",
+      "sort": "1918-05-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:civil:CIV-B-prov-074:child"
+     },
+     "caption": "Nora McCadden was born on 24 May 1918. Patrick McCadden and Ellen Cassidy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:civil:CIV-B-prov-074:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "straness:family:02",

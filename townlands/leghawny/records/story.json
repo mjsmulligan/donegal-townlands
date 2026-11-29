@@ -95,6 +95,47 @@
    ]
   },
   {
+   "id": "leghawny:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "leghawny:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "leghawny:ch:civil",
+     "time": {
+      "label": "1877 to 1942",
+      "iso": "1877",
+      "sort": "1877-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Leghawny in nine births, three marriages and five deaths, between 1877 and 1942. Three of them are possibly at Leghawny.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "leghawny:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "possible"
+     },
+     "duration_ms": 10800,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "leghawny:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -964,7 +1005,7 @@
      }
     },
     {
-     "id": "leghawny:beat:familycivil:08-1877-family-civ-b-prov-027-stated",
+     "id": "leghawny:beat:familycivil:08-1877-birth-civ-b-prov-027-stated",
      "kind": "familycivil",
      "chapter": "leghawny:ch:family-08",
      "time": {
@@ -985,20 +1026,17 @@
       "stage": "map",
       "open_card": "leghawny:civil:CIV-B-prov-027:child"
      },
-     "caption": "Anthony McCadden and Catherine Slevin had four children: Patrick in 1877, John in 1879, James in 1884 and Anthony in 1891.",
+     "caption": "Patrick McCadden was born on 25 September 1877. Anthony McCadden and Catherine Slevin were the parents.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "leghawny:civil:CIV-B-prov-027:child",
-       "leghawny:civil:CIV-B-prov-028:child",
-       "leghawny:civil:CIV-B-prov-029:child",
-       "leghawny:civil:CIV-B-prov-030:child"
+       "leghawny:civil:CIV-B-prov-027:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 8400,
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "leghawny:family:08",
@@ -1007,7 +1045,87 @@
      }
     },
     {
-     "id": "leghawny:beat:familycivil:08-1888-family-civ-b-prov-035-stated",
+     "id": "leghawny:beat:familycivil:08-1879-birth-civ-b-prov-028-stated",
+     "kind": "familycivil",
+     "chapter": "leghawny:ch:family-08",
+     "time": {
+      "label": "22 September 1879",
+      "iso": "1879-09-22",
+      "sort": "1879-09-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:civil:CIV-B-prov-028:child"
+     },
+     "caption": "John McCadden was born on 22 September 1879. Anthony McCadden and Catherine Slevin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "leghawny:civil:CIV-B-prov-028:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "leghawny:family:08",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "leghawny:beat:familycivil:08-1884-birth-civ-b-prov-029-stated",
+     "kind": "familycivil",
+     "chapter": "leghawny:ch:family-08",
+     "time": {
+      "label": "18 May 1884",
+      "iso": "1884-05-18",
+      "sort": "1884-05-18",
+      "approximate": false
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:civil:CIV-B-prov-029:child"
+     },
+     "caption": "James McCadden was born on 18 May 1884. Anthony McCadden and Catherine Slevin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "leghawny:civil:CIV-B-prov-029:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "leghawny:family:08",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "leghawny:beat:familycivil:08-1888-birth-civ-b-prov-035-stated",
      "kind": "familycivil",
      "chapter": "leghawny:ch:family-08",
      "time": {
@@ -1034,6 +1152,46 @@
      "evidence": {
       "events": [
        "leghawny:civil:CIV-B-prov-035:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "leghawny:family:08",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "leghawny:beat:familycivil:08-1891-birth-civ-b-prov-030-stated",
+     "kind": "familycivil",
+     "chapter": "leghawny:ch:family-08",
+     "time": {
+      "label": "16 June 1891",
+      "iso": "1891-06-16",
+      "sort": "1891-06-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:civil:CIV-B-prov-030:child"
+     },
+     "caption": "Anthony McCadden was born on 16 June 1891. Anthony McCadden and Catherine Slevin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "leghawny:civil:CIV-B-prov-030:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
@@ -1207,7 +1365,7 @@
      }
     },
     {
-     "id": "leghawny:beat:familycivil:08-1904-family-civ-b-prov-034-stated",
+     "id": "leghawny:beat:familycivil:08-1904-birth-civ-b-prov-034-stated",
      "kind": "familycivil",
      "chapter": "leghawny:ch:family-08",
      "time": {
@@ -1327,7 +1485,7 @@
      }
     },
     {
-     "id": "leghawny:beat:familycivil:08-1912-family-civ-b-prov-031-stated",
+     "id": "leghawny:beat:familycivil:08-1912-birth-civ-b-prov-031-stated",
      "kind": "familycivil",
      "chapter": "leghawny:ch:family-08",
      "time": {
@@ -1348,19 +1506,97 @@
       "stage": "map",
       "open_card": "leghawny:civil:CIV-B-prov-031:child"
      },
-     "caption": "John McCadden and Bridget Quinn had three children: Mary in 1912, Anthony in 1915 and John in 1917.",
+     "caption": "Mary McCadden was born on 21 April 1912. John McCadden and Bridget Quinn were the parents.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "leghawny:civil:CIV-B-prov-031:child",
-       "leghawny:civil:CIV-B-prov-032:child",
+       "leghawny:civil:CIV-B-prov-031:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "leghawny:family:08",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "leghawny:beat:familycivil:08-1915-birth-civ-b-prov-032-stated",
+     "kind": "familycivil",
+     "chapter": "leghawny:ch:family-08",
+     "time": {
+      "label": "14 April 1915",
+      "iso": "1915-04-14",
+      "sort": "1915-04-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:civil:CIV-B-prov-032:child"
+     },
+     "caption": "Anthony McCadden was born on 14 April 1915. John McCadden and Bridget Quinn were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "leghawny:civil:CIV-B-prov-032:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "leghawny:family:08",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "leghawny:beat:familycivil:08-1917-birth-civ-b-prov-033-stated",
+     "kind": "familycivil",
+     "chapter": "leghawny:ch:family-08",
+     "time": {
+      "label": "25 April 1917",
+      "iso": "1917-04-25",
+      "sort": "1917-04-25",
+      "approximate": false
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:civil:CIV-B-prov-033:child"
+     },
+     "caption": "John McCadden was born on 25 April 1917. John McCadden and Bridget Quinn were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
        "leghawny:civil:CIV-B-prov-033:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 7200,
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "leghawny:family:08",

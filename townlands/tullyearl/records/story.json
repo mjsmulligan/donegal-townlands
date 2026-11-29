@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1879-01-01",
       "approximate": true
      },
      "place": {
@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Tullyearl, in Irish Tulaigh Iarla. Here is the story of Tullyearl and its ten families, from 1901 to 1926.",
+     "caption": "Tullyearl, in Irish Tulaigh Iarla. Here is the story of Tullyearl and its eleven families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -47,6 +47,47 @@
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "tullyearl:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "tullyearl:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "tullyearl:ch:civil",
+     "time": {
+      "label": "1879 to 1891",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tullyearl",
+      "name": "Tullyearl",
+      "logainm_id": "14301",
+      "lat": 54.629243,
+      "lon": -8.112234,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tullyearl:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Tullyearl in two deaths, between 1879 and 1891.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tullyearl:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null
     }
    ]
@@ -529,6 +570,132 @@
      },
      "duration_ms": 4000,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "tullyearl:ch:family-11",
+   "title": "The McCadden family",
+   "beats": [
+    {
+     "id": "tullyearl:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "tullyearl:ch:family-11",
+     "time": {
+      "label": "The McCadden family",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tullyearl",
+      "name": "Tullyearl",
+      "logainm_id": "14301",
+      "lat": 54.629243,
+      "lon": -8.112234,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tullyearl:familypresence:11"
+     },
+     "caption": "The McCadden family appear in the records from 1879 to 1891.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tullyearl:familypresence:11"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "tullyearl:family:11",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "tullyearl:beat:familycivil:11-1879-death-civ-d-prov-040-stated",
+     "kind": "familycivil",
+     "chapter": "tullyearl:ch:family-11",
+     "time": {
+      "label": "8 April 1879",
+      "iso": "1879-04-08",
+      "sort": "1879-04-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "tullyearl",
+      "name": "Tullyearl",
+      "logainm_id": "14301",
+      "lat": 54.629243,
+      "lon": -8.112234,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tullyearl:civil:CIV-D-prov-040:deceased"
+     },
+     "caption": "Mary McCadden died on 8 April 1879, aged 62.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tullyearl:civil:CIV-D-prov-040:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tullyearl:family:11",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "tullyearl:beat:familycivil:11-1891-death-civ-d-prov-041-stated",
+     "kind": "familycivil",
+     "chapter": "tullyearl:ch:family-11",
+     "time": {
+      "label": "19 January 1891",
+      "iso": "1891-01-19",
+      "sort": "1891-01-19",
+      "approximate": false
+     },
+     "place": {
+      "townland": "tullyearl",
+      "name": "Tullyearl",
+      "logainm_id": "14301",
+      "lat": 54.629243,
+      "lon": -8.112234,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tullyearl:civil:CIV-D-prov-041:deceased"
+     },
+     "caption": "Francis McCadden died on 19 January 1891, aged 76.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tullyearl:civil:CIV-D-prov-041:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tullyearl:family:11",
+      "label": "McCadden",
+      "run": false
+     }
     }
    ]
   },

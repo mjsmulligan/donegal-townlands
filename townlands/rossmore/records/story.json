@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1898-01-01",
       "approximate": true
      },
      "place": {
@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Rossmore. Here is the story of Rossmore and its eight families, from 1901 to 1926.",
+     "caption": "Rossmore. Here is the story of Rossmore and its nine families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -47,6 +47,47 @@
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "rossmore:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "rossmore:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "rossmore:ch:civil",
+     "time": {
+      "label": "1898",
+      "iso": "1898",
+      "sort": "1898-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rossmore",
+      "name": "Rossmore",
+      "logainm_id": "14298",
+      "lat": 54.625024,
+      "lon": -8.10861,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rossmore:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Rossmore in one death, in 1898.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rossmore:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -513,6 +554,92 @@
      },
      "duration_ms": 4000,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "rossmore:ch:family-09",
+   "title": "The McCadden family",
+   "beats": [
+    {
+     "id": "rossmore:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "rossmore:ch:family-09",
+     "time": {
+      "label": "The McCadden family",
+      "iso": "1898",
+      "sort": "1898-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rossmore",
+      "name": "Rossmore",
+      "logainm_id": "14298",
+      "lat": 54.625024,
+      "lon": -8.10861,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rossmore:familypresence:09"
+     },
+     "caption": "The McCadden family appear in the records in 1898.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rossmore:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "rossmore:family:09",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "rossmore:beat:familycivil:09-1898-death-civ-d-prov-029-stated",
+     "kind": "familycivil",
+     "chapter": "rossmore:ch:family-09",
+     "time": {
+      "label": "10 April 1898",
+      "iso": "1898-04-10",
+      "sort": "1898-04-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rossmore",
+      "name": "Rossmore",
+      "logainm_id": "14298",
+      "lat": 54.625024,
+      "lon": -8.10861,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rossmore:civil:CIV-D-prov-029:deceased"
+     },
+     "caption": "Cicely Mc Cadden died on 10 April 1898, aged 78.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rossmore:civil:CIV-D-prov-029:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "rossmore:family:09",
+      "label": "McCadden",
+      "run": false
+     }
     }
    ]
   },

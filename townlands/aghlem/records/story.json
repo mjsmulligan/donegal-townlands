@@ -95,6 +95,47 @@
    ]
   },
   {
+   "id": "aghlem:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "aghlem:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "aghlem:ch:civil",
+     "time": {
+      "label": "1878 to 1936",
+      "iso": "1878",
+      "sort": "1878-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Aghlem in eleven births, four marriages and two deaths, between 1878 and 1936. Three of them are possibly at Aghlem.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghlem:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "possible"
+     },
+     "duration_ms": 10800,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "aghlem:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -912,7 +953,7 @@
      }
     },
     {
-     "id": "aghlem:beat:familycivil:07-1879-family-civ-b-prov-001-stated",
+     "id": "aghlem:beat:familycivil:07-1879-birth-civ-b-prov-001-stated",
      "kind": "familycivil",
      "chapter": "aghlem:ch:family-07",
      "time": {
@@ -933,22 +974,17 @@
       "stage": "map",
       "open_card": "aghlem:civil:CIV-B-prov-001:child"
      },
-     "caption": "Owen McCadden and Mary Kelly had six children: Mary in 1879, Joseph in 1890, John in 1894, Grace in 1895, Bridget in 1896 and Theresa in 1902.",
+     "caption": "Mary McCadden was born on 20 September 1879. Owen McCadden and Mary Kelly were the parents.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "aghlem:civil:CIV-B-prov-001:child",
-       "aghlem:civil:CIV-B-prov-002:child",
-       "aghlem:civil:CIV-B-prov-003:child",
-       "aghlem:civil:CIV-B-prov-004:child",
-       "aghlem:civil:CIV-B-prov-005:child",
-       "aghlem:civil:CIV-B-prov-006:child"
+       "aghlem:civil:CIV-B-prov-001:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 10800,
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "aghlem:family:07",
@@ -957,7 +993,7 @@
      }
     },
     {
-     "id": "aghlem:beat:familycivil:07-1882-family-civ-b-prov-007-stated",
+     "id": "aghlem:beat:familycivil:07-1882-birth-civ-b-prov-007-stated",
      "kind": "familycivil",
      "chapter": "aghlem:ch:family-07",
      "time": {
@@ -978,21 +1014,298 @@
       "stage": "map",
       "open_card": "aghlem:civil:CIV-B-prov-007:child"
      },
-     "caption": "Patrick McCadden and Bridget Gillespie had five children: John in 1882, Patrick in 1884, Joseph in 1886, Andrew in 1886 and James in 1891.",
+     "caption": "John McCadden was born on 19 February 1882. Patrick McCadden and Bridget Gillespie were the parents.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "aghlem:civil:CIV-B-prov-007:child",
-       "aghlem:civil:CIV-B-prov-008:child",
+       "aghlem:civil:CIV-B-prov-007:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "aghlem:family:07",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "aghlem:beat:familycivil:07-1884-birth-civ-b-prov-008-stated",
+     "kind": "familycivil",
+     "chapter": "aghlem:ch:family-07",
+     "time": {
+      "label": "30 September 1884",
+      "iso": "1884-09-30",
+      "sort": "1884-09-30",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:CIV-B-prov-008:child"
+     },
+     "caption": "Patrick McCadden was born on 30 September 1884. Patrick McCadden and Bridget Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghlem:civil:CIV-B-prov-008:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "aghlem:family:07",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "aghlem:beat:familycivil:07-1886-birth-civ-b-prov-009-stated",
+     "kind": "familycivil",
+     "chapter": "aghlem:ch:family-07",
+     "time": {
+      "label": "24 November 1886",
+      "iso": "1886-11-24",
+      "sort": "1886-11-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:CIV-B-prov-009:child"
+     },
+     "caption": "Joseph and Andrew were born on 24 November 1886. Patrick McCadden and Bridget Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
        "aghlem:civil:CIV-B-prov-009:child",
-       "aghlem:civil:CIV-B-prov-010:child",
+       "aghlem:civil:CIV-B-prov-010:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "aghlem:family:07",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "aghlem:beat:familycivil:07-1890-birth-civ-b-prov-002-stated",
+     "kind": "familycivil",
+     "chapter": "aghlem:ch:family-07",
+     "time": {
+      "label": "7 February 1890",
+      "iso": "1890-02-07",
+      "sort": "1890-02-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:CIV-B-prov-002:child"
+     },
+     "caption": "Joseph McCadden was born on 7 February 1890. Owen McCadden and Mary Kelly were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghlem:civil:CIV-B-prov-002:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "aghlem:family:07",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "aghlem:beat:familycivil:07-1891-birth-civ-b-prov-011-stated",
+     "kind": "familycivil",
+     "chapter": "aghlem:ch:family-07",
+     "time": {
+      "label": "12 July 1891",
+      "iso": "1891-07-12",
+      "sort": "1891-07-12",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:CIV-B-prov-011:child"
+     },
+     "caption": "James McCadden was born on 12 July 1891. Patrick McCadden and Bridget Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
        "aghlem:civil:CIV-B-prov-011:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 9600,
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "aghlem:family:07",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "aghlem:beat:familycivil:07-1894-birth-civ-b-prov-003-stated",
+     "kind": "familycivil",
+     "chapter": "aghlem:ch:family-07",
+     "time": {
+      "label": "24 December 1894",
+      "iso": "1894-12-24",
+      "sort": "1894-12-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:CIV-B-prov-003:child"
+     },
+     "caption": "John McCadden was born on 24 December 1894. Owen McCadden and Mary Kelly were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghlem:civil:CIV-B-prov-003:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "aghlem:family:07",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "aghlem:beat:familycivil:07-1895-birth-civ-b-prov-004-stated",
+     "kind": "familycivil",
+     "chapter": "aghlem:ch:family-07",
+     "time": {
+      "label": "29 April 1895",
+      "iso": "1895-04-29",
+      "sort": "1895-04-29",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:CIV-B-prov-004:child"
+     },
+     "caption": "Grace McCadden was born on 29 April 1895. Owen McCadden and Mary Kelly were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghlem:civil:CIV-B-prov-004:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "aghlem:family:07",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "aghlem:beat:familycivil:07-1896-birth-civ-b-prov-005-stated",
+     "kind": "familycivil",
+     "chapter": "aghlem:ch:family-07",
+     "time": {
+      "label": "13 October 1896",
+      "iso": "1896-10-13",
+      "sort": "1896-10-13",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:CIV-B-prov-005:child"
+     },
+     "caption": "Bridget McCadden was born on 13 October 1896. Owen McCadden and Mary Kelly were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghlem:civil:CIV-B-prov-005:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "aghlem:family:07",
@@ -1033,6 +1346,46 @@
       "certainty": "accepted"
      },
      "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "aghlem:family:07",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "aghlem:beat:familycivil:07-1902-birth-civ-b-prov-006-stated",
+     "kind": "familycivil",
+     "chapter": "aghlem:ch:family-07",
+     "time": {
+      "label": "12 August 1902",
+      "iso": "1902-08-12",
+      "sort": "1902-08-12",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghlem",
+      "name": "Aghlem",
+      "logainm_id": "14271",
+      "lat": 54.65671,
+      "lon": -8.021811,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghlem:civil:CIV-B-prov-006:child"
+     },
+     "caption": "Theresa McCadden was born on 12 August 1902. Owen McCadden and Mary Kelly were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghlem:civil:CIV-B-prov-006:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "aghlem:family:07",

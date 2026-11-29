@@ -206,6 +206,47 @@
    ]
   },
   {
+   "id": "meenadreen:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "meenadreen:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "meenadreen:ch:civil",
+     "time": {
+      "label": "1911 to 1966",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "meenadreen",
+      "name": "Meenadreen",
+      "logainm_id": "14284",
+      "lat": 54.658474,
+      "lon": -7.983221,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenadreen:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Meenadreen in four births and six deaths, between 1911 and 1966.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenadreen:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "meenadreen:ch:families",
    "title": "The families of Meenadreen",
    "beats": [
@@ -1918,7 +1959,7 @@
      }
     },
     {
-     "id": "meenadreen:beat:familycivil:09-1911-family-civ-b-prov-040-stated",
+     "id": "meenadreen:beat:familycivil:09-1911-birth-civ-b-prov-040-stated",
      "kind": "familycivil",
      "chapter": "meenadreen:ch:family-09",
      "time": {
@@ -1939,20 +1980,137 @@
       "stage": "map",
       "open_card": "meenadreen:civil:CIV-B-prov-040:child"
      },
-     "caption": "John McCadden and Mary Logue had four children: Patrick in 1911, Sarah in 1913, James in 1915 and John in 1918.",
+     "caption": "Patrick McCadden was born on 20 October 1911. John McCadden and Mary Logue were the parents.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "meenadreen:civil:CIV-B-prov-040:child",
-       "meenadreen:civil:CIV-B-prov-041:child",
-       "meenadreen:civil:CIV-B-prov-042:child",
+       "meenadreen:civil:CIV-B-prov-040:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "meenadreen:family:09",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "meenadreen:beat:familycivil:09-1913-birth-civ-b-prov-041-stated",
+     "kind": "familycivil",
+     "chapter": "meenadreen:ch:family-09",
+     "time": {
+      "label": "28 December 1913",
+      "iso": "1913-12-28",
+      "sort": "1913-12-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "meenadreen",
+      "name": "Meenadreen",
+      "logainm_id": "14284",
+      "lat": 54.658474,
+      "lon": -7.983221,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenadreen:civil:CIV-B-prov-041:child"
+     },
+     "caption": "Sarah McCadden was born on 28 December 1913. John McCadden and Mary Logue were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenadreen:civil:CIV-B-prov-041:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "meenadreen:family:09",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "meenadreen:beat:familycivil:09-1915-birth-civ-b-prov-042-stated",
+     "kind": "familycivil",
+     "chapter": "meenadreen:ch:family-09",
+     "time": {
+      "label": "18 October 1915",
+      "iso": "1915-10-18",
+      "sort": "1915-10-18",
+      "approximate": false
+     },
+     "place": {
+      "townland": "meenadreen",
+      "name": "Meenadreen",
+      "logainm_id": "14284",
+      "lat": 54.658474,
+      "lon": -7.983221,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenadreen:civil:CIV-B-prov-042:child"
+     },
+     "caption": "James McCadden was born on 18 October 1915. John McCadden and Mary Logue were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenadreen:civil:CIV-B-prov-042:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "meenadreen:family:09",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "meenadreen:beat:familycivil:09-1918-birth-civ-b-prov-043-stated",
+     "kind": "familycivil",
+     "chapter": "meenadreen:ch:family-09",
+     "time": {
+      "label": "29 January 1918",
+      "iso": "1918-01-29",
+      "sort": "1918-01-29",
+      "approximate": false
+     },
+     "place": {
+      "townland": "meenadreen",
+      "name": "Meenadreen",
+      "logainm_id": "14284",
+      "lat": 54.658474,
+      "lon": -7.983221,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenadreen:civil:CIV-B-prov-043:child"
+     },
+     "caption": "John McCadden was born on 29 January 1918. John McCadden and Mary Logue were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
        "meenadreen:civil:CIV-B-prov-043:child"
       ],
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 8400,
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "meenadreen:family:09",

@@ -130,7 +130,7 @@ def events_for(name, today=None, observations=None):
                 kind != 'marriage' or o['provenance'] in ('image_read', 'image_checked'))
             subject = _name(o)
             civil = {'kind': kind, 'row_id': row_id, 'role': role, 'subject': subject, 'forename': o.get('forename', ''),
-                     'family_key': vr.key(surname), 'date_label': date['label'], 'precise': precise,
+                     'family_key': vr.key(surname), 'surname': surname, 'date_label': date['label'], 'precise': precise,
                      'day_month': date['label'].rsplit(' ', 1)[0] if precise else '', 'year': int(sort[:4]),
                      'doubt': not stated, 'place_status': o['place_status']}
             if kind == 'birth':
@@ -190,3 +190,33 @@ def attach(threads, civil_events):
         t.setdefault('civil', []).append(e)
         attached.append(e)
     return attached, left
+
+
+def summary_event(name, events, display):
+    """The civil records of a townland as one milestone beside the register and the census: how many births,
+    marriages and deaths have been gathered for it, over what years, and how many of them are only possibly there.
+    Counts each record once (a marriage that names two residents is one marriage). None when there are none."""
+    if not events:
+        return None
+    rows = {}
+    for e in events:
+        rows.setdefault(e['civil']['row_id'], []).append(e)
+    counts, doubtful, years = {'births': 0, 'marriages': 0, 'deaths': 0}, 0, []
+    for evs in rows.values():
+        c = evs[0]['civil']
+        counts[c['kind'] + 's'] += 1
+        doubtful += 1 if all(e['civil']['doubt'] for e in evs) else 0
+        years.append(c['year'])
+    a, z = min(years), max(years)
+    label = str(a) if a == z else f'{a} to {z}'
+    parts = [f'{counts[k]} {k if counts[k] != 1 else k[:-1]}' for k in ('births', 'marriages', 'deaths') if counts[k]]
+    listed = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+    text = f'{listed} naming {display}, {label}.' + (f' {doubtful} of them are possibly there.' if doubtful else '')
+    return {
+        'id': f'{name.lower()}:civil:summary', 'type': 'civilsummary', 'milestone': False,
+        'date': {'kind': 'range' if a != z else 'year', 'label': label, 'iso': str(a)}, 'sort': f'{a}-01-01', 'approximate_sort': True,
+        'title': 'Civil records', 'text': text, 'people': [], 'media': [],
+        'counts': counts, 'doubtful': doubtful,
+        'association': {'basis': 'civil_place', 'label': 'The place is given in the record.'},
+        'source': {'label': 'Civil registers of births, marriages and deaths', 'url': SOURCE_URL, 'reference': 'civil records'},
+    }

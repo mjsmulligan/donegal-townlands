@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumadoney, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumadoney and its eight families, from 1874 to 1926.",
+     "caption": "Drumadoney, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumadoney and its nine families, from 1874 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -90,6 +90,47 @@
       "certainty": "stated"
      },
      "duration_ms": 11000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumadoney:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "drumadoney:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "drumadoney:ch:civil",
+     "time": {
+      "label": "1879",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumadoney",
+      "name": "Drumadoney",
+      "logainm_id": "14273",
+      "lat": 54.658955,
+      "lon": -8.036524,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumadoney:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Drumadoney in two deaths, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumadoney:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -969,6 +1010,132 @@
      "thread": {
       "id": "drumadoney:family:07",
       "label": "Murphy",
+      "run": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumadoney:ch:family-09",
+   "title": "The McCadden family",
+   "beats": [
+    {
+     "id": "drumadoney:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "drumadoney:ch:family-09",
+     "time": {
+      "label": "The McCadden family",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumadoney",
+      "name": "Drumadoney",
+      "logainm_id": "14273",
+      "lat": 54.658955,
+      "lon": -8.036524,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumadoney:familypresence:09"
+     },
+     "caption": "The McCadden family appear in the records in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumadoney:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumadoney:family:09",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "drumadoney:beat:familycivil:09-1879-death-civ-d-prov-003-stated",
+     "kind": "familycivil",
+     "chapter": "drumadoney:ch:family-09",
+     "time": {
+      "label": "8 August 1879",
+      "iso": "1879-08-08",
+      "sort": "1879-08-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumadoney",
+      "name": "Drumadoney",
+      "logainm_id": "14273",
+      "lat": 54.658955,
+      "lon": -8.036524,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumadoney:civil:CIV-D-prov-003:deceased"
+     },
+     "caption": "Mary McCadden died on 8 August 1879, aged 90.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumadoney:civil:CIV-D-prov-003:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumadoney:family:09",
+      "label": "McCadden",
+      "run": false
+     }
+    },
+    {
+     "id": "drumadoney:beat:familycivil:09-1879-death-civ-d-prov-004-stated",
+     "kind": "familycivil",
+     "chapter": "drumadoney:ch:family-09",
+     "time": {
+      "label": "12 September 1879",
+      "iso": "1879-09-12",
+      "sort": "1879-09-12",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumadoney",
+      "name": "Drumadoney",
+      "logainm_id": "14273",
+      "lat": 54.658955,
+      "lon": -8.036524,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumadoney:civil:CIV-D-prov-004:deceased"
+     },
+     "caption": "Dan McCadden died on 12 September 1879, aged 50.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumadoney:civil:CIV-D-prov-004:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumadoney:family:09",
+      "label": "McCadden",
       "run": false
      }
     }
