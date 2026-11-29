@@ -10,7 +10,8 @@
    are printed but do not fail. No 100/75/50 test is applied to media (DECISIONS.md, 2026-11-03).
 8. Stories: every committed townlands/<name>/records/story.json is checked for schema, unique
    ids, evidence ids, dashes, hedge words and numbers (docs/TOWNLAND_STORY_ROLLOUT_SPEC.md, RO-04).
-9. Civil records: data/source/civil_records (tools/civil_records.py, WP24).
+9. Civil records: data/source/civil_records (tools/civil_records.py, WP24), and the derived
+   data/processed/civil_records files against a fresh build (tools/civil_observations.py).
 Exit code 1 on any failure.
 """
 import csv
@@ -28,6 +29,7 @@ import tree_census_links
 import gedcom_people
 import build_story
 import civil_records
+import civil_observations
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 THIS = datetime.date.today().year
@@ -83,6 +85,8 @@ bad += build_story.check_repo()
 
 # Civil records (WP24): unique keys, known provenance and batch, columns as in SCHEMA.md, 100/75/50.
 bad += civil_records.check_repo()
+# Stage 2: the derived observation files equal a fresh build, and the place and batch reference files are well formed.
+bad += civil_observations.check_repo()
 
 media_errors, media_warnings, media_summary = media.check_repo(ROOT)
 bad += media_errors
