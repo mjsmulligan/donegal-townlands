@@ -83,7 +83,7 @@ class BuildTests(unittest.TestCase):
         index = self.index()
         pos = [index.index('data-slug="%s"' % s) for s in ("alpha", "one", "two")]
         self.assertEqual(pos, sorted(pos))
-        for slug, tag in (("alpha", "Townland Study"), ("two", "Census Returns"), ("one", "Townland Record")):
+        for slug, tag in (("alpha", "Records Held"), ("two", "Records Held"), ("one", "Townland Record")):
             card = index[index.index('data-slug="%s"' % slug):]
             self.assertIn(tag, card[:card.index("</article>")])
         self.assertIn("3 Records", index)
