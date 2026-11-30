@@ -436,7 +436,11 @@ function boot(D,BASE){
     function back(){
       if(over||gone||me!==run) return; gone=true;
       $('iact').classList.remove('on'); $('iname').classList.remove('on');
-      function home(){ window.location.href='./' }
+      /* the map opens where this zoom-out ended (the townland centred, townlands still showing), not back at the districts */
+      function home(){
+        if(HAND){ try{ sessionStorage.setItem('dt-return',JSON.stringify({lat:HAND.lat,lng:HAND.lng,zoom:z0,t:Date.now()})) }catch(e){} }
+        window.location.href='./';
+      }
       if(reduce){ home(); return }
       m.flyTo(from,z0,{duration:1.6}); m.once('moveend',function(){ setTimeout(home,150) });
       setTimeout(home,2600);
