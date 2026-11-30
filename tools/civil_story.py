@@ -52,8 +52,42 @@ def _observations():
     return co.observations()
 
 
+@functools.lru_cache(maxsize=1)
+def _marriage_rows():
+    return {r['row_id']: r for r in cr.read(cr.DIR / 'marriages.csv')[1]}
+
+
 def clear_cache():
     _observations.cache_clear()
+    _marriage_rows.cache_clear()
+
+
+def marriage_transcript(row_id):
+    """A marriage entry as written, for the transcription panel of a family beat: the entry's own words in the register's
+    order, no image (the reuse terms of the register images are not clear, so none is shown, 2026-11-30). None when
+    the row has only a study note's few columns."""
+    r = _marriage_rows().get(row_id)
+    if not r or r.get('provenance') not in ('image_read', 'image_checked', 'site_transcript') or not r.get('entry_no'):
+        return None
+
+    def party(side, name):
+        bits = [r[f'{side}_name'], f"age {r[f'{side}_age']}" if r[f'{side}_age'] else '', r[f'{side}_condition'],
+                r[f'{side}_rank'], r[f'{side}_residence']]
+        return ', '.join(b for b in bits if b)
+
+    def father(side):
+        bits = [r[f'{side}_father_name'], r[f'{side}_father_rank']]
+        return ', '.join(b for b in bits if b)
+
+    year = cr.year_in(r['date_married'])
+    pairs = [('Married', r['date_married']), ('Chapel', r['church']), ('Groom', party('groom', 'groom')),
+             ("Groom's father", father('groom')), ('Bride', party('bride', 'bride')), ("Bride's father", father('bride')),
+             ('Married by', r['minister']),
+             ('Witnesses', ' and '.join(w for w in (r['witness_1'], r['witness_2']) if w))]
+    where = ', '.join(x for x in (r['registrar_district'] and f"{r['registrar_district']} district", year and str(year)) if x)
+    return {'title': f"Marriage register, {where}, entry {r['entry_no']}", 'refhead': 'Entry', 'renthead': '',
+            'rows': [{'ref': a, 'name': b, 'rent': '', 'note': ''} for a, b in pairs if b],
+            'credit': 'Transcribed as written from the register entry; spellings are the clerk\'s. Civil Records, irishgenealogy.ie.'}
 
 
 def logainm_id(name):

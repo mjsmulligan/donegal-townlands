@@ -331,8 +331,11 @@ def civil_beats(thread, place):
                     'death': f' The death was possibly at {town}.',
                     'marriage': f' {who1} was possibly living in {town}.'}[kind]
         bkey = f"{n}-{c0['year']}-{kind}-{c0['row_id'].lower()}-{cert_word(doubt)}"
-        out.append(beat('familycivil', bkey, f"{slug}:ch:{thread['key']}", first, cap, place,
-                        certainty=cert_word(doubt), basis=first['association']['basis'], events=ids))
+        b = beat('familycivil', bkey, f"{slug}:ch:{thread['key']}", first, cap, place,
+                 certainty=cert_word(doubt), basis=first['association']['basis'], events=ids)
+        if one and kind == 'marriage' and (tr := cs.marriage_transcript(c0['row_id'])):
+            b['transcript'] = tr         # the entry as written, in the player's transcription panel; no image
+        out.append(b)
     return out
 
 

@@ -59,3 +59,4 @@ When the user verifies a place alias, its beats are told plainly on the next bui
 ## 6. The corrections list
 
 `data/research/civil_records/mccadden_gedcom_corrections.csv` compares the study's civil rows with the people in the tree files. It is a list for the user to action in the GEDCOM. Nothing in the repo reads the GEDCOM itself or changes it. Every item is `proposed` and names the civil rows it rests on. A difference is held open, not resolved.
+- A marriage row read from the register image or the site transcript opens the transcription panel on its family beats, with the entry as written. No civil image is published (DECISIONS.md, 2026-11-30).
