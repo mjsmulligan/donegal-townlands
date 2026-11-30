@@ -182,12 +182,19 @@ details a{overflow-wrap:anywhere}
 #intro{position:fixed;inset:0;z-index:3000;background:#0e2a36;overflow:hidden}
 #intro[hidden]{display:none}
 #intro.bgmode{z-index:-2;pointer-events:none;background:var(--wall)}
-#intro.bgmode .iname,#intro.bgmode .iskip,#intro.bgmode .leaflet-control-container{display:none}
+#intro.bgmode .iname,#intro.bgmode .iskip,#intro.bgmode .iact,#intro.bgmode .leaflet-control-container{display:none}
 #intro.bgmode #imap{animation:drift 90s ease-in-out infinite alternate}
 #imap{position:absolute;inset:0;background:#0e2a36}
 .iname{position:absolute;left:0;right:0;bottom:22%;text-align:center;color:#fff;font:300 clamp(40px,12vw,84px)/1 var(--display);text-shadow:0 2px 18px rgba(0,0,0,.55);opacity:0;transition:opacity 1.6s;pointer-events:none;z-index:1200}
 .iname.on{opacity:1}
-.iskip{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1300;background:rgba(14,42,54,.7);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;min-height:44px;padding:0 20px;font:500 14px var(--body);cursor:pointer}
+.iskip,.ibtn{background:rgba(14,42,54,.7);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;min-height:48px;padding:0 24px;font:500 15px var(--body);cursor:pointer}
+.iskip{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1300}
+/* when the zoom has finished the title holds and the two choices appear: Return zooms back out, Play starts the story */
+.iact{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:1300;display:flex;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .8s}
+.iact.on{opacity:1;pointer-events:auto}
+.ibtn:hover{background:rgba(14,42,54,.92)}
+.ibtn.main{background:#fff;color:#0e2a36;border-color:#fff}
+.ibtn.main:hover{background:#EBF3F0}
 
 /* desktop: the window beside the cards, both over the same landscape */
 @media (min-width:900px){
@@ -266,7 +273,7 @@ details a{overflow-wrap:anywhere}
   <div class="zscroll" id="zscroll" tabindex="0"><img id="zimg" alt=""></div>
 </div>
 <div class="bg" id="bg" aria-hidden="true"></div>
-<div id="intro" hidden aria-hidden="true"><div id="imap"></div><div class="iname" id="iname"></div><button class="iskip" id="iskip" type="button">Skip</button></div>
+<div id="intro" hidden aria-hidden="true"><div id="imap"></div><div class="iname" id="iname"></div><button class="iskip" id="iskip" type="button">Skip</button><div class="iact" id="iact"><button class="ibtn" id="iback" type="button">Return</button><button class="ibtn main" id="iplay" type="button">Play</button></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!--STORY_DATA-->
 <script>
@@ -405,20 +412,39 @@ function boot(D,BASE){
   }
   function intro(asked){
     if(!hasMap||(reduce&&!asked)) return;
-    var m=backdrop(), box=$('intro'), me=++run, over=false;
+    var m=backdrop(), box=$('intro'), me=++run, over=false, settled=false, gone=false;
     var fv=finalView(m), z0=Math.min(startZoom(),fv.z), secs=Math.max(3,Math.min(6,2+(fv.z-z0)*0.6));
+    var from=HAND?L.latLng(HAND.lat,HAND.lng):ll0;
     document.body.classList.add('introing'); box.classList.remove('bgmode'); $('iname').classList.remove('on');
+    $('iact').classList.remove('on'); $('iskip').hidden=false;
     $('iname').textContent=here.name||D.townland||'';
     m.invalidateSize({animate:false}); m.setView(HAND||!outline?ll0:fv.c,z0,{animate:false});
+    /* the zoom has finished: the townland and its name hold on the screen until the reader chooses */
+    function settle(){
+      if(over||settled||me!==run) return; settled=true;
+      try{m.stop()}catch(e){} m.setView(fv.c,fv.z,{animate:false});
+      $('iname').classList.add('on'); $('iskip').hidden=true; $('iact').classList.add('on');
+      $('iplay').focus({preventScroll:true});
+    }
+    /* Play: the story starts */
     function end(){
       if(over||me!==run) return; over=true;
       try{m.stop()}catch(e){} m.setView(fv.c,fv.z,{animate:false});
       box.classList.add('bgmode'); document.body.classList.remove('introing');
     }
-    setTimeout(function(){ if(me!==run) return; m.flyTo(fv.c,fv.z,{duration:secs}); m.once('moveend',function(){setTimeout(end,900)}) },250);
-    setTimeout(function(){ if(me===run) $('iname').classList.add('on')},Math.round((secs-1.2)*1000));
-    setTimeout(end,Math.round((secs+4)*1000));
-    box.onclick=end; $('iskip').onclick=end;
+    /* Return: zoom back out to where the view began, then to the map */
+    function back(){
+      if(over||gone||me!==run) return; gone=true;
+      $('iact').classList.remove('on'); $('iname').classList.remove('on');
+      function home(){ window.location.href='./' }
+      if(reduce){ home(); return }
+      m.flyTo(from,z0,{duration:1.6}); m.once('moveend',function(){ setTimeout(home,150) });
+      setTimeout(home,2600);
+    }
+    setTimeout(function(){ if(me!==run||settled) return; m.flyTo(fv.c,fv.z,{duration:secs}); m.once('moveend',function(){setTimeout(settle,300)}) },250);
+    setTimeout(function(){ if(me===run&&!gone) $('iname').classList.add('on')},Math.round((secs-1.2)*1000));
+    setTimeout(settle,Math.round((secs+2)*1000));
+    box.onclick=null; $('iskip').onclick=settle; $('iplay').onclick=end; $('iback').onclick=back;
   }
 
   /* an image's address: a shared one (the parish register cover) names its own url, the rest sit in media/ */

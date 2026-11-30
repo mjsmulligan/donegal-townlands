@@ -88,7 +88,7 @@ body.sheet-open .key{display:none}
 <div class="titlecard">
   <p class="eyebrow">Donegal Historical Placename Study</p>
   <h1>Donegal Townlands</h1>
-  <p class="intro">Choose a district on the map, then a townland to play its story.</p>
+  <p class="intro">Choose a district on the map, then a townland to zoom in on it.</p>
 </div>
 <button type="button" class="pill" id="seelist" aria-expanded="false" aria-controls="listpanel">See list</button>
 <div id="sheet" role="dialog" aria-label="Townland details" hidden></div>
@@ -193,7 +193,14 @@ __CARDS__    </div>
         m.paint=function(on){ m.setStyle({weight:on?5:(p.doc?3:2)}); m.setRadius(on?(p.doc?12:10):(p.doc?9:7)) };
         m.bindTooltip(label,{direction:'top',offset:[0,-6],className:'townland-label'});
       }
-      m.on('click',function(){ openSheet(p.slug,m,c[1],c[0]) });
+      /* a townland with a story zooms straight in (the story page opens on that zoom and offers Return and Play);
+         one without a story opens its card */
+      m.on('click',function(){
+        var src=null; cards.forEach(function(k){ if(k.dataset.slug===p.slug) src=k });
+        var go=src&&src.querySelector('a.pill.main');
+        if(go&&src.dataset.lat){ closeSheet(); leave(parseFloat(src.dataset.lat),parseFloat(src.dataset.lng),go.getAttribute('href')); }
+        else openSheet(p.slug,m,c[1],c[0]);
+      });
       m.addTo(group); markers[p.name.toLowerCase()]=m;
     });
     var deds=data.deds||[];

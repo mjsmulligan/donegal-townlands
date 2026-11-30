@@ -13,7 +13,7 @@ class IndexTests(unittest.TestCase):
 
     def test_story_card_plays_the_story(self):
         p = self.page()
-        self.assertIn('<a class="pill main" href="./story.html?t=alpha">Play the story</a>', p)
+        self.assertIn('<a class="pill main" href="./story.html?t=alpha">Zoom to townland</a>', p)
         self.assertIn('<a class="card-en" href="./story.html?t=alpha">Alpha</a>', p)
         self.assertNotIn('Gallery walk', p)
 
@@ -99,9 +99,10 @@ class IndexTests(unittest.TestCase):
         self.assertIn('No records held yet', p)
         self.assertNotIn('<ul class="card-sum">', p)
 
-    def test_a_tap_on_the_map_opens_a_card_and_does_not_leave(self):
+    def test_a_tap_zooms_to_a_story_townland_and_opens_a_card_for_the_rest(self):
         self.assertIn('function openSheet(', TEMPLATE)
-        self.assertIn("m.on('click',function(){ openSheet(", TEMPLATE)
+        self.assertIn("else openSheet(p.slug,m,c[1],c[0]);", TEMPLATE)
+        self.assertIn("leave(parseFloat(src.dataset.lat),parseFloat(src.dataset.lng),go.getAttribute('href'))", TEMPLATE)
         self.assertNotIn("if(p.doc) leave(c[1],c[0],p.href); else window.location.href=p.href;", TEMPLATE)
         self.assertEqual(TEMPLATE.count('bubblingMouseEvents:false'), 2)   # outline and dot, so a tap does not also close it
         self.assertIn('id="sheet"', TEMPLATE)
