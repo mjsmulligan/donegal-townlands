@@ -282,3 +282,36 @@ class WorkflowRefinementTests(unittest.TestCase):
         attached, left = cs.attach([thread], [ev])
         self.assertEqual((len(attached), left), (1, []))
         self.assertEqual(thread['civil'], [ev])
+
+
+class MarriageTranscriptTests(unittest.TestCase):
+    ROW = {'row_id': 'CIV-M-x-1897-1', 'provenance': 'image_checked', 'entry_no': '1', 'registrar_district': 'Donegal',
+           'date_married': '10 July 1897', 'church': 'Roman Catholic Chapel of Donegal', 'minister': 'Hugh McFadden',
+           'groom_name': 'Michael McAnaw', 'groom_age': 'full', 'groom_condition': 'Bachelor', 'groom_rank': 'Farmer',
+           'groom_residence': 'Driminin', 'groom_father_name': 'John McNaw', 'groom_father_rank': 'Farmer',
+           'bride_name': 'Margaret McGinty', 'bride_age': 'full', 'bride_condition': 'Spinster', 'bride_rank': '',
+           'bride_residence': 'Driminin', 'bride_father_name': 'John McGinty, Deceased', 'bride_father_rank': 'Farmer',
+           'witness_1': 'Owen Gillespie', 'witness_2': 'Mary McAnaw'}
+
+    def setUp(self):
+        self._rows = cs._marriage_rows
+        cs._marriage_rows = lambda: {self.ROW['row_id']: self.ROW}
+
+    def tearDown(self):
+        cs._marriage_rows = self._rows
+
+    def test_the_entry_is_given_as_written_without_an_image(self):
+        t = cs.marriage_transcript('CIV-M-x-1897-1')
+        self.assertEqual(t['title'], 'Marriage register, Donegal district, 1897, entry 1')
+        rows = {r['ref']: r['name'] for r in t['rows']}
+        self.assertEqual(rows['Groom'], 'Michael McAnaw, age full, Bachelor, Farmer, Driminin')
+        self.assertEqual(rows['Bride'], 'Margaret McGinty, age full, Spinster, Driminin')
+        self.assertEqual(rows['Witnesses'], 'Owen Gillespie and Mary McAnaw')
+        self.assertNotIn('image', ' '.join(t))
+
+    def test_a_study_note_row_has_no_transcript(self):
+        self.ROW['provenance'] = 'study_note'
+        try:
+            self.assertIsNone(cs.marriage_transcript('CIV-M-x-1897-1'))
+        finally:
+            self.ROW['provenance'] = 'image_checked'
