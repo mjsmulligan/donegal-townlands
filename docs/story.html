@@ -117,7 +117,7 @@ a.zoomable{cursor:zoom-in}
 .sheet .sscroll{flex:1 1 auto;min-height:0;overflow:auto}
 .sheet.on .sscroll{pointer-events:auto}
 .sheet table{width:100%;border-collapse:collapse;font-size:13px}
-.sheet th{text-align:left;font:600 11px var(--body);letter-spacing:.05em;color:var(--ink2);padding:2px 6px 4px;border-bottom:1px solid var(--rule)}
+.sheet th{position:sticky;top:0;background:var(--paper);text-align:left;font:600 11px var(--body);letter-spacing:.05em;color:var(--ink2);padding:2px 6px 4px;border-bottom:1px solid var(--rule)}
 .sheet td{padding:3px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
 .sheet td.r{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sheet td.g{font-weight:600;color:var(--ink2);padding-top:8px}
@@ -432,28 +432,30 @@ function boot(D,BASE){
     var pager=multi||dual;
     $('pbar').hidden=!(pager||m.focus);
     $('pprev').hidden=$('pnum').hidden=!pager; $('pnext').hidden=!multi;
-    if(pager){$('pnum').textContent='Page '+(pageIdx+1)+' of '+curFiles.length; $('pprev').disabled=pageIdx===(dual?-1:0); $('pnext').disabled=pageIdx===curFiles.length-1}
+    if(pager){$('pnum').textContent=(nL?'Form ':'Page ')+(pageIdx-nL+1)+' of '+curFiles.length; $('pprev').disabled=pageIdx===(dual?-1:0); $('pnext').disabled=pageIdx===nL+curFiles.length-1}
     $('pzoom').hidden=!m.focus;
     $('pcredit').hidden=!cr;
     if(cr) $('pcredtext').textContent=cr.short+(m.reference?' \u00b7 '+m.reference:'');
     shownPhoto=f;
   }
   /* a census moment with form images has the dots as its first page (pageIdx -1) and the forms after it */
-  var dual=false, flipTimer=null;
+  var dual=false, flipTimer=null, lists=[], nL=0;
+  function np(){return nL+curFiles.length}
   function pips(){
-    var box=$('pips'), n=curFiles.length+(dual?1:0);
+    var box=$('pips'), n=np()+(dual?1:0);
     box.textContent=''; box.hidden=n<2;
     for(var k=0;k<n;k++){var d=document.createElement('b'); if(k===pageIdx+(dual?1:0)) d.className='on'; d.onclick=(function(to){return function(){setPage(to)}})(k-(dual?1:0)); box.append(d)}
   }
   function showPage(n){
-    var lo=dual?-1:0; pageIdx=Math.max(lo,Math.min(curFiles.length-1,n));
-    if(pageIdx<0){ $('photo').classList.remove('on') }
-    else { fillPhoto(curFiles[pageIdx]); $('photo').classList.add('on') }
+    var lo=dual?-1:0; pageIdx=Math.max(lo,Math.min(np()-1,n));
+    /* the pages: the people (-1), then a list for each return, then each form image */
+    if(pageIdx<nL){ $('photo').classList.remove('on'); sheetShow(pageIdx>=0?lists[pageIdx]:null,(beats[i].duration_ms||8000)*.7/Math.max(1,np())) }
+    else { sheetShow(null); fillPhoto(curFiles[pageIdx-nL]); $('photo').classList.add('on') }
     pips();
   }
   function setPage(n){ pause(); showPage(n) }
   function openZoom(){
-    var f=curFiles[pageIdx]||shownPhoto, m=(D.media||{})[f]||{};
+    var f=curFiles[pageIdx-nL]||shownPhoto, m=(D.media||{})[f]||{};
     if(!m.focus) return;
     pause(); zoomFrom=document.activeElement;
     var img=$('zimg'), p=m.focus.split(','), fx=parseFloat(p[0]), fy=parseFloat(p[1]);
@@ -487,7 +489,7 @@ function boot(D,BASE){
     stg.addEventListener('touchend',function(e){
       if(sx===null) return;
       var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
-      if(curFiles.length+(dual?1:0)<2) return;
+      if(np()+(dual?1:0)<2) return;
       if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5) setPage(pageIdx+(dx<0?1:-1));
     },{passive:true});
     $('photolink').addEventListener('click',function(e){ if($('photolink').classList.contains('zoomable')){e.preventDefault(); openZoom()} });
@@ -497,9 +499,9 @@ function boot(D,BASE){
   function photo(b){
     var p=$('photo'), f=b.media&&b.media[0];
     clearTimeout(swapTimer); clearTimeout(flipTimer);
-    curFiles=b.media||[]; pageIdx=0;
-    /* a moment with both the people and the forms opens on the people; the forms are the pages after them */
-    dual=!!(f&&!isHero(b)&&b.counts&&b.counts.returns);
+    curFiles=b.media||[]; pageIdx=0; lists=b.lists||[]; nL=lists.length;
+    /* a moment with the people and either lists or forms opens on the people; those are the pages after them */
+    dual=!!((f||nL)&&!isHero(b)&&b.counts&&b.counts.returns);
     if(dual){ p.classList.remove('swap'); showPage(-1); return }
     if(f&&!isHero(b)){
       if(shownPhoto&&shownPhoto!==f&&p.classList.contains('on')&&!reduce){
@@ -568,8 +570,9 @@ function boot(D,BASE){
   }
 
   /* sheet: the transcription of an estate sheet or rental, names and rents as written */
-  function sheet(b){
-    var el=$('sheet'), t=b.transcript;
+  function sheet(b){ if(!dual) sheetShow(b.transcript,(b.duration_ms||8000)*.75) }
+  function sheetShow(t,ms){
+    var el=$('sheet');
     el.textContent=''; clearInterval(sheetTimer);
     if(!t||!t.rows||!t.rows.length){el.classList.remove('on'); return}
     var box=document.createElement('div'); box.className='sbox';
@@ -591,7 +594,7 @@ function boot(D,BASE){
     /* the page reads itself: scroll slowly down the lines over most of the moment (not with reduced motion) */
     clearInterval(sheetTimer); sc.scrollTop=0;
     if(!reduce&&sc.scrollHeight>sc.clientHeight+4){
-      var span=Math.max(3000,(b.duration_ms||8000)*.75), t0=Date.now();
+      var span=Math.max(3000,ms), t0=Date.now();
       sheetTimer=setInterval(function(){var k=Math.min(1,(Date.now()-t0-1200)/span); if(k>0)sc.scrollTop=k*(sc.scrollHeight-sc.clientHeight); if(k>=1)clearInterval(sheetTimer)},60);
     }
   }
@@ -603,7 +606,7 @@ function boot(D,BASE){
     var hasDots=!!(b.counts&&(b.counts.people||b.counts.returns))||!!(b.transcript&&b.transcript.rows&&b.transcript.rows.length);
     var shows=!isHero(b)&&((b.media&&b.media.length)||hasDots);
     $('app').classList.toggle('hero',!shows);
-    $('app').classList.toggle('pic',!!((b.media&&b.media.length)||(b.transcript&&b.transcript.rows&&b.transcript.rows.length))&&!isHero(b));
+    $('app').classList.toggle('pic',!!((b.media&&b.media.length)||(b.lists&&b.lists.length)||(b.transcript&&b.transcript.rows&&b.transcript.rows.length))&&!isHero(b));
     cardEls.forEach(function(c,k){c.classList.toggle('cur',k===i); c.setAttribute('aria-hidden',k===i?'false':'true')});
     showTrack(tk[i]); stopEls.forEach(function(s,k){s.classList.toggle('cur',k===i); s.classList.toggle('past',tk[k]===tk[i]&&k<i)});
     place(fromHash);
@@ -639,7 +642,12 @@ function boot(D,BASE){
     started=Date.now();
     clearTimeout(flipTimer);
     /* a play-through turns from the people to the first form for the last part of the moment */
-    if(dual&&pageIdx===-1) flipTimer=setTimeout(function(){showPage(0)},Math.max(0,remaining-beats[i].duration_ms*.45));
+    if(dual&&pageIdx<np()-1){
+      /* the last 70% of the moment turns through the pages in turn: each list, then each form */
+      var left=np()-1-pageIdx, win=Math.min(remaining,beats[i].duration_ms*.7), gap=win/left, at=i;
+      var flip=function(wait){flipTimer=setTimeout(function(){ if(at!==i) return; showPage(pageIdx+1); if(pageIdx<np()-1) flip(gap) },wait)};
+      flip(Math.max(0,remaining-win));
+    }
     timer=setTimeout(function(){
       if(isEnd(i)){playing=false; remaining=0; setMode(); if(!$('hub').hidden||!hasHub) return; if(solo||i>closeIdx) openHub(); return}
       show(i+1); remaining=beats[i].duration_ms; schedule();
