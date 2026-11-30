@@ -147,7 +147,7 @@ def index_page(entries, template, deds=None):
         main = './story.html?t=%s' % q(e['slug']) if e.get('doc') else ''
         where = (' data-lat="%s" data-lng="%s"' % (q(e['lat']), q(e['lng']))) if e['lat'] and e['lng'] else ''
         ga = '<div class="card-ga">%s</div>' % q(e['name_ga']) if e['name_ga'] else ''
-        links = '<a class="pill main" href="%s">Play the story</a>' % main if main else ''
+        links = '<a class="pill main" href="%s">Zoom to townland</a>' % main if main else ''
         name_link = ('<a class="card-en" href="%s">%s</a>' % (main, q(e['name']))) if main else '<span class="card-en">%s</span>' % q(e['name'])
         if e.get('summary'):
             held = '<ul class="card-sum">%s</ul>' % ''.join(
