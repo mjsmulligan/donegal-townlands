@@ -124,6 +124,7 @@ def split_name(name):
     name = re.sub(r'\s+', ' ', (name or '').replace('×', ' ')).strip()
     if not name or name.upper() in ('N/A', 'NA'):
         return '', '', ''
+    name = re.sub(r'[\s,]*\(?\b(deceased|dec[a-z]*d|dead)\b\.?\)?$', '', name, flags=re.I).strip()
     other = ''
     m = re.search(r'\s+formerly\s+(.+)$', name, re.I)
     if m:
