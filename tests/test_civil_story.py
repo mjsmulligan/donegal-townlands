@@ -114,11 +114,11 @@ class AttachTests(unittest.TestCase):
         self.assertIn('no family', left[0][1])
         self.assertNotIn('civil', t)
 
-    def test_a_family_the_user_wrote_takes_no_civil_events(self):
+    def test_a_family_the_user_wrote_takes_civil_events_beside_its_own_beats(self):
         t = thread(auto=False)
+        t['presence'] = {'first': 1901, 'last': 1926}
         got, left = cs.attach([t], events(birth(1, 'Mary McCadden', '1879-09-20')))
-        self.assertEqual(got, [])
-        self.assertEqual(len(left), 1)
+        self.assertEqual((len(got), left), (1, []))
 
 
 class BeatTests(unittest.TestCase):
@@ -248,3 +248,37 @@ class CommittedStoryTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WorkflowRefinementTests(unittest.TestCase):
+    """A valid civil record reaches the townland summary, the intro years and the family header and beat (2026-11-30)."""
+
+    def test_an_earlier_marriage_moves_the_start_of_the_story(self):
+        self.assertEqual(bs.widen_span('1901', '1926', [1870, 1897]), ('1870', '1926'))
+
+    def test_a_later_death_moves_the_end_of_the_story(self):
+        self.assertEqual(bs.widen_span('1825', '1926', [1950]), ('1825', '1950'))
+
+    def test_a_record_inside_the_span_changes_nothing(self):
+        self.assertEqual(bs.widen_span('1825', '1926', [1897]), ('1825', '1926'))
+        self.assertEqual(bs.widen_span('1901', '1926', []), ('1901', '1926'))
+
+    def test_a_decade_label_is_widened_by_its_year(self):
+        self.assertEqual(bs.widen_span('the 1850s', '1926', [1848]), ('1848', '1926'))
+
+    def test_the_family_header_names_the_civil_source(self):
+        c = {'kind': 'marriage', 'row_id': 'CIV-M-donegal-1897-212', 'year': 1897, 'doubt': False}
+        self.assertEqual(bs.civil_sentence({'civil': [{'civil': c}, {'civil': dict(c)}]}),
+                         ' The civil registers add one marriage, in 1897.')
+
+    def test_a_possible_record_is_not_counted_in_the_header(self):
+        c = {'kind': 'marriage', 'row_id': 'CIV-M-prov-001', 'year': 1897, 'doubt': True}
+        self.assertEqual(bs.civil_sentence({'civil': [{'civil': c}]}), '')
+
+    def test_a_family_the_user_wrote_takes_its_civil_events(self):
+        thread = {'id': 'x:family:01', 'label': 'McAnaw', 'auto': False, 'presence': {'first': 1901, 'last': 1926},
+                  'spellings': ['mcanaw']}
+        ev = {'id': 'e1', 'civil': {'family_key': 'mcanaw'}}
+        attached, left = cs.attach([thread], [ev])
+        self.assertEqual((len(attached), left), (1, []))
+        self.assertEqual(thread['civil'], [ev])

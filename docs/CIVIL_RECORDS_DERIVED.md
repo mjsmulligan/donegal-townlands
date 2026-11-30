@@ -39,7 +39,8 @@ The source files are append only and keep every value as written. Everything bel
 `tools/civil_story.py` makes one event for each birth, marriage or death that places a named person in a townland, and `tools/build_story.py` tells them in the thread of the family of that surname, in the same plain voice as the rest of the story. Rules:
 
 - A family is a surname as recorded, grouped only through verified dictionary rows. A surname with no family in the townland story is left out and listed in the build output; no family is made for it.
-- Only families told by the records alone take civil events. A family the user has written is left as written.
+- Every family thread takes its civil events, whether it is told by the records alone or carries a caption the user wrote (2026-11-30). A civil beat sits beside the family's own beats and is never written into the user's caption.
+- The townland intro and the families intro widen their years to the civil years, and each family's header slide names what the civil registers add (`widen_span`, `civil_sentence` in `tools/build_story.py`).
 - A birth is the child's, a death the person who died, a marriage each party whose residence is the townland.
 - Children of the same parents are one beat, told as a family. Other events of one kind in one year make one beat.
 - Certainty follows decision D5 of `docs/TOWNLAND_STORY_SPEC.md`. A beat is **stated** when the place is a townland's own name or a verified alias. It is **possible**, and says "possibly" once, when the place matches only through a proposed spelling, or when it is a marriage (a study table gives a place for the couple and does not say whose it is). Certainty is never mixed in one beat.
