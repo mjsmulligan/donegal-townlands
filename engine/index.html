@@ -228,6 +228,13 @@ __CARDS__    </div>
     });
     map.fitBounds(dedGroup.getBounds().pad(.06),{animate:false});
     reveal=map.getZoom()+.75;
+    /* coming back from a story's Return: open where its zoom-out ended, never further out than the level where the
+       townlands show, so the two pages meet without a jump to the districts */
+    try{
+      var raw=sessionStorage.getItem('dt-return'); sessionStorage.removeItem('dt-return');
+      var r=raw&&JSON.parse(raw);
+      if(r&&isFinite(r.lat)&&isFinite(r.lng)&&isFinite(r.zoom)&&Date.now()-r.t<120000) map.setView([r.lat,r.lng],Math.max(r.zoom,reveal+.25),{animate:false});
+    }catch(e){}
     function sync(){
       close=map.getZoom()>reveal+.001;
       if(close&&!map.hasLayer(group)) group.addTo(map);
