@@ -6,6 +6,15 @@ This repo holds townland-centred studies for the Barnesmore area of Donegal, wit
 
 Read [`docs/SHARED_ASSISTANT_PROTOCOL.md`](docs/SHARED_ASSISTANT_PROTOCOL.md) as well as these project-specific instructions. The shared protocol governs cross-assistant collaboration; this file remains authoritative for Donegal-specific research, publishing, privacy, and validation rules.
 
+## Repository access in Claude sessions
+
+Claude sessions do not have this repo attached by default, and a push is refused until it is. At the start of a session that will change the repo:
+
+1. Attach it with write access: the `add_repo` tool with owner `mjsmulligan`, repo `donegal-townlands` and access `push`. Reading needs no attach (the repo is public), but a push and the GitHub API both do.
+2. Make one shallow clone: `git clone --depth 1 https://github.com/mjsmulligan/donegal-townlands`, with a long command timeout.
+3. Work on a branch, never on main. Push it with `git -c push.negotiate=true push -u origin <branch>`. The user reviews and merges.
+4. Do not put Claude session links or IDs in commit messages, pull request descriptions or files (the user's standing rule).
+
 ## Research principles
 
 Before undertaking research, analysis, data work, writing, presentation, or development for Donegal Townlands, read and follow [`docs/RESEARCH_PRINCIPLES.md`](docs/RESEARCH_PRINCIPLES.md). It is the authoritative statement of the project's purpose and research philosophy.
