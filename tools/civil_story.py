@@ -174,11 +174,12 @@ def events_for(name, today=None, observations=None):
 
 def attach(threads, civil_events):
     """Give each family thread the civil events of its surname. Returns (attached, left): the events that joined a
-    thread, and the (id, reason) of those with no family to tell them in. Only threads told by the records alone
-    (`auto`) take civil events; a family the user wrote is left as written."""
+    thread, and the (id, reason) of those with no family to tell them in. Every family thread takes its civil events,
+    whether it is told by the records alone or has a caption the user wrote: a civil beat is a record, set beside the
+    family's own beats and never written into the user's caption (DECISIONS.md, 2026-11-30)."""
     by_key = {}
     for t in threads:
-        if t.get('auto') and t.get('presence'):
+        if t.get('presence'):
             for k in t.get('spellings', ()):
                 by_key.setdefault(k, t)
     attached, left = [], []

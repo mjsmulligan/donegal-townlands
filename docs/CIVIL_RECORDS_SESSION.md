@@ -34,9 +34,10 @@ batch, and its comment records the earlier comment and every value that differs.
 
 ## What the story does with them
 
+A record is recorded as written first. The registration date and registrar are nice to have, never a reason to hold a record up.
 A row is told where its place matches a townland (its own name, or a spelling the user verified) and its surname belongs to
 a family, which is a surname, grouped only through verified dictionary rows. A surname seen only in the civil records is a
-family too. Each event is its own beat at its own date, in its family's thread; only children born on one day to the same
+family too. Each event is its own beat at its own date, in its family's thread, including a family the user wrote; the townland and families intros widen their years to take it in, and the family's header slide names it; only children born on one day to the same
 parents are one beat. A "Civil records" milestone beside the register and the census says how many births, marriages and
 deaths have been gathered for the townland. Certainty follows D5 of `docs/TOWNLAND_STORY_SPEC.md`. See also
 `docs/CIVIL_RECORDS_DERIVED.md`.

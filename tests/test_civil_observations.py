@@ -198,3 +198,10 @@ class ObservationTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DeceasedFatherTests(unittest.TestCase):
+    def test_a_deceased_marker_is_not_a_surname(self):
+        from tools import civil_observations as co
+        for written in ('John McGinty, Deceased', 'John McGinty Deceased', 'John McGinty (dead)'):
+            self.assertEqual(co.split_name(written), ('John', 'McGinty', ''), written)

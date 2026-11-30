@@ -34,6 +34,11 @@ class AddTests(unittest.TestCase):
     def plan(self, rows, method='image_checked', scope='one image', **kw):
         return ca.plan_add(rows, self.dir, method, scope, today=TODAY, **kw)
 
+    def first_batch_today(self):
+        """The batch number a new batch takes today: the files hold real batches, so it is counted, not fixed."""
+        held = [b for b in cr.read(self.dir / 'batches.csv')[1] if b['batch_id'].startswith('B-2026-11-30-')]
+        return f'B-2026-11-30-{len(held) + 1:02d}'
+
     def apply(self, plan):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(ca.stage(plan, self.dir, tmp), [])
@@ -51,7 +56,7 @@ class AddTests(unittest.TestCase):
         self.assertTrue(plan.ok, plan.errors)
         (name, row), = plan.new
         self.assertEqual(row['row_id'], 'CIV-B-donegal-1874-079')
-        self.assertEqual((row['provenance'], row['record_type'], row['batch_id']), ('image_checked', 'birth', 'B-2026-11-30-01'))
+        self.assertEqual((row['provenance'], row['record_type'], row['batch_id']), ('image_checked', 'birth', self.first_batch_today()))
         self.assertEqual(plan.batch['rows_added'], '1')
         self.assertEqual(plan.batch['files'], 'births.csv')
         self.apply(plan)
@@ -62,7 +67,7 @@ class AddTests(unittest.TestCase):
     def test_a_second_batch_on_the_same_day_takes_the_next_number(self):
         self.apply(self.plan([birth()]))
         plan = self.plan([birth(entry_no='80', child_name='Anne', date_born='Seventh February 1874')])
-        self.assertEqual(plan.batch['batch_id'], 'B-2026-11-30-02')
+        self.assertEqual(plan.batch['batch_id'], self.first_batch_today())
 
     def test_an_incomplete_row_is_refused_with_questions_and_nothing_is_written(self):
         before = (self.dir / 'births.csv').read_bytes()
@@ -105,11 +110,12 @@ class AddTests(unittest.TestCase):
         self.assertEqual(plan.batch['rows_added'], '0')
         self.assertEqual(plan.batch['files'], '')
         self.assertIn('Moved up from CIV-M-prov-001', row['comment'])
+        held = len(cr.read(self.dir / 'marriages.csv')[1])
         self.apply(plan)
         self.assertEqual(cr.check(self.dir, TODAY), [])
         rows = cr.read(self.dir / 'marriages.csv')[1]
         self.assertNotIn('CIV-M-prov-001', [r['row_id'] for r in rows])
-        self.assertEqual(len(rows), 21)
+        self.assertEqual(len(rows), held)
 
     def test_a_row_does_not_move_down(self):
         self.apply(self.plan([birth()]))

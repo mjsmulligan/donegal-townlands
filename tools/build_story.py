@@ -159,9 +159,23 @@ def place_names(record):
     return by_id.get(str(record.get('civil_parish_id', '')), ''), by_id.get(str(record.get('barony_id', '')), '')
 
 
-def title_beat(display, name_ga, events, place, header, end_label='', families=0, parish='', barony=''):
+def widen_span(a, z, years):
+    """The first and last labels of a story, widened to the years of the civil records told in it: a marriage of 1870 in
+    a townland whose other records begin in 1901 moves the start of the story to 1870."""
+    if not years:
+        return a, z
+    year = lambda label: int(m.group()) if (m := re.search(r'\d{4}', label or '')) else None
+    ya, yz = year(a), year(z)
+    if ya is not None and years[0] < ya:
+        a = str(years[0])
+    if yz is not None and years[-1] > yz:
+        z = str(years[-1])
+    return a, z
+
+
+def title_beat(display, name_ga, events, place, header, end_label='', families=0, parish='', barony='', start_label='', span_ids=()):
     if events:
-        a, b = span_label(events[0]), end_label or span_label(events[-1])
+        a, b = start_label or span_label(events[0]), end_label or span_label(events[-1])
         runs = f'Its story here runs from {a} to {b}.' if a != b else f'Its story here is {a}.'
     else:
         runs = ''
@@ -172,13 +186,13 @@ def title_beat(display, name_ga, events, place, header, end_label='', families=0
     elif parish:
         where = f', in the civil parish of {parish}'
     if events and families > 1:
-        a, b = span_label(events[0]), end_label or span_label(events[-1])
+        a, b = start_label or span_label(events[0]), end_label or span_label(events[-1])
         tail = f'from {a} to {b}.' if a != b else f'in {a}.'
         caption = f'{display}{irish}{where}. Here is the story of {display} and its {num(families)} families, {tail}'
     else:
         caption = (f'{display}{irish}{where}. {runs}').strip() if runs else f'This is {display}{irish}{where}.'
     first = events[0] if events else {'date': {'label': '', 'iso': ''}, 'sort': '0000-01-01'}
-    ids = [events[0]['id'], events[-1]['id']] if events else []
+    ids = ([events[0]['id'], events[-1]['id']] + list(span_ids)) if events else []
     b = beat('title', 'title', f"{place['townland']}:ch:intro", first, caption, place,
              basis='place_record', events=ids, media=[r['file'] for r in header], camera='parish')
     b['scene']['open_card'] = ''
@@ -448,26 +462,44 @@ def register_families(threads, baps, labels, slug):
     return added
 
 
+def civil_sentence(t):
+    """What the civil registers add to a family, for its header slide: the births, marriages and deaths told in its thread
+    that are stated at the townland (a possible one is told in its own beat, with its doubt)."""
+    rows = {}
+    for e in t.get('civil', []):
+        if not e['civil']['doubt']:
+            rows.setdefault(e['civil']['row_id'], e['civil'])
+    if not rows:
+        return ''
+    counts = {k: sum(1 for c in rows.values() if c['kind'] == k) for k in ('birth', 'marriage', 'death')}
+    parts = [plural(n, k, k + 's') for k, n in counts.items() if n]
+    listed = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+    years = sorted(c['year'] for c in rows.values())
+    when = f'in {years[0]}' if years[0] == years[-1] else f'from {years[0]} to {years[-1]}'
+    return f' The civil registers add {listed}, {when}.'
+
+
 def family_head_beat(t, place):
     """The header slide of a family: where it appears in the records, from first to last."""
     pe = t['presence']
     first, last = pe['first'], pe['last']
     span = f'from {first} to {last}' if first != last else f'in {first}'
+    cap = f"The {t['label']} family appear in the records {span}." + civil_sentence(t)
     b = beat('familyhead', t['id'].rsplit(':', 1)[1], f"{place['townland']}:ch:{t['key']}", pe,
-             f"The {t['label']} family appear in the records {span}.", place, certainty='accepted',
-             basis='census_surname', events=[pe['id']])
+             cap, place, certainty='accepted',
+             basis='census_surname', events=[pe['id']] + [e['id'] for e in t.get('civil', []) if not e['civil']['doubt']])
     b['time']['label'] = f"The {t['label']} family"
     return b
 
 
-def families_intro_beat(display, place, events, end_label, names, sort):
+def families_intro_beat(display, place, events, end_label, names, sort, start_label='', span_ids=()):
     """Opens the families section: the families of the townland over the span of the story."""
-    a, z = span_label(events[0]), end_label or span_label(events[-1])
+    a, z = start_label or span_label(events[0]), end_label or span_label(events[-1])
     span = f'from {a} to {z}' if a != z else f'in {a}'
     who = name_list(names)
     cap = f'Here are the families of {display}, {span}.' + (f' First, the {who} {"family" if len(names) == 1 else "families"}.' if who else '')
     b = beat('familyintro', 'families', f"{place['townland']}:ch:families", events[0], cap, place,
-             basis='place_record', events=[events[0]['id'], events[-1]['id']])
+             basis='place_record', events=[events[0]['id'], events[-1]['id']] + list(span_ids))
     b['time'] = {'label': f'The families of {display}', 'iso': events[0]['date']['iso'], 'sort': sort, 'approximate': True}
     return b
 
@@ -659,12 +691,19 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
             x.setdefault('key', 'family-' + x['id'].rsplit(':', 1)[1])
         if added:
             nm = dict(nm, families=nm.get('families', 0) + added)
+    if threads:     # a civil record joins the thread of its family, told by the records or written by the user
         left, civil_added = join_civil(threads, fam.get('civil') or [], nm.get('labels'), slug)
         refused = refused + left
         if civil_added:
             nm = dict(nm, families=nm.get('families', 0) + civil_added)
+    civil_years = sorted({e['civil']['year'] for t in threads for e in t.get('civil', [])})
+    a0 = span_label(events[0]) if events else ''
+    z0 = later['date']['label'] if later else (span_label(events[-1]) if events else '')
+    span_a, span_z = widen_span(a0, z0, civil_years)
+    civil_evs = sorted((e for t in threads for e in t.get('civil', [])), key=lambda e: (e['sort'], e['id']))
+    span_ids = ([civil_evs[0]['id']] if span_a != a0 else []) + ([civil_evs[-1]['id']] if span_z != z0 else [])
     beats = [title_beat(display, place_record.get('name_ga', ''), events, place, header,
-                        later['date']['label'] if later else '', nm.get('families', 0), parish, barony)]
+                        span_z, nm.get('families', 0), parish, barony, span_a, span_ids)]
     tbeats = {}
     note = ''
     if len(events) < 2:
@@ -750,8 +789,8 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         group.sort(key=lambda tb: order(tb[0]))
     if told and events:
         first = told[0][0]
-        intro = families_intro_beat(display, place, events, later['date']['label'] if later else '',
-                                    [tb[0]['thread']['label'] for tb in told], first['time']['sort'])
+        intro = families_intro_beat(display, place, events, span_z,
+                                    [tb[0]['thread']['label'] for tb in told], first['time']['sort'], span_a, span_ids)
         intro['thread'] = dict(first['thread'])
         told[0].insert(0, intro)
     beats = beats + [b for tb in told for b in tb] + closing + [b for tb in rest for b in tb]
@@ -784,7 +823,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         'schema': SCHEMA, 'townland': display, 'slug': slug,
         'generated_by': 'donegal-townlands.build_story',
         'title': display,
-        'span': {'from': span_label(events[0]) if events else '', 'to': span_label(events[-1]) if events else ''},
+        'span': {'from': span_a, 'to': span_label(events[-1]) if events and not civil_years else span_z},
         'chapters': [{'id': f'{slug}:ch:{cid}', 'title': chapter_title(k, chapters[cid], display, {t['key']: t['label'] for t in threads}), 'beats': chapters[cid]}
                      for k, cid in order],
     }
@@ -998,6 +1037,7 @@ def threads_with_register(name, today=None):
     if found and all(x.get('auto') for x in found):
         baps = [e for e in bt.events_for(name, today or datetime.date.today())['events'] if e['type'] == 'baptism']
         added = register_families(found, baps, sf.names(base)['labels'], name)
+    if found:
         added += join_civil(found, cs.events_for(name, today or datetime.date.today()), sf.names(base)['labels'], name)[1]
     return found, added
 
