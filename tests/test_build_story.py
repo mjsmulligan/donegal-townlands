@@ -739,6 +739,15 @@ class EstateEventTests(unittest.TestCase):
             self.assertEqual(b['transcript']['renthead'], 'Age')
             self.assertTrue(any(r['ref'].startswith('Head') for r in b['transcript']['rows']))
 
+    def test_census_overview_lists_the_heads_of_household_for_each_return(self):
+        import json
+        from tools import events as bt
+        s = json.loads((bt.ROOT / 'townlands' / 'druminnin' / 'records' / 'story.json').read_text(encoding='utf-8'))
+        b = next(b for ch in s['chapters'] for b in ch.get('beats', []) if b['id'].endswith('census:returns'))
+        self.assertEqual(len(b['lists']), len(b['counts']['returns']))
+        for lst, r in zip(b['lists'], b['counts']['returns']):
+            self.assertEqual(len(lst['rows']), r['households'])
+
     def test_a_case_without_estate_records_has_none(self):
         from tools import events as bt
         self.assertEqual(bt.estate_events(bt.ROOT / 'townlands' / 'cullionboy', 'Cullionboy'), [])

@@ -352,6 +352,12 @@ def census_events(base, name, spellings):
         sizes = {}
         for p in people:
             sizes[p.get('h')] = sizes.get(p.get('h'), 0) + 1
+        # the head of each household, in the same order, for the heads list that follows the dots
+        heads = []
+        for hid in sizes:
+            members = [p for p in people if p.get('h') == hid]
+            head = next((p for p in members if str(p.get('r', '')).lower().startswith('head')), members[0])
+            heads.append({'h': hid, 'f': str(head.get('f', '')).strip(), 's': str(head.get('s', '')).strip(), 'a': head.get('a', '')})
         spelled = spellings.get(year, name)
         out.append({
             'id': f'{name.lower()}:census:{year}',
@@ -363,6 +369,7 @@ def census_events(base, name, spellings):
             'title': f'The {year} census',
             'text': f'{len(people)} people in {houses} households were recorded in the townland.',
             'household_sizes': list(sizes.values()),
+            'heads': heads,
             'people': [],
             'media': [],
             'association': {'basis': 'return_for_townland',

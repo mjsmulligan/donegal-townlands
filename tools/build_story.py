@@ -411,7 +411,25 @@ def census_returns_beat(cens, place, names=(), media=()):
     b = beat('census', 'returns', f"{place['townland']}:ch:census", cens[0], cap, place,
              basis=cens[0]['association']['basis'], events=[e['id'] for e in cens], media=media, counts=returns)
     b['time']['label'] = f'{years[0]} to {years[-1]}'
+    # after the dots, the heads of household of each return as its own list, then the form images
+    lists = [heads_transcript(e, place['name']) for e in cens]
+    if returns and all(lists):
+        b['lists'] = lists
+        b['duration_ms'] += PHOTO_MS * len(lists)
     return b
+
+
+def heads_transcript(ev, town):
+    """The heads of household of one census return, in the order the return lists the households (the order of the
+    dots), as a transcription panel: household number, name as returned and age."""
+    heads = ev.get('heads') or []
+    if not heads:
+        return None
+    y = ev['date']['label']
+    return {'title': f'Heads of household, {y}, {town}', 'refhead': 'Household', 'renthead': 'Age',
+            'rows': [{'ref': str(n), 'name': f"{h['f']} {h['s']}".strip(), 'rent': str(h['a']), 'note': ''}
+                     for n, h in enumerate(heads, 1)],
+            'credit': f'As returned in the {y} census, spellings as recorded. National Archives of Ireland.'}
 
 
 def register_beat(ev, place, names=()):
