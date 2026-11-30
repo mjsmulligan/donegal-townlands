@@ -753,6 +753,30 @@ class EstateEventTests(unittest.TestCase):
         self.assertEqual(bt.estate_events(bt.ROOT / 'townlands' / 'cullionboy', 'Cullionboy'), [])
 
 
+class OverlayBeatTests(unittest.TestCase):
+    """The 1825 map sketch laid over the modern outline (tools/lough_overlay.py) is a beat of its own."""
+
+    def test_druminnin_has_the_overlay_beat_after_the_1825_beat(self):
+        import tools.build_story as bs
+        from tools import events as bt
+        ov = bs.load_overlay('druminnin')
+        self.assertIsNotNone(ov)
+        evs = bt.estate_events(bt.ROOT / 'townlands' / 'druminnin', 'Druminnin')
+        place = {'townland': 'druminnin', 'name': 'Druminnin'}
+        b = bs.overlay_beat(evs[0], place, ov)
+        self.assertEqual(b['id'], 'druminnin:beat:estate:1825-map')
+        self.assertEqual(b['overlay']['file'], 'lough-1825-overlay.png')
+        s, w = b['overlay']['bounds'][0]
+        n, e = b['overlay']['bounds'][1]
+        self.assertTrue(s < 54.6823 < n and w < -8.0183 < e)       # the townland lies inside the picture
+        self.assertEqual(b['media'], [])
+        self.assertNotIn('\u2014', b['caption'])
+
+    def test_a_case_without_a_sketch_has_no_overlay(self):
+        import tools.build_story as bs
+        self.assertIsNone(bs.load_overlay('cullionboy'))
+
+
 class FamilyBeatTests(unittest.TestCase):
     """Family beats come from accepted crosswalk rows only (the user, 2026-11-24)."""
 

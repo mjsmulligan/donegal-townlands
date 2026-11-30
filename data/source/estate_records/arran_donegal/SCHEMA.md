@@ -14,6 +14,8 @@ raw/
   griffiths_map_druminnin_holdings_user_sheet.csv
 normalised/
   druminnin_holdings_observations.csv
+sketches/
+  lough_1825_druminnin_outline_user_sketch.png
 ```
 
 The images are not held in this repository. The photographs and the user's colouring of the 1825 map are derived from an NLI volume, and the Griffith's map screenshots come from askaboutireland. Confirm the terms of each before publishing any image.
@@ -54,3 +56,7 @@ Source layer. Names and numbers are as written, with no expansion and no correct
 4. John McNamee in the 1831 dated page against John McArea in the undated pages.
 5. Surname spellings from these sources were verified by the user on 2026-11-23 and are in `data/reference/surname_variants.csv`: Kildea added to Gildea, McArea and McArrea added to McAnaw, and new families McGettigan (Gethins), Monaghan (Meaghan), Mullen (Mullin) and Harraghy (Hanaghey, Kirraghy).
 6. A map of Druminnin dated 1811, of unknown source, was used by the user only as a guide to reading names. It is not citable and is not in these files.
+
+## Sketches
+
+`sketches/lough_1825_druminnin_outline_user_sketch.png`: the user's own outline sketch of the 1825 Lough map (drawn 2026-11-30), kept as supplied. It is a drawing, not a reproduction of the NLI image. It shows plot outlines, roads and the townland edge, with no plot numbers or names. `tools/lough_overlay.py` fits it to the modern townland outline for the story (see DECISIONS.md, 2026-11-30).
