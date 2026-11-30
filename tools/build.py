@@ -3,7 +3,7 @@ Usage:
     python tools/build.py        rewrite docs/index.html from engine/index.html
 
 The townland pages are the stories written by tools/build_story.py (docs/data/<name>.js, played by docs/story.html?t=<name>). This script
-only lists them: one card per case, tagged Townland Study, Census Returns or Townland Record by the
+only lists them: one card per case, tagged Records Held or Townland Record by the
 case's state, and a link to its story where one exists. A case with too few records for a story gets a
 card and no link. The walk and the timeline pages were removed on 2026-11-26 (DECISIONS.md).
 
@@ -105,7 +105,7 @@ def copy_media(name, found):
 
 
 
-INDEX_TAGS = {'ready': 'Townland Study', 'partial': 'Census Returns', 'empty': 'Townland Record'}
+INDEX_TAGS = {'ready': 'Records Held', 'partial': 'Records Held', 'empty': 'Townland Record'}
 INDEX_FOOTER = 'Placename data sourced from Logainm (Government of Ireland) & historical cartographic surveys. ' + LOGAINM_CREDIT
 BOUNDARY_FILE = ROOT / 'data' / 'processed' / 'places' / 'townland_boundaries.geojson'
 BOUNDARY_CREDIT = 'Townland boundaries \u00a9 Tailte \u00c9ireann, CC BY 4.0'
@@ -132,7 +132,7 @@ def load_ded_outlines():
              'geometry': f['geometry']} for f in gj.get('features', []) if f.get('geometry')]
 
 
-KIND = {'ready': 'study', 'partial': 'census', 'empty': 'record'}
+KIND = {'ready': 'census', 'partial': 'census', 'empty': 'record'}   # one colour for every townland with records (DECISIONS.md, 2026-11-30)
 
 
 def index_page(entries, template, deds=None):

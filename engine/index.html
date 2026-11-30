@@ -43,7 +43,6 @@ h1{font:300 clamp(24px,5vw,34px)/1.05 var(--display);margin:0;letter-spacing:-.0
 #seelist{position:fixed;right:12px;top:12px;z-index:500}
 .key{position:fixed;left:12px;bottom:28px;z-index:500;display:flex;flex-wrap:wrap;gap:4px 14px;max-width:calc(100vw - 24px);background:rgba(251,252,250,.88);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink2)}
 .key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--ink)}
-.key .k-study:before{background:var(--gorse)}
 .key .k-census:before{background:var(--hill)}
 .leaflet-bottom{bottom:0}
 #listpanel{position:fixed;z-index:1000;top:0;bottom:0;left:0;width:min(520px,100vw);background:var(--wall);border-right:1px solid var(--rule);display:flex;flex-direction:column;transform:translateX(0);transition:transform .35s cubic-bezier(.22,.8,.24,1)}
@@ -92,7 +91,7 @@ body.sheet-open .key{display:none}
 </div>
 <button type="button" class="pill" id="seelist" aria-expanded="false" aria-controls="listpanel">See list</button>
 <div id="sheet" role="dialog" aria-label="Townland details" hidden></div>
-<div class="key" aria-label="Map key"><span class="k-study">Townland Study</span><span class="k-census">Census Returns</span></div>
+<div class="key" aria-label="Map key"><span class="k-census">Records held</span></div>
 <div id="listpanel" class="off" role="dialog" aria-label="List of townlands" hidden>
   <div class="panelhead"><div><h2 style="display:inline">Townland Index</h2><span class="count">__COUNT__ Records</span></div><button type="button" class="pill" id="closelist">Close</button></div>
   <input type="search" id="searchInput" class="search-input" placeholder="Search townland or Irish placename" aria-label="Search townlands">
