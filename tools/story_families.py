@@ -166,12 +166,14 @@ def _thread(name, i, fams, caption, sort, census, estate, grif, labels):
         years.append(int(y)); sources += 1; houses += len(heads)
         if caption and re.search(r'\b' + y + r'\b', caption):
             continue        # the user's own caption already speaks of this census year, so no second account of it
-        groups = []
+        groups, houses_in = [], []
         for f in fams:
             fh = [p for p in heads if vr.key(p.get('s', '')) in spell[f]]
             if fh:
                 groups.append((f, [p.get('f', '').strip() for p in fh]))
-        events.append(census_event(name, fid, i, y, groups))
+                for hp in fh:       # everyone on the return, in the order the return lists them, for the names panel
+                    houses_in.append([{k: m.get(k, '') for k in ('f', 's', 'a', 'r')} for m in census[y] if m.get('h') == hp.get('h')])
+        events.append(census_event(name, fid, i, y, groups, houses_in))
     presence = _presence(name, i, fams, years) if years else None
     return {'id': fid, 'label': ' and '.join(fams), 'presence': presence, 'labels': fams, 'start_sort': f'{min(years)}-01-01' if years else sort,
             'span': (max(years) - min(years)) if years else 0, 'sources': sources, 'households': houses,
@@ -298,7 +300,7 @@ def register_event(name, today, display=None):
     }
 
 
-def census_event(name, fid, n, year, groups):
+def census_event(name, fid, n, year, groups, households=()):
     """The households of one family in one census year, as an event the story cites. The numbers and the
     forenames of the heads are in `text`, so a caption built from it can be checked against it."""
     parts = []
@@ -313,7 +315,7 @@ def census_event(name, fid, n, year, groups):
         'id': f'{name.lower()}:familycensus:{n:02d}:{year}', 'type': 'family_census', 'milestone': False,
         'date': {'kind': 'year', 'label': year, 'iso': year}, 'sort': f'{year}-01-01', 'approximate_sort': True,
         'title': f'The {" and ".join(g[0] for g in groups)} households in {year}',
-        'text': ' and '.join(parts) + '.', 'people': [], 'media': [], 'family': fid, 'groups': groups,
+        'text': ' and '.join(parts) + '.', 'people': [], 'media': [], 'family': fid, 'groups': groups, 'households': [list(h) for h in households],
         'association': {'basis': 'census_surname', 'label': CERTAINTY_NOTE},
         'source': {'label': bt.CENSUS_SOURCE + ', ' + year, 'url': build.NAT_ARCHIVES, 'reference': year},
     }
