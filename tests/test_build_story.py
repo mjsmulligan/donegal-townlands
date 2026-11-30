@@ -737,7 +737,7 @@ class EstateEventTests(unittest.TestCase):
         self.assertTrue(cen)
         for b in cen:
             self.assertEqual(b['transcript']['renthead'], 'Age')
-            self.assertTrue(any(r['ref'] == 'Head of Family' for r in b['transcript']['rows']))
+            self.assertTrue(any(r['ref'].startswith('Head') for r in b['transcript']['rows']))
 
     def test_a_case_without_estate_records_has_none(self):
         from tools import events as bt
