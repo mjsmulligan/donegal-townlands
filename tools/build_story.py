@@ -218,6 +218,28 @@ def estate_beat(ev, place, names=()):
     return out
 
 
+def overlay_beat(ev, place, ov):
+    """The 1825 map laid over the townland's modern outline: the user's outline sketch of the Lough map, fitted to the
+    boundary (tools/lough_overlay.py). It is a moment of its own with no panel, so the map is the picture. The caption
+    says it is a sketch and an approximate fit; the fit figures stay in overlay.json."""
+    town = place['name']
+    cap = (f"Here is the 1825 map of {town}, drawn as a sketch of its plots and laid over the townland boundary as it is "
+           f"today. The fit is approximate.")
+    out = beat('estate', ov['year'] + '-map', f"{place['townland']}:ch:{ov['year']}", ev, cap, place,
+               basis=ev['association']['basis'], events=[ev['id']])
+    b = ov['bounds']
+    out['overlay'] = {'file': ov['file'], 'bounds': [[b['south'], b['west']], [b['north'], b['east']]], 'credit': ov['credit']}
+    return out
+
+
+def load_overlay(slug):
+    path = ROOT / 'townlands' / slug / 'overlay' / 'overlay.json'
+    if not path.is_file():
+        return None
+    ov = json.loads(path.read_text(encoding='utf-8'))
+    return ov if (path.parent / ov['file']).is_file() else None
+
+
 def estate_transcript(ev):
     es = ev['estate']
     y = ev['date']['label']
@@ -759,6 +781,11 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         baps = [e for e in events if e['type'] == 'baptism']
         cens = [e for e in events if e['type'] == 'census']
         beats += [estate_beat(e, place, (nm.get('estate') or {}).get(e['date']['label'], ())) for e in events if e['type'] == 'estate']
+        ov = load_overlay(slug)
+        if ov:
+            ev1825 = next((e for e in events if e['type'] == 'estate' and e['date']['label'] == ov['year']), None)
+            if ev1825:
+                beats.append(overlay_beat(ev1825, place, ov))
         beats += [valuation_beat(e, place, griffiths_files or (), nm.get('valuation') or ()) for e in vals]
         by_thread = {t['id']: t for t in threads}
         for e in events:
@@ -1018,6 +1045,13 @@ def write_page(name, doc, found, events=None):
     stub.parent.mkdir(parents=True, exist_ok=True)
     stub.write_text(STUB % {'slug': name, 'title': bt.build.esc(doc['townland'])}, encoding='utf-8')
     bt.build.copy_media(name, found)
+    ov = load_overlay(name)
+    if ov:
+        src = ROOT / 'townlands' / name / 'overlay' / ov['file']
+        target = ROOT / 'docs' / name / 'overlay' / ov['file']
+        if not (target.is_file() and target.read_bytes() == src.read_bytes()):
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, target)
     if COVER_FILE in {f for c in doc['chapters'] for b in c['beats'] for f in b.get('media', [])}:
         copy_shared(COVER_FILE)
     return dest

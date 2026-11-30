@@ -109,6 +109,9 @@ a.zoomable{cursor:zoom-in}
 .pips b::after{content:'';position:absolute;inset:-9px}
 .pips b.on{background:var(--ink2)}
 
+/* the 1825 map drawn over the map: it dissolves in and out */
+.ovimg{transition:opacity .9s;filter:drop-shadow(0 0 1.5px rgba(10,30,35,.95)) drop-shadow(0 0 3px rgba(10,30,35,.7))}
+
 /* a transcription: the lines of an estate sheet or rental, as written */
 .sheet{position:absolute;inset:0;z-index:880;background:rgba(243,246,244,.97);display:flex;flex-direction:column;padding:10px;opacity:0;pointer-events:none;transition:opacity .9s}
 .sheet.on{opacity:1}
@@ -384,6 +387,7 @@ function boot(D,BASE){
       if(D.outline_credit) $('footc').textContent+=' \u00b7 '+D.outline_credit;
     }
     var v=finalView(bmap); bmap.setView(v.c,v.z,{animate:false});
+    setTimeout(function(){ if(beats[cur]&&beats[cur].overlay) overlay(beats[cur]) },0);
     return bmap;
   }
   /* where the map settles: the whole outline in frame (never closer than zoom 16), or the place point at 16 */
@@ -630,6 +634,39 @@ function boot(D,BASE){
   }
   var sheetTimer=null;
 
+  /* overlay: a drawing laid over the map (the 1825 map of the townland), faded in on its own moment and removed on the next */
+  var ovLayer=null, ovFile='', ovCredit='';
+  function overlay(b){
+    var o=b.overlay;
+    if(!bmap) return;
+    if(!o){
+      if(ovLayer){
+        var old=ovLayer; ovLayer=null; ovFile=''; if(ovCredit){$('footc').textContent=$('footc').textContent.split(ovCredit).join(''); ovCredit=''} if(old.getElement()) old.getElement().style.opacity=0;
+        setTimeout(function(){bmap.removeLayer(old)},reduce?0:900);
+        var v=finalView(bmap); bmap.setView(v.c,v.z,{animate:!reduce});      /* back to the townland framing */
+      }
+      return
+    }
+    if(ovLayer&&ovFile===o.file) return;
+    if(ovLayer) bmap.removeLayer(ovLayer);
+    ovFile=o.file;
+    ovLayer=L.imageOverlay(BASE+'overlay/'+o.file,o.bounds,{opacity:0,interactive:false,alt:'The 1825 map of the townland, as a sketch',className:'ovimg'}).addTo(bmap);
+    var layer=ovLayer;
+    setTimeout(function(){ if(layer.getElement()) layer.getElement().style.opacity=.95 },60);
+    /* frame the drawing in the space above the caption card */
+    var cardTop=cardEls[i]?cardEls[i].getBoundingClientRect().top:window.innerHeight*.5;
+    bmap.invalidateSize({animate:false});
+    var sz=bmap.getSize(), top=56, bot=Math.max(top+60,Math.min(sz.y,cardTop-8)), bb=L.latLngBounds(o.bounds);
+    var p0=bmap.project(bb.getSouthWest(),15), p1=bmap.project(bb.getNorthEast(),15);
+    var f=Math.min((sz.x-16)/Math.abs(p1.x-p0.x),(bot-top)/Math.abs(p1.y-p0.y)), z=Math.min(18,Math.floor((15+Math.log(f)/Math.LN2)*4)/4);
+    /* the drawing's centre goes to the middle of the free space above the card */
+    var ry=(top+bot)/2, c=bmap.unproject(bmap.project(bb.getCenter(),z).add([0,sz.y/2-ry]),z);
+    var snap=bmap.options.zoomSnap; bmap.options.zoomSnap=.25;          /* quarter steps for this view only */
+    bmap.setView(c,z,{animate:!reduce});
+    bmap.options.zoomSnap=snap;
+    if(o.credit&&!ovCredit){ ovCredit=' \u00b7 '+o.credit; $('footc').textContent+=ovCredit }
+  }
+
   function show(n,fromHash){
     i=Math.max(0,Math.min(N-1,n)); cur=i;
     var b=beats[i];
@@ -643,7 +680,7 @@ function boot(D,BASE){
     setHead(pos[i],year(b));
     $('live').textContent=(b.time.label?b.time.label+'. ':'')+b.caption;
     $('prev').disabled=i===0; $('next').disabled=i===N-1;
-    photo(b); dots(b); sheet(b);
+    photo(b); dots(b); sheet(b); overlay(b);
     if(!fromHash){try{history.replaceState(null,'','#beat='+encodeURIComponent(b.id))}catch(e){}}
   }
 
