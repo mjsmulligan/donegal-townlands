@@ -120,6 +120,7 @@ a.zoomable{cursor:zoom-in}
 .sheet th{text-align:left;font:600 11px var(--body);letter-spacing:.05em;color:var(--ink2);padding:2px 6px 4px;border-bottom:1px solid var(--rule)}
 .sheet td{padding:3px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
 .sheet td.r{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet td.g{font-weight:600;color:var(--ink2);padding-top:8px}
 .sheet .scredit{margin:6px 0 0;font-size:11px;color:var(--ink2)}
 
 /* cards travel along a track; the one in view is clear, the ones either side wait in the haze */
@@ -579,6 +580,7 @@ function boot(D,BASE){
     tb.append(hd);
     t.rows.forEach(function(r){
       var tr=document.createElement('tr'), a=document.createElement('td'), n=document.createElement('td');
+      if(r.group){n.className='g'; n.colSpan=t.renthead?3:2; n.textContent=r.name; tr.append(n); tb.append(tr); return}
       a.className='r'; a.textContent=r.ref; n.textContent=r.name; tr.append(a,n);
       if(t.renthead){var m=document.createElement('td'); m.className='r'; m.textContent=r.rent; tr.append(m)}
       tb.append(tr);

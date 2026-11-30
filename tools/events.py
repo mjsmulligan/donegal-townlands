@@ -226,7 +226,7 @@ def valuation_event(base, name):
         ref = 'content.json griffiths.rows'
     if not count:
         return None
-    return {
+    ev = {
         'id': f'{name.lower()}:valuation:griffiths',
         'type': 'valuation',
         'milestone': True,
@@ -240,6 +240,29 @@ def valuation_event(base, name):
         'association': {'basis': 'townland_entry', 'label': 'A valuation entry for the townland.'},
         'source': {'label': label, 'url': url, 'reference': ref},
     }
+    if gr := griffiths_names(base, plots):
+        ev['griffiths_rows'] = gr
+    return ev
+
+
+def _title_name(s):
+    return re.sub(r'\bMc([a-z])', lambda m: 'Mc' + m.group(1).upper(), ' '.join(s.split()).title())
+
+
+def griffiths_names(base, plots):
+    """The occupiers' names for the story's names panel: the authored printed page (lot and occupier) where the
+    case has one, otherwise the askaboutireland index (position and name). Names as written; none are joined."""
+    content, idx = base / 'content.json', base / 'records' / 'griffiths_index.json'
+    if plots:
+        rows = (json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}).get('rows', [])
+        out = [{'ref': str(r.get('lot') or r.get('hd') or ''), 'name': r['occ'].strip()} for r in rows
+               if (r.get('occ') or '').strip() and not r.get('nofamily')]
+        return {'refhead': 'Lot', 'rows': out, 'credit': "Transcribed from the printed page of Griffith's Valuation."} if out else None
+    if idx.is_file():
+        rows = [r for r in json.loads(idx.read_text(encoding='utf-8')).get('rows', []) if r.get('role') == 'occupier']
+        out = [{'ref': str(r.get('position', '')), 'name': _title_name(f"{r.get('forename', '')} {r.get('surname', '')}")} for r in rows]
+        return {'refhead': 'Index', 'rows': out, 'credit': "From the askaboutireland.ie Griffith's Valuation index."} if out else None
+    return None
 
 
 def estate_events(base, name):

@@ -725,6 +725,20 @@ class EstateEventTests(unittest.TestCase):
         t2 = bs.estate_transcript(evs[1])
         self.assertEqual(t2['renthead'], 'Yearly rent')
 
+    def test_griffiths_and_family_census_beats_carry_a_names_panel(self):
+        import json
+        from tools import events as bt
+        s = json.loads((bt.ROOT / 'townlands' / 'druminnin' / 'records' / 'story.json').read_text(encoding='utf-8'))
+        beats = [b for ch in s['chapters'] for b in ch.get('beats', [])]
+        val = next(b for b in beats if b['kind'] == 'valuation')
+        self.assertTrue(val['transcript']['rows'])
+        self.assertEqual(val['transcript']['renthead'], '')
+        cen = [b for b in beats if b['kind'] == 'familycensus']
+        self.assertTrue(cen)
+        for b in cen:
+            self.assertEqual(b['transcript']['renthead'], 'Age')
+            self.assertTrue(any(r['ref'].startswith('Head') for r in b['transcript']['rows']))
+
     def test_a_case_without_estate_records_has_none(self):
         from tools import events as bt
         self.assertEqual(bt.estate_events(bt.ROOT / 'townlands' / 'cullionboy', 'Cullionboy'), [])

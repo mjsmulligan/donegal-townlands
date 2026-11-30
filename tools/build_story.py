@@ -247,8 +247,14 @@ def valuation_beat(ev, place, media=(), names=()):
     cap = patterns[pick(ev['id'], len(patterns))] if tail else "In the 1850s the land was valued and its occupiers listed."
     if names:
         cap += f' The occupiers included {name_list(names)}.'
-    return beat('valuation', 'griffiths', f"{place['townland']}:ch:1850s", ev, cap, place,
-                basis=ev['association']['basis'], events=[ev['id']], media=media)
+    b = beat('valuation', 'griffiths', f"{place['townland']}:ch:1850s", ev, cap, place,
+             basis=ev['association']['basis'], events=[ev['id']], media=media)
+    if not media and ev.get('griffiths_rows'):
+        g = ev['griffiths_rows']       # no image: the occupiers' names scroll above the caption
+        b['transcript'] = {'title': f"Griffith's Valuation, {town}", 'refhead': g['refhead'], 'renthead': '',
+                           'rows': [{'ref': r['ref'], 'name': r['name'], 'rent': '', 'note': ''} for r in g['rows']],
+                           'credit': g['credit']}
+    return b
 
 
 def baptism_beats(events, place, media=()):
@@ -518,8 +524,27 @@ def family_census_beat(ev, place, thread):
     named = [f for f in groups[0][1] if f] if len(groups) == 1 else []
     cap += f', headed by {sf._heads_phrase(named)}.' if named else '.'
     key = ev['id'].split(':familycensus:')[1].replace(':', '-')
-    return beat('familycensus', key, f"{place['townland']}:ch:{thread['key']}", ev, cap, place, certainty='accepted',
-                basis=ev['association']['basis'], events=[ev['id']])
+    b = beat('familycensus', key, f"{place['townland']}:ch:{thread['key']}", ev, cap, place, certainty='accepted',
+             basis=ev['association']['basis'], events=[ev['id']])
+    if tr := census_household_transcript(ev, town):
+        b['transcript'] = tr         # the household as returned, names scrolling above the caption; no image
+    return b
+
+
+def census_household_transcript(ev, town):
+    """The people of the family's households in one census year, as the return lists them: relation to the head,
+    name and age. Used where there is no form image, so the names carry the moment (the Druminnin estate technique)."""
+    houses = [h for h in ev.get('households') or [] if h]
+    if not houses:
+        return None
+    rows = []
+    for n, h in enumerate(houses, 1):
+        if len(houses) > 1:
+            rows.append({'ref': '', 'name': f'Household {n}', 'rent': '', 'note': '', 'group': True})
+        rows += [{'ref': m['r'], 'name': f"{m['f']} {m['s']}".strip(), 'rent': str(m['a']), 'note': ''} for m in h]
+    y = ev['date']['label']
+    return {'title': f'Census of Ireland {y}, {town}', 'refhead': 'Relation to head', 'renthead': 'Age', 'rows': rows,
+            'credit': f'As returned in the {y} census, spellings as recorded. National Archives of Ireland.'}
 
 
 def photo_beats(feed_events, by_event, place):
