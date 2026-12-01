@@ -13,3 +13,7 @@ flattened on white, 3758 x 2268 px):
 5. `skel4_trace.png`   the trace so far (black line on white, 1 bit)
 
 Status: see the end of this file.
+
+## Progress log
+- 2026-12-01 skel4_trace.png: automatic trace plus hand waypoints (manual.json). 51 closed shapes.
+- 2026-12-02 skel5_trace.png: `scripts/extend.py` closes small gaps by extending loose ends to the next line. 83 closed shapes (the map has about 109 plots).
