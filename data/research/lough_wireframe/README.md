@@ -17,3 +17,7 @@ Status: see the end of this file.
 ## Progress log
 - 2026-12-01 skel4_trace.png: automatic trace plus hand waypoints (manual.json). 51 closed shapes.
 - 2026-12-02 skel5_trace.png: `scripts/extend.py` closes small gaps by extending loose ends to the next line. 83 closed shapes (the map has about 109 plots).
+- 2026-12-02 more hand waypoints (mound plot 85, 76|77, top of 67, small gaps), `scripts/seal.py` seals real gaps in the outer edge (109, 31, 3, 54),
+  `scripts/finish.py` clips to the townland (channels up to 23 px ignored) and writes the transparent wire frame.
+  `wireframe_v1_transparent.png` is the first complete wire frame; `wf_k23_keep_trace.png` is the same as a 1 bit trace.
+  Rebuild with `scripts/rebuild.sh <workdir>` then `seal.py` then `finish.py`.
