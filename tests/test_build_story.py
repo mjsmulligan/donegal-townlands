@@ -860,7 +860,8 @@ class ExplorePlayerTests(unittest.TestCase):
             page.goto('file://' + str(f))
             page.wait_for_timeout(300)
             self.assertTrue(page.is_visible('#explore'))
-            self.assertEqual(page.inner_text('#mode'), 'Paused')
+            self.assertEqual(page.locator('#mode').count(), 0)         # no Paused or Playing label (DECISIONS.md, 2026-12-01)
+            self.assertFalse(page.is_visible('#head'))                 # no year pill on the timeline, the year is on the card
             page.click('#explore')
             self.assertTrue(page.is_visible('#hub'))
             page.locator('#hubfam .chip').nth(1).click()
