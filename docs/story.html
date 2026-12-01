@@ -140,26 +140,26 @@ summary{cursor:pointer;padding:6px 0;min-height:32px}
 details p{margin:4px 0;overflow-wrap:anywhere}
 
 /* the ribbon is the clock: a year that runs forward between moments, and every moment a stop along it */
-.ribbon{position:relative;flex:0 0 auto;height:74px;margin:0 6px;touch-action:pan-y}
-.ribbon .line{position:absolute;left:0;right:0;top:34px;height:3px;background:rgba(83,104,109,.35);border-radius:2px}
-.ribbon .done{position:absolute;left:0;top:34px;height:3px;background:var(--hill-d);border-radius:2px;width:0}
+.ribbon{position:relative;flex:0 0 auto;height:54px;margin:0 6px;touch-action:pan-y}
+.ribbon .line{position:absolute;left:0;right:0;top:14px;height:3px;background:rgba(83,104,109,.35);border-radius:2px}
+.ribbon .done{position:absolute;left:0;top:14px;height:3px;background:var(--hill-d);border-radius:2px;width:0}
 .stop[hidden],.lab[hidden]{display:none!important}
-.stop{position:absolute;top:26px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid var(--wall);background:var(--ink2);padding:0;cursor:pointer;transition:transform .4s var(--ease),background .4s}
+.stop{position:absolute;top:6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid var(--wall);background:var(--ink2);padding:0;cursor:pointer;transition:transform .4s var(--ease),background .4s}
 .stop.past{background:var(--hill-d)}
 .stop.cur{transform:scale(1.35);background:var(--gorse);box-shadow:0 0 0 2px var(--ink)}
 .stop.possible{background:var(--paper);box-shadow:0 0 0 2px var(--hill-d)}
 .stop:before{content:"";position:absolute;inset:-12px}
-.lab{position:absolute;top:50px;transform:translateX(-50%);font-size:12px;color:var(--ink);white-space:nowrap;background:rgba(251,252,250,.85);border-radius:999px;padding:0 7px}
-.head{position:absolute;top:0;transform:translateX(-50%);font:300 26px/1 var(--display);background:rgba(251,252,250,.92);border:1px solid var(--rule);border-radius:999px;padding:3px 14px 4px;pointer-events:none;font-variant-numeric:tabular-nums}
+.lab{position:absolute;top:30px;transform:translateX(-50%);font-size:12px;color:var(--ink);white-space:nowrap;background:rgba(251,252,250,.85);border-radius:999px;padding:0 7px}
+.head{display:none;position:absolute;top:0;transform:translateX(-50%);font:300 26px/1 var(--display);background:rgba(251,252,250,.92);border:1px solid var(--rule);border-radius:999px;padding:3px 14px 4px;pointer-events:none;font-variant-numeric:tabular-nums}
 .head:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:8px;background:var(--ink);transform:translateX(-50%)}
 
 .controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .btn{appearance:none;border:1px solid var(--ink);background:rgba(251,252,250,.92);color:var(--ink);font:500 15px var(--body);min-height:48px;min-width:48px;padding:0 16px;border-radius:999px;cursor:pointer}
+.controls .btn{min-height:40px;min-width:44px;padding:0 14px;border-radius:12px}
 .btn:hover{background:var(--ink);color:#fff}
 .btn[disabled]{opacity:.35;cursor:default}
 .btn.main{background:var(--ink);color:#fff;flex:1}
 .btn.main:hover{background:var(--hill-d);border-color:var(--hill-d)}
-.mode{font-size:13px;color:var(--ink2);margin-left:auto;white-space:nowrap;background:rgba(251,252,250,.88);border-radius:999px;padding:3px 10px}
 .note{font-size:14px;color:var(--ink2)}
 .btn.explore{font-size:14px;padding:0 14px}
 .card .more{margin-top:12px;min-height:44px}
@@ -250,9 +250,8 @@ details a{overflow-wrap:anywhere}
     <button class="btn main" id="play" type="button">Play</button>
     <button class="btn" id="next" type="button" aria-label="Next">&#8594;</button>
     <button class="btn explore" id="explore" type="button" hidden>Explore</button>
-    <span class="mode" id="mode">Paused</span>
   </div>
-  <p class="foot" id="foot"><span id="footc">Imagery: Esri, Maxar, Earthstar Geographics</span> <button class="linkbtn" id="footbtn" type="button">Credits and licences</button></p>
+  <p class="foot" id="foot"><button class="linkbtn" id="footbtn" type="button">Credits and licences</button></p>
   <p class="sr" id="live" aria-live="polite" tabindex="-1"></p>
 </div>
 <div class="hub" id="hub" role="dialog" aria-modal="true" aria-labelledby="hubtitle" hidden>
@@ -384,7 +383,6 @@ function boot(D,BASE){
     if(D.outline){
       /* the townland's own outline (Tailte Eireann), dotted and lightly filled */
       outline=L.geoJSON({type:'Feature',properties:{},geometry:D.outline},{style:function(){return {color:'#FBFCFA',weight:3,dashArray:'2 7',lineCap:'round',fillColor:'#EBC94B',fillOpacity:.14,interactive:false}}}).addTo(bmap);
-      if(D.outline_credit) $('footc').textContent+=' \u00b7 '+D.outline_credit;
     }
     var v=finalView(bmap); bmap.setView(v.c,v.z,{animate:false});
     setTimeout(function(){ if(beats[cur]&&beats[cur].overlay) overlay(beats[cur]) },0);
@@ -499,7 +497,11 @@ function boot(D,BASE){
     $('zclose').focus();
   }
   function closeZoom(){ $('zoom').hidden=true; if(zoomFrom&&zoomFrom.focus) zoomFrom.focus() }
-  function openCredits(){ pause(); credFrom=document.activeElement; $('credits').hidden=false; $('credclose').focus() }
+  function openCredits(){
+    pause(); credFrom=document.activeElement;
+    /* the credit for any drawing laid over the map (the 1825 sketch), once for each */
+    $('credlist').querySelectorAll('.ovc').forEach(function(n){n.remove()});
+    var seen={}; beats.forEach(function(b){ var c=b.overlay&&b.overlay.credit; if(c&&!seen[c]){seen[c]=1; var p=el('p','credit',c); p.classList.add('ovc'); $('credlist').append(p)} }); $('credits').hidden=false; $('credclose').focus() }
   function closeCredits(){ $('credits').hidden=true; if(credFrom&&credFrom.focus) credFrom.focus() }
   /* every credit the page owes: the map imagery, the boundaries, and the custodian's own words for each image used */
   (function(){
@@ -635,13 +637,32 @@ function boot(D,BASE){
   var sheetTimer=null;
 
   /* overlay: a drawing laid over the map (the 1825 map of the townland), faded in on its own moment and removed on the next */
-  var ovLayer=null, ovFile='', ovCredit='';
+  var ovLayer=null, ovFile='', ovTimers=[];
+  /* frame the drawing in the larger free gap on the page: above the caption card, or between the card and the timeline.
+     The card moves for a moment while the window above it closes, so this runs again once the layout has settled. */
+  function frameOverlay(o,animate){
+    if(!bmap) return;
+    bmap.invalidateSize({animate:false});
+    var sz=bmap.getSize(), mt=$('imap').getBoundingClientRect().top, R=function(e){return e?e.getBoundingClientRect():null};
+    var topbar=R(document.querySelector('.top')), card=R(cardEls[i]), ribbon=R($('ribbon'));
+    var t0=(topbar?topbar.bottom:56)-mt+6;
+    var above=card?[t0,card.top-mt-8]:[t0,sz.y*.5];
+    var below=card?[card.bottom-mt+8,(ribbon&&ribbon.height?ribbon.top-mt:sz.y)-8]:above;
+    var gap=(below[1]-below[0])>(above[1]-above[0])?below:above, top=gap[0], bot=Math.max(top+60,gap[1]);
+    var bb=L.latLngBounds(o.bounds), p0=bmap.project(bb.getSouthWest(),15), p1=bmap.project(bb.getNorthEast(),15);
+    var f=Math.min((sz.x-16)/Math.abs(p1.x-p0.x),(bot-top)/Math.abs(p1.y-p0.y)), z=Math.min(18,Math.floor((15+Math.log(f)/Math.LN2)*4)/4);
+    var ry=(top+bot)/2, c=bmap.unproject(bmap.project(bb.getCenter(),z).add([0,sz.y/2-ry]),z);
+    var snap=bmap.options.zoomSnap; bmap.options.zoomSnap=.25;          /* quarter steps for this view only */
+    bmap.setView(c,z,{animate:animate&&!reduce});
+    bmap.options.zoomSnap=snap;
+  }
   function overlay(b){
     var o=b.overlay;
     if(!bmap) return;
+    ovTimers.forEach(clearTimeout); ovTimers=[];
     if(!o){
       if(ovLayer){
-        var old=ovLayer; ovLayer=null; ovFile=''; if(ovCredit){$('footc').textContent=$('footc').textContent.split(ovCredit).join(''); ovCredit=''} if(old.getElement()) old.getElement().style.opacity=0;
+        var old=ovLayer; ovLayer=null; ovFile=''; if(old.getElement()) old.getElement().style.opacity=0;
         setTimeout(function(){bmap.removeLayer(old)},reduce?0:900);
         var v=finalView(bmap); bmap.setView(v.c,v.z,{animate:!reduce});      /* back to the townland framing */
       }
@@ -653,19 +674,10 @@ function boot(D,BASE){
     ovLayer=L.imageOverlay(BASE+'overlay/'+o.file,o.bounds,{opacity:0,interactive:false,alt:'The 1825 map of the townland, as a sketch',className:'ovimg'}).addTo(bmap);
     var layer=ovLayer;
     setTimeout(function(){ if(layer.getElement()) layer.getElement().style.opacity=.95 },60);
-    /* frame the drawing in the space above the caption card */
-    var cardTop=cardEls[i]?cardEls[i].getBoundingClientRect().top:window.innerHeight*.5;
-    bmap.invalidateSize({animate:false});
-    var sz=bmap.getSize(), top=56, bot=Math.max(top+60,Math.min(sz.y,cardTop-8)), bb=L.latLngBounds(o.bounds);
-    var p0=bmap.project(bb.getSouthWest(),15), p1=bmap.project(bb.getNorthEast(),15);
-    var f=Math.min((sz.x-16)/Math.abs(p1.x-p0.x),(bot-top)/Math.abs(p1.y-p0.y)), z=Math.min(18,Math.floor((15+Math.log(f)/Math.LN2)*4)/4);
-    /* the drawing's centre goes to the middle of the free space above the card */
-    var ry=(top+bot)/2, c=bmap.unproject(bmap.project(bb.getCenter(),z).add([0,sz.y/2-ry]),z);
-    var snap=bmap.options.zoomSnap; bmap.options.zoomSnap=.25;          /* quarter steps for this view only */
-    bmap.setView(c,z,{animate:!reduce});
-    bmap.options.zoomSnap=snap;
-    if(o.credit&&!ovCredit){ ovCredit=' \u00b7 '+o.credit; $('footc').textContent+=ovCredit }
+    frameOverlay(o,true);
+    [700,1500].forEach(function(ms){ ovTimers.push(setTimeout(function(){ if(ovLayer===layer) frameOverlay(o,true) },ms)) });
   }
+  window.addEventListener('resize',function(){ var b=beats[cur]; if(b&&b.overlay&&ovLayer) frameOverlay(b.overlay,false) });
 
   function show(n,fromHash){
     i=Math.max(0,Math.min(N-1,n)); cur=i;
@@ -687,7 +699,6 @@ function boot(D,BASE){
   function setMode(){
     $('play').textContent=reduce?'Step through':(playing?'Pause':(isEnd(i)&&remaining<=0?'Play again':(started?'Resume':'Play')));
     $('play').setAttribute('aria-pressed',playing?'true':'false');
-    $('mode').textContent=playing?'Playing':'Paused';
   }
 
   /* the clock: stay on a moment for most of its time, then let the years run on to the next one */
