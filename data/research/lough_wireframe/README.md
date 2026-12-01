@@ -1,0 +1,15 @@
+# Wire frame of the 1825 Lough map (work in progress)
+
+Goal: a clean, transparent line drawing traced from the user's photograph of NLI MS L 441/14, replacing the user's own
+first sketch, which had errors. The photograph is NLI-owned and is NOT committed. These files are the tracing work only.
+
+Pipeline (all scripts take the working folder as their first argument; the folder holds `orig.png`, the photograph
+flattened on white, 3758 x 2268 px):
+
+1. `scripts/ridge.py`   ink line response (darkness and chroma against the local background, Sato filter)
+2. `scripts/clean2.py`, `prune3.py`, `faint.py`, `thin.py`   threshold, thin, prune spurs, bridge gaps, add faint lines
+3. `manual.json`   hand waypoints snapped to the ridge (`lines`) and boxes to erase (`erase`); applied by `scripts/snap.py`
+4. `scripts/regions.py`   labels the closed shapes, `scripts/tile2.py` makes zoomed review crops with a 100 px grid
+5. `skel4_trace.png`   the trace so far (black line on white, 1 bit)
+
+Status: see the end of this file.
