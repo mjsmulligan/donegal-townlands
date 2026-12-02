@@ -8,7 +8,10 @@ Needs numpy, scipy and opencv-python (a one-off tool: the build reads only the f
 
 Input   data/source/estate_records/arran_donegal/sketches/lough_1825_<name>_wireframe.png (a transparent wire frame traced from the map)
         data/processed/places/townland_boundaries.geojson (the townland's Tailte Eireann outline)
-Output  townlands/<name>/overlay/lough-1825-overlay.png  (north up, transparent, the ink recoloured)
+Also    data/source/estate_records/arran_donegal/sketches/lough_1825_<name>_plot_seeds.csv (a point inside each printed plot number,
+        in wire frame pixels; read by eye from the map)
+Output  townlands/<name>/overlay/plots.json (each plot's outline as [lat, lng] points, from the closed shapes of the wire frame)
+        townlands/<name>/overlay/lough-1825-overlay.png  (north up, transparent, the ink recoloured)
         townlands/<name>/overlay/overlay.json            (bounds, the fit and how well it fits, the credit)
 
 The wire frame is a line trace of James Lough's map (NLI MS L 441/14), so it carries no NLI image.
@@ -120,6 +123,24 @@ def main(name):
     out = np.zeros((OH, OW, 4), np.uint8)
     out[..., 0], out[..., 1], out[..., 2] = 0x7a, 0xd7, 0xf3      # BGR of a pale amber (RGB F3D77A), light on the satellite map, not brown
     out[..., 3] = warp
+    # each printed plot's outline: the closed shape of the wire frame that holds its seed point
+    seeds = sketch.with_name(f'lough_1825_{name}_plot_seeds.csv')
+    plots = {}
+    if seeds.exists():
+        import csv
+        lines = cv2.dilate(ink, np.ones((3, 3), np.uint8)) > 0
+        nlab, lab = cv2.connectedComponents((~lines).astype(np.uint8), connectivity=4)
+        outside = lab[0, 0]
+        for row in csv.DictReader(open(seeds, encoding='utf-8')):
+            sx, sy = int(row['x']) - x0p, int(row['y']) - y0p
+            lb = lab[sy, sx]
+            if lb == 0 or lb == outside:
+                print('plot', row['plot'], 'seed is on a line or outside; skipped')
+                continue
+            cs2, _ = cv2.findContours((lab == lb).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            c = cv2.approxPolyDP(max(cs2, key=cv2.contourArea), 2.0, True)[:, 0, :].astype(float)
+            m = s * np.c_[c[:, 0], -c[:, 1]] @ R.T + t
+            plots[row['plot']] = [[round(float(y / LAT_M), 6), round(float(x / kx), 6)] for x, y in m]
     dest = ROOT / 'townlands' / name / 'overlay'
     dest.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(dest / 'lough-1825-overlay.png'), out, [cv2.IMWRITE_PNG_COMPRESSION, 9])
@@ -135,6 +156,7 @@ def main(name):
         'sketch': sketch.name,
         'credit': "Wire frame traced from James Lough's 1825 map of Drimmeenan (NLI MS L 441/14) by the researcher and fitted to the townland boundary",
     }
+    (dest / 'plots.json').write_text(json.dumps({'source': 'closed shapes of the wire frame, one per printed plot number', 'plots': plots}, separators=(',', ':')) + '\n', encoding='utf-8')
     (dest / 'overlay.json').write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(info['fit']), dest / 'lough-1825-overlay.png', (dest / 'lough-1825-overlay.png').stat().st_size, 'bytes')
 
