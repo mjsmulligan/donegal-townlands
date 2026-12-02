@@ -637,7 +637,12 @@ function boot(D,BASE){
   var sheetTimer=null;
 
   /* overlay: a drawing laid over the map (the 1825 map of the townland), faded in on its own moment and removed on the next */
-  var ovLayer=null, ovFile='', ovTimers=[];
+  var ovLayer=null, ovFile='', ovTimers=[], shadeLayer=null;
+  /* the family's own plots on the 1825 map, shaded while its beat shows (a soft teal, never brown) */
+  function shade(o){
+    if(shadeLayer){ bmap.removeLayer(shadeLayer); shadeLayer=null }
+    if(o&&o.shade&&o.shade.length) shadeLayer=L.layerGroup(o.shade.map(function(p){ return L.polygon(p,{stroke:false,fillColor:'#4FB3A5',fillOpacity:.5,interactive:false}) })).addTo(bmap)
+  }
   /* frame the drawing in the larger free gap on the page: above the caption card, or between the card and the timeline.
      The card moves for a moment while the window above it closes, so this runs again once the layout has settled. */
   function frameOverlay(o,animate){
@@ -660,6 +665,7 @@ function boot(D,BASE){
     var o=b.overlay;
     if(!bmap) return;
     ovTimers.forEach(clearTimeout); ovTimers=[];
+    if(!o||!ovLayer) shade(null);
     if(!o){
       if(ovLayer){
         var old=ovLayer; ovLayer=null; ovFile=''; if(old.getElement()) old.getElement().style.opacity=0;
@@ -668,11 +674,11 @@ function boot(D,BASE){
       }
       return
     }
-    if(ovLayer&&ovFile===o.file) return;
+    if(ovLayer&&ovFile===o.file){ shade(o); return }
     if(ovLayer) bmap.removeLayer(ovLayer);
     ovFile=o.file;
     ovLayer=L.imageOverlay(BASE+'overlay/'+o.file,o.bounds,{opacity:0,interactive:false,alt:'The 1825 map of the townland, as a sketch',className:'ovimg'}).addTo(bmap);
-    var layer=ovLayer;
+    var layer=ovLayer; shade(o);
     setTimeout(function(){ if(layer.getElement()) layer.getElement().style.opacity=.95 },60);
     frameOverlay(o,true);
     [700,1500].forEach(function(ms){ ovTimers.push(setTimeout(function(){ if(ovLayer===layer) frameOverlay(o,true) },ms)) });

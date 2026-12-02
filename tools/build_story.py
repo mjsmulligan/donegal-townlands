@@ -14,7 +14,7 @@ evidence only) with one softening agreed 2026-11-20: a link that is possible but
 carry the single word "possibly". The generator checks every beat before writing and stops if one
 fails, naming the beat.
 """
-import datetime, hashlib, json, pathlib, re, shutil, sys
+import csv, datetime, hashlib, json, pathlib, re, shutil, sys
 
 try:
     from tools import events as bt, story_families as sf, credits, civil_story as cs
@@ -238,6 +238,25 @@ def load_overlay(slug):
         return None
     ov = json.loads(path.read_text(encoding='utf-8'))
     return ov if (path.parent / ov['file']).is_file() else None
+
+
+def load_shading(slug):
+    """For each family on the page that the researcher's 1825 plot sheet names: the outlines of its plots on the 1825 map
+    (overlay/plots.json from tools/lough_overlay.py, mapped by overlay/family_plots.json). {family label: [[[lat, lng]...]...]}.
+    A plot with no outline (the map has none for it) is left out. Shown on the family's own beat, never on the general map beat."""
+    base = ROOT / 'townlands' / slug / 'overlay'
+    sheet = ROOT / 'data' / 'source' / 'estate_records' / 'arran_donegal' / 'raw' / f'lough_1825_{slug}_plots_user_sheet.csv'
+    if not all(f.is_file() for f in (base / 'plots.json', base / 'family_plots.json', sheet)):
+        return {}
+    plots = json.loads((base / 'plots.json').read_text(encoding='utf-8'))['plots']
+    fam = json.loads((base / 'family_plots.json').read_text(encoding='utf-8'))['families']
+    with open(sheet, encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    out = {}
+    for label, names in fam.items():
+        nums = [r['plot_no'] for r in rows if r['holder_family_in_user_sheet'] in names]
+        out[label] = [plots[n] for n in nums if n in plots]
+    return out
 
 
 def estate_transcript(ev):
@@ -782,6 +801,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         cens = [e for e in events if e['type'] == 'census']
         beats += [estate_beat(e, place, (nm.get('estate') or {}).get(e['date']['label'], ())) for e in events if e['type'] == 'estate']
         ov = load_overlay(slug)
+        shading = load_shading(slug) if ov else {}
         if ov:
             ev1825 = next((e for e in events if e['type'] == 'estate' and e['date']['label'] == ov['year']), None)
             if ev1825:
@@ -792,6 +812,10 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
             if e['type'] == 'family' and e['id'] in by_thread:
                 t = by_thread[e['id']]
                 fb = family_beat(e, place)
+                if ov and shading.get(t['label']):
+                    b = ov['bounds']
+                    fb['overlay'] = {'file': ov['file'], 'credit': ov['credit'], 'shade': shading[t['label']],
+                                     'bounds': [[b['south'], b['west']], [b['north'], b['east']]]}
                 fb['chapter'] = f"{slug}:ch:{t['key']}"
                 fb['time']['label'] = f"The {t['label']} family"
                 if t['start_sort'] < fb['time']['sort']:
