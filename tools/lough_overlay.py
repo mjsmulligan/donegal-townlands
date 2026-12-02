@@ -6,14 +6,15 @@ the story shows on the 1825 map beat.
 
 Needs numpy, scipy and opencv-python (a one-off tool: the build reads only the files it writes).
 
-Input   data/source/estate_records/arran_donegal/sketches/lough_1825_<name>_outline_user_sketch.png (as supplied)
+Input   data/source/estate_records/arran_donegal/sketches/lough_1825_<name>_wireframe.png (a transparent wire frame traced from the map)
         data/processed/places/townland_boundaries.geojson (the townland's Tailte Eireann outline)
 Output  townlands/<name>/overlay/lough-1825-overlay.png  (north up, transparent, the ink recoloured)
         townlands/<name>/overlay/overlay.json            (bounds, the fit and how well it fits, the credit)
 
-The sketch is the user's own drawing after James Lough's map (NLI MS L 441/14), so it carries no NLI image.
-The fit is a rotation, one scale and a shift (no stretching), chosen so the sketch's outer edge lies on the
-modern outline. It is approximate: the 1825 surveyor and the modern one drew the edge differently.
+The wire frame is a line trace of James Lough's map (NLI MS L 441/14), so it carries no NLI image.
+The fit is a rotation, one scale and a shift (no stretching), chosen so the wire frame's outer edge lies on the
+modern outline. The edge is smoothed first (road stubs and inlets removed) and the worst 20% of points are
+ignored while fitting, from every starting rotation, keeping the best. It is approximate: the 1825 surveyor and the modern one drew the edge differently.
 """
 import json
 import math
@@ -30,7 +31,7 @@ def main(name):
     import numpy as np
     from scipy.spatial import cKDTree
 
-    sketch = ROOT / 'data' / 'source' / 'estate_records' / 'arran_donegal' / 'sketches' / f'lough_1825_{name}_outline_user_sketch.png'
+    sketch = ROOT / 'data' / 'source' / 'estate_records' / 'arran_donegal' / 'sketches' / f'lough_1825_{name}_wireframe.png'
     place = json.loads((ROOT / 'townlands' / name / 'place.json').read_text(encoding='utf-8'))
     gj = json.loads((ROOT / 'data' / 'processed' / 'places' / 'townland_boundaries.geojson').read_text(encoding='utf-8'))
     geom = next(f['geometry'] for f in gj['features'] if str(f['properties']['logainm_id']) == str(place['logainm_id']))
@@ -42,15 +43,20 @@ def main(name):
     alpha = img[..., 3] if img.shape[2] == 4 else np.full(img.shape[:2], 255, np.uint8)
     ink = (((img[..., :3].astype(int).sum(axis=2) < 330) & (alpha > 128)).astype(np.uint8)) * 255
     ys, xs = np.where(ink > 0)
-    x0p, x1p, y0p, y1p = xs.min() - 20, xs.max() + 20, ys.min() - 20, ys.max() + 20
+    x0p, y0p = max(xs.min() - 20, 0), max(ys.min() - 20, 0)
+    x1p, y1p = xs.max() + 20, ys.max() + 20
     ink = ink[y0p:y1p, x0p:x1p]
     H, W = ink.shape
 
-    # the sketch's outer edge
-    filled = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
-    cs, _ = cv2.findContours(filled, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    # the sketch's outer edge: fill the shape, drop road stubs by opening, take the outline
+    closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
+    cs, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    fill = np.zeros_like(ink)
+    cv2.drawContours(fill, [max(cs, key=cv2.contourArea)], -1, 255, -1)
+    fill = cv2.morphologyEx(fill, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61)))
+    cs, _ = cv2.findContours(fill, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     edge = max(cs, key=cv2.contourArea)[:, 0, :].astype(float)
-    S = np.c_[edge[:, 0], -edge[:, 1]][::8]                       # image y runs down; metres run up
+    S = np.c_[edge[:, 0], -edge[:, 1]][::10]                      # image y runs down; metres run up
 
     M = np.c_[ring[:, 0] * kx, ring[:, 1] * LAT_M]
 
@@ -67,20 +73,32 @@ def main(name):
     def rot(th):
         return np.array([[math.cos(th), -math.sin(th)], [math.sin(th), math.cos(th)]])
 
-    s = (M[:, 0].max() - M[:, 0].min()) / (S[:, 0].max() - S[:, 0].min())
-    th = 0.0
-    t = M.mean(0) - s * S.mean(0)
-    for _ in range(200):                                          # iterate: nearest outline points, then refit
-        Q = Md[tree.query(s * S @ rot(th).T + t)[1]]
-        mu_s, mu_q = S.mean(0), Q.mean(0)
-        A, B = S - mu_s, Q - mu_q
-        U, sig, Vt = np.linalg.svd(B.T @ A)
-        if np.linalg.det(U @ Vt) < 0:
-            U[:, -1] *= -1
-        R = U @ Vt
-        s = sig.sum() / (A ** 2).sum()
-        th = math.atan2(R[1, 0], R[0, 0])
-        t = mu_q - s * (R @ mu_s)
+    def area(P):
+        return abs(0.5 * np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1]))
+
+    s0 = math.sqrt(area(M) / area(S))
+    best = None
+    for deg in range(-180, 180, 15):                              # every start rotation; keep the best trimmed fit
+        s_, th_ = s0, math.radians(deg)
+        t_ = M.mean(0) - s_ * rot(th_) @ S.mean(0)
+        for _ in range(60):
+            d, idx = tree.query(s_ * S @ rot(th_).T + t_)
+            keep = d <= np.percentile(d, 80)
+            Q, Sk = Md[idx][keep], S[keep]
+            mu_s, mu_q = Sk.mean(0), Q.mean(0)
+            A, B = Sk - mu_s, Q - mu_q
+            U, sig, Vt = np.linalg.svd(B.T @ A)
+            if np.linalg.det(U @ Vt) < 0:
+                U[:, -1] *= -1
+            R = U @ Vt
+            s_ = sig.sum() / (A ** 2).sum()
+            th_ = math.atan2(R[1, 0], R[0, 0])
+            t_ = mu_q - s_ * (R @ mu_s)
+        d = tree.query(s_ * S @ rot(th_).T + t_)[0]
+        score = np.sort(d)[:int(0.8 * len(d))].mean()
+        if best is None or score < best[0]:
+            best = (score, s_, th_, t_)
+    _, s, th, t = best
     dist = tree.query(s * S @ rot(th).T + t)[0]
     R = rot(th)
 
@@ -110,12 +128,12 @@ def main(name):
         'year': '1825',
         'bounds': {'south': round(y0 / LAT_M, 6), 'north': round(y1 / LAT_M, 6),
                    'west': round(x0 / kx, 6), 'east': round(x1 / kx, 6)},
-        'fit': {'method': 'rotation, one scale and a shift of the sketch outer edge onto the modern outline',
-                'metres_per_sketch_pixel': round(s, 4), 'rotation_degrees': round(math.degrees(th), 2),
+        'fit': {'method': 'rotation, one scale and a shift of the wire frame outer edge onto the modern outline (worst 20% of points ignored)',
+                'metres_per_pixel': round(s, 4), 'rotation_degrees': round(math.degrees(th), 2),
                 'mean_distance_m': round(float(dist.mean()), 1), 'p90_distance_m': round(float(np.percentile(dist, 90)), 1),
                 'max_distance_m': round(float(dist.max()), 1)},
         'sketch': sketch.name,
-        'credit': "Sketch of James Lough's 1825 map of Drimmeenan (NLI MS L 441/14), drawn by the researcher and fitted to the townland boundary",
+        'credit': "Wire frame traced from James Lough's 1825 map of Drimmeenan (NLI MS L 441/14) by the researcher and fitted to the townland boundary",
     }
     (dest / 'overlay.json').write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(info['fit']), dest / 'lough-1825-overlay.png', (dest / 'lough-1825-overlay.png').stat().st_size, 'bytes')

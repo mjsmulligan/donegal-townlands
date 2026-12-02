@@ -16,6 +16,7 @@ normalised/
   druminnin_holdings_observations.csv
 sketches/
   lough_1825_druminnin_outline_user_sketch.png
+  lough_1825_druminnin_wireframe.png
 ```
 
 The images are not held in this repository. The photographs and the user's colouring of the 1825 map are derived from an NLI volume, and the Griffith's map screenshots come from askaboutireland. Confirm the terms of each before publishing any image.
@@ -59,4 +60,6 @@ Source layer. Names and numbers are as written, with no expansion and no correct
 
 ## Sketches
 
-`sketches/lough_1825_druminnin_outline_user_sketch.png`: the user's own outline sketch of the 1825 Lough map (drawn 2026-11-30), kept as supplied. It is a drawing, not a reproduction of the NLI image. It shows plot outlines, roads and the townland edge, with no plot numbers or names. `tools/lough_overlay.py` fits it to the modern townland outline for the story (see DECISIONS.md, 2026-11-30).
+`sketches/lough_1825_druminnin_outline_user_sketch.png`: the user's own outline sketch of the 1825 Lough map (drawn 2026-11-30), kept as supplied. It is a drawing, not a reproduction of the NLI image. It shows plot outlines, roads and the townland edge, with no plot numbers or names. Superseded on 2026-12-02 by the wire frame below, because the sketch had errors.
+
+`sketches/lough_1825_druminnin_wireframe.png`: a transparent line trace of the 1825 Lough map (about 89 closed shapes, roads clipped at the townland edge), made from the researcher's photo of the map (not committed) by `data/research/lough_wireframe/`. It is a line drawing, not a reproduction of the NLI image. `tools/lough_overlay.py` fits it to the modern townland outline for the story (mean 8.7 m, 90th percentile 19 m).
