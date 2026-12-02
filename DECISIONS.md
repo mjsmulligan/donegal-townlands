@@ -334,3 +334,7 @@ The hand sketch had errors, so a transparent wire frame was traced from the phot
 ## 2026-12-02: Family beats shade their 1825 plots
 
 `tools/lough_overlay.py` now writes `townlands/<name>/overlay/plots.json`: each printed plot's outline, taken from the closed shape of the wire frame that holds its seed point (`sketches/lough_1825_<name>_plot_seeds.csv`, read by eye from the map). `overlay/family_plots.json` maps a family on the page to the family name(s) in the researcher's 1825 plot sheet (Cassidy, McGinty, McNamee, Gildea, McAna to McAnaw, Monaghan to the Mullen and Monaghan family). The family's own beat lays the 1825 map over the townland and shades that family's plots; the general 1825 map beat shows none. Plot 2 has no printed number on the map, so McNamee shows 5 of its 6 plots. Harraghy (8 plots) has no family beat, so none is shaded. The mapping file is the assistant's reading of the sheet's names and is for the researcher to confirm.
+
+## 2026-12-02: Enlarge the map
+
+A card whose beat lays the 1825 map over the townland has an "Enlarge the map" button. It opens the map full screen (the story steps aside, the map can be dragged, pinched and zoomed, with a Close map button and Escape to return) framed on the townland outline, with a note naming the shading and the credit. The story is not advanced or changed while it is open, and playing is paused.

@@ -188,6 +188,15 @@ details a{overflow-wrap:anywhere}
 #intro.bgmode .iname,#intro.bgmode .iskip,#intro.bgmode .iact,#intro.bgmode .leaflet-control-container{display:none}
 #intro.bgmode #imap{animation:drift 90s ease-in-out infinite alternate}
 #imap{position:absolute;inset:0;background:#0e2a36}
+/* the full-screen map: the 1825 map larger, to pan and zoom, opened from a card's Enlarge the map button */
+body.mapfull .app,body.mapfull .hub{display:none}
+#intro.bgmode.full{z-index:3000;pointer-events:auto}
+#intro.bgmode.full #imap{animation:none}
+#intro.bgmode.full .leaflet-control-container{display:block}
+#intro .mapx{display:none}
+#intro.full .mapx{display:block}
+.mapx.close{position:absolute;top:12px;left:12px;z-index:1300;min-height:44px}
+.mapx.note{position:absolute;left:12px;right:12px;bottom:34px;z-index:1300;margin:0;text-align:center;font-size:12px;color:var(--ink);background:rgba(251,252,250,.88);border-radius:12px;padding:6px 10px}
 .iname{position:absolute;left:0;right:0;bottom:22%;text-align:center;color:#fff;font:300 clamp(40px,12vw,84px)/1 var(--display);text-shadow:0 2px 18px rgba(0,0,0,.55);opacity:0;transition:opacity 1.6s;pointer-events:none;z-index:1200}
 .iname.on{opacity:1}
 .iskip,.ibtn{background:rgba(14,42,54,.7);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;min-height:48px;padding:0 24px;font:500 15px var(--body);cursor:pointer}
@@ -275,7 +284,7 @@ details a{overflow-wrap:anywhere}
   <div class="zscroll" id="zscroll" tabindex="0"><img id="zimg" alt=""></div>
 </div>
 <div class="bg" id="bg" aria-hidden="true"></div>
-<div id="intro" hidden aria-hidden="true"><div id="imap"></div><div class="iname" id="iname"></div><button class="iskip" id="iskip" type="button">Skip</button><div class="iact" id="iact"><button class="ibtn" id="iback" type="button">Return</button><button class="ibtn main" id="iplay" type="button">Play</button></div></div>
+<div id="intro" hidden aria-hidden="true"><div id="imap"></div><div class="iname" id="iname"></div><button class="iskip" id="iskip" type="button">Skip</button><button class="btn mapx close" id="mapclose" type="button">Close map</button><p class="mapx note" id="mapnote"></p><div class="iact" id="iact"><button class="ibtn" id="iback" type="button">Return</button><button class="ibtn main" id="iplay" type="button">Play</button></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!--STORY_DATA-->
 <script>
@@ -360,6 +369,7 @@ function boot(D,BASE){
       c.append(d);
     }
     if(b.kind==='closing'&&hasHub){var mb=el('button','btn more','Explore more'); mb.type='button'; mb.addEventListener('click',function(e){e.stopPropagation(); openHub()}); c.append(mb)}
+    if(b.overlay){var eb=el('button','btn more','Enlarge the map'); eb.type='button'; eb.addEventListener('click',function(e){e.stopPropagation(); if(k===i) openFull(); else go(k)}); c.append(eb)}
     c.addEventListener('click',function(){ if(k!==i) go(k) });
     $('track').append(c); cardEls.push(c);
   });
@@ -637,7 +647,7 @@ function boot(D,BASE){
   var sheetTimer=null;
 
   /* overlay: a drawing laid over the map (the 1825 map of the townland), faded in on its own moment and removed on the next */
-  var ovLayer=null, ovFile='', ovTimers=[], shadeLayer=null;
+  var ovLayer=null, ovFile='', ovTimers=[], shadeLayer=null, full=false;
   /* the family's own plots on the 1825 map, shaded while its beat shows (a soft teal, never brown) */
   function shade(o){
     if(shadeLayer){ bmap.removeLayer(shadeLayer); shadeLayer=null }
@@ -646,7 +656,7 @@ function boot(D,BASE){
   /* frame the drawing in the larger free gap on the page: above the caption card, or between the card and the timeline.
      The card moves for a moment while the window above it closes, so this runs again once the layout has settled. */
   function frameOverlay(o,animate){
-    if(!bmap) return;
+    if(!bmap||full) return;
     bmap.invalidateSize({animate:false});
     var sz=bmap.getSize(), mt=$('imap').getBoundingClientRect().top, R=function(e){return e?e.getBoundingClientRect():null};
     var topbar=R(document.querySelector('.top')), card=R(cardEls[i]), ribbon=R($('ribbon'));
@@ -683,7 +693,34 @@ function boot(D,BASE){
     frameOverlay(o,true);
     [700,1500].forEach(function(ms){ ovTimers.push(setTimeout(function(){ if(ovLayer===layer) frameOverlay(o,true) },ms)) });
   }
-  window.addEventListener('resize',function(){ var b=beats[cur]; if(b&&b.overlay&&ovLayer) frameOverlay(b.overlay,false) });
+  /* the full-screen map: the whole story steps aside, the map can be dragged and pinched, and Close map (or Escape) returns */
+  var zoomCtl=null;
+  function fitFull(animate){
+    var o=beats[cur]&&beats[cur].overlay; if(!o||!bmap) return;
+    bmap.invalidateSize({animate:false});
+    var snap=bmap.options.zoomSnap; bmap.options.zoomSnap=.25;
+    bmap.fitBounds(outline?outline.getBounds():o.bounds,{paddingTopLeft:[10,64],paddingBottomRight:[10,56],maxZoom:19,animate:animate&&!reduce});
+    bmap.options.zoomSnap=snap;
+  }
+  function openFull(){
+    var o=beats[cur]&&beats[cur].overlay; if(!o||!bmap||!ovLayer) return;
+    if(playing) pause();
+    full=true; document.body.classList.add('mapfull'); $('intro').classList.add('full'); $('intro').setAttribute('aria-hidden','false');
+    ['dragging','touchZoom','scrollWheelZoom','doubleClickZoom','boxZoom'].forEach(function(h){ bmap[h].enable() });
+    zoomCtl=L.control.zoom({position:'topright'}).addTo(bmap);
+    $('mapnote').textContent=(o.shade&&o.shade.length?'The shaded plots are '+(beats[cur].thread&&beats[cur].thread.label?'the '+beats[cur].thread.label+' ':'')+'holdings on the 1825 map. ':'')+o.credit;
+    fitFull(true); setTimeout(function(){ if(full) fitFull(false) },400);
+    $('mapclose').focus();
+  }
+  function closeFull(){
+    if(!full) return; full=false;
+    ['dragging','touchZoom','scrollWheelZoom','doubleClickZoom','boxZoom'].forEach(function(h){ bmap[h].disable() });
+    if(zoomCtl){ bmap.removeControl(zoomCtl); zoomCtl=null }
+    document.body.classList.remove('mapfull'); $('intro').classList.remove('full'); $('intro').setAttribute('aria-hidden','true');
+    var o=beats[cur]&&beats[cur].overlay; if(o){ frameOverlay(o,false); [700,1500].forEach(function(ms){ ovTimers.push(setTimeout(function(){ if(!full) frameOverlay(o,true) },ms)) }) }
+  }
+  $('mapclose').addEventListener('click',closeFull);
+  window.addEventListener('resize',function(){ if(full){ fitFull(false); return } var b=beats[cur]; if(b&&b.overlay&&ovLayer) frameOverlay(b.overlay,false) });
 
   function show(n,fromHash){
     i=Math.max(0,Math.min(N-1,n)); cur=i;
@@ -780,6 +817,7 @@ function boot(D,BASE){
   $('prev').addEventListener('click',function(){go(i-1)});
   document.addEventListener('keydown',function(e){
     var t=e.target&&e.target.tagName;
+    if(full){ if(e.key==='Escape') closeFull(); return }
     if(!$('zoom').hidden||!$('credits').hidden){   /* a dialog is open: Escape closes it, nothing else moves the story */
       if(e.key==='Escape'){ if(!$('zoom').hidden) closeZoom(); else closeCredits() }
       return;
