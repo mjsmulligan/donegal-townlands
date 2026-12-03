@@ -93,9 +93,9 @@ class BuildTests(unittest.TestCase):
     def test_a_case_links_to_its_story_only_when_the_story_page_exists(self):
         self.authored()
         self.empty_case("one")
-        story = self.root / "docs" / "alpha" / "story.html"
+        story = self.root / "docs" / "data" / "alpha.js"
         story.parent.mkdir(parents=True)
-        story.write_text("<html></html>", encoding="utf-8")
+        story.write_text("window.STORY_DATA={};", encoding="utf-8")
         out = self.run_main()
         index = self.index()
         self.assertIn('href="./story.html?t=alpha"', index)

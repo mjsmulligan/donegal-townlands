@@ -16,8 +16,8 @@ Marriages are never collected: the register records no townland for them.
 Privacy (CLAUDE.md, 100/75/50): a baptism is published only when it is 100 or more years old.
 Census returns are published as the custodian released them.
 
-This module reads files and writes nothing. Until 2026-11-26 it also rendered a timeline page; the
-timeline was removed when the story became the only townland page (DECISIONS.md, 2026-11-26)."""
+The feed is internal data: the story places its beats in time order from these events. It is not a page of its
+own, and this module reads files and writes nothing."""
 import csv, datetime, json, pathlib, re
 try:
     from tools import build, media
@@ -383,8 +383,8 @@ def census_events(base, name, spellings):
 def media_items(name):
     """Return (found, background, rows_by_event, unplaced). The first header image is the page
     background. Any other photograph appears only on an event: media.csv has an optional `event`
-    column holding an event id. A photograph with no event is not on the timeline (an undated
-    photograph is never placed), and is listed in `unplaced` so it is not lost silently."""
+    column holding an event id. A photograph with no event is not attached to any event in the feed (an
+    undated photograph is never placed), and is listed in `unplaced` so it is not lost silently."""
     found = build.media_for(name)
     sheet = ROOT / 'townlands' / name / 'media' / 'media.csv'
     event_of = {}
@@ -408,7 +408,7 @@ def media_items(name):
 def case_identity(base):
     """The case's name and census spellings. An authored townland.json wins. A case that is only a
     Logainm place record (no authored files) takes its name from place.json, so every case can have
-    a timeline from the records it holds."""
+    an event feed from the records it holds."""
     authored = base / 'townland.json'
     if authored.is_file():
         return json.loads(authored.read_text(encoding='utf-8'))

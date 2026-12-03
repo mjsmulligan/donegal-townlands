@@ -262,7 +262,7 @@ MARRIAGES = bt.NORMALISED.parent / 'tawnawilly_marriages_normalised.csv'
 def register_event(name, today, display=None):
     """The parish register as one milestone: how many baptisms and marriages it holds for the townland.
     Counts the same rows the baptism events are made from (place stated or doubtful, reading agreed, 100 years
-    old), but also the one with only a month, which the timeline cannot place on a day. A marriage entry has no
+    old), but also the one with only a month, which cannot be placed on an exact day as a baptism event. A marriage entry has no
     townland column, so marriages are counted only if the file gains one; until then none can be placed."""
     if not bt.NORMALISED.is_file():
         return None

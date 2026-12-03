@@ -1,4 +1,6 @@
-# Story rollout and satellite index (draft)
+# Story rollout and satellite index (historical)
+
+**Superseded 2026-12-03 by the Story-only decision.** The current architecture is section 0 of `docs/TOWNLAND_STORY_SPEC.md`. This file is kept as a record of the rollout and its reasoning. Do not follow it as instructions: the walk and timeline pages are removed, the townland-level `docs/<name>/story.html` redirects it requires (RO-07) are retired and removed, and the only story address is `docs/story.html?t=<name>`.
 
 Status: draft written 2026-11-21, for a new working session. This extends `docs/TOWNLAND_STORY_SPEC.md` (DP7, rollout) and adds the index page restyle. Read that file first, then `docs/MEDIA_SPEC.md`, `docs/DATA_ARCHITECTURE.md` and `CLAUDE.md`.
 
@@ -69,7 +71,7 @@ Numbering continues the story spec's style. RO means rollout.
 
 **Page**
 
-- RO-07. The story for each case is `docs/data/<name>.js`, played by the one shared player `docs/story.html?t=<name>`, with its media copied to `docs/<name>/media/`. `docs/<name>/story.html` remains as a redirect so older links work. All of it is generated, never edited by hand.
+- RO-07. (Superseded.) The story for each case is `docs/data/<name>.js`, played by the one shared player `docs/story.html?t=<name>`, with its media copied to `docs/<name>/media/`. The redirect once required here has been removed. All of it is generated, never edited by hand.
 - RO-08. The opening and the backdrop depend only on the case's coordinates. Check coordinate quality in the sample: a townland's Logainm point may sit away from where people lived. Report any that look wrong rather than correcting them silently.
 - RO-09. Imagery coverage varies. At the closest zoom some rural tiles may be soft or missing. The new session looks at all six and decides whether the final zoom should vary by townland size or stop at 15.
 - RO-10. Phones first. Every sample page is checked at 360 and 375 px wide and at desktop width, with no horizontal scroll, readable cards and 48 px controls. Reduced motion and no network (no map library) must still leave a working story.
