@@ -69,7 +69,7 @@ docs/<name>/media/<image files>          build output, never edited by hand
 | `alt` | no | Alternative text. If blank, the caption is used. |
 | `reference` | no | Archive or collection reference. |
 | `lat`, `lon` | no | Where the photograph was taken or what it shows, in decimal degrees. The story links the photograph to that point on the map. |
-| `date` | no | Free text, for example "c. 1930s" or "unknown". |
+| `date` | no | Free text, for example "c. 1930s" or "unknown". The story places a photograph by date only when this is exactly a four figure year. |
 | `people_shown` | no | Names, free text. |
 | `link` | no | URL of the original (for example a shared album or archive page). Shown as "View original". |
 | `year` | for `census` | The census year the form belongs to: 1901, 1911 or 1926. |

@@ -1253,5 +1253,185 @@ class SharedPlayerTests(unittest.TestCase):
         self.assertIn('window.STORY_DATA=', page)
 
 
+def head_row(sur, first, house, role='Head'):
+    return {'h': house, 's': sur, 'f': first, 'a': 40, 'x': 'M', 'r': role, 'm': '', 'o': '', 'i': 0, 'ref': 'r'}
+
+
+class AuthoredCoverageTests(unittest.TestCase):
+    """covers_census_years: only a declaration lets an authored family caption replace a census beat."""
+
+    CENSUS = {'1901': [head_row('Zzalpha', 'John', 1), head_row('Zzbeta', 'Ann', 2)],
+              '1911': [head_row('Zzalpha', 'John', 1)]}
+    CAPTION = 'The Zzalphas were there in 1901 and 1911.'
+
+    def threads(self, covers=None, families='Zzalpha', status='accepted'):
+        from tools import events as bt, story_families as sf
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / 'alpha'
+            (base / 'records').mkdir(parents=True)
+            (base / 'records' / 'census.json').write_text(json.dumps(self.CENSUS), encoding='utf-8')
+            head, row = 'crosswalk_families,sort,caption', f'{families},1855-07-02,{self.CAPTION}'
+            if covers is not None:
+                head, row = head + ',covers_census_years', row + ',' + covers
+            (Path(tmp) / 'alpha_family_beats.csv').write_text(head + '\n' + row + '\n', encoding='utf-8')
+            cross = 'family,status\n' + ''.join(f'{f},{status}\n' for f in families.split(';'))
+            (Path(tmp) / 'alpha_holdings_crosswalk.csv').write_text(cross, encoding='utf-8')
+            with mock.patch.object(bt, 'ASSOC_DIR', Path(tmp)):
+                return sf.threads(base, 'alpha')
+
+    def years(self, **kw):
+        return [e['date']['label'] for e in self.threads(**kw)[0]['events']]
+
+    def test_a_year_in_the_caption_declares_nothing(self):
+        self.assertEqual(self.years(), ['1901', '1911'])        # no column at all
+        self.assertEqual(self.years(covers=''), ['1901', '1911'])
+
+    def test_a_declared_year_replaces_that_beat_only(self):
+        self.assertEqual(self.years(covers='1901'), ['1911'])
+        self.assertEqual(self.years(covers='1901;1911'), [])
+
+    def test_invalid_and_duplicate_years_fail(self):
+        for bad in ('1891', 'soon', '1901;1901', '1901;'):
+            with self.assertRaisesRegex(ValueError, 'row 1: covers_census_years'):
+                self.threads(covers=bad)
+
+    def test_a_year_without_family_evidence_fails(self):
+        with self.assertRaisesRegex(ValueError, 'no 1926 census evidence for the Zzalpha family'):
+            self.threads(covers='1926')
+
+    def test_every_family_in_the_row_needs_evidence(self):
+        self.assertEqual(self.years(covers='1901', families='Zzalpha;Zzbeta'), ['1911'])
+        with self.assertRaisesRegex(ValueError, 'no 1911 census evidence for the Zzbeta family'):
+            self.threads(covers='1911', families='Zzalpha;Zzbeta')
+
+    def test_an_unaccepted_row_gives_no_family(self):
+        self.assertEqual(self.threads(covers='1901', status='proposed'), [])
+
+
+class CensusClaimTests(unittest.TestCase):
+    def family(self, caption, groups=(('Kelly', ['Hugh']),), houses=None):
+        from tools import story_claims as sc
+        ev = {'id': 'x:familycensus:01:1901', 'type': 'family_census', 'date': {'label': '1901'},
+              'groups': list(groups), 'households': houses if houses is not None else [[head_row('Kelly', 'Hugh', 1)]]}
+        return sc.claim_problems({'kind': 'familycensus', 'caption': caption, 'evidence': {'events': [ev['id']]}},
+                                 {ev['id']: ev})
+
+    def general(self, caption):
+        from tools import story_claims as sc
+        ev = census(1901, 93, 18)
+        return sc.claim_problems({'kind': 'census', 'caption': caption, 'evidence': {'events': [ev['id']]}},
+                                 {ev['id']: ev})
+
+    def test_a_people_count_is_not_a_household_count(self):
+        self.assertTrue(self.general('In 1901, eighteen people lived there.'))
+        self.assertTrue(self.general('In 1901 there were 93 households.'))
+        self.assertTrue(self.family('X had one Kelly household in 1901, with one boarder.'))
+        self.assertTrue(self.family('X had four Kelly households in 1901.'))
+
+    def test_general_totals_pass_after_a_year(self):
+        self.assertEqual(self.general('In 1901, 93 people in eighteen households lived there.'), [])
+
+    def test_a_boarder_is_not_a_household_head(self):
+        found = self.family('X had one Kelly household in 1901.', houses=[[head_row('Kelly', 'Hugh', 1, 'Boarder')]])
+        self.assertTrue(any('not returned as head' in p for p in found))
+
+    def test_family_household_counts_match_the_groups(self):
+        self.assertEqual(self.family('X had one Kelly household in 1901, headed by Hugh.'), [])
+
+    def test_a_forename_with_a_full_stop_is_read_whole(self):
+        groups = (('Kelly', ['Samuel A. E']),)
+        self.assertEqual(self.family('X had one Kelly household in 1901, headed by Samuel A. E.', groups,
+                                     [[head_row('Kelly', 'Samuel A. E', 1)]]), [])
+
+    def test_identical_households_are_flagged_for_review(self):
+        from tools import story_claims as sc
+        house = [head_row('Kelly', 'Hugh', 1)]
+        doc = {'chapters': [{'beats': [{'id': 'x:beat', 'kind': 'familycensus', 'caption': 'X.',
+                                        'evidence': {'events': ['e']}}]}]}
+        self.assertIn('identical members', sc.review_flags(doc, [], {'e': {'households': [house, house]}})[0])
+
+    def threads(self, rows):
+        from tools import story_families as sf
+        return AutoFamilyTests().families({'1901': rows})
+
+    def test_two_head_rows_make_one_household_and_name_nobody(self):
+        t = self.threads([head_row('Zzalpha', 'Hugh', 1), head_row('Zzalpha', 'Ann', 1)])[0]
+        ev = t['events'][0]
+        self.assertEqual((t['households'], ev['text'], ev['unclear_heads']), (1, '1 Zzalpha household.', 1))
+        b = bd.family_census_beat(ev, {'townland': 'x', 'name': 'X', 'logainm_id': 1, 'lat': 54.0, 'lon': -8.0},
+                                  dict(t, key='k'))
+        self.assertEqual(b['caption'], 'X had one Zzalpha household in 1901.')
+
+    def test_two_forms_at_one_house_number_are_two_households(self):
+        rows = [head_row('Zzalpha', 'Hugh', 1), dict(head_row('Zzalpha', 'Ann', 1), ref='s')]
+        ev = self.threads(rows)[0]['events'][0]
+        self.assertEqual(ev['text'], '2 Zzalpha households, headed by Hugh and Ann.')
+        self.assertEqual([len(h) for h in ev['households']], [1, 1])
+
+    def test_a_form_without_a_head_stays_with_its_house(self):
+        from tools import story_families as sf
+        rows = [dict(head_row('Zzalpha', 'Philip', 1, 'Son'), ref='s'), head_row('Zzalpha', 'Pat', 1)]
+        self.assertEqual([len(h) for h in sf.households(rows)], [2])
+
+    def test_unclear_heads_are_flagged_for_review(self):
+        from tools import story_claims as sc
+        doc = {'chapters': [{'beats': [{'id': 'x:beat', 'kind': 'familycensus', 'caption': 'X.',
+                                        'evidence': {'events': ['e']}}]}]}
+        self.assertIn('no head named', sc.review_flags(doc, [], {'e': {'unclear_heads': 1}})[0])
+
+
+class ValuationClaimTests(unittest.TestCase):
+    def check(self, held, caption):
+        from tools import story_claims as sc
+        ev = {'id': 'v', 'type': 'valuation', 'text': f'Valued. 25 {held}.'}
+        return sc.claim_problems({'kind': 'valuation', 'caption': caption, 'evidence': {'events': ['v']}}, {'v': ev})
+
+    def test_index_entries_are_not_printed_page_plots(self):
+        self.assertEqual(self.check('occupiers are named for the townland', 'Here, 25 occupiers are named.'), [])
+        self.assertTrue(self.check('occupiers are named for the townland', 'Here, 25 plots are numbered.'))
+
+    def test_plots_are_not_occupiers(self):
+        self.assertEqual(self.check('plots are numbered for the townland', 'Here, 25 plots are numbered.'), [])
+        self.assertTrue(self.check('plots are numbered for the townland', 'Here, 25 occupiers are named.'))
+
+
+class CaptionQualityTests(unittest.TestCase):
+    def doc(self, caption):
+        return {'chapters': [{'beats': [{'id': 'x:beat:1', 'caption': caption}]}]}
+
+    def test_a_short_caption_has_no_warning(self):
+        from tools import caption_quality as cq
+        self.assertEqual(cq.warnings(self.doc('Hugh Kelly farmed here. His son followed him.')), [])
+
+    def test_a_long_caption_is_warned_with_its_counts(self):
+        from tools import caption_quality as cq
+        found = cq.warnings(self.doc('word ' * 46 + 'end.'))
+        self.assertIn('x:beat:1: 47 words, 1 sentences', found[0])
+
+    def test_sentences_are_counted(self):
+        from tools import caption_quality as cq
+        self.assertEqual(cq.measure('One here. Two here! Three at St. Patrick? J. Kelly four.')['sentences'], 4)
+
+    def test_a_warning_does_not_fail_a_build(self):
+        long = family(1, ' '.join(['Kelly'] * 60) + '.')
+        doc, _ = bd.generate('Cullionboy', 'cullionboy', PLACE, FULL + [long], today=TODAY, fam=told('Gildea'))
+        from tools import caption_quality as cq
+        self.assertTrue(cq.warnings(doc))
+
+
+class PhotographDateTests(unittest.TestCase):
+    ROW = {'file': 'k.jpg', 'caption': 'Visitors', 'date': '1930'}
+
+    def test_an_exact_year_is_placed(self):
+        self.assertEqual(len(bd.dated_photo_beats([self.ROW], PLACE_BEAT)), 1)
+
+    def test_an_approximate_date_is_not_placed(self):
+        for date in ('c. 1930s', '1930s', 'c. 1930', ''):
+            self.assertEqual(bd.dated_photo_beats([dict(self.ROW, date=date)], PLACE_BEAT), [])
+
+
+PLACE_BEAT = {'townland': 'x', 'name': 'X', 'logainm_id': 1, 'lat': 54.0, 'lon': -8.0}
+
+
 if __name__ == '__main__':
     unittest.main()

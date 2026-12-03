@@ -222,6 +222,40 @@ Marriages are not a beat kind in the first release because the register records 
 - Names and spellings are as recorded. Townland names are as the source spells them.
 - A thin townland gets a short story, not padding (D2, and STORY_SPEC, Shape of a family story).
 
+### 4.4.1 Authored coverage of census years
+
+An authored family caption replaces a generated family census beat only when its row in `data/research/associations/<slug>_family_beats.csv` declares the year.
+
+| Column | Meaning |
+|---|---|
+| `crosswalk_families` | Families the row draws on, separated by semicolons. |
+| `sort` | Position of the beat. |
+| `caption` | The authored caption. |
+| `covers_census_years` | Optional. Census years (1901, 1911, 1926) this caption replaces, separated by semicolons. Empty or absent means none. |
+
+Mentioning a year in the caption has no effect. A declaration applies to that row's families only. The build fails on a year that is not a census year, is listed twice, or has no person of each named family in that return. A declaration is the author's editorial assertion. It does not show that the caption is accurate and it bypasses no other check. It is added only after the user has reviewed the caption against the generated beat. A row whose crosswalk families are not all accepted gives no family beat, though its declaration is still checked.
+
+### 4.4.2 Source-aware claim checks (`tools/story_claims.py`)
+
+A number being in the evidence does not show it is used for the right thing. Where evidence is structured the build also checks the quantity, and a contradiction fails the build with the beat id and the claim.
+
+- Census milestone and closing beats: people and households, return by return.
+- Family census beats: households headed by each surname against the event's `groups`, every head counted is returned as head, no household is counted twice, and counts of people or boarders are refused.
+- Household list and household beats: households listed, and people in the household.
+- Valuation beats: plots on the printed page, occupiers in the askaboutireland index and transcription entries are different quantities and are not swapped. Plots or holdings on the map are not interchangeable with any of them.
+
+What cannot be judged is printed as `for review` and never fails a build: authored family captions that mention a census year (with the held counts of people, households headed, households and boarders) or give a plot or occupier count, unrecognised numbers in census captions, household size lists that disagree with a return's totals, family beats with a household that returns more than one head, and two households with identical members (Oughtnadrin 1901 holds two forms with the same two people).
+
+Family census beats count households, not head rows. `h` is a house number: where one number holds more than one census form with a head, each is a household, and a form without a head stays with its house. Where a counted household returns more than one head, the caption gives the count and names no head. Source files are unchanged. The townland totals in the census milestone, the heads list and the house by house exploration still group by house number alone.
+
+### 4.4.3 Caption quality warnings (`tools/caption_quality.py`)
+
+One to three sentences and 15 to 35 words are preferred. A caption over 45 words, over three sentences, or with a sentence over 30 words is printed as a `caption warning` with its beat id and counts, for authored and generated captions alike. Warnings never fail a build, nothing is rewritten, and timing (4.3) is unchanged.
+
+### 4.4.4 Photograph dates
+
+A photograph with no event is placed in the story only when its `media.csv` `date` is exactly a four figure year. Approximate dates such as "c. 1930s", which `docs/MEDIA_SPEC.md` allows as free text, are not placed automatically.
+
 ### 4.5 Privacy
 
 The 100/75/50 rule applies to every beat built from information the project holds that is not taken unchanged from a published source. Census returns to 1926 are exempt, as in `CLAUDE.md`. Baptisms must be 100 or more years old. Photographs are checked by the user (MEDIA_SPEC M8). The generator refuses a beat that fails the rule and lists it, rather than dropping it silently.

@@ -22,6 +22,8 @@ except ImportError:                  # run as a script from tools/
     import build, events as bt, variants_reference as vr
 
 HIGHLIGHTS = 2
+CENSUS_YEARS = ('1901', '1911', '1926')
+COVERS = 'covers_census_years'
 CERTAINTY_NOTE = 'Households headed by the surname.'
 
 
@@ -146,9 +148,75 @@ def n_word(n):
     return words[n] if n < len(words) else str(n)
 
 
-def _thread(name, i, fams, caption, sort, census, estate, grif, labels):
-    """One family thread: the census households of the family by year and where it appears. `caption` is the
-    user's own family caption when there is one; a census year it speaks of gets no second account."""
+def households(people):
+    """The households of one return, each a list of its rows in the order returned. `h` is a house number, and one
+    number can hold more than one census form, each with its own head: those are separate households. A form with
+    no head row stays with the first headed form of its house, so a researcher correction that moves a person into
+    a household is kept."""
+    houses = {}
+    for p in people:
+        houses.setdefault(p.get('h'), []).append(p)
+    out = []
+    for rows in houses.values():
+        headed = list(dict.fromkeys(p.get('ref') for p in rows if _head(p)))
+        if len(headed) < 2:
+            out.append(rows)
+            continue
+        split = {ref: [] for ref in headed}
+        for p in rows:
+            split[p.get('ref') if p.get('ref') in split else headed[0]].append(p)
+        out.extend(split.values())
+    return out
+
+
+def census_facts(fams, census, labels):
+    """What each held return says of each family, keeping the quantities apart: {year: {family: {'people',
+    'households_headed', 'households_with', 'boarders'}}}. People are everyone with the surname; households headed
+    count only heads with the surname; households with are those any of them appears in."""
+    out = {}
+    for y in sorted(census):
+        out[y] = {}
+        homes = households(census[y])
+        for f in fams:
+            spell = labels.spellings_of(f)
+            mine = [p for p in census[y] if vr.key(p.get('s', '')) in spell]
+            theirs = [h for h in homes if any(vr.key(p.get('s', '')) in spell for p in h)]
+            out[y][f] = {'people': len(mine),
+                         'households_headed': len([h for h in theirs if any(_head(p) and vr.key(p.get('s', '')) in spell for p in h)]),
+                         'households_with': len(theirs),
+                         'boarders': len([p for p in mine if str(p.get('r', '')).strip().lower().startswith('boarder')])}
+    return out
+
+
+def coverage(value, fams, facts, where):
+    """The census years an authored family caption declares it replaces (the `covers_census_years` column, years
+    separated by semicolons; empty means none). Nothing is read from the caption itself. Each year must be a census
+    year, listed once, with at least one person of every family the row names in the held return. A bad
+    declaration raises ValueError, naming the row. A declaration is the author's assertion that the caption
+    replaces the generated beat; it does not show that the caption is accurate."""
+    text = (value or '').strip()
+    if not text:
+        return ()
+    years = [y.strip() for y in text.split(';')]
+    problems = []
+    for y in dict.fromkeys(years):
+        if y not in CENSUS_YEARS:
+            problems.append(f'{y!r} is not a census year ({", ".join(CENSUS_YEARS)})')
+            continue
+        if years.count(y) > 1:
+            problems.append(f'{y} is listed more than once')
+        for f in fams:
+            if not facts.get(y, {}).get(f, {}).get('people'):
+                problems.append(f'no {y} census evidence for the {f} family')
+    if problems:
+        raise ValueError(f'{where}: {COVERS} {text!r}: ' + '; '.join(problems))
+    return tuple(years)
+
+
+def _thread(name, i, fams, caption, sort, census, estate, grif, labels, covers=()):
+    """One family thread: the census households of the family by year and where it appears. `covers` are the
+    census years the user's own family caption declares it replaces; those years get no generated beat. What the
+    caption says has no effect."""
     spell = {f: labels.spellings_of(f) for f in fams}
     every = set().union(*spell.values())
     years, sources = [], 0
@@ -160,24 +228,32 @@ def _thread(name, i, fams, caption, sort, census, estate, grif, labels):
     events, houses = [], 0
     fid = f'{name.lower()}:family:{i:02d}'
     for y in sorted(census):
-        heads = [p for p in census[y] if _head(p) and vr.key(p.get('s', '')) in every]
-        if not heads:
+        homes = households(census[y])
+        headed = [h for h in homes if any(_head(p) and vr.key(p.get('s', '')) in every for p in h)]
+        if not headed:
             continue
-        years.append(int(y)); sources += 1; houses += len(heads)
-        if caption and re.search(r'\b' + y + r'\b', caption):
-            continue        # the user's own caption already speaks of this census year, so no second account of it
-        groups, houses_in = [], []
+        years.append(int(y)); sources += 1; houses += len(headed)
+        if y in covers:
+            continue        # declared in covers_census_years: the user's own caption replaces this census beat
+        groups, houses_in, unclear = [], [], 0
         for f in fams:
-            fh = [p for p in heads if vr.key(p.get('s', '')) in spell[f]]
-            if fh:
-                groups.append((f, [p.get('f', '').strip() for p in fh]))
-                for hp in fh:       # everyone on the return, in the order the return lists them, for the names panel
-                    houses_in.append([{k: m.get(k, '') for k in ('f', 's', 'a', 'r')} for m in census[y] if m.get('h') == hp.get('h')])
-        events.append(census_event(name, fid, i, y, groups, houses_in))
+            forenames = []
+            for home in headed:
+                mine = [p for p in home if _head(p) and vr.key(p.get('s', '')) in spell[f]]
+                if not mine:
+                    continue
+                forenames.append(mine[0].get('f', '').strip())
+                unclear += len([p for p in home if _head(p)]) > 1
+                # everyone on the return, in the order the return lists them, for the names panel
+                houses_in.append([{k: m.get(k, '') for k in ('f', 's', 'a', 'r')} for m in home])
+            if forenames:
+                groups.append((f, forenames))
+        events.append(census_event(name, fid, i, y, groups, houses_in, unclear))
     presence = _presence(name, i, fams, years) if years else None
     return {'id': fid, 'label': ' and '.join(fams), 'presence': presence, 'labels': fams, 'start_sort': f'{min(years)}-01-01' if years else sort,
             'span': (max(years) - min(years)) if years else 0, 'sources': sources, 'households': houses,
-            'events': events, 'spellings': sorted(every)}
+            'events': events, 'spellings': sorted(every), 'caption': caption, 'covers': list(covers),
+            'census_facts': census_facts(fams, census, labels)}
 
 
 def threads(base, name):
@@ -196,9 +272,11 @@ def threads(base, name):
     out = []
     for i, row in enumerate(_read(beats_file), start=1):
         fams = [f.strip() for f in row['crosswalk_families'].split(';')]
+        # every row's declaration is checked, so a bad one is found before its crosswalk row is accepted
+        covers = coverage(row.get(COVERS), fams, census_facts(fams, census, labels), f'{beats_file.name} row {i}')
         if any(status.get(f) != 'accepted' for f in fams):
             continue
-        out.append(_thread(name, i, fams, row['caption'], row['sort'], census, estate, grif, labels))
+        out.append(_thread(name, i, fams, row['caption'], row['sort'], census, estate, grif, labels, covers))
     return out
 
 
@@ -300,15 +378,16 @@ def register_event(name, today, display=None):
     }
 
 
-def census_event(name, fid, n, year, groups, households=()):
+def census_event(name, fid, n, year, groups, households=(), unclear=0):
     """The households of one family in one census year, as an event the story cites. The numbers and the
-    forenames of the heads are in `text`, so a caption built from it can be checked against it."""
+    forenames of the heads are in `text`, so a caption built from it can be checked against it. `unclear` counts
+    the households that return more than one head: no head is then named."""
     parts = []
     for label, forenames in groups:
         count = len(forenames)
         part = f'{count} {label} household' + ('' if count == 1 else 's')
         named = [f for f in forenames if f]
-        if len(groups) == 1 and named:
+        if len(groups) == 1 and named and not unclear:
             part += ', headed by ' + _heads_phrase(named)
         parts.append(part)
     return {
@@ -316,6 +395,7 @@ def census_event(name, fid, n, year, groups, households=()):
         'date': {'kind': 'year', 'label': year, 'iso': year}, 'sort': f'{year}-01-01', 'approximate_sort': True,
         'title': f'The {" and ".join(g[0] for g in groups)} households in {year}',
         'text': ' and '.join(parts) + '.', 'people': [], 'media': [], 'family': fid, 'groups': groups, 'households': [list(h) for h in households],
+        'unclear_heads': unclear,
         'association': {'basis': 'census_surname', 'label': CERTAINTY_NOTE},
         'source': {'label': bt.CENSUS_SOURCE + ', ' + year, 'url': build.NAT_ARCHIVES, 'reference': year},
     }
