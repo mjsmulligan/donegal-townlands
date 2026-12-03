@@ -42,7 +42,7 @@ COVER_MEDIA = {
     'source': 'National Library of Ireland, Catholic Parish Registers, microfilm 04599/04',
     'credit': 'nli', 'reference': 'NLI microfilm 04599/04, cover',
 }
-STAGES = ('map', 'walk', 'timeline')
+STAGES = ('map',)                 # the only scene stage: the story is drawn over the map
 REQUIRED = ('id', 'kind', 'chapter', 'time', 'place', 'scene', 'caption', 'evidence', 'duration_ms')
 WORDS_PER_SECOND = 2.5
 MIN_MS, MAX_MS, PHOTO_MS = 4000, 14000, 1000
@@ -687,7 +687,7 @@ def check_beat(b, by_id, known_ids, extra=frozenset()):
     if b['place'].get('camera') not in CAMERAS:
         problems.append('bad camera')
     if b['scene'].get('stage') not in STAGES:
-        problems.append('bad stage')
+        problems.append(f"bad stage {b['scene'].get('stage')!r}: the only supported stage is 'map'")
     cert = b['evidence'].get('certainty')
     if cert not in CERTAINTY:
         problems.append('bad certainty')
@@ -1037,14 +1037,6 @@ def render_data(doc, found, outline=None, events=None):
     return _payload(doc, found, outline, events)
 
 
-STUB = """<!doctype html>
-<html lang="en-IE"><head><meta charset="utf-8"><title>%(title)s story</title>
-<meta http-equiv="refresh" content="0;url=../story.html?t=%(slug)s">
-<script>location.replace('../story.html?t=%(slug)s'+location.hash)</script></head>
-<body><p><a href="../story.html?t=%(slug)s">%(title)s story</a></p></body></html>
-"""
-
-
 def copy_player():
     """Copy the one shared player, unchanged, from engine/story.html to docs/story.html. Returns True if it changed."""
     src, target = ROOT / 'engine' / 'story.html', ROOT / 'docs' / 'story.html'
@@ -1056,8 +1048,7 @@ def copy_player():
 
 def write_page(name, doc, found, events=None):
     """Write one townland's story data to docs/data/<name>.js, which the shared player (docs/story.html, copied
-    from engine/story.html) loads for story.html?t=<name>. Also keeps docs/<name>/story.html as a small redirect so
-    the old address still works, and copies the media. Returns the data file written."""
+    from engine/story.html) loads for story.html?t=<name>, and copy the media. Returns the data file written."""
     place_file = ROOT / 'townlands' / name / 'place.json'
     place = json.loads(place_file.read_text(encoding='utf-8')) if place_file.is_file() else {}
     outline = bt.build.load_outlines().get(str(place.get('logainm_id', '')))
@@ -1065,9 +1056,6 @@ def write_page(name, doc, found, events=None):
     dest = ROOT / 'docs' / 'data' / (name + '.js')
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text('window.STORY_DATA=' + render_data(doc, found, outline, events) + ';\n', encoding='utf-8')
-    stub = ROOT / 'docs' / name / 'story.html'
-    stub.parent.mkdir(parents=True, exist_ok=True)
-    stub.write_text(STUB % {'slug': name, 'title': bt.build.esc(doc['townland'])}, encoding='utf-8')
     bt.build.copy_media(name, found)
     ov = load_overlay(name)
     if ov:

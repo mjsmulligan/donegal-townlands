@@ -1,6 +1,6 @@
 # Donegal Townlands: Media Specification
 
-Status: Draft 1, open for review
+Status: Draft 1, open for review. Presentation sections corrected for the Story player on 2026-12-03.
 Date: 2026-11-03
 Parent documents: `CLAUDE.md`, `docs/REQUIREMENTS.md` (PRV-01), `docs/DATA_ARCHITECTURE.md`
 Companion: `docs/WORK_PACKAGES.md` (separate numbering; media packages here are MP1 to MP8)
@@ -14,19 +14,20 @@ Every requirement has an acceptance test. A package is finished when the tests f
 Add photographs and other images to townland pages so a page can show the place and its families, not only records.
 
 In scope:
-- Up to 3 header images per townland, shown on the title plate.
-- Household photos, attached to a family plate and shown on a new Photos tab.
+- Up to 3 header images per townland, shown on the story's title moment.
+- Household photos, tied to a family and shown in the story.
 - A media folder per townland and a mapping file that ties each image to its townland or family, with a caption record.
 
 Out of scope for this feature:
 - Griffith's sheet scans and links to original records (covered by the 2026-11-02 decision on linking to original sources).
-- Images on the 1850s, 1901, 1911 or 1926 tabs. Those tabs keep showing the households.
 - Video or audio.
 - Resizing, cropping, EXIF reading or any other image processing.
 - Automatic privacy checks on photographs.
 - Upload tooling for a CDN.
 
 ## 2. Decisions this specification assumes
+
+M1 to M4 describe how images were presented on the former Gallery Walk. They are historical: the walk is removed, and section 4 describes the current presentation. The data rules in M2 (family names) and M5 to M11 still apply.
 
 | ID | Decision | Status |
 |---|---|---|
@@ -74,9 +75,9 @@ docs/<name>/media/<image files>          build output, never edited by hand
 | `year` | for `census` | The census year the form belongs to: 1901, 1911 or 1926. |
 | `credit` | no | A key from `tools/credits.py` (so far `nai1926`). The page then shows the custodian's own credit words under "Credits and licences", and a short credit line under the image. |
 | `focus` | no | Where the zoom view opens, as two fractions from 0 to 1, across then down, for example `0.7,0.5`. An image with a focus can be tapped to zoom. |
-| `event` | no | Story events only (`tools/events.py`): the id of the timeline event the photograph belongs to, for example `cullionboy:census:1911`. The photograph is shown on that event's card. A photograph with no `event` is not on the timeline, because the timeline never shows undated material. The first header image is the timeline's page background. |
+| `event` | no | The id of an event in the internal event feed (`tools/events.py`), for example `cullionboy:census:1911`. The story gives the photograph its own moment beside that event. |
 
-Row order in the file is display order within a family's Photos tab.
+Row order in the file is the order the rows are read in.
 
 ### 3.4 Census forms (scope `census`, 2026-11-26)
 
@@ -103,16 +104,27 @@ The register moment of every story that has one shows the cover of the Tawnawill
 { "base_url": "" }
 ```
 
-Empty or absent: images are copied from the townland `media/` folder into `docs/<name>/media/` and referenced by relative path. A non-empty `base_url` (for example a CDN address ending in a slash) is prefixed to each `file` and no copy is made.
+Empty or absent: images are copied from the townland `media/` folder into `docs/<name>/media/` and referenced by relative path. A non-empty `base_url` (for example a CDN address ending in a slash) means no copy is made. The Story player does not yet prefix that address to image paths, so a CDN is not to be used until that is built.
 
 ## 4. Presentation
 
-- **Title plate.** 1 to 3 framed photos sit over the painted scene, below the townland name and above the scroll hint, side by side at a common height. The plate stacks these in page order, so the photos never overlap the name on a short screen. Widths follow each photo's shape. When the row is wider than the screen it scrolls sideways inside itself, so the page never scrolls sideways.
-- **Family plate.** The Photos tab shows the painted landscape (midday sky, no cottages) with the family's photos hung over it in a wrapping arrangement.
-- **Frame.** Light mat and thin border with a soft shadow. Whole image visible, original proportions kept.
-- **Enlarge.** Tapping or pressing Enter on a photo opens it large with caption, source, date, people and the "View original" link where present. Escape or a close button returns. The enlarged view is keyboard operable.
+Images are shown by the one Story player (`docs/story.html?t=<townland>`, `docs/TOWNLAND_STORY_SPEC.md` section 0). `tools/build_story.py` places them:
+
+| Rows | Where the story shows them |
+|---|---|
+| `townland` | The title moment, in `slot` order. |
+| `family` | A photograph moment at the year in `date`. |
+| any row with `event` | A photograph moment beside that event. |
+| `griffiths` | The valuation moment. |
+| `parish` | Beside the baptism moments. |
+| `census` | The census moment, as pages after the people dots (section 3.4). |
+| register cover | The register moment (section 3.5). |
+
+- **Whole images.** Photographs are shown whole in a light frame and never cropped (M5).
+- **Zoom.** An image with a `focus` can be tapped to open it large.
+- **Credits.** Images with a `credit` key carry the custodian's wording under "Credits and licences".
 - **Accessibility.** Every image has alt text (the caption if `alt` is blank). Motion respects `prefers-reduced-motion`.
-- **Loading.** Images load lazily, except header images. The build records each image's pixel width and height so the page reserves space and does not shift.
+- **Events.** Events are internal data. Their order in time is shown by the Story player's own ribbon, not by a separate renderer.
 
 ## 5. Requirements
 
@@ -136,12 +148,14 @@ Empty or absent: images are copied from the townland `media/` folder into `docs/
 
 | ID | Requirement | Pri | Test |
 |---|---|---|---|
-| MED-11 | `tools/build.py` reads `media.csv` and adds the rows to the page data, with pixel width and height read from the file header using the standard library only. An unreadable header gives a warning and the page falls back to natural sizing. | M | Test builds show width and height in the page data for a JPEG and a PNG. |
-| MED-12 | With no `base_url`, build copies the referenced files unchanged to `docs/<name>/media/`. With a `base_url`, nothing is copied and the page data holds full addresses. | M | Byte-identical copy check. A `base_url` test shows no copy. |
-| MED-13 | A townland with no `media.csv` builds exactly as it does today. | M | The existing build tests pass and a rebuild of Cullionboy without media gives the same page text. |
+| MED-11 | `tools/build_story.py` (through the shared helpers in `tools/build.py` and `tools/media.py`) reads `media.csv` and adds the rows to the page data, with pixel width and height read from the file header using the standard library only. An unreadable header gives a warning and the page falls back to natural sizing. | M | Test builds show width and height in the page data for a JPEG and a PNG. |
+| MED-12 | With no `base_url`, build copies the referenced files unchanged to `docs/<name>/media/`. With a `base_url`, nothing is copied. | M | Byte-identical copy check. A `base_url` test shows no copy. |
+| MED-13 | A townland with no `media.csv` builds a story without its own photographs. | M | Story build tests. |
 | MED-14 | Build output is deterministic: rebuilding without changes gives identical files. | M | Two builds compare equal. |
 
-### 5.3 Page
+### 5.3 Page (historical: Gallery Walk)
+
+MED-15 to MED-22 were written for the walk's title plate, family plates and tabs. They are kept as a record. The current presentation is section 4. The rules that carry over are whole images (MED-17) and alt text (MED-20).
 
 | ID | Requirement | Pri | Test |
 |---|---|---|---|
@@ -161,7 +175,9 @@ Empty or absent: images are copied from the townland `media/` folder into `docs/
 | MED-23 | `DECISIONS.md` records decisions M1 to M10. `CLAUDE.md` image rules and layout line match them. | M | Review. |
 | MED-24 | Each package leaves a handover in the relevant `STATUS.md` (protocol section 7). | M | Review. |
 
-## 6. Work packages
+## 6. Work packages (historical)
+
+MP1 to MP7 were carried out against the former Gallery Walk (`engine/walk.html`, since removed). MP8 (CDN) remains deferred.
 
 ### MP1 Specification and decisions
 - **Goal:** this document agreed, decisions logged, `CLAUDE.md` image rule updated.
@@ -224,12 +240,12 @@ Order: MP1, MP2, MP3, then MP4 and MP5, then MP6, MP7. MP8 any time after MP3.
 | ID | Item | Default until decided |
 |---|---|---|
 | O1 | CDN provider (ImageKit and Cloudinary resize through the URL, Cloudflare R2 does not). | Repo files. MP8 deferred. |
-| O2 | Sky phase for the Photos tab. | Midday. |
+| O2 | Sky phase for the Photos tab. | Historical: the walk is removed. |
 | O3 | Size warning threshold (8 MB per file, 500 MB total). | As in MED-07. |
-| O4 | Whether townlands with no authored families, and so no family plates, can show household photos anywhere. | Not shown. Header photos still work. |
+| O4 | Historical (walk family plates). Family photographs with a year in `date` show in the story. | Closed by the Story player. |
 | O5 | Caption wording standard (for example how to word an unknown date). | Free text. |
 
-## 8. Progress and handovers
+## 8. Progress and handovers (historical)
 
 | Package | Status | Where |
 |---|---|---|

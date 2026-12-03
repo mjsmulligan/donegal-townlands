@@ -137,7 +137,7 @@ KIND = {'ready': 'census', 'partial': 'census', 'empty': 'record'}   # one colou
 
 def index_page(entries, template, deds=None):
     """The index page: a satellite map and a card for each case, from engine/index.html. entries are dicts with
-    slug, name, state, name_ga, lat, lng and doc (True when docs/<slug>/story.html exists). A case with no
+    slug, name, state, name_ga, lat, lng and doc (True when docs/data/<slug>.js exists). A case with no
     coordinates, or with no records (state empty, a Logainm place record only), gets a card and no map pin. A case with a story opens it; a case without one has a card and no link. deds is a list of DED outline features:
     with them the map opens on the DEDs and shows the townlands once the view is close enough (DECISIONS.md,
     2026-11-22); without them it shows every townland at once."""
@@ -255,7 +255,7 @@ def index_entries():
         entries.append({'slug': base.name, 'name': label, 'state': state, 'name_ga': place.get('name_ga', ''),
                         'lat': place.get('latitude', ''), 'lng': place.get('longitude', ''),
                         'outline': outlines.get(str(place.get('logainm_id', ''))), 'ded': place.get('ded_id', ''),
-                        'doc': (ROOT / 'docs' / base.name / 'story.html').is_file(),
+                        'doc': (ROOT / 'docs' / 'data' / (base.name + '.js')).is_file(),
                         'summary': case_summary(base, label)})
     return entries
 

@@ -64,15 +64,16 @@ Publish only births and baptisms 100 or more years old, marriages 75 or more, de
 
 ## Layout
 
-- `engine/story.html`: the story player, the one townland page (copied to `docs/story.html`; each townland's story is `docs/data/<name>.js`, opened as `docs/story.html?t=<name>`, built by `tools/build_story.py`). Holds no townland content. The walk and timeline pages were removed on 2026-11-26.
-- `townlands/<name>/`: `townland.json` (name, page title, storage key, census spellings), `content.json` (family stories, Griffith's rows, open questions, plate copy), `records/` (census.json, corrections.json, later events.csv), `media/` (web-sized images with captions), `STATUS.md`.
+- `engine/story.html`: the story player, the only public townland presentation, copied unchanged to `docs/story.html`. A townland's story is `docs/story.html?t=<name>`: its source data is `townlands/<name>/records/story.json` (generated) and its published data is `docs/data/<name>.js`, both written by `tools/build_story.py <name>`. The player holds no townland content. There are no townland-level story pages or redirects, and the retired walk and timeline presentations are not to be rebuilt (`docs/TOWNLAND_STORY_SPEC.md`, section 0).
+- `engine/place.html`: a plain researcher-facing template. Keep it.
+- `townlands/<name>/`: `townland.json` (name, page title, storage key, census spellings), `content.json` (family stories, Griffith's rows, open questions), `records/` (census.json, corrections.json, story.json, later events.csv), `media/` (images and `media.csv`), `STATUS.md`.
 - `data/source/census/` holds the census CSVs, the manifest-covered originals. `tools/refresh_census.py` (and the manual workflow "Refresh census from NAI") refreshes the 1901, 1911 and 1926 files from NAI, all or none, saved as supplied. There are no researcher annotations in the census files. See `docs/CENSUS_REFRESH.md`.
-- `tools/attach_census.py`, `tools/build_story.py <name>`, `tools/build.py` (the index), `tools/validate.py`.
-- `docs/<name>/index.html`: built output, served by GitHub Pages from /docs. Never edit by hand; run build.
+- `tools/attach_census.py`, `tools/events.py` (internal event feed), `tools/build_story.py <name>`, `tools/build.py` (the index), `tools/validate.py`.
+- `docs/story.html`, `docs/data/<name>.js`, `docs/index.html`: built output, served by GitHub Pages from /docs. Never edit by hand; run the build.
 
 ## Current state of the engine
 
-Family stories, the Griffith's transcription and plate copy live in `townlands/<name>/content.json`, so a new townland needs no engine edits: add `townland.json`, `content.json` and corrections, run `python tools/attach_census.py`, then `python tools/build.py <name>`. Researcher corrections to census rows go in `records/corrections.json` with a reason, never in code. The mountain plate is optional: omit `plates.mountain` and `griffiths.mountain_acres` and `griffiths.water_acres` and the plate and its treemap tiles are skipped.
+Family stories and the Griffith's transcription live in `townlands/<name>/content.json`, so a new townland needs no engine edits: add `townland.json`, `content.json` and corrections, run `python tools/attach_census.py`, then `python tools/build_story.py <name>` and `python tools/build.py`. Researcher corrections to census rows go in `records/corrections.json` with a reason, never in code.
 
 ## Standing rules for images
 

@@ -844,7 +844,7 @@ function boot(D,BASE){
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){place(true)});
 }
 /* One player for every townland. The address is story.html?t=<slug>; the story is docs/data/<slug>.js, which sets
-   window.STORY_DATA. A test page may carry the data inline instead. Old docs/<slug>/story.html pages redirect here. */
+   window.STORY_DATA. A test page may carry the data inline instead. */
 (function(){
   function fail(t){document.body.insertAdjacentHTML('afterbegin','<p style="font:16px sans-serif;padding:24px">'+t+' <a href="./">Back to the map</a></p>')}
   if(window.STORY_DATA){boot(window.STORY_DATA,''); return}

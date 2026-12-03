@@ -8,6 +8,7 @@ repository file is read or written."""
 
 import datetime
 import json
+import pathlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -1178,6 +1179,27 @@ class RegisterCoverTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), r['sha256'])
 
 
+class SceneStageTests(unittest.TestCase):
+    """The scene stage is map only. The walk and timeline stages were retired with those pages."""
+
+    def problems(self, stage):
+        b = {'id': 'x:beat:title:x', 'kind': 'title', 'chapter': 'x:ch:title',
+             'time': {'label': '1901', 'iso': '1901', 'sort': '1901-01-01', 'approximate': False},
+             'place': {'townland': 'x', 'camera': 'parish'}, 'scene': {'stage': stage, 'open_card': ''},
+             'caption': 'Here is X.', 'evidence': {'events': [], 'basis': 'place_record', 'certainty': 'stated'},
+             'duration_ms': 4000}
+        return [p for p in bd.check_beat(b, {}, set()) if 'stage' in p]
+
+    def test_map_is_accepted(self):
+        self.assertEqual(self.problems('map'), [])
+
+    def test_walk_is_rejected(self):
+        self.assertEqual(self.problems('walk'), ["bad stage 'walk': the only supported stage is 'map'"])
+
+    def test_timeline_is_rejected(self):
+        self.assertEqual(self.problems('timeline'), ["bad stage 'timeline': the only supported stage is 'map'"])
+
+
 class SharedPlayerTests(unittest.TestCase):
     """One player for every townland: docs/story.html is a copy of engine/story.html, each story is a data file."""
 
@@ -1185,11 +1207,29 @@ class SharedPlayerTests(unittest.TestCase):
         self.assertEqual((bd.ROOT / 'docs' / 'story.html').read_bytes(), (bd.ROOT / 'engine' / 'story.html').read_bytes(),
                          'docs/story.html is stale: run python tools/build_story.py --all')
 
-    def test_every_redirect_stub_has_its_data_file(self):
-        for stub in sorted((bd.ROOT / 'docs').glob('*/story.html')):
-            slug = stub.parent.name
-            self.assertIn('story.html?t=' + slug, stub.read_text(encoding='utf-8'))
-            self.assertTrue((bd.ROOT / 'docs' / 'data' / (slug + '.js')).is_file(), slug)
+    def test_no_townland_level_story_pages(self):
+        """The shared player is the only story page: no redirect or copy sits under a townland folder."""
+        self.assertEqual(sorted((bd.ROOT / 'docs').glob('*/story.html')), [])
+
+    def test_index_links_every_story_to_the_shared_player(self):
+        index = (bd.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
+        slugs = [p.stem for p in (bd.ROOT / 'docs' / 'data').glob('*.js')]
+        self.assertTrue(slugs)
+        for slug in slugs:
+            self.assertIn('href="./story.html?t=%s"' % slug, index)
+        self.assertNotRegex(index, r'[a-z0-9-]+/story\.html')
+
+    def test_writing_a_story_makes_no_townland_level_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'engine').mkdir()
+            (root / 'docs').mkdir()
+            (root / 'engine' / 'story.html').write_bytes((bd.ROOT / 'engine' / 'story.html').read_bytes())
+            with mock.patch.object(bd, 'ROOT', root):
+                dest = bd.write_page('x', {'townland': 'X', 'slug': 'x', 'chapters': []}, {'rows': [], 'base_url': 'x/'})
+            self.assertEqual(dest, root / 'docs' / 'data' / 'x.js')
+            self.assertTrue((root / 'docs' / 'story.html').is_file())
+            self.assertEqual(list((root / 'docs').glob('*/story.html')), [])
 
     def test_data_file_is_data_only(self):
         text = (bd.ROOT / 'docs' / 'data' / 'druminnin.js').read_text(encoding='utf-8')
