@@ -188,17 +188,17 @@
    ]
   },
   {
-   "id": "clardrumnagahan:ch:families",
-   "title": "The families of Clardrumnagahan",
+   "id": "clardrumnagahan:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "clardrumnagahan:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "clardrumnagahan:ch:families",
+     "id": "clardrumnagahan:beat:closing:end",
+     "kind": "closing",
+     "chapter": "clardrumnagahan:ch:1926",
      "time": {
-      "label": "The families of Clardrumnagahan",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -211,26 +211,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clardrumnagahan:census:1901"
+      "open_card": "clardrumnagahan:census:1926"
      },
-     "caption": "Here are the families of Clardrumnagahan, from 1901 to 1926. First, the Kearney family.",
+     "caption": "The story reaches 1926 here, with three households in Clardrumnagahan.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumnagahan:census:1901",
        "clardrumnagahan:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 5600,
-     "audio": null,
-     "thread": {
-      "id": "clardrumnagahan:family:01",
-      "label": "Kearney",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -274,8 +268,7 @@
      "audio": null,
      "thread": {
       "id": "clardrumnagahan:family:01",
-      "label": "Kearney",
-      "run": true
+      "label": "Kearney"
      }
     },
     {
@@ -370,8 +363,7 @@
      },
      "thread": {
       "id": "clardrumnagahan:family:01",
-      "label": "Kearney",
-      "run": true
+      "label": "Kearney"
      }
     },
     {
@@ -486,8 +478,7 @@
      },
      "thread": {
       "id": "clardrumnagahan:family:01",
-      "label": "Kearney",
-      "run": true
+      "label": "Kearney"
      }
     },
     {
@@ -633,24 +624,23 @@
      },
      "thread": {
       "id": "clardrumnagahan:family:01",
-      "label": "Kearney",
-      "run": true
+      "label": "Kearney"
      }
     }
    ]
   },
   {
-   "id": "clardrumnagahan:ch:1926",
-   "title": "1926",
+   "id": "clardrumnagahan:ch:census1901",
+   "title": "1901 census",
    "beats": [
     {
-     "id": "clardrumnagahan:beat:closing:end",
-     "kind": "closing",
-     "chapter": "clardrumnagahan:ch:1926",
+     "id": "clardrumnagahan:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "clardrumnagahan:ch:census1901",
      "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -663,20 +653,134 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clardrumnagahan:census:1926"
+      "open_card": "clardrumnagahan:household:1901:1"
      },
-     "caption": "The story reaches 1926 here, with three households in Clardrumnagahan.",
+     "caption": "Here is the one household of Clardrumnagahan in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumnagahan:census:1926"
+       "clardrumnagahan:household:1901:1"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
      },
      "duration_ms": 4000,
-     "audio": null
+     "audio": null,
+     "transcript": {
+      "title": "Households of Clardrumnagahan, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "James Kearney",
+        "rent": "8",
+        "note": "",
+        "to": "clardrumnagahan:beat:household:1901-1"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "clardrumnagahan:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "clardrumnagahan:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "clardrumnagahan:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clardrumnagahan",
+      "name": "Clardrumnagahan",
+      "logainm_id": "13962",
+      "lat": 54.675122,
+      "lon": -8.067044,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clardrumnagahan:household:1901:1"
+     },
+     "caption": "James Kearney headed a household of eight in Clardrumnagahan in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clardrumnagahan:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Clardrumnagahan, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Kearney",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rebecca Kearney",
+        "rent": "42",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Thomas Kearney",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Kearney",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "George Kearney",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Kearney",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Kearney",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Adaline Kearney",
+        "rent": "3",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "clardrumnagahan:source:census1901",
+      "label": "1901 census"
+     }
     }
    ]
   }

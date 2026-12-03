@@ -26,6 +26,24 @@ Story is the only public townland presentation. Where anything later in this fil
 | Retired | The Gallery Walk, the Townland Timeline and the Family Timeline are not presentation targets and are not to be restored or extended. |
 | Researcher view | `engine/place.html` is a plain researcher-facing template, not a retired presentation. It is kept. |
 
+### 0.1 The exploration hub (2026-12-03)
+
+The townland's own story ends at the closing card, where the exploration hub opens. Nothing is chosen for the viewer. Each destination plays or shows its own moments only, and the viewer can return to the hub, choose another, or go back to the start of the townland story. This replaces the two told families of the lean-back run, the "families" intro slide and the hub of sections 10.2 and 10.3.
+
+Availability is decided in `tools/story_destinations.py` from the moments the built story publishes. There is no list kept by hand and no second publication status. The player holds no availability rule.
+
+| Destination | Group | Offered when |
+|---|---|---|
+| A family | People and families | the story publishes a thread for it (the existing family rules) |
+| Estate records, Griffith's Valuation | Historical records | the townland moment exists and has a transcription, names or an image |
+| 1901 census, house by house | Historical records | the held rows of `records/census.json` agree with the published census event household by household, every household has a number and everyone a name |
+| Census returns together | Historical records | the census milestone exists |
+| Catholic parish registers, Civil records | Historical records | the townland moment exists and has a transcription, names or an image |
+| The 1825 map | Place and landscape | a moment lays the map over the townland |
+| Photographs | Visual history | the story holds dated photograph moments |
+
+Empty groups are not drawn. 1911 and 1926 household explorations are not offered yet (`CENSUS_EXPLORATIONS`). The address keeps the moment (`#beat=<id>`), the destination where the moment alone does not say it (`&in=<id>`) and an open hub (`&hub`).
+
 **Historical material below.** Sections 1, 2 (D3, D4, D8, D9), 5.2 (DOC-21, DOC-25, DOC-26), 6 (DP1 to DP9), 7, 8 and 9 record how the Story was designed while the walk and timeline pages still existed. They are kept for their reasoning. Their instructions about the walk, the timeline pages, parity, cutover and redirects are not current requirements.
 
 ## 1. Purpose and scope (historical: written before the cutover)

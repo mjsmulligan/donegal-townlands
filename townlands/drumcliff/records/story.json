@@ -158,17 +158,17 @@
    ]
   },
   {
-   "id": "drumcliff:ch:families",
-   "title": "The families of Drumcliff",
+   "id": "drumcliff:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "drumcliff:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "drumcliff:ch:families",
+     "id": "drumcliff:beat:closing:end",
+     "kind": "closing",
+     "chapter": "drumcliff:ch:1926",
      "time": {
-      "label": "The families of Drumcliff",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -181,26 +181,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumcliff:census:1911"
+      "open_card": "drumcliff:census:1926"
      },
-     "caption": "Here are the families of Drumcliff, from 1911 to 1926. First, the Moran and O'Brien families.",
+     "caption": "The story reaches 1926 here, with two households in Drumcliff.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumcliff:census:1911",
        "drumcliff:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "drumcliff:family:01",
-      "label": "Moran",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -244,8 +238,7 @@
      "audio": null,
      "thread": {
       "id": "drumcliff:family:01",
-      "label": "Moran",
-      "run": true
+      "label": "Moran"
      }
     },
     {
@@ -304,8 +297,7 @@
      },
      "thread": {
       "id": "drumcliff:family:01",
-      "label": "Moran",
-      "run": true
+      "label": "Moran"
      }
     },
     {
@@ -388,8 +380,7 @@
      },
      "thread": {
       "id": "drumcliff:family:01",
-      "label": "Moran",
-      "run": true
+      "label": "Moran"
      }
     }
    ]
@@ -434,8 +425,7 @@
      "audio": null,
      "thread": {
       "id": "drumcliff:family:02",
-      "label": "O'Brien",
-      "run": true
+      "label": "O'Brien"
      }
     },
     {
@@ -512,8 +502,7 @@
      },
      "thread": {
       "id": "drumcliff:family:02",
-      "label": "O'Brien",
-      "run": true
+      "label": "O'Brien"
      }
     },
     {
@@ -572,50 +561,8 @@
      },
      "thread": {
       "id": "drumcliff:family:02",
-      "label": "O'Brien",
-      "run": true
+      "label": "O'Brien"
      }
-    }
-   ]
-  },
-  {
-   "id": "drumcliff:ch:1926",
-   "title": "1926",
-   "beats": [
-    {
-     "id": "drumcliff:beat:closing:end",
-     "kind": "closing",
-     "chapter": "drumcliff:ch:1926",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumcliff",
-      "name": "Drumcliff",
-      "logainm_id": "14006",
-      "lat": 54.654452,
-      "lon": -8.119198,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumcliff:census:1926"
-     },
-     "caption": "The story reaches 1926 here, with two households in Drumcliff.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumcliff:census:1926"
-      ],
-      "basis": "return_for_townland",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null
     }
    ]
   }

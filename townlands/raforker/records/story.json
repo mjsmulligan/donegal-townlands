@@ -217,17 +217,17 @@
    ]
   },
   {
-   "id": "raforker:ch:families",
-   "title": "The families of Raforker",
+   "id": "raforker:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "raforker:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "raforker:ch:families",
+     "id": "raforker:beat:closing:end",
+     "kind": "closing",
+     "chapter": "raforker:ch:1926",
      "time": {
-      "label": "The families of Raforker",
-      "iso": "1873-12-06",
-      "sort": "1901-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -240,26 +240,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "raforker:baptism:TAW-B-p009-r86"
+      "open_card": "raforker:census:1926"
      },
-     "caption": "Here are the families of Raforker, from 1873 to 1926. First, the Curry and David Crawford families.",
+     "caption": "The story reaches 1926 here, with one household in Raforker.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "raforker:baptism:TAW-B-p009-r86",
        "raforker:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6800,
-     "audio": null,
-     "thread": {
-      "id": "raforker:family:01",
-      "label": "Curry",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -303,8 +297,7 @@
      "audio": null,
      "thread": {
       "id": "raforker:family:01",
-      "label": "Curry",
-      "run": true
+      "label": "Curry"
      }
     },
     {
@@ -363,8 +356,7 @@
      },
      "thread": {
       "id": "raforker:family:01",
-      "label": "Curry",
-      "run": true
+      "label": "Curry"
      }
     }
    ]
@@ -409,8 +401,7 @@
      "audio": null,
      "thread": {
       "id": "raforker:family:02",
-      "label": "David Crawford",
-      "run": true
+      "label": "David Crawford"
      }
     },
     {
@@ -499,50 +490,8 @@
      },
      "thread": {
       "id": "raforker:family:02",
-      "label": "David Crawford",
-      "run": true
+      "label": "David Crawford"
      }
-    }
-   ]
-  },
-  {
-   "id": "raforker:ch:1926",
-   "title": "1926",
-   "beats": [
-    {
-     "id": "raforker:beat:closing:end",
-     "kind": "closing",
-     "chapter": "raforker:ch:1926",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "raforker",
-      "name": "Raforker",
-      "logainm_id": "14039",
-      "lat": 54.647635,
-      "lon": -8.105515,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "raforker:census:1926"
-     },
-     "caption": "The story reaches 1926 here, with one household in Raforker.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "raforker:census:1926"
-      ],
-      "basis": "return_for_townland",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null
     }
    ]
   },
@@ -586,8 +535,7 @@
      "audio": null,
      "thread": {
       "id": "raforker:family:05",
-      "label": "McBrearty",
-      "run": false
+      "label": "McBrearty"
      }
     },
     {
@@ -626,8 +574,7 @@
      "audio": null,
      "thread": {
       "id": "raforker:family:05",
-      "label": "McBrearty",
-      "run": false
+      "label": "McBrearty"
      }
     }
    ]
@@ -672,8 +619,7 @@
      "audio": null,
      "thread": {
       "id": "raforker:family:04",
-      "label": "Pearson",
-      "run": false
+      "label": "Pearson"
      }
     },
     {
@@ -750,8 +696,7 @@
      },
      "thread": {
       "id": "raforker:family:04",
-      "label": "Pearson",
-      "run": false
+      "label": "Pearson"
      }
     }
    ]
@@ -796,8 +741,7 @@
      "audio": null,
      "thread": {
       "id": "raforker:family:03",
-      "label": "O'Donnell",
-      "run": false
+      "label": "O'Donnell"
      }
     },
     {
@@ -868,8 +812,223 @@
      },
      "thread": {
       "id": "raforker:family:03",
-      "label": "O'Donnell",
-      "run": false
+      "label": "O'Donnell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "raforker:ch:census1901",
+   "title": "1901 census",
+   "beats": [
+    {
+     "id": "raforker:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "raforker:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "raforker",
+      "name": "Raforker",
+      "logainm_id": "14039",
+      "lat": 54.647635,
+      "lon": -8.105515,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "raforker:household:1901:1"
+     },
+     "caption": "Here are the two households of Raforker in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "raforker:household:1901:1",
+       "raforker:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Raforker, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "William Curry",
+        "rent": "2",
+        "note": "",
+        "to": "raforker:beat:household:1901-1"
+       },
+       {
+        "ref": "2",
+        "name": "Pearson David Crawford",
+        "rent": "7",
+        "note": "",
+        "to": "raforker:beat:household:1901-2"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "raforker:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "raforker:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "raforker:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "raforker",
+      "name": "Raforker",
+      "logainm_id": "14039",
+      "lat": 54.647635,
+      "lon": -8.105515,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "raforker:household:1901:1"
+     },
+     "caption": "William Curry headed a household of two in Raforker in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "raforker:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Raforker, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "William Curry",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Phebe Curry",
+        "rent": "48",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "raforker:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "raforker:beat:household:1901-2",
+     "kind": "household",
+     "chapter": "raforker:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "raforker",
+      "name": "Raforker",
+      "logainm_id": "14039",
+      "lat": 54.647635,
+      "lon": -8.105515,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "raforker:household:1901:2"
+     },
+     "caption": "Pearson David Crawford headed a household of seven in Raforker in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "raforker:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Raforker, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Pearson David Crawford",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Pearson Jane",
+        "rent": "61",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Pearson Elizabeth Mary",
+        "rent": "27",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Pearson James Davis",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Pearson David Crawford",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Pearson Margaret",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Cassidy Isabella",
+        "rent": "20",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "raforker:source:census1901",
+      "label": "1901 census"
      }
     }
    ]

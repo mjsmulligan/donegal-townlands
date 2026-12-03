@@ -195,17 +195,17 @@
    ]
   },
   {
-   "id": "drumstevlin:ch:families",
-   "title": "The families of Drumstevlin",
+   "id": "drumstevlin:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "drumstevlin:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "drumstevlin:ch:families",
+     "id": "drumstevlin:beat:closing:end",
+     "kind": "closing",
+     "chapter": "drumstevlin:ch:1926",
      "time": {
-      "label": "The families of Drumstevlin",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -218,26 +218,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumstevlin:census:1901"
+      "open_card": "drumstevlin:census:1926"
      },
-     "caption": "Here are the families of Drumstevlin, from 1901 to 1926. First, the Spence and Wray families.",
+     "caption": "The story reaches 1926 here, with two households in Drumstevlin.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumstevlin:census:1901",
        "drumstevlin:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "drumstevlin:family:02",
-      "label": "Spence",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -281,8 +275,7 @@
      "audio": null,
      "thread": {
       "id": "drumstevlin:family:02",
-      "label": "Spence",
-      "run": true
+      "label": "Spence"
      }
     },
     {
@@ -359,8 +352,7 @@
      },
      "thread": {
       "id": "drumstevlin:family:02",
-      "label": "Spence",
-      "run": true
+      "label": "Spence"
      }
     },
     {
@@ -425,8 +417,7 @@
      },
      "thread": {
       "id": "drumstevlin:family:02",
-      "label": "Spence",
-      "run": true
+      "label": "Spence"
      }
     }
    ]
@@ -471,8 +462,7 @@
      "audio": null,
      "thread": {
       "id": "drumstevlin:family:03",
-      "label": "Wray",
-      "run": true
+      "label": "Wray"
      }
     },
     {
@@ -569,8 +559,7 @@
      },
      "thread": {
       "id": "drumstevlin:family:03",
-      "label": "Wray",
-      "run": true
+      "label": "Wray"
      }
     },
     {
@@ -641,8 +630,7 @@
      },
      "thread": {
       "id": "drumstevlin:family:03",
-      "label": "Wray",
-      "run": true
+      "label": "Wray"
      }
     },
     {
@@ -731,50 +719,8 @@
      },
      "thread": {
       "id": "drumstevlin:family:03",
-      "label": "Wray",
-      "run": true
+      "label": "Wray"
      }
-    }
-   ]
-  },
-  {
-   "id": "drumstevlin:ch:1926",
-   "title": "1926",
-   "beats": [
-    {
-     "id": "drumstevlin:beat:closing:end",
-     "kind": "closing",
-     "chapter": "drumstevlin:ch:1926",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumstevlin",
-      "name": "Drumstevlin",
-      "logainm_id": "14014",
-      "lat": 54.661752,
-      "lon": -8.145615,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumstevlin:census:1926"
-     },
-     "caption": "The story reaches 1926 here, with two households in Drumstevlin.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumstevlin:census:1926"
-      ],
-      "basis": "return_for_townland",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null
     }
    ]
   },
@@ -818,8 +764,7 @@
      "audio": null,
      "thread": {
       "id": "drumstevlin:family:01",
-      "label": "Campbell",
-      "run": false
+      "label": "Campbell"
      }
     },
     {
@@ -920,8 +865,290 @@
      },
      "thread": {
       "id": "drumstevlin:family:01",
-      "label": "Campbell",
-      "run": false
+      "label": "Campbell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumstevlin:ch:census1901",
+   "title": "1901 census",
+   "beats": [
+    {
+     "id": "drumstevlin:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "drumstevlin:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumstevlin",
+      "name": "Drumstevlin",
+      "logainm_id": "14014",
+      "lat": 54.661752,
+      "lon": -8.145615,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumstevlin:household:1901:1"
+     },
+     "caption": "Here are the three households of Drumstevlin in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumstevlin:household:1901:1",
+       "drumstevlin:household:1901:2",
+       "drumstevlin:household:1901:3"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Drumstevlin, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "John Wray",
+        "rent": "4",
+        "note": "",
+        "to": "drumstevlin:beat:household:1901-1"
+       },
+       {
+        "ref": "2",
+        "name": "Samuel Wray",
+        "rent": "2",
+        "note": "",
+        "to": "drumstevlin:beat:household:1901-2"
+       },
+       {
+        "ref": "3",
+        "name": "John Spence",
+        "rent": "5",
+        "note": "",
+        "to": "drumstevlin:beat:household:1901-3"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumstevlin:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "drumstevlin:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "drumstevlin:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumstevlin",
+      "name": "Drumstevlin",
+      "logainm_id": "14014",
+      "lat": 54.661752,
+      "lon": -8.145615,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumstevlin:household:1901:1"
+     },
+     "caption": "John Wray headed a household of four in Drumstevlin in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumstevlin:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Drumstevlin, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "John Wray",
+        "rent": "63",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Wray",
+        "rent": "27",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Susanna Wray",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary M Wray",
+        "rent": "20",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumstevlin:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "drumstevlin:beat:household:1901-2",
+     "kind": "household",
+     "chapter": "drumstevlin:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumstevlin",
+      "name": "Drumstevlin",
+      "logainm_id": "14014",
+      "lat": 54.661752,
+      "lon": -8.145615,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumstevlin:household:1901:2"
+     },
+     "caption": "Samuel Wray headed a household of two in Drumstevlin in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumstevlin:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Drumstevlin, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Samuel Wray",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Francis Harvey",
+        "rent": "17",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumstevlin:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "drumstevlin:beat:household:1901-3",
+     "kind": "household",
+     "chapter": "drumstevlin:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumstevlin",
+      "name": "Drumstevlin",
+      "logainm_id": "14014",
+      "lat": 54.661752,
+      "lon": -8.145615,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumstevlin:household:1901:3"
+     },
+     "caption": "John Spence headed a household of five in Drumstevlin in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumstevlin:household:1901:3"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 3, Drumstevlin, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "John Spence",
+        "rent": "76",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Eliza Spence",
+        "rent": "69",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Spence",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie Spence",
+        "rent": "31",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Samuel Spence",
+        "rent": "29",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumstevlin:source:census1901",
+      "label": "1901 census"
      }
     }
    ]

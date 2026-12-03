@@ -181,17 +181,17 @@
    ]
   },
   {
-   "id": "friarsbush:ch:families",
-   "title": "The families of Friarsbush",
+   "id": "friarsbush:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "friarsbush:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "friarsbush:ch:families",
+     "id": "friarsbush:beat:closing:end",
+     "kind": "closing",
+     "chapter": "friarsbush:ch:1926",
      "time": {
-      "label": "The families of Friarsbush",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -204,26 +204,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "friarsbush:census:1901"
+      "open_card": "friarsbush:census:1926"
      },
-     "caption": "Here are the families of Friarsbush, from 1901 to 1926. First, the Callaghan and Quigley families.",
+     "caption": "The story reaches 1926 here, with one household in Friarsbush.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "friarsbush:census:1901",
        "friarsbush:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "friarsbush:family:01",
-      "label": "Callaghan",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -267,8 +261,7 @@
      "audio": null,
      "thread": {
       "id": "friarsbush:family:01",
-      "label": "Callaghan",
-      "run": true
+      "label": "Callaghan"
      }
     },
     {
@@ -363,8 +356,7 @@
      },
      "thread": {
       "id": "friarsbush:family:01",
-      "label": "Callaghan",
-      "run": true
+      "label": "Callaghan"
      }
     },
     {
@@ -477,8 +469,7 @@
      },
      "thread": {
       "id": "friarsbush:family:01",
-      "label": "Callaghan",
-      "run": true
+      "label": "Callaghan"
      }
     }
    ]
@@ -523,8 +514,7 @@
      "audio": null,
      "thread": {
       "id": "friarsbush:family:02",
-      "label": "Quigley",
-      "run": true
+      "label": "Quigley"
      }
     },
     {
@@ -613,8 +603,7 @@
      },
      "thread": {
       "id": "friarsbush:family:02",
-      "label": "Quigley",
-      "run": true
+      "label": "Quigley"
      }
     },
     {
@@ -697,24 +686,23 @@
      },
      "thread": {
       "id": "friarsbush:family:02",
-      "label": "Quigley",
-      "run": true
+      "label": "Quigley"
      }
     }
    ]
   },
   {
-   "id": "friarsbush:ch:1926",
-   "title": "1926",
+   "id": "friarsbush:ch:census1901",
+   "title": "1901 census",
    "beats": [
     {
-     "id": "friarsbush:beat:closing:end",
-     "kind": "closing",
-     "chapter": "friarsbush:ch:1926",
+     "id": "friarsbush:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "friarsbush:ch:census1901",
      "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -727,20 +715,231 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "friarsbush:census:1926"
+      "open_card": "friarsbush:household:1901:1"
      },
-     "caption": "The story reaches 1926 here, with one household in Friarsbush.",
+     "caption": "Here are the two households of Friarsbush in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "friarsbush:census:1926"
+       "friarsbush:household:1901:1",
+       "friarsbush:household:1901:2"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
      },
      "duration_ms": 4000,
-     "audio": null
+     "audio": null,
+     "transcript": {
+      "title": "Households of Friarsbush, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "John Callaghan",
+        "rent": "8",
+        "note": "",
+        "to": "friarsbush:beat:household:1901-1"
+       },
+       {
+        "ref": "2",
+        "name": "Peter Quigley",
+        "rent": "7",
+        "note": "",
+        "to": "friarsbush:beat:household:1901-2"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "friarsbush:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "friarsbush:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "friarsbush:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "friarsbush",
+      "name": "Friarsbush",
+      "logainm_id": "14241",
+      "lat": 54.712562,
+      "lon": -7.969439,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "friarsbush:household:1901:1"
+     },
+     "caption": "John Callaghan headed a household of eight in Friarsbush in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "friarsbush:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Friarsbush, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "John Callaghan",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rose Callaghan",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Michael McGroarty",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Denis Callaghan",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Hugh Callaghan",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Callaghan",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Rose Callaghan",
+        "rent": "4",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Callaghan",
+        "rent": "2",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "friarsbush:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "friarsbush:beat:household:1901-2",
+     "kind": "household",
+     "chapter": "friarsbush:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "friarsbush",
+      "name": "Friarsbush",
+      "logainm_id": "14241",
+      "lat": 54.712562,
+      "lon": -7.969439,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "friarsbush:household:1901:2"
+     },
+     "caption": "Peter Quigley headed a household of seven in Friarsbush in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "friarsbush:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Friarsbush, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Peter Quigley",
+        "rent": "71",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Quigley",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Ann Quigley",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Edward Quigley",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Quigley",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Quigley",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Ellen Quigley",
+        "rent": "8",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "friarsbush:source:census1901",
+      "label": "1901 census"
+     }
     }
    ]
   }

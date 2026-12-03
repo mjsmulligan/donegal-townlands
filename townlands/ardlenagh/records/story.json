@@ -174,17 +174,17 @@
    ]
   },
   {
-   "id": "ardlenagh:ch:families",
-   "title": "The families of Ardlenagh",
+   "id": "ardlenagh:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "ardlenagh:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "ardlenagh:ch:families",
+     "id": "ardlenagh:beat:closing:end",
+     "kind": "closing",
+     "chapter": "ardlenagh:ch:1926",
      "time": {
-      "label": "The families of Ardlenagh",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -197,26 +197,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardlenagh:census:1901"
+      "open_card": "ardlenagh:census:1926"
      },
-     "caption": "Here are the families of Ardlenagh, from 1901 to 1926. First, the Tunney and O'Hanrahan families.",
+     "caption": "The story reaches 1926 here, with two households in Ardlenagh.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardlenagh:census:1901",
        "ardlenagh:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "ardlenagh:family:02",
-      "label": "Tunney",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -260,8 +254,7 @@
      "audio": null,
      "thread": {
       "id": "ardlenagh:family:02",
-      "label": "Tunney",
-      "run": true
+      "label": "Tunney"
      }
     },
     {
@@ -326,8 +319,7 @@
      },
      "thread": {
       "id": "ardlenagh:family:02",
-      "label": "Tunney",
-      "run": true
+      "label": "Tunney"
      }
     },
     {
@@ -392,8 +384,7 @@
      },
      "thread": {
       "id": "ardlenagh:family:02",
-      "label": "Tunney",
-      "run": true
+      "label": "Tunney"
      }
     },
     {
@@ -452,8 +443,7 @@
      },
      "thread": {
       "id": "ardlenagh:family:02",
-      "label": "Tunney",
-      "run": true
+      "label": "Tunney"
      }
     }
    ]
@@ -498,8 +488,7 @@
      "audio": null,
      "thread": {
       "id": "ardlenagh:family:01",
-      "label": "O'Hanrahan",
-      "run": true
+      "label": "O'Hanrahan"
      }
     },
     {
@@ -600,24 +589,23 @@
      },
      "thread": {
       "id": "ardlenagh:family:01",
-      "label": "O'Hanrahan",
-      "run": true
+      "label": "O'Hanrahan"
      }
     }
    ]
   },
   {
-   "id": "ardlenagh:ch:1926",
-   "title": "1926",
+   "id": "ardlenagh:ch:census1901",
+   "title": "1901 census",
    "beats": [
     {
-     "id": "ardlenagh:beat:closing:end",
-     "kind": "closing",
-     "chapter": "ardlenagh:ch:1926",
+     "id": "ardlenagh:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "ardlenagh:ch:census1901",
      "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -630,20 +618,104 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardlenagh:census:1926"
+      "open_card": "ardlenagh:household:1901:1"
      },
-     "caption": "The story reaches 1926 here, with two households in Ardlenagh.",
+     "caption": "Here is the one household of Ardlenagh in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardlenagh:census:1926"
+       "ardlenagh:household:1901:1"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
      },
      "duration_ms": 4000,
-     "audio": null
+     "audio": null,
+     "transcript": {
+      "title": "Households of Ardlenagh, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Thomas Tunney",
+        "rent": "3",
+        "note": "",
+        "to": "ardlenagh:beat:household:1901-1"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardlenagh:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "ardlenagh:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "ardlenagh:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardlenagh",
+      "name": "Ardlenagh",
+      "logainm_id": "14027",
+      "lat": 54.633122,
+      "lon": -8.119617,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardlenagh:household:1901:1"
+     },
+     "caption": "Thomas Tunney headed a household of three in Ardlenagh in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardlenagh:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Ardlenagh, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Thomas Tunney",
+        "rent": "59",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rebecca M Tunney",
+        "rent": "56",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Elizabeth R Tunney",
+        "rent": "21",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardlenagh:source:census1901",
+      "label": "1901 census"
+     }
     }
    ]
   }
