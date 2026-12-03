@@ -114,6 +114,12 @@ Agreed with the user, 2026-11-07: do not build per-person tagging now. The capti
 4. Length is driven by the evidence.
 5. Photographs are referred to in the story. No per-person tagging for now (see Photographs).
 
+## Captions in the townland story
+
+- An authored family caption replaces a generated census beat only through an explicit `covers_census_years` declaration. Naming a year in the caption replaces nothing. A declaration is an editorial choice, not evidence that the caption represents the records (`docs/TOWNLAND_STORY_SPEC.md`, 4.4.1).
+- Keep captions short enough to hear: one to three sentences and 15 to 35 words preferred. The build warns above 45 words and never shortens or fails for length (4.4.3).
+- A photograph is placed by date only when its date is an exact four figure year (4.4.4).
+
 ## Fact sheet and automatic check
 
 Built 2026-11-09 (WP21). `python tools/family_facts.py <townland> <family>` writes the fact sheet and `python tools/check_story.py <townland> <family>` checks the story against it. The check covers names, places, dates, ages, numbers, relationships, privacy and causes of death. It does not check voice, sense or order, so the review checklist above still applies. Facts from links the user has not accepted are on the sheet marked `proposed` and cannot support a story.

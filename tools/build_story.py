@@ -18,9 +18,11 @@ import csv, datetime, hashlib, json, pathlib, re, shutil, sys
 
 try:
     from tools import events as bt, story_families as sf, credits, civil_story as cs, story_destinations as sd
+    from tools import story_claims as sc, caption_quality as cq
 except ImportError:                  # run as a script: python tools/build_story.py
     import events as bt, story_families as sf, credits
     import civil_story as cs, story_destinations as sd
+    import story_claims as sc, caption_quality as cq
 
 ROOT = bt.ROOT
 SCHEMA = 1
@@ -568,7 +570,7 @@ def family_census_beat(ev, place, thread):
     total = sum(counts)
     bits = [f"{num(c)} {lab} " + ('household' if c == 1 else 'households') for (lab, _), c in zip(groups, counts)]
     cap = f"{town} had {' and '.join(bits)} in {y}"
-    named = [f for f in groups[0][1] if f] if len(groups) == 1 else []
+    named = [f for f in groups[0][1] if f] if len(groups) == 1 and not ev.get('unclear_heads') else []
     cap += f', headed by {sf._heads_phrase(named)}.' if named else '.'
     key = ev['id'].split(':familycensus:')[1].replace(':', '-')
     b = beat('familycensus', key, f"{place['townland']}:ch:{thread['key']}", ev, cap, place, certainty='accepted',
@@ -724,7 +726,7 @@ def check_beat(b, by_id, known_ids, extra=frozenset()):
     loose = numbers_in(cap) - evidence_numbers(b, by_id) - set(extra)
     if loose:
         problems.append('number not in the evidence: ' + ', '.join(str(x) for x in sorted(loose)))
-    return problems
+    return problems + sc.claim_problems(b, by_id)
 
 
 def privacy_refusals(events, today):
@@ -1245,6 +1247,13 @@ def _build(name, today, only_story, written):
         written.append(str(write_page(name, doc, found, feed['events'] + source_events(name, today, feed['events']) + [e for t in (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', []) for e in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + [r for r in [(inputs['args'][10] if len(inputs['args']) > 10 else {}).get('register'), (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('civil_summary')] if r]).relative_to(ROOT)))
     for row_id, why in refused + [(r, w) for r, w in feed['skipped']]:
         print('  left out ' + row_id + ': ' + why)
+    # neither list fails the build: they are for the author to read, apart from the evidence checks above
+    threads = (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', [])
+    by_id = {e['id']: e for e in feed['events'] + [e for t in threads for e in t['events']]}
+    for line in sc.review_flags(doc, threads, by_id):
+        print(f'  for review, {name}: {line}')
+    for line in cq.warnings(doc):
+        print(f'  caption warning, {name}: {line}')
     return 0
 
 
