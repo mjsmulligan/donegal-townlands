@@ -810,7 +810,7 @@ class FamilyBeatTests(unittest.TestCase):
     def test_only_accepted_crosswalk_rows_make_events(self):
         from tools import events as bt
         evs = bt.family_events(bt.ROOT / 'townlands' / 'druminnin', 'Druminnin')
-        self.assertEqual(len(evs), 8)
+        self.assertEqual(len(evs), 10)
         self.assertNotIn('Harraghy', ' '.join(e['title'] for e in evs))
         self.assertNotIn('Gillespie', ' '.join(e['title'] for e in evs))
 

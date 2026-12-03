@@ -41,7 +41,7 @@ Open: the story does not yet follow families across 1825, 1831 and Griffith's; t
 The printed Griffith's page for Druminnin numbers 51 plots (1 to 51), plot 51 with no occupier. The user's sheet has 50, leaving 51 out for want of a name. The left column of the page is now held in `data/source/estate_records/arran_donegal/raw/griffiths_valuation_druminnin_page94_scan_left_column.csv`. Differences from the sheet are held open in `data/research/associations/druminnin_griffiths_sheet_vs_printed_page.csv`: plots 20 and 21 (Hugh McGinty on the sheet, Hugh Cassidy on the page), plot 1 spelling, and the layout of plots 3, 18 and 43. The 36 occupiers in the askaboutireland index remain a different count (index entries, not plots). Lessor, description and valuation columns to be added later.
 
 ## Family beats (2026-11-24)
-The user accepted the holdings crosswalk as good enough for the story. Eleven of its thirteen rows are now `accepted`. Harraghy and Gillespie stay `proposed` (Open: Harraghy absent from Griffith's and every census, the Corrigan link is a hypothesis; Gillespie has no earlier record) and are not in the story. The story has eight family beats, authored in plain voice in `data/research/associations/druminnin_family_beats.csv` and used only while every crosswalk row they draw on is `accepted`.
+The user accepted the holdings crosswalk as good enough for the story. Eleven of its thirteen rows are now `accepted`. Harraghy and Gillespie stay `proposed` (Open: Harraghy absent from Griffith's and every census, the Corrigan link is a hypothesis; Gillespie has no earlier record) and are not in the story. The story has ten family beats (Harvey, Gethins (McGettigan) and Corrigan, first told as one, were separated on 2026-12-03 at the user's request), authored in plain voice in `data/research/associations/druminnin_family_beats.csv` and used only while every crosswalk row they draw on is `accepted`.
 Held out of the captions on purpose: the 1831 John line (McNamee on the dated page, McArea on the undated ones), plot counts for Cassidy and McGinty in Griffith's (plots 20 and 21 are Hugh McGinty on the user's sheet and Hugh Cassidy on the printed page), and the cause of the Gethins form.
 
 ## Authored study (2026-11-24)
@@ -55,7 +55,7 @@ The footnotes now name third-party sources only, and the Explore button opens a 
 ## Story families (2026-11-25)
 The story now rewinds the clock for each family (DECISIONS.md, 2026-11-25). Highlights by rule: McGinty and Cassidy.
 
-Open, not resolved: authored captions in `data/research/associations/druminnin_family_beats.csv` disagree with the census in two places. Thomas says "four Thomas households in 1901 and three in 1911"; the census has four and three Thomas people in two households each year. McNamee says "one in 1911"; the 1911 McNamee is a boarder (household 2), not a household head. The captions are kept as authored, and no generated census beat is made for those years.
+Resolved on 2026-12-03 (confirmed by the user): the Thomas and McNamee captions in `data/research/associations/druminnin_family_beats.csv` disagreed with the census, and the crosswalk notes counted people as households. Both captions and the notes were corrected.
 
 The story's Griffith's caption now says 51 plots (the printed page), not 36 (index entries). The 36 and the 51 are different counts and stay open (2026-11-25).
 
