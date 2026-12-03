@@ -8,17 +8,19 @@ Who the event is about:
   death      the person who died
   marriage   each party whose residence is this townland, in that party's family
 
-How sure the place is (D5):
-  stated     the place is a townland's own name, or a verified alias, and the place is where the person was born or
-             died. The beat is told plainly.
-  possible   the place matches only through a proposed alias (an unverified spelling), or a marriage's place is a
-             residence read from a study table that does not say whose it is. The beat says "possibly", once.
+How sure the place is (D5). Provenance (study note, site, image) plays no part:
+  stated     the place is a townland's own name or a verified alias, and no research question is open on it. The
+             beat is told plainly. A marriage's place is held as the residence of the party it is recorded for.
+  possible   a specific question is unresolved: the place matches only through a proposed alias (an unverified
+             spelling), or an open row of data/reference/civil_research_questions.csv names the record. The beat says
+             "possibly", once. A source comment that explains an interpretation does not by itself cause this.
 
 Nothing here is linked across records: each event stands on its own, as a stage 1 source does. A family is a surname
 as recorded, grouped only through verified rows of the dictionary; a proposed row changes nothing here. The event's
 `family_key` is the surname as recorded, in the dictionary's key form, and the story matches it to a thread.
 
-Privacy (CLAUDE.md, 100/75/50): a birth is told only when it is 100 or more years old, a marriage 75, a death 50.
+Privacy (CLAUDE.md, 100/75/50): a birth is told only from its 100th anniversary, a marriage its 75th, a death its 50th
+(tools/civil_dates.py).
 """
 import datetime
 import functools
@@ -26,19 +28,19 @@ import json
 import pathlib
 
 try:
-    from tools import civil_observations as co, civil_records as cr, events as bt, variants_reference as vr
+    from tools import civil_dates as cd, civil_observations as co, civil_records as cr, events as bt, variants_reference as vr
 except ImportError:                  # run from the tools folder
+    import civil_dates as cd
     import civil_observations as co
     import civil_records as cr
     import events as bt
     import variants_reference as vr
 
 ROOT = cr.ROOT
-LIMIT = cr.LIMIT
 SUBJECT = {'birth': ('child',), 'death': ('deceased',), 'marriage': ('groom', 'bride')}
 SOURCE_URL = 'https://civilrecords.irishgenealogy.ie/'
 SOURCE_LABEL = {
-    'study_note': 'Civil registration of births, marriages and deaths, from a McCadden surname study',
+    'study_note': 'Civil registration of births, marriages and deaths, from earlier research notes',
     'site_transcript': 'Civil registration of births, marriages and deaths, from the irishgenealogy.ie index',
     'image_read': 'Civil registration of births, marriages and deaths, from the register image',
     'image_checked': 'Civil registration of births, marriages and deaths, from the register image',
@@ -132,7 +134,7 @@ def _age(text):
     return t if t.isdigit() else ''
 
 
-def events_for(name, today=None, observations=None):
+def events_for(name, today=None, observations=None, questions=None):
     """The civil events of the townland `name` (its folder name), in time order. A person under the privacy rule is
     left out. Each event has `civil`, the data its beat is told from."""
     today = today or datetime.date.today()
@@ -142,6 +144,7 @@ def events_for(name, today=None, observations=None):
     rows = {}
     for o in (observations if observations is not None else _observations()):
         rows.setdefault(o['row_id'], {})[o['role']] = o
+    questions = co.research_questions() if questions is None else questions
     out = []
     for row_id, roles in rows.items():
         kind = next(iter(roles.values()))['record_type']
@@ -153,20 +156,18 @@ def events_for(name, today=None, observations=None):
             if not when:
                 continue
             date, sort, precise = when
-            if today.year - int(sort[:4]) < LIMIT[kind + 's']:
+            if not cd.eligible(o.get('event_date_as_written') or o.get('event_date_iso'), kind + 's', today):
                 continue
             surname = (o.get('surname_as_recorded') or '').strip()
             if not surname:
                 continue
-            # a marriage's place is a residence. From a register image the residence is written on the entry, so it is
-            # stated; from a study table it is read as the residence of the party named, an assumption, so it is possible
-            stated = o['place_status'] in PLACE_STATUS_STATED and (
-                kind != 'marriage' or o['provenance'] in ('image_read', 'image_checked'))
+            question = questions.get((row_id, role)) or questions.get((row_id, ''))
+            stated = o['place_status'] in PLACE_STATUS_STATED and not question
             subject = _name(o)
             civil = {'kind': kind, 'row_id': row_id, 'role': role, 'subject': subject, 'forename': o.get('forename', ''),
                      'family_key': vr.key(surname), 'surname': surname, 'date_label': date['label'], 'precise': precise,
                      'day_month': date['label'].rsplit(' ', 1)[0] if precise else '', 'year': int(sort[:4]),
-                     'doubt': not stated, 'place_status': o['place_status']}
+                     'doubt': not stated, 'place_status': o['place_status'], 'question': question or ''}
             if kind == 'birth':
                 civil['father'] = _real(_name(roles['father'])) if 'father' in roles else ''
                 civil['mother'] = _real(_name(roles['mother'])) if 'mother' in roles else ''
@@ -187,11 +188,15 @@ def events_for(name, today=None, observations=None):
                 title = 'Marriage of ' + subject + (' and ' + civil['spouse'] if civil['spouse'] else '')
                 parts = [(f'{subject} married {civil["spouse"]} on {date["label"]}.' if civil['spouse'] else f'{subject} married on {date["label"]}.')
                          if precise else f'{subject} married in {date["label"]}.']
-            basis = ('civil_place' if not civil['doubt'] else
-                     'civil_residence_assumed' if kind == 'marriage' and o['place_status'] in PLACE_STATUS_STATED
-                     else 'civil_place_alias_proposed')
+            if question:
+                basis = 'civil_place_question'
+            elif civil['doubt']:
+                basis = 'civil_place_alias_proposed'
+            else:
+                basis = 'civil_residence' if kind == 'marriage' else 'civil_place'
             label = {'civil_place': 'The place is given in the record.',
-                     'civil_residence_assumed': 'The study table gives a place for the couple, read as the residence of the party named.',
+                     'civil_residence': "The place is held as this party's residence.",
+                     'civil_place_question': 'Open research question: ' + (question or ''),
                      'civil_place_alias_proposed': 'The place is spelt differently from the townland, and the spelling is not yet verified.'}[basis]
             out.append({
                 'id': f'{name.lower()}:civil:{row_id}:{role}', 'type': 'civil', 'milestone': False,

@@ -121,7 +121,7 @@
       "stage": "map",
       "open_card": "aghlem:civil:summary"
      },
-     "caption": "The civil records gathered so far name Aghlem in eleven births, four marriages and two deaths, between 1878 and 1936. Three of them are possibly at Aghlem.",
+     "caption": "The civil records gathered so far name Aghlem in eleven births, four marriages and two deaths, between 1878 and 1936.",
      "people": [],
      "media": [],
      "evidence": {
@@ -129,9 +129,9 @@
        "aghlem:civil:summary"
       ],
       "basis": "civil_place",
-      "certainty": "possible"
+      "certainty": "stated"
      },
-     "duration_ms": 10800,
+     "duration_ms": 8000,
      "audio": null
     }
    ]
@@ -1030,7 +1030,7 @@
       "stage": "map",
       "open_card": "aghlem:familypresence:07"
      },
-     "caption": "The McCadden family appear in the records from 1878 to 1936. The civil registers add eleven births, one marriage and two deaths, from 1878 to 1934.",
+     "caption": "The McCadden family appear in the records from 1878 to 1936. The civil registers add eleven births, four marriages and two deaths, from 1878 to 1936.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1048,8 +1048,11 @@
        "aghlem:civil:CIV-B-prov-004:child",
        "aghlem:civil:CIV-B-prov-005:child",
        "aghlem:civil:CIV-B-prov-006:child",
+       "aghlem:civil:CIV-M-prov-001:bride",
+       "aghlem:civil:CIV-M-prov-002:groom",
        "aghlem:civil:CIV-D-prov-001:deceased",
-       "aghlem:civil:CIV-D-prov-002:deceased"
+       "aghlem:civil:CIV-D-prov-002:deceased",
+       "aghlem:civil:CIV-M-prov-003:groom"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1090,7 +1093,7 @@
       "events": [
        "aghlem:civil:CIV-M-mountcharles-1878-006:groom"
       ],
-      "basis": "civil_place",
+      "basis": "civil_residence",
       "certainty": "stated"
      },
      "duration_ms": 4000,
@@ -1637,7 +1640,7 @@
      }
     },
     {
-     "id": "aghlem:beat:familycivil:07-1905-marriage-civ-m-prov-001-possible",
+     "id": "aghlem:beat:familycivil:07-1905-marriage-civ-m-prov-001-stated",
      "kind": "familycivil",
      "chapter": "aghlem:ch:family-07",
      "time": {
@@ -1658,17 +1661,17 @@
       "stage": "map",
       "open_card": "aghlem:civil:CIV-M-prov-001:bride"
      },
-     "caption": "Cassie McCadden married Michael Breslin on 25 February 1905. Cassie was possibly living in Aghlem.",
+     "caption": "Cassie McCadden married Michael Breslin on 25 February 1905.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "aghlem:civil:CIV-M-prov-001:bride"
       ],
-      "basis": "civil_residence_assumed",
-      "certainty": "possible"
+      "basis": "civil_residence",
+      "certainty": "stated"
      },
-     "duration_ms": 6000,
+     "duration_ms": 4000,
      "audio": null,
      "thread": {
       "id": "aghlem:family:07",
@@ -1676,7 +1679,7 @@
      }
     },
     {
-     "id": "aghlem:beat:familycivil:07-1909-marriage-civ-m-prov-002-possible",
+     "id": "aghlem:beat:familycivil:07-1909-marriage-civ-m-prov-002-stated",
      "kind": "familycivil",
      "chapter": "aghlem:ch:family-07",
      "time": {
@@ -1697,17 +1700,17 @@
       "stage": "map",
       "open_card": "aghlem:civil:CIV-M-prov-002:groom"
      },
-     "caption": "John McCadden married Mary Logue on 30 December 1909. John was possibly living in Aghlem.",
+     "caption": "John McCadden married Mary Logue on 30 December 1909.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "aghlem:civil:CIV-M-prov-002:groom"
       ],
-      "basis": "civil_residence_assumed",
-      "certainty": "possible"
+      "basis": "civil_residence",
+      "certainty": "stated"
      },
-     "duration_ms": 6000,
+     "duration_ms": 4000,
      "audio": null,
      "thread": {
       "id": "aghlem:family:07",
@@ -2047,7 +2050,7 @@
      }
     },
     {
-     "id": "aghlem:beat:familycivil:07-1936-marriage-civ-m-prov-003-possible",
+     "id": "aghlem:beat:familycivil:07-1936-marriage-civ-m-prov-003-stated",
      "kind": "familycivil",
      "chapter": "aghlem:ch:family-07",
      "time": {
@@ -2068,17 +2071,17 @@
       "stage": "map",
       "open_card": "aghlem:civil:CIV-M-prov-003:groom"
      },
-     "caption": "Andrew McCadden married Sarah Breslin on 19 May 1936. Andrew was possibly living in Aghlem.",
+     "caption": "Andrew McCadden married Sarah Breslin on 19 May 1936.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "aghlem:civil:CIV-M-prov-003:groom"
       ],
-      "basis": "civil_residence_assumed",
-      "certainty": "possible"
+      "basis": "civil_residence",
+      "certainty": "stated"
      },
-     "duration_ms": 6000,
+     "duration_ms": 4000,
      "audio": null,
      "thread": {
       "id": "aghlem:family:07",

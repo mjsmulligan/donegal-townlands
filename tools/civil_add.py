@@ -1,8 +1,9 @@
 """Add civil records to the source files, one logged batch at a time (WP24, data/source/civil_records/SCHEMA.md).
 
-A session ends with complete rows and nothing outstanding. This tool makes that the only way in: it refuses a row that
-lacks something the schema needs, and lists what it lacks as questions for the user, so they are settled in the session
-and not left in a file. It never writes a provisional ID for a new row from an image or a site page.
+This tool is the way records are added: it refuses a row that
+lacks something the schema needs, and lists what it lacks as questions for the user. It never writes a provisional ID
+for a new row from an image or a site page. A place or surname that is not yet resolved never blocks a row: it is
+listed for review and kept as recorded.
 
   python tools/civil_add.py add INTAKE.csv --method image_checked --scope "what was read" [--note "..."] [--apply]
   python tools/civil_add.py rename OLD_ROW_ID --district D --entry N --year Y [--image-id I] [--apply]
@@ -13,7 +14,9 @@ naming an earlier row of the same kind that this entry moves up (a study_note ro
 are kept as written.
 
 The method says how far the rows have been checked: `image_read` (read by an assistant), `image_checked` (the user has
-confirmed the transcription against the image, in the session) or `site_transcript` (copied from a record page).
+confirmed the transcription against the image, in the session), `site_transcript` (copied from a record page) or
+`study_note` (a documented research note, accepted as it stands). A study_note row needs its event date, the principal
+name or names and its research basis in `comment`; without a district, entry number and year it takes a provisional ID.
 
 A row that replaces another takes the new ID, keeps the earlier ID in previous_row_id and keeps its original batch_id,
 so the earlier batch still counts its rows. Its comment carries the earlier comment and every value that differs.
@@ -31,8 +34,9 @@ import sys
 import tempfile
 
 try:
-    from tools import civil_records as cr
+    from tools import civil_dates as cd, civil_records as cr
 except ImportError:                  # run from the tools folder
+    import civil_dates as cd
     import civil_records as cr
 
 KINDS = {'birth': 'births', 'marriage': 'marriages', 'death': 'deaths'}
@@ -46,7 +50,8 @@ REQUIRED = {
 EVENT_DATE = cr.DATE_FIELD
 PRINCIPAL = {'births': ('child_name', 'mother_name'), 'marriages': ('groom_name', 'bride_name'), 'deaths': ('name',)}
 NOT_COMPARED = set(cr.COMMON) | {'comment'}
-ADDED_BY = {'image_read': 'assistant, from images supplied by the user',
+ADDED_BY = {'study_note': "assistant, from the user's research notes",
+            'image_read': 'assistant, from images supplied by the user',
             'image_checked': 'assistant, from images supplied by the user and checked by the user in the session',
             'site_transcript': 'assistant, from record pages supplied by the user'}
 
@@ -98,8 +103,28 @@ def make_id(name, row):
 
 
 def questions_for(name, row, method):
-    """What the user still has to say before this row can be a complete source row."""
+    """What the user still has to say before this row can be accepted: structure and provenance only."""
     out = []
+    date_col = EVENT_DATE[name]
+    written = (row.get(date_col) or '').strip()
+    if written and not cr.year_in(written):
+        out.append(f'{date_col.replace("_", " ")} with a four digit year')
+    elif cd.impossible(written):
+        out.append(f'{date_col.replace("_", " ")} as a date that exists (got {written!r})')
+    if method == 'study_note':
+        names = ('groom_name', 'bride_name') if name == 'marriages' else (
+            ('child_name', 'father_name', 'mother_name') if name == 'births' else ('name',))
+        for col in (date_col, 'comment'):
+            if not (row.get(col) or '').strip():
+                out.append('the research basis (comment)' if col == 'comment' else col.replace('_', ' '))
+        if name == 'marriages':
+            out += [c.replace('_', ' ') for c in names if not (row.get(c) or '').strip()]
+        elif not any((row.get(c) or '').strip() for c in names):
+            out.append(' or '.join(c.replace('_', ' ') for c in names))
+        entry = (row.get('entry_no') or '').strip()
+        if entry and not (entry.isdigit() and make_id(name, row)):
+            out.append("the registrar's district, entry number (digits) and year together, or a blank entry number")
+        return out
     need = list(REQUIRED[name])
     if method == 'site_transcript':
         need = [c if c != 'image_id' else 'source_url' for c in need]
@@ -153,9 +178,6 @@ def plan_add(intake, directory, method, scope, note='', today=None):
     if method not in RANK:
         plan.fail(f'method must be one of {", ".join(RANK)}')
         return plan
-    if method == 'study_note':
-        plan.fail('study_note rows are loaded from a study table, not through the intake')
-        return plan
     if not scope.strip():
         plan.fail('--scope is required: say what was read, so a search is never taken for a conclusion')
         return plan
@@ -183,8 +205,13 @@ def plan_add(intake, directory, method, scope, note='', today=None):
         if missing:
             plan.questions.append((line, f'{kind} {" / ".join(row.get(c, "") for c in PRINCIPAL[name] if row.get(c))}', missing))
             continue
-        row['row_id'] = make_id(name, row)
         old_id = (raw.get('replaces') or '').strip()
+        row['row_id'] = make_id(name, row) if (row.get('entry_no') or '').strip() else None
+        if not row['row_id']:                  # only a study_note row gets this far without an entry ID
+            if old_id:
+                plan.fail(f'intake line {line}: a row that replaces {old_id} needs its district, entry number and year')
+                continue
+            row['row_id'] = f'CIV-{cr.LETTER[name]}-prov-{next_serial(name, held[name]):03d}'
         if row['row_id'] in seen_ids:
             plan.fail(f'intake line {line}: {row["row_id"]} repeats intake line {seen_ids[row["row_id"]]}')
             continue
@@ -237,17 +264,17 @@ def plan_add(intake, directory, method, scope, note='', today=None):
     return plan
 
 
-def stage(plan, directory, tmp):
+def stage(plan, directory, tmp, today=None):
     """Write the result to a copy and test it. Returns the problems."""
     tmp = pathlib.Path(tmp)
     for name, columns in cr.COLUMNS.items():
         write_rows(tmp / (name + '.csv'), columns, plan.held[name])
     write_rows(tmp / 'batches.csv', cr.BATCH_COLUMNS, plan.batches)
-    return cr.check(tmp)
+    return cr.check(tmp, today)
 
 
 def review_places(plan, tmp, today=None):
-    """Places and surnames in the new rows that still need the user's word. Settled in the session, not left behind."""
+    """Places and surnames in the new rows that are unresolved. Reported for review; they never block a row."""
     try:
         from tools import civil_observations as co
     except ImportError:
@@ -258,7 +285,8 @@ def review_places(plan, tmp, today=None):
     for o in obs:
         if o['place_as_written'] and o['place_status'] in ('unmatched', 'ambiguous', 'alias_proposed'):
             places.setdefault(o['place_as_written'], (o['place_status'], []))[1].append(o['row_id'])
-    surnames = sorted({o['surname_as_recorded'] for o in obs if o['surname_as_recorded'] and o['family_status'] != 'verified'})
+    surnames = sorted({f"{o['surname_as_recorded']} ({o['family_status']})" for o in obs
+                       if o['surname_as_recorded'] and o['family_status'] != 'verified'})
     return places, surnames
 
 
@@ -315,9 +343,9 @@ def show(plan, places=(), surnames=()):
         if plan.batch:
             out.append(f'Batch {plan.batch["batch_id"]}: {plan.batch["rows_added"]} rows added to {plan.batch["files"] or "no file"}')
         for place, (status, rows) in sorted(places.items()):
-            out.append(f'Ask the user about the place {place!r} ({status}, {", ".join(rows)}): which townland, and is it verified?')
+            out.append(f'For review, does not block: place {place!r} ({status}, {", ".join(rows)})')
         if surnames:
-            out.append('Surnames not yet in a verified dictionary row (ask whether any is a variant): ' + ', '.join(surnames))
+            out.append('For review, does not block: surnames not in a verified dictionary row: ' + ', '.join(surnames))
     return '\n'.join(out)
 
 

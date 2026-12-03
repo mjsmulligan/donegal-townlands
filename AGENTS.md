@@ -60,7 +60,7 @@ The central working specification is [`docs/DATA_ARCHITECTURE.md`](docs/DATA_ARC
 
 ## Living people: 100/75/50 rule
 
-Publish only births and baptisms 100 or more years old, marriages 75 or more, deaths and burials 50 or more, measured against the current year. A person born in the last 100 years with no death record is presumed living and is excluded. Overrides go in `privacy_overrides.csv`. Run `python tools/validate.py` before every commit. No recent photographs of identifiable people.
+Publish only births and baptisms 100 or more years old, marriages 75 or more, deaths and burials 50 or more, measured against the current year. Civil records apply it by full date (`tools/civil_dates.py`). A person born in the last 100 years with no death record is presumed living and is excluded. Overrides go in `privacy_overrides.csv`. Run `python tools/validate.py` before every commit. No recent photographs of identifiable people.
 
 ## Layout
 

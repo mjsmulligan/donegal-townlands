@@ -5,6 +5,7 @@ import unittest
 from unittest import mock
 
 from tools import build_story as bs
+from tools import civil_records as cr
 from tools import civil_story as cs
 
 TODAY = datetime.date(2026, 11, 29)
@@ -37,9 +38,9 @@ def marriage(n, groom, bride, date, groom_place='14271', **kw):
             obs(f'CIV-M-prov-{n:03d}', 'marriage', 'bride', bride, event_date_iso=date, logainm_id='', place_status='')]
 
 
-def events(rows, today=TODAY):
+def events(rows, today=TODAY, questions=None):
     with mock.patch.object(cs, 'logainm_id', return_value='14271'):
-        return cs.events_for('aghlem', today, observations=rows)
+        return cs.events_for('aghlem', today, observations=rows, questions=questions or {})
 
 
 def thread(label='McCadden', spellings=('mccadden',), auto=True, i=7):
@@ -66,11 +67,12 @@ class EventTests(unittest.TestCase):
         ev = events(birth(1, 'Mary McCadden', '1879-09-20', place_status='alias_verified'))
         self.assertFalse(ev[0]['civil']['doubt'])
 
-    def test_a_marriage_place_is_always_doubtful_and_the_party_at_the_townland_tells_it(self):
-        ev = events(marriage(1, 'John McCadden', 'Mary Logue', '1909-12-30'))
-        self.assertEqual(len(ev), 1)
-        self.assertTrue(ev[0]['civil']['doubt'])
-        self.assertEqual(ev[0]['association']['basis'], 'civil_residence_assumed')
+    def test_a_marriage_residence_is_stated_whatever_the_provenance(self):
+        for provenance in cr.PROVENANCE:
+            ev = events(marriage(1, 'John McCadden', 'Mary Logue', '1909-12-30', provenance=provenance))
+            self.assertEqual(len(ev), 1)
+            self.assertFalse(ev[0]['civil']['doubt'], provenance)
+            self.assertEqual(ev[0]['association']['basis'], 'civil_residence')
         self.assertEqual(ev[0]['text'], 'John McCadden married Mary Logue on 30 December 1909.')
 
     def test_an_age_of_nought_is_not_told(self):
@@ -122,9 +124,9 @@ class AttachTests(unittest.TestCase):
 
 
 class BeatTests(unittest.TestCase):
-    def beats(self, rows, **tkw):
+    def beats(self, rows, questions=None, **tkw):
         t = thread(**tkw)
-        cs.attach([t], events(rows))
+        cs.attach([t], events(rows, questions=questions))
         out = bs.civil_beats(t, PLACE)
         by_id = {e['id']: e for e in t.get('civil', [])}
         for b in out:
@@ -158,8 +160,14 @@ class BeatTests(unittest.TestCase):
             self.assertEqual(b['caption'].count('possibly'), 1)
             self.assertTrue(b['caption'].endswith('The birth was possibly at Aghlem.'))
 
-    def test_a_single_marriage_names_the_party_who_possibly_lived_there(self):
+    def test_a_study_note_marriage_is_told_without_a_qualifier(self):
         out = self.beats(marriage(1, 'John McCadden', 'Mary Logue', '1909-12-30'))
+        self.assertEqual(out[0]['caption'], 'John McCadden married Mary Logue on 30 December 1909.')
+        self.assertEqual(out[0]['evidence']['certainty'], 'stated')
+
+    def test_an_open_research_question_is_told_with_possibly_in_any_provenance(self):
+        q = {('CIV-M-prov-001', 'groom'): 'Whose residence does the note give?'}
+        out = self.beats(marriage(1, 'John McCadden', 'Mary Logue', '1909-12-30', provenance='image_checked'), questions=q)
         self.assertEqual(out[0]['caption'], 'John McCadden married Mary Logue on 30 December 1909. John was possibly living in Aghlem.')
 
     def test_certainty_is_never_mixed_in_one_beat(self):
@@ -191,7 +199,8 @@ class BeatTests(unittest.TestCase):
 class SummaryTests(unittest.TestCase):
     def test_the_overview_counts_each_record_once_and_says_how_many_are_only_possible(self):
         evs = events(birth(1, 'Mary McCadden', '1879-09-20') + death(2, 'Patrick McCadden', '1933-01-06', '71')
-                     + marriage(3, 'John McCadden', 'Mary Logue', '1909-12-30'))
+                     + marriage(3, 'John McCadden', 'Mary Logue', '1909-12-30'),
+                     questions={('CIV-M-prov-003', ''): 'Whose residence?'})
         ev = cs.summary_event('aghlem', evs, 'Aghlem')
         self.assertEqual(ev['counts'], {'births': 1, 'marriages': 1, 'deaths': 1})
         self.assertEqual(ev['doubtful'], 1)
@@ -212,31 +221,24 @@ class CommittedStoryTests(unittest.TestCase):
         path = bs.ROOT / 'townlands' / name / 'records' / 'story.json'
         return json.loads(path.read_text(encoding='utf-8'))
 
-    def test_aghlem_tells_its_mccadden_births_plainly_and_marriages_as_possible(self):
-        beats = [b for c in self.story('aghlem')['chapters'] for b in c['beats'] if b['kind'] == 'familycivil']
-        self.assertTrue(beats)
-        self.assertTrue(all(b['thread']['label'] == 'McCadden' for b in beats))
-        for b in beats:
-            self.assertEqual('possibly' in b['caption'], b['evidence']['certainty'] == 'possible')
+    def test_no_committed_civil_beat_is_qualified_without_an_unresolved_question(self):
+        for name in ('aghlem', 'straness', 'tully', 'greaghs', 'leghawny'):
+            beats = [b for c in self.story(name)['chapters'] for b in c['beats'] if b['kind'] == 'familycivil']
+            self.assertTrue(beats, name)
+            for b in beats:
+                self.assertEqual(b['evidence']['certainty'], 'stated', b['caption'])
+                self.assertNotIn('possibly', b['caption'])
 
-    def test_straness_births_and_deaths_are_stated_now_the_spelling_is_verified(self):
-        """Stranass is a verified alias of Straness (the user, 2026-11-29), so a birth or death there is stated.
-        Only a marriage stays possible, because the study's place is read as a residence, an assumption."""
-        beats = [b for c in self.story('straness')['chapters'] for b in c['beats'] if b['kind'] == 'familycivil']
-        self.assertTrue(beats)
-        for b in beats:
-            marriage = ' married ' in b['caption']
-            self.assertEqual(b['evidence']['certainty'] == 'possible', marriage, b['caption'])
-            self.assertEqual(b['caption'].count('possibly'), 1 if marriage else 0, b['caption'])
-
-    def test_a_marriage_read_from_an_image_is_stated_and_one_from_the_study_is_possible(self):
-        beats = {b['time']['label']: b for c in self.story('aghlem')['chapters'] for b in c['beats'] if b['kind'] == 'familycivil'}
-        image = beats['16 February 1878']
-        self.assertEqual(image['evidence']['certainty'], 'stated')
-        self.assertNotIn('possibly', image['caption'])
-        study = beats['25 February 1905']
-        self.assertEqual(study['evidence']['certainty'], 'possible')
-        self.assertEqual(study['caption'].count('possibly'), 1)
+    def test_civ_m_prov_011_states_the_marriage_without_possibly(self):
+        """Regression: a study_note marriage at Stranass (a verified alias) was captioned 'possibly living'."""
+        beats = [b for c in self.story('straness')['chapters'] for b in c['beats']
+                 if any('CIV-M-prov-011' in e for e in b['evidence']['events']) and b['kind'] == 'familycivil']
+        self.assertEqual([b['caption'] for b in beats], ['Margaret McCadden married Bernard Trower on 25 January 1885.'])
+        self.assertEqual(beats[0]['evidence']['certainty'], 'stated')
+        ev = [e for e in cs.events_for('straness', TODAY) if e['civil']['row_id'] == 'CIV-M-prov-011']
+        self.assertFalse(ev[0]['civil']['doubt'])
+        obs_row = [o for o in cs.co.observations(today=TODAY) if o['obs_id'] == 'civil:CIV-M-prov-011:bride'][0]
+        self.assertIn('residence of the McCadden party, an assumption', obs_row['source_comment'])
 
     def test_no_civil_beat_names_a_person_under_the_privacy_rule(self):
         for name in ('aghlem', 'straness'):
@@ -245,9 +247,6 @@ class CommittedStoryTests(unittest.TestCase):
                     if b['kind'] == 'familycivil':
                         self.assertLess(int(b['time']['sort'][:4]), 2027 - 50)
 
-
-if __name__ == '__main__':
-    unittest.main()
 
 
 class WorkflowRefinementTests(unittest.TestCase):
@@ -315,3 +314,33 @@ class MarriageTranscriptTests(unittest.TestCase):
             self.assertIsNone(cs.marriage_transcript('CIV-M-x-1897-1'))
         finally:
             self.ROW['provenance'] = 'image_checked'
+
+
+class FamilyInclusionTests(unittest.TestCase):
+    """What happens to a civil record whose surname has no thread (docs/CIVIL_RECORDS_DERIVED.md, section 4.1)."""
+
+    class Labels:
+        def __call__(self, surname):
+            return surname
+
+        def spellings_of(self, label):
+            return set()
+
+    def breslin(self):
+        return events(birth(1, 'Mary Breslin', '1879-09-20', father='Owen Breslin'))
+
+    def test_a_civil_only_surname_gets_its_own_thread_and_joins_no_other(self):
+        threads = [thread()]
+        left, added = bs.join_civil(threads, self.breslin(), self.Labels(), 'aghlem')
+        self.assertEqual((left, added), ([], 1))
+        self.assertNotIn('civil', threads[0])
+        self.assertEqual((threads[1]['label'], len(threads[1]['civil'])), ('Breslin', 1))
+
+    def test_without_a_way_to_name_a_family_the_event_is_listed_and_not_matched(self):
+        threads = [thread()]
+        left, added = bs.join_civil(threads, self.breslin())
+        self.assertEqual((len(left), added, len(threads)), (1, 0, 1))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -78,7 +78,7 @@
       "stage": "map",
       "open_card": "greaghs:civil:summary"
      },
-     "caption": "The civil records gathered so far name Greaghs in one marriage and one death, between 1878 and 1886. One of them is possibly at Greaghs.",
+     "caption": "The civil records gathered so far name Greaghs in one marriage and one death, between 1878 and 1886.",
      "people": [],
      "media": [],
      "evidence": {
@@ -86,9 +86,9 @@
        "greaghs:civil:summary"
       ],
       "basis": "civil_place",
-      "certainty": "possible"
+      "certainty": "stated"
      },
-     "duration_ms": 10000,
+     "duration_ms": 7200,
      "audio": null
     }
    ]
@@ -1514,18 +1514,19 @@
       "stage": "map",
       "open_card": "greaghs:familypresence:14"
      },
-     "caption": "The McCadden family appear in the records from 1878 to 1886. The civil registers add one death, in 1886.",
+     "caption": "The McCadden family appear in the records from 1878 to 1886. The civil registers add one marriage and one death, from 1878 to 1886.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "greaghs:familypresence:14",
+       "greaghs:civil:CIV-M-prov-006:bride",
        "greaghs:civil:CIV-D-prov-008:deceased"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 7600,
+     "duration_ms": 9600,
      "audio": null,
      "thread": {
       "id": "greaghs:family:14",
@@ -1533,7 +1534,7 @@
      }
     },
     {
-     "id": "greaghs:beat:familycivil:14-1878-marriage-civ-m-prov-006-possible",
+     "id": "greaghs:beat:familycivil:14-1878-marriage-civ-m-prov-006-stated",
      "kind": "familycivil",
      "chapter": "greaghs:ch:family-14",
      "time": {
@@ -1554,17 +1555,17 @@
       "stage": "map",
       "open_card": "greaghs:civil:CIV-M-prov-006:bride"
      },
-     "caption": "Hanna McCadden married James McManus on 16 July 1878. Hanna was possibly living in Greaghs.",
+     "caption": "Hanna McCadden married James McManus on 16 July 1878.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "greaghs:civil:CIV-M-prov-006:bride"
       ],
-      "basis": "civil_residence_assumed",
-      "certainty": "possible"
+      "basis": "civil_residence",
+      "certainty": "stated"
      },
-     "duration_ms": 6000,
+     "duration_ms": 4000,
      "audio": null,
      "thread": {
       "id": "greaghs:family:14",
