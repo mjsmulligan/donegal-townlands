@@ -174,17 +174,17 @@
    ]
   },
   {
-   "id": "rarooey:ch:families",
-   "title": "The families of Rarooey",
+   "id": "rarooey:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "rarooey:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "rarooey:ch:families",
+     "id": "rarooey:beat:closing:end",
+     "kind": "closing",
+     "chapter": "rarooey:ch:1926",
      "time": {
-      "label": "The families of Rarooey",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -197,26 +197,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "rarooey:census:1901"
+      "open_card": "rarooey:census:1926"
      },
-     "caption": "Here are the families of Rarooey, from 1901 to 1926. First, the Henderson and Robinson families.",
+     "caption": "The story reaches 1926 here, with two households in Rarooey.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "rarooey:census:1901",
        "rarooey:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "rarooey:family:01",
-      "label": "Henderson",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -260,8 +254,7 @@
      "audio": null,
      "thread": {
       "id": "rarooey:family:01",
-      "label": "Henderson",
-      "run": true
+      "label": "Henderson"
      }
     },
     {
@@ -332,8 +325,7 @@
      },
      "thread": {
       "id": "rarooey:family:01",
-      "label": "Henderson",
-      "run": true
+      "label": "Henderson"
      }
     },
     {
@@ -398,8 +390,7 @@
      },
      "thread": {
       "id": "rarooey:family:01",
-      "label": "Henderson",
-      "run": true
+      "label": "Henderson"
      }
     }
    ]
@@ -444,8 +435,7 @@
      "audio": null,
      "thread": {
       "id": "rarooey:family:02",
-      "label": "Robinson",
-      "run": true
+      "label": "Robinson"
      }
     },
     {
@@ -510,50 +500,8 @@
      },
      "thread": {
       "id": "rarooey:family:02",
-      "label": "Robinson",
-      "run": true
+      "label": "Robinson"
      }
-    }
-   ]
-  },
-  {
-   "id": "rarooey:ch:1926",
-   "title": "1926",
-   "beats": [
-    {
-     "id": "rarooey:beat:closing:end",
-     "kind": "closing",
-     "chapter": "rarooey:ch:1926",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "rarooey",
-      "name": "Rarooey",
-      "logainm_id": "14040",
-      "lat": 54.642163,
-      "lon": -8.105669,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "rarooey:census:1926"
-     },
-     "caption": "The story reaches 1926 here, with two households in Rarooey.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "rarooey:census:1926"
-      ],
-      "basis": "return_for_townland",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null
     }
    ]
   },
@@ -597,8 +545,7 @@
      "audio": null,
      "thread": {
       "id": "rarooey:family:03",
-      "label": "Wray",
-      "run": false
+      "label": "Wray"
      }
     },
     {
@@ -663,8 +610,138 @@
      },
      "thread": {
       "id": "rarooey:family:03",
-      "label": "Wray",
-      "run": false
+      "label": "Wray"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rarooey:ch:census1901",
+   "title": "1901 census",
+   "beats": [
+    {
+     "id": "rarooey:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "rarooey:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rarooey",
+      "name": "Rarooey",
+      "logainm_id": "14040",
+      "lat": 54.642163,
+      "lon": -8.105669,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rarooey:household:1901:1"
+     },
+     "caption": "Here is the one household of Rarooey in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rarooey:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Rarooey, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Eliza Henderson",
+        "rent": "4",
+        "note": "",
+        "to": "rarooey:beat:household:1901-1"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "rarooey:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "rarooey:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "rarooey:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rarooey",
+      "name": "Rarooey",
+      "logainm_id": "14040",
+      "lat": 54.642163,
+      "lon": -8.105669,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rarooey:household:1901:1"
+     },
+     "caption": "Eliza Henderson headed a household of four in Rarooey in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rarooey:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Rarooey, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Eliza Henderson",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "Sam Henderson",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Maggie Henderson",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "Jennie Henderson",
+        "rent": "11",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "rarooey:source:census1901",
+      "label": "1901 census"
      }
     }
    ]

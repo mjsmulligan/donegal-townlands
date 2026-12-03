@@ -17,15 +17,15 @@ fails, naming the beat.
 import csv, datetime, hashlib, json, pathlib, re, shutil, sys
 
 try:
-    from tools import events as bt, story_families as sf, credits, civil_story as cs
+    from tools import events as bt, story_families as sf, credits, civil_story as cs, story_destinations as sd
 except ImportError:                  # run as a script: python tools/build_story.py
     import events as bt, story_families as sf, credits
-    import civil_story as cs
+    import civil_story as cs, story_destinations as sd
 
 ROOT = bt.ROOT
 SCHEMA = 1
 BAPTISM_MIN_AGE = bt.BAPTISM_MIN_AGE
-KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyintro': 0, 'familyhead': 1, 'family': 2, 'baptism': 2, 'familycivil': 2, 'civil': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'photo': 5, 'closing': 9}
+KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyhead': 1, 'family': 2, 'baptism': 2, 'familycivil': 2, 'civil': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'householdindex': 3, 'household': 4, 'photo': 5, 'closing': 9}
 CERTAINTY = ('stated', 'accepted', 'possible')
 CAMERAS = ('parish', 'townland', 'household')
 
@@ -560,18 +560,6 @@ def family_head_beat(t, place):
     return b
 
 
-def families_intro_beat(display, place, events, end_label, names, sort, start_label='', span_ids=()):
-    """Opens the families section: the families of the townland over the span of the story."""
-    a, z = start_label or span_label(events[0]), end_label or span_label(events[-1])
-    span = f'from {a} to {z}' if a != z else f'in {a}'
-    who = name_list(names)
-    cap = f'Here are the families of {display}, {span}.' + (f' First, the {who} {"family" if len(names) == 1 else "families"}.' if who else '')
-    b = beat('familyintro', 'families', f"{place['townland']}:ch:families", events[0], cap, place,
-             basis='place_record', events=[events[0]['id'], events[-1]['id']] + list(span_ids))
-    b['time'] = {'label': f'The families of {display}', 'iso': events[0]['date']['iso'], 'sort': sort, 'approximate': True}
-    return b
-
-
 def family_census_beat(ev, place, thread):
     """One family's households in one census year, told in the family's own thread."""
     y, town = ev['date']['label'], place['name']
@@ -630,6 +618,31 @@ def dated_photo_beats(rows, place):
         cap = f"A photograph from {y}: {r['caption'].rstrip('.')}."
         out.append(beat('photo', r['file'], f"{place['townland']}:ch:{y}", ref, cap, place,
                         basis='dated_photograph', media=[r['file']]))
+    return out
+
+
+def census_exploration_beats(events, place):
+    """One census return walked through house by house: a list of the households to choose from, then one
+    moment for each. `events` are the household events of one return (tools/story_destinations.py)."""
+    if not events:
+        return []
+    y, town, slug = events[0]['date']['label'], place['name'], place['townland']
+    chapter, basis = f'{slug}:ch:census{y}', events[0]['association']['basis']
+    homes = []
+    for ev in events:
+        n = len(ev['members'])
+        who = f"{ev['head']} headed a household of {num(n)}" if ev['head'] else f'There was a household of {num(n)}'
+        b = beat('household', f"{y}-{ev['number']}", chapter, ev, f'{who} in {town} in {y}.', place,
+                 basis=basis, events=[ev['id']])
+        b['transcript'] = sd.household_transcript(ev, town)
+        homes.append(b)
+    n = len(events)
+    cap = f"Here {'is' if n == 1 else 'are'} the {plural(n, 'household', 'households')} of {town} in {y}."
+    index = beat('householdindex', y, chapter, events[0], cap, place, basis=basis, events=[e['id'] for e in events])
+    index['transcript'] = sd.index_transcript(events, [b['id'] for b in homes], town)
+    out = [index] + homes
+    for b in out:
+        b['thread'] = {'id': f'{slug}:source:census{y}', 'label': f'{y} census'}
     return out
 
 
@@ -736,6 +749,8 @@ def chapter_title(key, beats, display, threads=None):
         return 'The land'
     if key == 'families':
         return f'The families of {display}'
+    if key.startswith('census') and key[6:].isdigit():
+        return f'{key[6:]} census'
     if key == 'register':
         return 'The parish register'
     if key == 'civil':
@@ -750,7 +765,7 @@ def chapter_title(key, beats, display, threads=None):
     return key
 
 
-def generate(display, slug, place_record, events, by_event=None, header=None, today=None, dated=None, parish_files=None, griffiths_files=None, fam=None, census_files=None):
+def generate(display, slug, place_record, events, by_event=None, header=None, today=None, dated=None, parish_files=None, griffiths_files=None, fam=None, census_files=None, census_rows=None):
     """Pure: build the story dict and the list of refused items from already collected inputs."""
     today = today or datetime.date.today()
     by_event = by_event or {}
@@ -874,30 +889,36 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
     closing = [b for b in beats if b['kind'] == 'closing']
     beats = [b for b in beats if b['kind'] != 'closing']
     picked = set(fam.get('highlights') or [])
-    told, rest = [], []
+    first_told, rest = [], []
     for t in threads:
         if t['id'] not in tbeats:
             continue
         tb = sorted(tbeats[t['id']], key=order)
         for b in tb:
-            b['thread'] = {'id': t['id'], 'label': t['label'], 'run': t['id'] in picked}
-        (told if t['id'] in picked else rest).append(tb)
-    for group in (told, rest):
+            b['thread'] = {'id': t['id'], 'label': t['label']}
+        (first_told if t['id'] in picked else rest).append(tb)
+    for group in (first_told, rest):
         group.sort(key=lambda tb: order(tb[0]))
-    if told and events:
-        first = told[0][0]
-        intro = families_intro_beat(display, place, events, span_z,
-                                    [tb[0]['thread']['label'] for tb in told], first['time']['sort'], span_a, span_ids)
-        intro['thread'] = dict(first['thread'])
-        told[0].insert(0, intro)
-    beats = beats + [b for tb in told for b in tb] + closing + [b for tb in rest for b in tb]
+    # house by house through a census return, where the held return is complete enough
+    explored, home_events = [], []
+    if not note:
+        for e in events:
+            y = e['date']['label']
+            if e['type'] == 'census' and y in sd.CENSUS_EXPLORATIONS:
+                found = sd.household_events(slug, e, (census_rows or {}).get(y))
+                home_events += found
+                explored += census_exploration_beats(found, place)
+    # the townland's own story ends at the closing card, where the viewer chooses. The families (the user's
+    # highlights first) and the census follow it, each a track of its own, and none plays unasked
+    beats = beats + closing + [b for tb in first_told + rest for b in tb] + explored
     extra_events = [x for t in threads for x in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + ([fam['register']] if fam.get('register') else []) + ([fam['civil_summary']] if fam.get('civil_summary') else [])
+    extra_events += home_events
     by_id = {e['id']: e for e in events + extra_events}
     known = set(by_id)
     years = {int(b['time']['sort'][:4]) for b in dated_beats} | {nm.get('families', 0)}
     known |= set(by_id)
     for b in beats:
-        problems = check_beat(b, by_id, known, years if b['kind'] in ('title', 'familyintro') else ())
+        problems = check_beat(b, by_id, known, years if b['kind'] == 'title' else ())
         if problems:
             raise ValueError(b.get('id', '?') + ': ' + '; '.join(problems))
     ids = [b['id'] for b in beats]
@@ -972,21 +993,7 @@ def page_sources(doc, events):
     return out
 
 
-def explore_block(doc):
-    """The explore hub the player opens from the Explore button and the closing card: the families the story
-    tells and the record sources it draws on, each pointing at the first beat that tells it."""
-    families, sources, seen = [], [], set()
-    names = {'estate': 'Estate records', 'valuation': "Griffith's Valuation", 'register': 'Parish register',
-             'baptism': 'Parish baptisms', 'civil': 'Civil records', 'census': 'Census returns'}
-    for c in doc['chapters']:
-        for b in c['beats']:
-            if b['kind'] in ('familyhead', 'family') and (b.get('thread') or {}).get('id') not in {f['thread'] for f in families}:
-                t = b.get('thread') or {}
-                families.append({'beat': b['id'], 'label': t.get('label', ''), 'thread': t.get('id', '')})
-            elif b['kind'] in names and b['kind'] not in seen:
-                seen.add(b['kind'])
-                sources.append({'beat': b['id'], 'label': names[b['kind']]})
-    return {'families': families, 'sources': sources}
+explore_block = sd.explore_block
 
 
 def _payload(doc, found, outline=None, events=None):
@@ -1011,10 +1018,10 @@ def _payload(doc, found, outline=None, events=None):
         payload['sources'] = page_sources(doc, events)
         titles = {e['id']: e['title'] for e in events if e['type'] == 'family'}
         ex = explore_block(doc)
-        for f in ex['families']:
-            if not f['label']:
-                eid = next(b['evidence']['events'][0] for c in doc['chapters'] for b in c['beats'] if b['id'] == f['beat'])
-                f['label'] = re.sub(r'\s+(family|families)$', '', re.sub(r'^The ', '', titles.get(eid, '')))
+        for d in ex['destinations']:
+            if d['type'] == 'family' and not d['label']:
+                eid = next(b['evidence']['events'][0] for c in doc['chapters'] for b in c['beats'] if b['id'] == d['beats'][0])
+                d['label'] = re.sub(r'\s+(family|families)$', '', re.sub(r'^The ', '', titles.get(eid, '')))
         payload['explore'] = ex
     if outline:
         payload['outline'] = outline
@@ -1149,6 +1156,20 @@ def census_files_by_year(rows):
     return out
 
 
+def census_rows(base):
+    """The people of each return as attached to the case (records/census.json), by year. Read only."""
+    path = base / 'records' / 'census.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+
+
+def source_events(name, today=None, events=None):
+    """The household events a case's census explorations cite."""
+    events = bt.events_for(name, today)['events'] if events is None else events
+    rows = census_rows(ROOT / 'townlands' / name)
+    return [h for e in events if e['type'] == 'census' and e['date']['label'] in sd.CENSUS_EXPLORATIONS
+            for h in sd.household_events(name, e, rows.get(e['date']['label']))]
+
+
 def collect(name, today):
     """Gather everything `generate` needs for one case, reading files and writing none.
     Returns (inputs, problems). `inputs` is None when the case cannot be built, and `problems` says why.
@@ -1173,7 +1194,7 @@ def collect(name, today):
                  [r for r in found['rows'] if r['file'] in unplaced and r.get('scope') == 'family'],
                  [r['file'] for r in found['rows'] if r.get('scope') == 'parish'],
                  [r['file'] for r in found['rows'] if r.get('scope') == 'griffiths'], family_inputs(base, name, today, display),
-                 census_files_by_year(found['rows'])),
+                 census_files_by_year(found['rows']), census_rows(base)),
     }
     return inputs, []
 
@@ -1221,7 +1242,7 @@ def _build(name, today, only_story, written):
     if _num(place.get('latitude')) is None or _num(place.get('longitude')) is None:
         print('  no usable coordinates, so no page was built.')      # RO-01
     else:
-        written.append(str(write_page(name, doc, found, feed['events'] + [e for t in (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', []) for e in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + [r for r in [(inputs['args'][10] if len(inputs['args']) > 10 else {}).get('register'), (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('civil_summary')] if r]).relative_to(ROOT)))
+        written.append(str(write_page(name, doc, found, feed['events'] + source_events(name, today, feed['events']) + [e for t in (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', []) for e in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + [r for r in [(inputs['args'][10] if len(inputs['args']) > 10 else {}).get('register'), (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('civil_summary')] if r]).relative_to(ROOT)))
     for row_id, why in refused + [(r, w) for r, w in feed['skipped']]:
         print('  left out ' + row_id + ': ' + why)
     return 0
@@ -1262,8 +1283,8 @@ def check_document(doc, events, families=0):
              if b.get('kind') == 'photo' and (b.get('evidence') or {}).get('basis') == 'dated_photograph'} | {families}
     for b in beats:
         problems += [f"{b.get('id', '?')}: {p}" for p in
-                     check_beat(b, by_id, set(by_id), years if b.get('kind') in ('title', 'familyintro') else ())]
-    if len(events) < 2:
+                     check_beat(b, by_id, set(by_id), years if b.get('kind') == 'title' else ())]
+    if len([e for e in events if e.get('type') != 'household']) < 2:
         if len(beats) > 1:
             problems.append('a case with fewer than two events may hold only the title beat')
         if not doc.get('note'):
@@ -1279,7 +1300,8 @@ def check_repo(today=None):
         name = path.parent.parent.name
         try:
             doc = json.loads(path.read_text(encoding='utf-8'))
-            events = bt.events_for(name, today)['events'] + thread_events(name, today)
+            events = bt.events_for(name, today)['events']
+            events = events + thread_events(name, today) + source_events(name, today, events)
             families = sf.names(ROOT / 'townlands' / name)['families'] + threads_with_register(name, today)[1]
         except (ValueError, OSError) as e:
             problems.append(f'{name}: story.json cannot be checked: {e}')

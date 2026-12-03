@@ -181,17 +181,17 @@
    ]
   },
   {
-   "id": "ardeskin:ch:families",
-   "title": "The families of Ardeskin",
+   "id": "ardeskin:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "ardeskin:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "ardeskin:ch:families",
+     "id": "ardeskin:beat:closing:end",
+     "kind": "closing",
+     "chapter": "ardeskin:ch:1926",
      "time": {
-      "label": "The families of Ardeskin",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -204,26 +204,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeskin:census:1901"
+      "open_card": "ardeskin:census:1926"
      },
-     "caption": "Here are the families of Ardeskin, from 1901 to 1926. First, the Harkin and Murray families.",
+     "caption": "The story reaches 1926 here, with one household in Ardeskin.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeskin:census:1901",
        "ardeskin:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "ardeskin:family:01",
-      "label": "Harkin",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -267,8 +261,7 @@
      "audio": null,
      "thread": {
       "id": "ardeskin:family:01",
-      "label": "Harkin",
-      "run": true
+      "label": "Harkin"
      }
     },
     {
@@ -351,8 +344,7 @@
      },
      "thread": {
       "id": "ardeskin:family:01",
-      "label": "Harkin",
-      "run": true
+      "label": "Harkin"
      }
     }
    ]
@@ -397,8 +389,7 @@
      "audio": null,
      "thread": {
       "id": "ardeskin:family:04",
-      "label": "Murray",
-      "run": true
+      "label": "Murray"
      }
     },
     {
@@ -487,8 +478,7 @@
      },
      "thread": {
       "id": "ardeskin:family:04",
-      "label": "Murray",
-      "run": true
+      "label": "Murray"
      }
     },
     {
@@ -571,50 +561,8 @@
      },
      "thread": {
       "id": "ardeskin:family:04",
-      "label": "Murray",
-      "run": true
+      "label": "Murray"
      }
-    }
-   ]
-  },
-  {
-   "id": "ardeskin:ch:1926",
-   "title": "1926",
-   "beats": [
-    {
-     "id": "ardeskin:beat:closing:end",
-     "kind": "closing",
-     "chapter": "ardeskin:ch:1926",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ardeskin",
-      "name": "Ardeskin",
-      "logainm_id": "14026",
-      "lat": 54.649778,
-      "lon": -8.096602,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ardeskin:census:1926"
-     },
-     "caption": "The story reaches 1926 here, with one household in Ardeskin.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ardeskin:census:1926"
-      ],
-      "basis": "return_for_townland",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null
     }
    ]
   },
@@ -658,8 +606,7 @@
      "audio": null,
      "thread": {
       "id": "ardeskin:family:03",
-      "label": "McMullin",
-      "run": false
+      "label": "McMullin"
      }
     },
     {
@@ -718,8 +665,7 @@
      },
      "thread": {
       "id": "ardeskin:family:03",
-      "label": "McMullin",
-      "run": false
+      "label": "McMullin"
      }
     }
    ]
@@ -764,8 +710,7 @@
      "audio": null,
      "thread": {
       "id": "ardeskin:family:02",
-      "label": "McGroarty",
-      "run": false
+      "label": "McGroarty"
      }
     },
     {
@@ -848,8 +793,247 @@
      },
      "thread": {
       "id": "ardeskin:family:02",
-      "label": "McGroarty",
-      "run": false
+      "label": "McGroarty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardeskin:ch:census1901",
+   "title": "1901 census",
+   "beats": [
+    {
+     "id": "ardeskin:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "ardeskin:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeskin",
+      "name": "Ardeskin",
+      "logainm_id": "14026",
+      "lat": 54.649778,
+      "lon": -8.096602,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeskin:household:1901:1"
+     },
+     "caption": "Here are the two households of Ardeskin in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeskin:household:1901:1",
+       "ardeskin:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Ardeskin, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Bridget Harkin",
+        "rent": "6",
+        "note": "",
+        "to": "ardeskin:beat:household:1901-1"
+       },
+       {
+        "ref": "2",
+        "name": "Daniel Murray",
+        "rent": "7",
+        "note": "",
+        "to": "ardeskin:beat:household:1901-2"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardeskin:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "ardeskin:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "ardeskin:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeskin",
+      "name": "Ardeskin",
+      "logainm_id": "14026",
+      "lat": 54.649778,
+      "lon": -8.096602,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeskin:household:1901:1"
+     },
+     "caption": "Bridget Harkin headed a household of six in Ardeskin in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeskin:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Ardeskin, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Bridget Harkin",
+        "rent": "77",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Michael Harkin",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph Harkin",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Daughter in Law",
+        "name": "Rose Harkin",
+        "rent": "31",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Thos Joseph Harkin",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "James Francis Harkin",
+        "rent": "2",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardeskin:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "ardeskin:beat:household:1901-2",
+     "kind": "household",
+     "chapter": "ardeskin:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeskin",
+      "name": "Ardeskin",
+      "logainm_id": "14026",
+      "lat": 54.649778,
+      "lon": -8.096602,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeskin:household:1901:2"
+     },
+     "caption": "Daniel Murray headed a household of seven in Ardeskin in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeskin:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Ardeskin, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Daniel Murray",
+        "rent": "56",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Murray",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Edward Murray",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William A Murray",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margaret E Murray",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John W Murray",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Eva Caroline Murray",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardeskin:source:census1901",
+      "label": "1901 census"
      }
     }
    ]

@@ -7,7 +7,7 @@ holds and gives the story four things:
   names      the family names each source carries, for the milestone captions, and the number of families
   threads    one thread for each told family: its census households by year, as events the story can cite,
              and where the family appears, which is what the highlight rule ranks
-  highlights the threads the lean-back run tells, chosen by rule or by the user's list
+  highlights the families the exploration hub lists first, chosen by rule or by the user's list
   the rule   longest presence first (first source to last), then the most sources, then the most census households
 
 Nothing here changes a source or a variant row. A family with no census household in a year gets no beat for
@@ -322,7 +322,7 @@ def census_event(name, fid, n, year, groups, households=()):
 
 
 def highlights(found, base):
-    """The ids of the threads the lean-back run tells. A file `<slug>_story_highlights.csv` in
+    """The ids of the families the hub lists first. A file `<slug>_story_highlights.csv` in
     data/research/associations, with a `family` column, is the user's own list and replaces the rule.
     Without it: longest presence, then most sources, then most census households, then name."""
     mine = bt.ASSOC_DIR / (base.name + '_story_highlights.csv')

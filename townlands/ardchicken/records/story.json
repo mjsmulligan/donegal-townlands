@@ -181,17 +181,17 @@
    ]
   },
   {
-   "id": "ardchicken:ch:families",
-   "title": "The families of Ardchicken",
+   "id": "ardchicken:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "ardchicken:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "ardchicken:ch:families",
+     "id": "ardchicken:beat:closing:end",
+     "kind": "closing",
+     "chapter": "ardchicken:ch:1926",
      "time": {
-      "label": "The families of Ardchicken",
-      "iso": "1901",
-      "sort": "1911-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -204,26 +204,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardchicken:census:1901"
+      "open_card": "ardchicken:census:1926"
      },
-     "caption": "Here are the families of Ardchicken, from 1901 to 1926. First, the Cook and Hurst families.",
+     "caption": "The story reaches 1926 here, with one household in Ardchicken.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardchicken:census:1901",
        "ardchicken:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "ardchicken:family:01",
-      "label": "Cook",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -267,8 +261,7 @@
      "audio": null,
      "thread": {
       "id": "ardchicken:family:01",
-      "label": "Cook",
-      "run": true
+      "label": "Cook"
      }
     },
     {
@@ -351,8 +344,7 @@
      },
      "thread": {
       "id": "ardchicken:family:01",
-      "label": "Cook",
-      "run": true
+      "label": "Cook"
      }
     }
    ]
@@ -397,8 +389,7 @@
      "audio": null,
      "thread": {
       "id": "ardchicken:family:02",
-      "label": "Hurst",
-      "run": true
+      "label": "Hurst"
      }
     },
     {
@@ -463,50 +454,8 @@
      },
      "thread": {
       "id": "ardchicken:family:02",
-      "label": "Hurst",
-      "run": true
+      "label": "Hurst"
      }
-    }
-   ]
-  },
-  {
-   "id": "ardchicken:ch:1926",
-   "title": "1926",
-   "beats": [
-    {
-     "id": "ardchicken:beat:closing:end",
-     "kind": "closing",
-     "chapter": "ardchicken:ch:1926",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ardchicken",
-      "name": "Ardchicken",
-      "logainm_id": "14025",
-      "lat": 54.642736,
-      "lon": -8.111924,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ardchicken:census:1926"
-     },
-     "caption": "The story reaches 1926 here, with one household in Ardchicken.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ardchicken:census:1926"
-      ],
-      "basis": "return_for_townland",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null
     }
    ]
   },
@@ -550,8 +499,7 @@
      "audio": null,
      "thread": {
       "id": "ardchicken:family:04",
-      "label": "Kyle",
-      "run": false
+      "label": "Kyle"
      }
     },
     {
@@ -616,8 +564,7 @@
      },
      "thread": {
       "id": "ardchicken:family:04",
-      "label": "Kyle",
-      "run": false
+      "label": "Kyle"
      }
     }
    ]
@@ -662,8 +609,7 @@
      "audio": null,
      "thread": {
       "id": "ardchicken:family:05",
-      "label": "Meehan",
-      "run": false
+      "label": "Meehan"
      }
     },
     {
@@ -740,8 +686,7 @@
      },
      "thread": {
       "id": "ardchicken:family:05",
-      "label": "Meehan",
-      "run": false
+      "label": "Meehan"
      }
     }
    ]
@@ -786,8 +731,7 @@
      "audio": null,
      "thread": {
       "id": "ardchicken:family:03",
-      "label": "Joyce",
-      "run": false
+      "label": "Joyce"
      }
     },
     {
@@ -852,8 +796,217 @@
      },
      "thread": {
       "id": "ardchicken:family:03",
-      "label": "Joyce",
-      "run": false
+      "label": "Joyce"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardchicken:ch:census1901",
+   "title": "1901 census",
+   "beats": [
+    {
+     "id": "ardchicken:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "ardchicken:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardchicken",
+      "name": "Ardchicken",
+      "logainm_id": "14025",
+      "lat": 54.642736,
+      "lon": -8.111924,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardchicken:household:1901:1"
+     },
+     "caption": "Here are the two households of Ardchicken in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardchicken:household:1901:1",
+       "ardchicken:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Ardchicken, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Hugh Meehan",
+        "rent": "5",
+        "note": "",
+        "to": "ardchicken:beat:household:1901-1"
+       },
+       {
+        "ref": "2",
+        "name": "Alexander Kyle",
+        "rent": "3",
+        "note": "",
+        "to": "ardchicken:beat:household:1901-2"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardchicken:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "ardchicken:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "ardchicken:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardchicken",
+      "name": "Ardchicken",
+      "logainm_id": "14025",
+      "lat": 54.642736,
+      "lon": -8.111924,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardchicken:household:1901:1"
+     },
+     "caption": "Hugh Meehan headed a household of five in Ardchicken in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardchicken:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Ardchicken, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Hugh Meehan",
+        "rent": "27",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Bridget Meehan",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Michael Joseph Meehan",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Eugene Meehan",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Hugh Meehan",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardchicken:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "ardchicken:beat:household:1901-2",
+     "kind": "household",
+     "chapter": "ardchicken:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardchicken",
+      "name": "Ardchicken",
+      "logainm_id": "14025",
+      "lat": 54.642736,
+      "lon": -8.111924,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardchicken:household:1901:2"
+     },
+     "caption": "Alexander Kyle headed a household of three in Ardchicken in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardchicken:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Ardchicken, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Alexander Kyle",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rose Kyle",
+        "rent": "44",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Cecely Boyle",
+        "rent": "17",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardchicken:source:census1901",
+      "label": "1901 census"
      }
     }
    ]

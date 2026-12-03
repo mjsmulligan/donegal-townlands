@@ -181,17 +181,17 @@
    ]
   },
   {
-   "id": "drumgun:ch:families",
-   "title": "The families of Drumgun",
+   "id": "drumgun:ch:1926",
+   "title": "1926",
    "beats": [
     {
-     "id": "drumgun:beat:familyintro:families",
-     "kind": "familyintro",
-     "chapter": "drumgun:ch:families",
+     "id": "drumgun:beat:closing:end",
+     "kind": "closing",
+     "chapter": "drumgun:ch:1926",
      "time": {
-      "label": "The families of Drumgun",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -204,26 +204,20 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumgun:census:1901"
+      "open_card": "drumgun:census:1926"
      },
-     "caption": "Here are the families of Drumgun, from 1901 to 1926. First, the Stewart and Wilson families.",
+     "caption": "The story reaches 1926 here, with two households in Drumgun.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumgun:census:1901",
        "drumgun:census:1926"
       ],
-      "basis": "place_record",
+      "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "drumgun:family:01",
-      "label": "Stewart",
-      "run": true
-     }
+     "duration_ms": 4000,
+     "audio": null
     }
    ]
   },
@@ -267,8 +261,7 @@
      "audio": null,
      "thread": {
       "id": "drumgun:family:01",
-      "label": "Stewart",
-      "run": true
+      "label": "Stewart"
      }
     },
     {
@@ -351,8 +344,7 @@
      },
      "thread": {
       "id": "drumgun:family:01",
-      "label": "Stewart",
-      "run": true
+      "label": "Stewart"
      }
     },
     {
@@ -435,8 +427,7 @@
      },
      "thread": {
       "id": "drumgun:family:01",
-      "label": "Stewart",
-      "run": true
+      "label": "Stewart"
      }
     },
     {
@@ -525,8 +516,7 @@
      },
      "thread": {
       "id": "drumgun:family:01",
-      "label": "Stewart",
-      "run": true
+      "label": "Stewart"
      }
     }
    ]
@@ -571,8 +561,7 @@
      "audio": null,
      "thread": {
       "id": "drumgun:family:02",
-      "label": "Wilson",
-      "run": true
+      "label": "Wilson"
      }
     },
     {
@@ -631,8 +620,7 @@
      },
      "thread": {
       "id": "drumgun:family:02",
-      "label": "Wilson",
-      "run": true
+      "label": "Wilson"
      }
     },
     {
@@ -703,24 +691,23 @@
      },
      "thread": {
       "id": "drumgun:family:02",
-      "label": "Wilson",
-      "run": true
+      "label": "Wilson"
      }
     }
    ]
   },
   {
-   "id": "drumgun:ch:1926",
-   "title": "1926",
+   "id": "drumgun:ch:census1901",
+   "title": "1901 census",
    "beats": [
     {
-     "id": "drumgun:beat:closing:end",
-     "kind": "closing",
-     "chapter": "drumgun:ch:1926",
+     "id": "drumgun:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "drumgun:ch:census1901",
      "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -733,20 +720,122 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumgun:census:1926"
+      "open_card": "drumgun:household:1901:1"
      },
-     "caption": "The story reaches 1926 here, with two households in Drumgun.",
+     "caption": "Here is the one household of Drumgun in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumgun:census:1926"
+       "drumgun:household:1901:1"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
      },
      "duration_ms": 4000,
-     "audio": null
+     "audio": null,
+     "transcript": {
+      "title": "Households of Drumgun, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "George Stewart",
+        "rent": "6",
+        "note": "",
+        "to": "drumgun:beat:household:1901-1"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumgun:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "drumgun:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "drumgun:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumgun",
+      "name": "Drumgun",
+      "logainm_id": "14008",
+      "lat": 54.648871,
+      "lon": -8.152539,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumgun:household:1901:1"
+     },
+     "caption": "George Stewart headed a household of six in Drumgun in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumgun:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Drumgun, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "George Stewart",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Isabella Stewart",
+        "rent": "57",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William C Stewart",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah J Stewart",
+        "rent": "23",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Ellen Stewart",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Isabella Stewart",
+        "rent": "17",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumgun:source:census1901",
+      "label": "1901 census"
+     }
     }
    ]
   }
