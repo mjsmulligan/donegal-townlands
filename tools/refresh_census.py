@@ -70,6 +70,8 @@ class YearSpec:
     label: str
 
 
+import census_ded_names  # noqa: E402
+
 ENDPOINT_1926 = "https://c26-api.nationalarchives.ie/api/census/query_c26a/census-records.csv"
 ENDPOINT_1901_1911 = "https://api-census.nationalarchives.ie/census/query/census-records.csv"
 SPECS = {
@@ -145,6 +147,11 @@ class Dataset:
     source_path: pathlib.Path
     year: int = 1926
     new: bool = False            # no source file yet: this run acquires it
+
+    @property
+    def nai_name(self) -> str:
+        """The DED as NAI spells it in this year: what is asked for and what the rows must carry."""
+        return census_ded_names.nai_name(self.ded_name, self.year)
 
     @property
     def spec(self) -> "YearSpec":
@@ -469,11 +476,11 @@ def validate_download(dl: Download, ds: Dataset, previous: bytes, allow_shrink: 
     deds: dict[str, int] = {}
     for r in data:
         deds[r[idx["ded"]]] = deds.get(r[idx["ded"]], 0) + 1
-    if ds.ded_name.casefold() not in {d.casefold() for d in deds}:
-        raise RefreshError(f"DED {ds.ded_name!r} is not represented; found {sorted(deds)}")
-    stray = [d for d in deds if ds.ded_name.casefold() not in d.casefold()]
+    if ds.nai_name.casefold() not in {d.casefold() for d in deds}:
+        raise RefreshError(f"DED {ds.nai_name!r} is not represented; found {sorted(deds)}")
+    stray = [d for d in deds if ds.nai_name.casefold() not in d.casefold()]
     if stray:
-        raise RefreshError(f"DED values that do not match the query {ds.ded_name!r}: {stray}")
+        raise RefreshError(f"DED values that do not match the query {ds.nai_name!r}: {stray}")
     ids = [r[idx[locator]] for r in data]
     if any(not i.strip() for i in ids):
         raise RefreshError(f"Blank {locator} values found")
@@ -578,7 +585,7 @@ def stage_all(datasets: list[Dataset], get, staging: pathlib.Path, *, delay: flo
         results.append(res)
         try:
             spec = ds.spec
-            key = (spec.endpoint, ds.ded_name, ds.county)
+            key = (spec.endpoint, ds.nai_name, ds.county)
             print(f"Fetching {ds.ded_name} {ds.year} (Logainm {ds.ded_id}, {ds.county}) ...", flush=True)
             if ds.new:
                 previous = reference_header(ds)      # header only, so there is no earlier row count to fall short of
@@ -590,7 +597,7 @@ def stage_all(datasets: list[Dataset], get, staging: pathlib.Path, *, delay: flo
                     sleep(delay)
                 first = False
                 try:
-                    cache[key] = download_ded(ds.ded_name, ds.county, get_for(get, spec.endpoint),
+                    cache[key] = download_ded(ds.nai_name, ds.county, get_for(get, spec.endpoint),
                                               page_size=page_size, delay=delay, retries=retries, sleep=sleep)
                 except RefreshError as exc:
                     cache[key] = exc
@@ -603,7 +610,7 @@ def stage_all(datasets: list[Dataset], get, staging: pathlib.Path, *, delay: flo
             staged.write_bytes(dl.content)
             if staged.read_bytes() != dl.content:
                 raise RefreshError("Staged file does not match the downloaded bytes")
-            cmp = compare(split_records(dl.content)[0] if ds.new else previous, dl.content, ds.ded_name, spec)
+            cmp = compare(split_records(dl.content)[0] if ds.new else previous, dl.content, ds.nai_name, spec)
             res.staged = staged
             res.records, res.pages = facts["records"], dl.pages
             res.sha256 = sha256_bytes(dl.content)
@@ -636,7 +643,7 @@ def check_county_against_snapshot(ds: Dataset, previous: bytes) -> None:
 # ----------------------------------------------------------------------- outputs
 
 def query_text(ds: Dataset) -> str:
-    text = f"county={ds.county}&ded__icontains={ds.ded_name}&limit={PAGE_SIZE} (all pages)"
+    text = f"county={ds.county}&ded__icontains={ds.nai_name}&limit={PAGE_SIZE} (all pages)"
     if len(ds.spec.years_in_response) > 1:
         text += f"; rows with census_year={ds.year} selected"
     return text
@@ -764,7 +771,7 @@ def direct_download_fields(res: Result, acquired_date: str) -> dict:
         "origin_repository": ds.spec.endpoint,
         "origin_path": query_text(ds).replace(" (all pages)", f" (all pages, limit {PAGE_SIZE})", 1)
         if len(ds.spec.years_in_response) == 1 else
-        f"county={ds.county}&ded__icontains={ds.ded_name} (all pages, limit {PAGE_SIZE}); rows with census_year={ds.year} selected",
+        f"county={ds.county}&ded__icontains={ds.nai_name} (all pages, limit {PAGE_SIZE}); rows with census_year={ds.year} selected",
         "repository_reference_commit": "not applicable (direct NAI download)",
         "upstream_generation_commit": "not applicable (direct NAI download)",
         "retrieval_method": (f"Direct download from the NAI {ds.year} census API by tools/refresh_census.py. "

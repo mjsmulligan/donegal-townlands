@@ -55,6 +55,8 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import census_ded_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACES_CSV = ROOT / "data" / "processed" / "places" / "places.csv"
@@ -275,7 +277,7 @@ def attach_ded(ded, files, places_all, index, review_old):
             # NAI's search for a DED name is a substring match, so the Clogher files also hold
             # the Magheraclogher DED. Those rows belong to another DED and are not attached here.
             row_ded = (raw.get("ded") or "").strip()
-            if row_ded and row_ded.casefold() != ded.casefold():
+            if row_ded and row_ded.casefold() not in {ded.casefold(), census_ded_names.nai_name(ded, year).casefold()}:
                 continue
             by_spelling.setdefault(raw.get("townland", ""), []).append(raw)
 

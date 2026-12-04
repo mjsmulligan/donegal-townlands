@@ -162,6 +162,18 @@ class DedListTests(unittest.TestCase):
         self.assertEqual((self.src / "Beta_1926.csv").read_bytes(), self.repo.old["Beta"])
         self.assertTrue(self.repo.verify())
 
+    def test_a_ded_nai_spells_differently_keeps_the_register_name_on_its_file(self):
+        names = pathlib.Path(self.tmp.name) / "names.csv"
+        names.write_text("ded_id,name_en,census_year,nai_name,note\n1003,Gamma,1926,Gamme,x\n", encoding="utf-8")
+        server = self.server()
+        server.data["Gamme"] = [line(40, "Gamme")]
+        with mock.patch.object(rc.census_ded_names, "FILE", names):
+            self.assertEqual(self.go(server, ["1003"]), 0)
+        self.assertEqual((self.src / "Gamma_1926.csv").read_bytes(), HEADER + line(40, "Gamme"))
+        row = self.manifest()["Gamma_1926.csv"]
+        self.assertEqual(row["ded"], "Gamma")
+        self.assertIn("ded__icontains=Gamme", row["origin_path"])
+
     def test_dry_run_reports_and_writes_nothing(self):
         before = self.repo.snapshot()
         self.assertEqual(self.go(self.server(), ["1001", "1003"], apply=False), 0)
