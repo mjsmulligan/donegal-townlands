@@ -1,4 +1,5 @@
 """The map index (RO-11 to RO-14): story links, no link without a story, no brown, credit."""
+import json
 import unittest
 from tools import build
 
@@ -27,11 +28,28 @@ class IndexTests(unittest.TestCase):
         self.assertIn('data-name="Beta"', p)
         self.assertEqual(p.count('"type": "Point"'), 1)
 
-    def test_case_with_no_records_has_a_card_and_no_pin(self):
-        empty = dict(E2, lat='54.7', lng='-8.1')
-        p = build.index_page([E1, empty], TEMPLATE)
-        self.assertIn('data-name="Beta"', p)
-        self.assertEqual(p.count('"type": "Point"'), 1)
+    def features(self, page):
+        return json.JSONDecoder().raw_decode(page[page.index('var data=') + len('var data='):])[0]['features']
+
+    def test_an_unresearched_townland_with_a_boundary_is_on_the_map(self):
+        empty = dict(E2, lat='54.69', lng='-7.99', outline=self.OUTLINE)
+        p = build.index_page([empty], TEMPLATE)
+        (f,) = self.features(p)
+        self.assertEqual((f['properties']['slug'], f['properties']['kind']), ('beta', 'record'))
+        self.assertEqual(f['properties']['outline'], self.OUTLINE)
+        self.assertIn('<span class="card-tag">Townland Record</span>', p)      # shown, but not as researched
+        self.assertIn('No records held yet', p)
+
+    def test_a_point_is_enough_and_nothing_is_invented_without_geography(self):
+        pointed = dict(E2, lat='54.7', lng='-8.1')
+        self.assertEqual(self.features(build.index_page([pointed], TEMPLATE))[0]['geometry']['coordinates'], [-8.1, 54.7])
+        self.assertEqual(self.features(build.index_page([E2], TEMPLATE)), [])
+        self.assertIsNone(self.features(build.index_page([dict(E2, outline=self.OUTLINE)], TEMPLATE))[0]['geometry'])
+
+    def test_every_case_with_known_geography_is_on_the_published_map(self):
+        page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
+        want = {e['slug'] for e in build.index_entries() if (e['lat'] and e['lng']) or e['outline']}
+        self.assertEqual({f['properties']['slug'] for f in self.features(page)}, want)
 
     def test_no_placeholder_left_and_credit_present(self):
         p = self.page()

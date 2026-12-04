@@ -1,4 +1,6 @@
 """DED outlines made by dissolving the townland outlines (tools/build_ded_boundaries.py)."""
+import collections
+import csv
 import json
 import unittest
 from tools import build_ded_boundaries as bd, build
@@ -46,12 +48,29 @@ class CommittedFileTests(unittest.TestCase):
     def setUpClass(cls):
         cls.geo = json.loads(bd.Path(build.DED_FILE).read_text(encoding='utf-8'))
 
-    def test_five_deds_each_with_a_name_and_a_townland_count(self):
-        names = sorted(f['properties']['name_en'] for f in self.geo['features'])
-        self.assertEqual(names, ['Clogher', 'Donegal', 'Laghy', 'Tawnawully', 'Tullynaught'])
-        for f in self.geo['features']:
-            self.assertGreater(f['properties']['townlands'], 0)
-            self.assertLessEqual(f['properties']['with_outline'], f['properties']['townlands'])
+    def test_every_ded_in_the_register_with_townlands_has_a_shape_name_and_count(self):
+        """Expected values come from the place register and the outline file, so a new DED needs no edit here."""
+        with (build.ROOT / 'data/processed/places/places.csv').open(encoding='utf-8-sig', newline='') as h:
+            rows = list(csv.DictReader(h))
+        towns = [r for r in rows if r['place_type'] == 'townland']
+        names = {r['logainm_id']: r['name_en'] for r in rows if r['place_type'] == 'ded'}
+        count = collections.Counter(r['ded_id'] for r in towns)
+        outlined = build.load_outlines()
+        have = collections.Counter(r['ded_id'] for r in towns if r['logainm_id'] in outlined)
+        shapes = {str(f['properties']['ded_id']): f['properties'] for f in self.geo['features']}
+        self.assertEqual(len(shapes), len(self.geo['features']))          # no DED twice
+        self.assertEqual(set(shapes), set(have))
+        for ded, p in shapes.items():
+            self.assertTrue(p['name_en'])
+            self.assertEqual(p['name_en'], names[ded])
+            self.assertEqual(p['townlands'], count[ded])
+            self.assertEqual(p['with_outline'], have[ded])
+            self.assertGreater(p['townlands'], 0)
+
+    def test_the_published_index_carries_the_current_ded_outlines(self):
+        page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
+        data = json.JSONDecoder().raw_decode(page[page.index('var data=') + len('var data='):])[0]
+        self.assertEqual(data['deds'], build.load_ded_outlines(), 'stale map: run python tools/build.py')
 
     def test_every_ded_is_one_closed_ring_and_credits_tailte(self):
         for f in self.geo['features']:
@@ -62,8 +81,33 @@ class CommittedFileTests(unittest.TestCase):
 
     def test_loader_gives_the_index_what_it_needs(self):
         deds = build.load_ded_outlines()
-        self.assertEqual(len(deds), 5)
-        self.assertEqual(sorted(deds[0]['properties']), ['ded_id', 'name', 'name_ga', 'townlands'])
+        self.assertEqual(len(deds), len(self.geo['features']))
+        for d, f in zip(deds, self.geo['features']):
+            p = d['properties']
+            self.assertEqual(sorted(p), ['ded_id', 'label', 'name', 'name_ga', 'townlands'])
+            self.assertEqual((p['ded_id'], p['name']), (f['properties']['ded_id'], f['properties']['name_en']))
+            self.assertTrue(p['name'])
+            self.assertGreater(p['townlands'], 0)
+            self.assertEqual(d['geometry'], f['geometry'])
+
+    def test_every_ded_has_a_label_point_inside_its_own_shape(self):
+        labels = build.load_ded_labels()
+        with build.DED_LABEL_FILE.open(encoding='utf-8-sig', newline='') as h:
+            rows = {r['ded_id']: r['name_en'] for r in csv.DictReader(h)}
+        for f in self.geo['features']:
+            ded, name = str(f['properties']['ded_id']), f['properties']['name_en']
+            self.assertIn(ded, labels, 'no label position for ' + name)
+            self.assertEqual(rows[ded], name)
+            lat, lng = labels[ded]
+            self.assertTrue(inside(lng, lat, f['geometry']['coordinates'][0]), name + ' label is outside its DED')
+
+
+def inside(x, y, ring):
+    hit = False
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            hit = not hit
+    return hit
 
 
 if __name__ == '__main__':

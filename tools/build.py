@@ -22,7 +22,7 @@ NEEDED = ('townland.json', 'content.json', 'records/census.json')
 EVIDENCE = NEEDED + ('records/events.csv', 'records/corrections.json')
 CENSUS_YEARS = ('1901', '1911', '1926')
 LOGAINM_CREDIT = 'Irish-language placename data by Logainm, Government of Ireland, licensed under CC BY 4.0.'
-NAT_ARCHIVES = 'https://www.census.nationalarchives.ie/'
+NAT_ARCHIVES = 'https://nationalarchives.ie/collections/search-the-census/'
 INDEX_MARK = '<!-- generated: donegal-townlands index -->'
 
 
@@ -110,6 +110,15 @@ INDEX_FOOTER = 'Placename data sourced from Logainm (Government of Ireland) & hi
 BOUNDARY_FILE = ROOT / 'data' / 'processed' / 'places' / 'townland_boundaries.geojson'
 BOUNDARY_CREDIT = 'Townland boundaries \u00a9 Tailte \u00c9ireann, CC BY 4.0'
 DED_FILE = ROOT / 'data' / 'processed' / 'places' / 'ded_boundaries.geojson'
+DED_LABEL_FILE = ROOT / 'data' / 'reference' / 'ded_label_positions.csv'
+
+
+def load_ded_labels():
+    """Hand-checked label points, as {ded_id: [latitude, longitude]} (data/reference/ded_label_positions.csv)."""
+    if not DED_LABEL_FILE.is_file():
+        return {}
+    with DED_LABEL_FILE.open(encoding='utf-8-sig', newline='') as h:
+        return {r['ded_id']: [float(r['latitude']), float(r['longitude'])] for r in csv.DictReader(h)}
 
 
 def load_outlines():
@@ -126,9 +135,15 @@ def load_ded_outlines():
     if not DED_FILE.is_file():
         return []
     gj = json.loads(DED_FILE.read_text(encoding='utf-8'))
+    labels = load_ded_labels()
+    for f in gj.get('features', []):
+        if str(f['properties']['ded_id']) not in labels:
+            print('warning: no label position for %s DED, add a row to data/reference/ded_label_positions.csv'
+                  % f['properties']['name_en'], file=sys.stderr)
     return [{'type': 'Feature',
              'properties': {'ded_id': f['properties']['ded_id'], 'name': f['properties']['name_en'],
-                            'name_ga': f['properties'].get('name_ga', ''), 'townlands': f['properties']['townlands']},
+                            'name_ga': f['properties'].get('name_ga', ''), 'townlands': f['properties']['townlands'],
+                            'label': labels.get(str(f['properties']['ded_id']))},
              'geometry': f['geometry']} for f in gj.get('features', []) if f.get('geometry')]
 
 
@@ -137,8 +152,9 @@ KIND = {'ready': 'census', 'partial': 'census', 'empty': 'record'}   # one colou
 
 def index_page(entries, template, deds=None):
     """The index page: a satellite map and a card for each case, from engine/index.html. entries are dicts with
-    slug, name, state, name_ga, lat, lng and doc (True when docs/data/<slug>.js exists). A case with no
-    coordinates, or with no records (state empty, a Logainm place record only), gets a card and no map pin. A case with a story opens it; a case without one has a card and no link. deds is a list of DED outline features:
+    slug, name, state, name_ga, lat, lng and doc (True when docs/data/<slug>.js exists). Where a case is on the
+    map depends only on what is known of its place: its outline, or failing that its point, whatever its state.
+    A case with neither gets a card and nothing on the map. A case with a story opens it; a case without one has a card and no link. deds is a list of DED outline features:
     with them the map opens on the DEDs and shows the townlands once the view is close enough (DECISIONS.md,
     2026-11-22); without them it shows every townland at once."""
     entries = sorted(entries, key=lambda e: e['name'].casefold())
@@ -166,15 +182,16 @@ def index_page(entries, template, deds=None):
             '        </article>\n' % (q(e['slug']), q(e['name']), where, name_link, ga, held, INDEX_TAGS[e['state']], links))
     features = []
     for e in entries:
-        if not (e['lat'] and e['lng']) or e['state'] == 'empty':
-            continue
+        point = bool(e['lat'] and e['lng'])
+        if not (point or e.get('outline')):
+            continue                                 # no known geography: never invent one
         props = {'name': e['name'], 'name_ga': e['name_ga'], 'slug': e['slug'], 'kind': KIND[e['state']],
                  'doc': bool(e.get('doc')), 'ded': str(e.get('ded', '')),
                  'href': './story.html?t=%s' % e['slug'] if e.get('doc') else ''}
         if e.get('outline'):
             props['outline'] = e['outline']          # drawn instead of the dot; the point stays as the centre
         features.append({'type': 'Feature', 'properties': props,
-                         'geometry': {'type': 'Point', 'coordinates': [float(e['lng']), float(e['lat'])]}})
+                         'geometry': {'type': 'Point', 'coordinates': [float(e['lng']), float(e['lat'])]} if point else None})
     collection = {'type': 'FeatureCollection', 'features': features}
     if deds:
         collection['deds'] = deds

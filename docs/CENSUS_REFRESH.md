@@ -12,12 +12,12 @@ The CSV saved is what NAI supplied. No column is added, removed, renamed or reor
 
 | Path | Treatment |
 |---|---|
-| `data/source/census/<DED>_<year>.csv` | Replaced. The manifest-covered original. One file per DED already held. |
+| `data/source/census/<DED>_<year>.csv` | Replaced. The manifest-covered original. One file per DED and year; new files are created for DEDs listed in `--ded-ids`. |
 | `data/source/manifest.csv` | The rows for the refreshed files are updated in the same transaction (provenance, date, SHA-256). Other rows are untouched. |
 | Years not chosen | Never touched. The workflow guard fails the run if another year's file would change. |
 | `townlands/`, `docs/`, `data/processed/` | Never touched. Derived census records are not regenerated (see below). |
 
-DEDs are discovered from the existing `*_1926.csv` files and their Logainm IDs are resolved from `data/processed/places/places.csv`. The place register holds the county only as an ID, so the tool maps 100013 to Donegal and checks that name against each existing file.
+With `--all`, DEDs are discovered from the existing files for each year and their Logainm IDs are resolved from `data/processed/places/places.csv`. The place register holds the county only as an ID, so the tool maps 100013 to Donegal and checks that name against each existing file.
 
 The Clogher request returns both the Clogher and Magheraclogher DEDs (the search is a substring match). The source file keeps the whole response, as it did before, so it holds 3627 rows, not the 665 Clogher rows.
 
@@ -32,6 +32,18 @@ Local (needs `pip install requests`):
 GitHub: Actions, "Refresh census from NAI", Run workflow. Choose the years, and leave "apply" ticked to replace and commit, or untick it for a dry run. "allow_schema_change" stays unticked unless the user has seen a dry run that reports a column difference. On success the workflow pushes a branch named `census-refresh-<years>-<UTC stamp>` for review (the Logainm snapshot convention). It fails with nothing changed if any DED fails. The manifest and comparison report are attached to the run as an artifact. No secret is needed.
 
 Both paths run `python tools/validate.py` after replacing. The workflow also fails if any file outside the list above would change.
+
+## Adding a new DED
+
+The DED input is a comma separated list of Logainm DED IDs (`--ded-ids`, or `ded_ids` in the workflow), the same convention as the "Logainm snapshot" workflow. Names, county and file names come from `places.csv`. A listed DED with no file for a year is acquired as `<DED name>_<year>.csv` with a new manifest row; one already held is refreshed. All of them are written, or none. DEDs not listed are not touched, so their files keep their earlier acquisition date.
+
+1. Run the "Logainm snapshot" workflow with all the DED IDs, then "Townland boundaries" (which also rebuilds the pages). Review and merge each branch.
+2. Add a label point for each new DED to `data/reference/ded_label_positions.csv` and check it on the map. The tests fail until it is there.
+3. `python tools/create_townland_cases.py`
+4. "Refresh census from NAI" with `ded_ids` (for example `1372490,1372513`) and all three years. Run it first with "apply" unticked, read the report, then run it with "apply" ticked and merge the branch.
+5. `python tools/attach_census.py`, then `python tools/build_story.py --all`, `python tools/build.py`, `python tools/validate.py`. Review `census_spelling_review.csv`.
+
+A new file's columns must match those of the held files of the same year, or the run stops.
 
 ## How a download is checked
 

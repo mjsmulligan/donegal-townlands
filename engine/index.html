@@ -44,6 +44,8 @@ h1{font:300 clamp(24px,5vw,34px)/1.05 var(--display);margin:0;letter-spacing:-.0
 .key{position:fixed;left:12px;bottom:28px;z-index:500;display:flex;flex-wrap:wrap;gap:4px 14px;max-width:calc(100vw - 24px);background:rgba(251,252,250,.88);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink2)}
 .key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--ink)}
 .key .k-census:before{background:var(--hill)}
+.key .k-record:before{background:#FBFCFA}
+@media (max-width:600px){.key{bottom:42px}}
 .leaflet-bottom{bottom:0}
 #listpanel{position:fixed;z-index:1000;top:0;bottom:0;left:0;width:min(520px,100vw);background:var(--wall);border-right:1px solid var(--rule);display:flex;flex-direction:column;transform:translateX(0);transition:transform .35s cubic-bezier(.22,.8,.24,1)}
 #listpanel[hidden]{display:none}
@@ -91,7 +93,7 @@ body.sheet-open .key{display:none}
 </div>
 <button type="button" class="pill" id="seelist" aria-expanded="false" aria-controls="listpanel">See list</button>
 <div id="sheet" role="dialog" aria-label="Townland details" hidden></div>
-<div class="key" aria-label="Map key"><span class="k-census">Records held</span></div>
+<div class="key" aria-label="Map key"><span class="k-census">Records held</span><span class="k-record">Place name only</span></div>
 <div id="listpanel" class="off" role="dialog" aria-label="List of townlands" hidden>
   <div class="panelhead"><div><h2 style="display:inline">Townland Index</h2><span class="count">__COUNT__ Records</span></div><button type="button" class="pill" id="closelist">Close</button></div>
   <input type="search" id="searchInput" class="search-input" placeholder="Search townland or Irish placename" aria-label="Search townlands">
@@ -177,7 +179,8 @@ __CARDS__    </div>
     group=L.featureGroup();
     if(data.attribution) map.attributionControl.addAttribution(data.attribution);
     data.features.forEach(function(f){
-      var p=f.properties, c=f.geometry.coordinates;
+      var p=f.properties, c=f.geometry?f.geometry.coordinates:null;
+      if(!c){ var mid=L.geoJSON(p.outline).getBounds().getCenter(); c=[mid.lng,mid.lat]; }   /* outline and no point */
       var m, label=p.name_ga?p.name+' ('+p.name_ga+')':p.name;
       if(p.outline){
         /* the townland's own outline (Tailte Eireann). A dot is drawn only where there is no outline. */
@@ -200,7 +203,7 @@ __CARDS__    </div>
         if(go&&src.dataset.lat){ closeSheet(); leave(parseFloat(src.dataset.lat),parseFloat(src.dataset.lng),go.getAttribute('href')); }
         else openSheet(p.slug,m,c[1],c[0]);
       });
-      m.addTo(group); markers[p.name.toLowerCase()]=m;
+      m.addTo(group); markers[p.slug]=m;
     });
     var deds=data.deds||[];
     if(deds.length){ dedLevel(deds); }
@@ -220,7 +223,11 @@ __CARDS__    </div>
     }
     deds.forEach(function(f){
       var p=f.properties, l=L.geoJSON(f,{style:function(){return dedStyle}});
-      l.bindTooltip('<b>'+esc(p.name)+'</b><small>'+p.townlands+' townlands</small>',{permanent:true,direction:'center',className:'ded-label'});
+      /* the name sits at its hand-checked point (data/reference/ded_label_positions.csv). Leaflet's own centre is
+         used only for a DED that has no row yet, which the build warns about */
+      var text='<b>'+esc(p.name)+'</b><small>'+p.townlands+' townlands</small>', opts={permanent:true,direction:'center',className:'ded-label'};
+      if(p.label) L.tooltip(opts).setLatLng(p.label).setContent(text).addTo(dedGroup);
+      else l.bindTooltip(text,opts);
       l.on('mouseover',function(){ if(!close) l.setStyle({fillOpacity:.3}) });
       l.on('mouseout',function(){ if(!close) l.setStyle(dedStyle) });
       l.on('click',function(){ if(!close) focus(l) });
@@ -253,7 +260,7 @@ __CARDS__    </div>
       var en=(card.dataset.name||'').toLowerCase(), g=card.querySelector('.card-ga'), ga=g?g.textContent.toLowerCase():'';
       var ok=en.indexOf(q)>-1||ga.indexOf(q)>-1;
       card.style.display=ok?'':'none'; if(ok) shown++;
-      var m=markers[en]; if(m&&group){ if(ok) group.addLayer(m); else group.removeLayer(m); }
+      var m=markers[card.dataset.slug]; if(m&&group){ if(ok) group.addLayer(m); else group.removeLayer(m); }
     });
     none.style.display=(shown===0&&q!=='')?'block':'none';
   });
