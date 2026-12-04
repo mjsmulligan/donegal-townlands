@@ -43,6 +43,8 @@ The DED input is a comma separated list of Logainm DED IDs (`--ded-ids`, or `ded
 4. "Refresh census from NAI" with `ded_ids` (for example `1372490,1372513`) and all three years. Run it first with "apply" unticked, read the report, then run it with "apply" ticked and merge the branch.
 5. `python tools/attach_census.py`, then `python tools/build_story.py --all`, `python tools/build.py`, `python tools/validate.py`. Review `census_spelling_review.csv`.
 
+If NAI spells a DED differently from the place register, the run fails with the spellings it found, or with no rows. Add a row to `data/reference/census_ded_names.csv` (DED ID, register name, year, NAI spelling). The file keeps the register name and its contents stay as supplied.
+
 A new file's columns must match those of the held files of the same year, or the run stops.
 
 ## How a download is checked

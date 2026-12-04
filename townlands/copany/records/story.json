@@ -306,8 +306,8 @@
         },
         {
          "ref": "4",
-         "name": "Annabella Johnson",
-         "rent": "51",
+         "name": "James Johnson",
+         "rent": "61",
          "note": ""
         },
         {
@@ -330,8 +330,8 @@
         },
         {
          "ref": "8",
-         "name": "Lizzie Pearson",
-         "rent": "18",
+         "name": "George Pearson",
+         "rent": "60",
          "note": ""
         }
        ],
@@ -619,7 +619,7 @@
       "stage": "map",
       "open_card": "copany:familycensus:05:1926"
      },
-     "caption": "Copany had one Kirkpatrick household in 1926, headed by Joseph.",
+     "caption": "Copany had two Kirkpatrick households in 1926, headed by Andrew and Joseph.",
      "people": [],
      "media": [],
      "evidence": {
@@ -629,7 +629,7 @@
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4800,
      "audio": null,
      "transcript": {
       "title": "Census of Ireland 1926, Copany",
@@ -637,13 +637,33 @@
       "renthead": "Age",
       "rows": [
        {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Andrew Kirkpatrick",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
         "ref": "Head",
         "name": "Joseph Kirkpatrick",
         "rent": "29",
         "note": ""
        },
        {
-        "ref": "Sister",
+        "ref": "Mother",
         "name": "Mary A Kirkpatrick",
         "rent": "73",
         "note": ""
@@ -659,15 +679,15 @@
    ]
   },
   {
-   "id": "copany:ch:family-06",
-   "title": "The Pearson family",
+   "id": "copany:ch:family-07",
+   "title": "The Scott family",
    "beats": [
     {
-     "id": "copany:beat:familyhead:06",
+     "id": "copany:beat:familyhead:07",
      "kind": "familyhead",
-     "chapter": "copany:ch:family-06",
+     "chapter": "copany:ch:family-07",
      "time": {
-      "label": "The Pearson family",
+      "label": "The Scott family",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -682,14 +702,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "copany:familypresence:06"
+      "open_card": "copany:familypresence:07"
      },
-     "caption": "The Pearson family appear in the records from 1901 to 1926.",
+     "caption": "The Scott family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "copany:familypresence:06"
+       "copany:familypresence:07"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -697,14 +717,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "copany:family:06",
-      "label": "Pearson"
+      "id": "copany:family:07",
+      "label": "Scott"
      }
     },
     {
-     "id": "copany:beat:familycensus:06-1901",
+     "id": "copany:beat:familycensus:07-1901",
      "kind": "familycensus",
-     "chapter": "copany:ch:family-06",
+     "chapter": "copany:ch:family-07",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -721,19 +741,19 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "copany:familycensus:06:1901"
+      "open_card": "copany:familycensus:07:1901"
      },
-     "caption": "Copany had one Pearson household in 1901, headed by Elizabeth.",
+     "caption": "Copany had five Scott households in 1901, headed by two named Andrew, William, Mary Ann and Robert.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "copany:familycensus:06:1901"
+       "copany:familycensus:07:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 6800,
      "audio": null,
      "transcript": {
       "title": "Census of Ireland 1901, Copany",
@@ -741,35 +761,172 @@
       "renthead": "Age",
       "rows": [
        {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
         "ref": "Head of Family",
-        "name": "Elizabeth Pearson",
-        "rent": "70",
+        "name": "Andrew Scott",
+        "rent": "59",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Jane Scott",
+        "rent": "61",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Andrew Scott",
+        "rent": "75",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Ellen Scott",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "William Scott",
+        "rent": "63",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Scott",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Margaret Scott",
+        "rent": "72",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "Thomas Pearson",
-        "rent": "35",
+        "name": "Edward Scott",
+        "rent": "19",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "George Pearson",
-        "rent": "32",
+        "name": "Andrew Scott",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 4",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Mary Ann Scott",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Scott",
+        "rent": "38",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Alex Scott",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah Scott",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie Scott",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Rebbecca Jane Scott",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Willie Love",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 5",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Robert Scott",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Maggy Scott",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert A Scott",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Eliza Jane Scott",
+        "rent": "3",
         "note": ""
        }
       ],
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "copany:family:06",
-      "label": "Pearson"
+      "id": "copany:family:07",
+      "label": "Scott"
      }
     },
     {
-     "id": "copany:beat:familycensus:06-1911",
+     "id": "copany:beat:familycensus:07-1911",
      "kind": "familycensus",
-     "chapter": "copany:ch:family-06",
+     "chapter": "copany:ch:family-07",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -786,19 +943,19 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "copany:familycensus:06:1911"
+      "open_card": "copany:familycensus:07:1911"
      },
-     "caption": "Copany had one Pearson household in 1911, headed by Eliza.",
+     "caption": "Copany had three Scott households in 1911, headed by William and two named Robert.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "copany:familycensus:06:1911"
+       "copany:familycensus:07:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 5600,
      "audio": null,
      "transcript": {
       "title": "Census of Ireland 1911, Copany",
@@ -806,41 +963,122 @@
       "renthead": "Age",
       "rows": [
        {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
         "ref": "Head of Family",
-        "name": "Eliza Pearson",
-        "rent": "81",
+        "name": "William Scott",
+        "rent": "74",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Scott",
+        "rent": "69",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "George Pearson",
+        "name": "Andrew Scott",
+        "rent": "27",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Edward Scott",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Robert Scott",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "Alexander Scott",
         "rent": "45",
         "note": ""
        },
        {
-        "ref": "Daughter in Law",
-        "name": "Anne Pearson",
-        "rent": "29",
+        "ref": "Nephew",
+        "name": "William Love",
+        "rent": "74",
         "note": ""
        },
        {
-        "ref": "Grand Daughter",
-        "name": "Eliza Pearson",
-        "rent": "4",
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Robert Scott",
+        "rent": "42",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Scott",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Andrew Scott",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Eliza Jane Scott",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Gilbert Scott",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Thomas Scott",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Florence Scott",
+        "rent": "3",
         "note": ""
        }
       ],
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "copany:family:06",
-      "label": "Pearson"
+      "id": "copany:family:07",
+      "label": "Scott"
      }
     },
     {
-     "id": "copany:beat:familycensus:06-1926",
+     "id": "copany:beat:familycensus:07-1926",
      "kind": "familycensus",
-     "chapter": "copany:ch:family-06",
+     "chapter": "copany:ch:family-07",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -857,19 +1095,19 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "copany:familycensus:06:1926"
+      "open_card": "copany:familycensus:07:1926"
      },
-     "caption": "Copany had one Pearson household in 1926, headed by Lizzie.",
+     "caption": "Copany had two Scott households in 1926, headed by Robert and Margaret.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "copany:familycensus:06:1926"
+       "copany:familycensus:07:1926"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4800,
      "audio": null,
      "transcript": {
       "title": "Census of Ireland 1926, Copany",
@@ -877,29 +1115,55 @@
       "renthead": "Age",
       "rows": [
        {
-        "ref": "Sister",
-        "name": "George Pearson",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Brother",
-        "name": "Annie Pearson",
-        "rent": "50",
-        "note": ""
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
        },
        {
         "ref": "Head",
-        "name": "Lizzie Pearson",
-        "rent": "18",
+        "name": "Robert Scott",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "Brother-",
+        "name": "Alex Scott",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Margaret Scott",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Thomas Scott",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Florence Scott",
+        "rent": "17",
         "note": ""
        }
       ],
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "copany:family:06",
-      "label": "Pearson"
+      "id": "copany:family:07",
+      "label": "Scott"
      }
     }
    ]
@@ -1397,15 +1661,15 @@
    ]
   },
   {
-   "id": "copany:ch:family-07",
-   "title": "The Scott family",
+   "id": "copany:ch:family-06",
+   "title": "The Pearson family",
    "beats": [
     {
-     "id": "copany:beat:familyhead:07",
+     "id": "copany:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "copany:ch:family-07",
+     "chapter": "copany:ch:family-06",
      "time": {
-      "label": "The Scott family",
+      "label": "The Pearson family",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -1420,14 +1684,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "copany:familypresence:07"
+      "open_card": "copany:familypresence:06"
      },
-     "caption": "The Scott family appear in the records from 1901 to 1911.",
+     "caption": "The Pearson family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "copany:familypresence:07"
+       "copany:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1435,14 +1699,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "copany:family:07",
-      "label": "Scott"
+      "id": "copany:family:06",
+      "label": "Pearson"
      }
     },
     {
-     "id": "copany:beat:familycensus:07-1901",
+     "id": "copany:beat:familycensus:06-1901",
      "kind": "familycensus",
-     "chapter": "copany:ch:family-07",
+     "chapter": "copany:ch:family-06",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1459,19 +1723,19 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "copany:familycensus:07:1901"
+      "open_card": "copany:familycensus:06:1901"
      },
-     "caption": "Copany had five Scott households in 1901, headed by two named Andrew, William, Mary Ann and Robert.",
+     "caption": "Copany had one Pearson household in 1901, headed by Elizabeth.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "copany:familycensus:07:1901"
+       "copany:familycensus:06:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 6800,
+     "duration_ms": 4000,
      "audio": null,
      "transcript": {
       "title": "Census of Ireland 1901, Copany",
@@ -1479,172 +1743,35 @@
       "renthead": "Age",
       "rows": [
        {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
         "ref": "Head of Family",
-        "name": "Andrew Scott",
-        "rent": "59",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Jane Scott",
-        "rent": "61",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Andrew Scott",
-        "rent": "75",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Ellen Scott",
-        "rent": "72",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 3",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "William Scott",
-        "rent": "63",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Margaret Scott",
-        "rent": "58",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Margaret Scott",
-        "rent": "72",
+        "name": "Elizabeth Pearson",
+        "rent": "70",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "Edward Scott",
-        "rent": "19",
+        "name": "Thomas Pearson",
+        "rent": "35",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "Andrew Scott",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 4",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Mary Ann Scott",
-        "rent": "65",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert Scott",
-        "rent": "38",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Alex Scott",
-        "rent": "34",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Sarah Scott",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Lizzie Scott",
-        "rent": "25",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Rebbecca Jane Scott",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Willie Love",
-        "rent": "5",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 5",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Robert Scott",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Maggy Scott",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert A Scott",
-        "rent": "5",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Eliza Jane Scott",
-        "rent": "3",
+        "name": "George Pearson",
+        "rent": "32",
         "note": ""
        }
       ],
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "copany:family:07",
-      "label": "Scott"
+      "id": "copany:family:06",
+      "label": "Pearson"
      }
     },
     {
-     "id": "copany:beat:familycensus:07-1911",
+     "id": "copany:beat:familycensus:06-1911",
      "kind": "familycensus",
-     "chapter": "copany:ch:family-07",
+     "chapter": "copany:ch:family-06",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1661,19 +1788,19 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "copany:familycensus:07:1911"
+      "open_card": "copany:familycensus:06:1911"
      },
-     "caption": "Copany had three Scott households in 1911, headed by William and two named Robert.",
+     "caption": "Copany had one Pearson household in 1911, headed by Eliza.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "copany:familycensus:07:1911"
+       "copany:familycensus:06:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 5600,
+     "duration_ms": 4000,
      "audio": null,
      "transcript": {
       "title": "Census of Ireland 1911, Copany",
@@ -1681,116 +1808,100 @@
       "renthead": "Age",
       "rows": [
        {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
         "ref": "Head of Family",
-        "name": "William Scott",
-        "rent": "74",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Margaret Scott",
-        "rent": "69",
+        "name": "Eliza Pearson",
+        "rent": "81",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "Andrew Scott",
-        "rent": "27",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Edward Scott",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Robert Scott",
-        "rent": "55",
-        "note": ""
-       },
-       {
-        "ref": "Brother",
-        "name": "Alexander Scott",
+        "name": "George Pearson",
         "rent": "45",
         "note": ""
        },
        {
-        "ref": "Nephew",
-        "name": "William Love",
-        "rent": "74",
+        "ref": "Daughter in Law",
+        "name": "Anne Pearson",
+        "rent": "29",
         "note": ""
        },
        {
-        "ref": "",
-        "name": "Household 3",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Robert Scott",
-        "rent": "42",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Margaret Scott",
-        "rent": "33",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert Andrew Scott",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Eliza Jane Scott",
-        "rent": "13",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Gilbert Scott",
-        "rent": "8",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Thomas Scott",
-        "rent": "6",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Florence Scott",
-        "rent": "3",
+        "ref": "Grand Daughter",
+        "name": "Eliza Pearson",
+        "rent": "4",
         "note": ""
        }
       ],
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "copany:family:07",
-      "label": "Scott"
+      "id": "copany:family:06",
+      "label": "Pearson"
+     }
+    },
+    {
+     "id": "copany:beat:familycensus:06-1926",
+     "kind": "familycensus",
+     "chapter": "copany:ch:family-06",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "copany",
+      "name": "Copany",
+      "logainm_id": "14289",
+      "lat": 54.647858,
+      "lon": -8.031866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "copany:familycensus:06:1926"
+     },
+     "caption": "Copany had one Pearson household in 1926, headed by George.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "copany:familycensus:06:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Copany",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "George Pearson",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Annie Pearson",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie Pearson",
+        "rent": "18",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "copany:family:06",
+      "label": "Pearson"
      }
     }
    ]
@@ -1821,7 +1932,7 @@
       "stage": "map",
       "open_card": "copany:familypresence:08"
      },
-     "caption": "The Walsh family appear in the records from 1901 to 1911.",
+     "caption": "The Walsh family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1955,6 +2066,59 @@
       "id": "copany:family:08",
       "label": "Walsh"
      }
+    },
+    {
+     "id": "copany:beat:familycensus:08-1926",
+     "kind": "familycensus",
+     "chapter": "copany:ch:family-08",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "copany",
+      "name": "Copany",
+      "logainm_id": "14289",
+      "lat": 54.647858,
+      "lon": -8.031866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "copany:familycensus:08:1926"
+     },
+     "caption": "Copany had one Walsh household in 1926, headed by Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "copany:familycensus:08:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Copany",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Mary Walsh",
+        "rent": "75",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "copany:family:08",
+      "label": "Walsh"
+     }
     }
    ]
   },
@@ -2023,7 +2187,7 @@
       "stage": "map",
       "open_card": "copany:familycensus:03:1926"
      },
-     "caption": "Copany had one Johnson household in 1926, headed by Annabella.",
+     "caption": "Copany had two Johnson households in 1926, headed by James and David.",
      "people": [],
      "media": [],
      "evidence": {
@@ -2033,7 +2197,7 @@
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4800,
      "audio": null,
      "transcript": {
       "title": "Census of Ireland 1926, Copany",
@@ -2041,39 +2205,77 @@
       "renthead": "Age",
       "rows": [
        {
-        "ref": "Grandson",
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
         "name": "James Johnson",
         "rent": "61",
         "note": ""
        },
        {
-        "ref": "Head",
+        "ref": "Wife",
         "name": "Annabella Johnson",
         "rent": "51",
         "note": ""
        },
        {
-        "ref": "Son",
+        "ref": "Daughter",
         "name": "Lizzie Johnson",
         "rent": "17",
         "note": ""
        },
        {
-        "ref": "Daughter in Law",
+        "ref": "W.W.",
         "name": "Annabelle Johnson",
         "rent": "16",
         "note": ""
        },
        {
-        "ref": "Granddaughter",
+        "ref": "W.W.",
         "name": "Margaret Johnson",
         "rent": "14",
         "note": ""
        },
        {
-        "ref": "Grandson",
+        "ref": "Son",
         "name": "James Johnson",
         "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "David Johnson",
+        "rent": "47",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Margaret Johnson",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Lizzie Johnson",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Patrick McGarrigle",
+        "rent": "16",
         "note": ""
        }
       ],
