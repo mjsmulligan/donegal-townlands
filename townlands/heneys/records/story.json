@@ -6,7 +6,7 @@
  "title": "Heneys",
  "span": {
   "from": "1901",
-  "to": "1911"
+  "to": "1926"
  },
  "chapters": [
   {
@@ -35,13 +35,13 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Heneys. Here is the story of Heneys and its fourteen families, from 1901 to 1911.",
+     "caption": "Heneys. Here is the story of Heneys and its fourteen families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "heneys:census:1901",
-       "heneys:census:1911"
+       "heneys:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
@@ -53,14 +53,14 @@
   },
   {
    "id": "heneys:ch:census",
-   "title": "1901 to 1911",
+   "title": "1901 to 1926",
    "beats": [
     {
      "id": "heneys:beat:census:returns",
      "kind": "census",
      "chapter": "heneys:ch:census",
      "time": {
-      "label": "1901 to 1911",
+      "label": "1901 to 1926",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -77,18 +77,19 @@
       "stage": "map",
       "open_card": "heneys:census:1901"
      },
-     "caption": "The censuses of 1901 and 1911 counted 52 and 43 people in Heneys, in 11 and 11 households. Heads of household included Barnett, Brown and Flood.",
+     "caption": "The censuses of 1901, 1911 and 1926 counted 52, 43 and 37 people in Heneys, in 11, 11 and 8 households. Heads of household included Barnett, Brown and Flood.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "heneys:census:1901",
-       "heneys:census:1911"
+       "heneys:census:1911",
+       "heneys:census:1926"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 12400,
+     "duration_ms": 14600,
      "audio": null,
      "counts": {
       "returns": [
@@ -126,6 +127,21 @@
          4,
          5,
          2
+        ]
+       },
+       {
+        "year": "1926",
+        "people": 37,
+        "households": 8,
+        "sizes": [
+         3,
+         10,
+         3,
+         4,
+         2,
+         2,
+         9,
+         4
         ]
        }
       ]
@@ -278,23 +294,79 @@
         }
        ],
        "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+      },
+      {
+       "title": "Heads of household, 1926, Heneys",
+       "refhead": "Household",
+       "renthead": "Age",
+       "rows": [
+        {
+         "ref": "1",
+         "name": "Matthew J McCulloch",
+         "rent": "49",
+         "note": ""
+        },
+        {
+         "ref": "2",
+         "name": "Michael Gallagher",
+         "rent": "50",
+         "note": ""
+        },
+        {
+         "ref": "3",
+         "name": "Denis Carr",
+         "rent": "58",
+         "note": ""
+        },
+        {
+         "ref": "4",
+         "name": "Charles McNulty",
+         "rent": "70",
+         "note": ""
+        },
+        {
+         "ref": "5",
+         "name": "Charles Barnett",
+         "rent": "62",
+         "note": ""
+        },
+        {
+         "ref": "6",
+         "name": "John McGoldrick",
+         "rent": "22",
+         "note": ""
+        },
+        {
+         "ref": "7",
+         "name": "Richard Wray",
+         "rent": "48",
+         "note": ""
+        },
+        {
+         "ref": "8",
+         "name": "William Wray",
+         "rent": "67",
+         "note": ""
+        }
+       ],
+       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
       }
      ]
     }
    ]
   },
   {
-   "id": "heneys:ch:1911",
-   "title": "1911",
+   "id": "heneys:ch:1926",
+   "title": "1926",
    "beats": [
     {
      "id": "heneys:beat:closing:end",
      "kind": "closing",
-     "chapter": "heneys:ch:1911",
+     "chapter": "heneys:ch:1926",
      "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -307,14 +379,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "heneys:census:1911"
+      "open_card": "heneys:census:1926"
      },
-     "caption": "The story reaches 1911 here, with eleven households in Heneys.",
+     "caption": "The story reaches 1926 here, with eight households in Heneys.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "heneys:census:1911"
+       "heneys:census:1926"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
@@ -350,7 +422,7 @@
       "stage": "map",
       "open_card": "heneys:familypresence:01"
      },
-     "caption": "The Barnett family appear in the records from 1901 to 1911.",
+     "caption": "The Barnett family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -513,6 +585,421 @@
      "thread": {
       "id": "heneys:family:01",
       "label": "Barnett"
+     }
+    },
+    {
+     "id": "heneys:beat:familycensus:01-1926",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-01",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:01:1926"
+     },
+     "caption": "Heneys had one Barnett household in 1926, headed by Charles.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:01:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Charles Barnett",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Barnett",
+        "rent": "44",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:01",
+      "label": "Barnett"
+     }
+    }
+   ]
+  },
+  {
+   "id": "heneys:ch:family-14",
+   "title": "The Wray family",
+   "beats": [
+    {
+     "id": "heneys:beat:familyhead:14",
+     "kind": "familyhead",
+     "chapter": "heneys:ch:family-14",
+     "time": {
+      "label": "The Wray family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familypresence:14"
+     },
+     "caption": "The Wray family appear in the records from 1901 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familypresence:14"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "heneys:family:14",
+      "label": "Wray"
+     }
+    },
+    {
+     "id": "heneys:beat:familycensus:14-1901",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-14",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:14:1901"
+     },
+     "caption": "Heneys had one Wray household in 1901, headed by William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:14:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "William Wray",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Catherine Wray",
+        "rent": "38",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "David Wray",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Elizabeth Wray",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Ellen Jane Wray",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bella Wray",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Wm James Wray",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Hugh Wray",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:14",
+      "label": "Wray"
+     }
+    },
+    {
+     "id": "heneys:beat:familycensus:14-1911",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-14",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:14:1911"
+     },
+     "caption": "Heneys had one Wray household in 1911, headed by William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:14:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "William Wray",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Catherine Wray",
+        "rent": "49",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Isabella Wray",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William James Wray",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Annie Mary Wray",
+        "rent": "8",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:14",
+      "label": "Wray"
+     }
+    },
+    {
+     "id": "heneys:beat:familycensus:14-1926",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-14",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:14:1926"
+     },
+     "caption": "Heneys had two Wray households in 1926, headed by Richard and William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:14:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Richard Wray",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Wray",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Andrew Wray",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Wray",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William Wray",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "David Wray",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "May Wray",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Nellie Wray",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Tilly Wray",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "William Wray",
+        "rent": "67",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Katherine Wray",
+        "rent": "63",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William James Wray",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Granddaughter",
+        "name": "Katherine Anderson",
+        "rent": "13",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:14",
+      "label": "Wray"
      }
     }
    ]
@@ -1131,7 +1618,7 @@
       "stage": "map",
       "open_card": "heneys:familypresence:07"
      },
-     "caption": "The McCulloch family appear in the records from 1901 to 1911.",
+     "caption": "The McCulloch family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1266,6 +1753,71 @@
        }
       ],
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:07",
+      "label": "McCulloch"
+     }
+    },
+    {
+     "id": "heneys:beat:familycensus:07-1926",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-07",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:07:1926"
+     },
+     "caption": "Heneys had one McCulloch household in 1926, headed by Matthew J.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:07:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Matthew J McCulloch",
+        "rent": "49",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Minnie McCulloch",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Esther AB McCulloch",
+        "rent": "24",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
       "id": "heneys:family:07",
@@ -1446,7 +1998,7 @@
       "stage": "map",
       "open_card": "heneys:familypresence:10"
      },
-     "caption": "The McGoldrick family appear in the records from 1901 to 1911.",
+     "caption": "The McGoldrick family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1610,6 +2162,65 @@
       "id": "heneys:family:10",
       "label": "McGoldrick"
      }
+    },
+    {
+     "id": "heneys:beat:familycensus:10-1926",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-10",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:10:1926"
+     },
+     "caption": "Heneys had one McGoldrick household in 1926, headed by John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:10:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "John McGoldrick",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary Kate McGoldrick",
+        "rent": "18",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:10",
+      "label": "McGoldrick"
+     }
     }
    ]
   },
@@ -1639,7 +2250,7 @@
       "stage": "map",
       "open_card": "heneys:familypresence:11"
      },
-     "caption": "The McNulty family appear in the records from 1901 to 1911.",
+     "caption": "The McNulty family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1851,6 +2462,77 @@
       "id": "heneys:family:11",
       "label": "McNulty"
      }
+    },
+    {
+     "id": "heneys:beat:familycensus:11-1926",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-11",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:11:1926"
+     },
+     "caption": "Heneys had one McNulty household in 1926, headed by Charles.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:11:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Charles McNulty",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary McNulty",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick McNulty",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "Edward McNulty",
+        "rent": "76",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:11",
+      "label": "McNulty"
+     }
     }
    ]
   },
@@ -2030,223 +2712,6 @@
    ]
   },
   {
-   "id": "heneys:ch:family-14",
-   "title": "The Wray family",
-   "beats": [
-    {
-     "id": "heneys:beat:familyhead:14",
-     "kind": "familyhead",
-     "chapter": "heneys:ch:family-14",
-     "time": {
-      "label": "The Wray family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "heneys",
-      "name": "Heneys",
-      "logainm_id": "14095",
-      "lat": 54.680809,
-      "lon": -8.083987,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "heneys:familypresence:14"
-     },
-     "caption": "The Wray family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "heneys:familypresence:14"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "heneys:family:14",
-      "label": "Wray"
-     }
-    },
-    {
-     "id": "heneys:beat:familycensus:14-1901",
-     "kind": "familycensus",
-     "chapter": "heneys:ch:family-14",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "heneys",
-      "name": "Heneys",
-      "logainm_id": "14095",
-      "lat": 54.680809,
-      "lon": -8.083987,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "heneys:familycensus:14:1901"
-     },
-     "caption": "Heneys had one Wray household in 1901, headed by William.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "heneys:familycensus:14:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Heneys",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "William Wray",
-        "rent": "45",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Catherine Wray",
-        "rent": "38",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "David Wray",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Elizabeth Wray",
-        "rent": "12",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Ellen Jane Wray",
-        "rent": "7",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bella Wray",
-        "rent": "5",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Wm James Wray",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Hugh Wray",
-        "rent": "0",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "heneys:family:14",
-      "label": "Wray"
-     }
-    },
-    {
-     "id": "heneys:beat:familycensus:14-1911",
-     "kind": "familycensus",
-     "chapter": "heneys:ch:family-14",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "heneys",
-      "name": "Heneys",
-      "logainm_id": "14095",
-      "lat": 54.680809,
-      "lon": -8.083987,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "heneys:familycensus:14:1911"
-     },
-     "caption": "Heneys had one Wray household in 1911, headed by William.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "heneys:familycensus:14:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Heneys",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "William Wray",
-        "rent": "53",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Catherine Wray",
-        "rent": "49",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Isabella Wray",
-        "rent": "16",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "William James Wray",
-        "rent": "13",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Annie Mary Wray",
-        "rent": "8",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "heneys:family:14",
-      "label": "Wray"
-     }
-    }
-   ]
-  },
-  {
    "id": "heneys:ch:family-04",
    "title": "The Gallagher family",
    "beats": [
@@ -2272,7 +2737,7 @@
       "stage": "map",
       "open_card": "heneys:familypresence:04"
      },
-     "caption": "The Gallagher family appear in the records in 1911.",
+     "caption": "The Gallagher family appear in the records from 1911 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -2282,7 +2747,7 @@
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
      "thread": {
       "id": "heneys:family:04",
@@ -2347,6 +2812,113 @@
       "id": "heneys:family:04",
       "label": "Gallagher"
      }
+    },
+    {
+     "id": "heneys:beat:familycensus:04-1926",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-04",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:04:1926"
+     },
+     "caption": "Heneys had one Gallagher household in 1926, headed by Michael.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:04:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Michael Gallagher",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Bridget Gallagher",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Annie Gallagher",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Gallagher",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Gallagher",
+        "rent": "11",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Monica Gallagher",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Benedict Gallagher",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Sylvester Gallagher",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph Gallagher",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Teresa Gallagher",
+        "rent": "21",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:04",
+      "label": "Gallagher"
+     }
     }
    ]
   },
@@ -2376,7 +2948,7 @@
       "stage": "map",
       "open_card": "heneys:familypresence:09"
      },
-     "caption": "The McElhar family appear in the records in 1911.",
+     "caption": "The McElhar family appear in the records from 1911 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -2386,7 +2958,7 @@
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
      "thread": {
       "id": "heneys:family:09",
@@ -2446,6 +3018,71 @@
        }
       ],
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "heneys:family:09",
+      "label": "McElhar"
+     }
+    },
+    {
+     "id": "heneys:beat:familycensus:09-1926",
+     "kind": "familycensus",
+     "chapter": "heneys:ch:family-09",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familycensus:09:1926"
+     },
+     "caption": "Heneys had one McElhar household in 1926, headed by Denis.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familycensus:09:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Heneys",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Denis Carr",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Carr",
+        "rent": "56",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Joseph Carr",
+        "rent": "12",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
       "id": "heneys:family:09",

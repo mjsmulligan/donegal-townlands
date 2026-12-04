@@ -6,7 +6,7 @@
  "title": "Sruell",
  "span": {
   "from": "1901",
-  "to": "1911"
+  "to": "1926"
  },
  "chapters": [
   {
@@ -35,13 +35,13 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Sruell, in Irish An tSruthail. Here is the story of Sruell and its four families, from 1901 to 1911.",
+     "caption": "Sruell, in Irish An tSruthail. Here is the story of Sruell and its four families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "sruell:census:1901",
-       "sruell:census:1911"
+       "sruell:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
@@ -53,14 +53,14 @@
   },
   {
    "id": "sruell:ch:census",
-   "title": "1901 to 1911",
+   "title": "1901 to 1926",
    "beats": [
     {
      "id": "sruell:beat:census:returns",
      "kind": "census",
      "chapter": "sruell:ch:census",
      "time": {
-      "label": "1901 to 1911",
+      "label": "1901 to 1926",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -77,18 +77,19 @@
       "stage": "map",
       "open_card": "sruell:census:1901"
      },
-     "caption": "The censuses of 1901 and 1911 counted 28 and 29 people in Sruell, in 6 and 7 households. Heads of household included Kennedy, Kenny and Kenney.",
+     "caption": "The censuses of 1901, 1911 and 1926 counted 28, 29 and 18 people in Sruell, in 6, 7 and 4 households. Heads of household included Kennedy, Kenny and Kenney.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "sruell:census:1901",
-       "sruell:census:1911"
+       "sruell:census:1911",
+       "sruell:census:1926"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 12400,
+     "duration_ms": 14600,
      "audio": null,
      "counts": {
       "returns": [
@@ -117,6 +118,17 @@
          2,
          5,
          2
+        ]
+       },
+       {
+        "year": "1926",
+        "people": 18,
+        "households": 4,
+        "sizes": [
+         3,
+         2,
+         4,
+         9
         ]
        }
       ]
@@ -215,23 +227,55 @@
         }
        ],
        "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+      },
+      {
+       "title": "Heads of household, 1926, Sruell",
+       "refhead": "Household",
+       "renthead": "Age",
+       "rows": [
+        {
+         "ref": "1",
+         "name": "James Kennedy",
+         "rent": "60",
+         "note": ""
+        },
+        {
+         "ref": "2",
+         "name": "Charles Kennedy",
+         "rent": "69",
+         "note": ""
+        },
+        {
+         "ref": "3",
+         "name": "Patrick Kenny",
+         "rent": "62",
+         "note": ""
+        },
+        {
+         "ref": "4",
+         "name": "Philip Kennedy",
+         "rent": "75",
+         "note": ""
+        }
+       ],
+       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
       }
      ]
     }
    ]
   },
   {
-   "id": "sruell:ch:1911",
-   "title": "1911",
+   "id": "sruell:ch:1926",
+   "title": "1926",
    "beats": [
     {
      "id": "sruell:beat:closing:end",
      "kind": "closing",
-     "chapter": "sruell:ch:1911",
+     "chapter": "sruell:ch:1926",
      "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -244,14 +288,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "sruell:census:1911"
+      "open_card": "sruell:census:1926"
      },
-     "caption": "The story reaches 1911 here, with seven households in Sruell.",
+     "caption": "The story reaches 1926 here, with four households in Sruell.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "sruell:census:1911"
+       "sruell:census:1926"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
@@ -287,7 +331,7 @@
       "stage": "map",
       "open_card": "sruell:familypresence:02"
      },
-     "caption": "The Kennedy family appear in the records from 1901 to 1911.",
+     "caption": "The Kennedy family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -712,6 +756,461 @@
       "id": "sruell:family:02",
       "label": "Kennedy"
      }
+    },
+    {
+     "id": "sruell:beat:familycensus:02-1926",
+     "kind": "familycensus",
+     "chapter": "sruell:ch:family-02",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "sruell",
+      "name": "Sruell",
+      "logainm_id": "14172",
+      "lat": 54.753927,
+      "lon": -8.114137,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "sruell:familycensus:02:1926"
+     },
+     "caption": "Sruell had three Kennedy households in 1926, headed by James, Charles and Philip.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "sruell:familycensus:02:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Sruell",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "James Kennedy",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "Edward Kennedy",
+        "rent": "57",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Kathleen Kennedy",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Charles Kennedy",
+        "rent": "69",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary Kennedy",
+        "rent": "67",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Philip Kennedy",
+        "rent": "75",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Norah Kennedy",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Millie Kennedy",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary Kennedy",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Stepbrother",
+        "name": "James Kennedy",
+        "rent": "66",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Kennedy",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Cornales Kennedy",
+        "rent": "37",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Kennedy",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Kennedy",
+        "rent": "32",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "sruell:family:02",
+      "label": "Kennedy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sruell:ch:family-04",
+   "title": "The Kenny family",
+   "beats": [
+    {
+     "id": "sruell:beat:familyhead:04",
+     "kind": "familyhead",
+     "chapter": "sruell:ch:family-04",
+     "time": {
+      "label": "The Kenny family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "sruell",
+      "name": "Sruell",
+      "logainm_id": "14172",
+      "lat": 54.753927,
+      "lon": -8.114137,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "sruell:familypresence:04"
+     },
+     "caption": "The Kenny family appear in the records from 1901 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "sruell:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "sruell:family:04",
+      "label": "Kenny"
+     }
+    },
+    {
+     "id": "sruell:beat:familycensus:04-1901",
+     "kind": "familycensus",
+     "chapter": "sruell:ch:family-04",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "sruell",
+      "name": "Sruell",
+      "logainm_id": "14172",
+      "lat": 54.753927,
+      "lon": -8.114137,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "sruell:familycensus:04:1901"
+     },
+     "caption": "Sruell had one Kenny household in 1901, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "sruell:familycensus:04:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Sruell",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Kenny",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Kenny",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Kenny",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Kenny",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "James Kenny",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Mary Kenny",
+        "rent": "10",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "sruell:family:04",
+      "label": "Kenny"
+     }
+    },
+    {
+     "id": "sruell:beat:familycensus:04-1926",
+     "kind": "familycensus",
+     "chapter": "sruell:ch:family-04",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "sruell",
+      "name": "Sruell",
+      "logainm_id": "14172",
+      "lat": 54.753927,
+      "lon": -8.114137,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "sruell:familycensus:04:1926"
+     },
+     "caption": "Sruell had one Kenny household in 1926, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "sruell:familycensus:04:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Sruell",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Patrick Kenny",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "Edward Kenny",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Mary Kenny",
+        "rent": "92",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "James Kenny",
+        "rent": "38",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "sruell:family:04",
+      "label": "Kenny"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sruell:ch:family-01",
+   "title": "The Battles family",
+   "beats": [
+    {
+     "id": "sruell:beat:familyhead:01",
+     "kind": "familyhead",
+     "chapter": "sruell:ch:family-01",
+     "time": {
+      "label": "The Battles family",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "sruell",
+      "name": "Sruell",
+      "logainm_id": "14172",
+      "lat": 54.753927,
+      "lon": -8.114137,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "sruell:familypresence:01"
+     },
+     "caption": "The Battles family appear in the records in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "sruell:familypresence:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "sruell:family:01",
+      "label": "Battles"
+     }
+    },
+    {
+     "id": "sruell:beat:familycensus:01-1911",
+     "kind": "familycensus",
+     "chapter": "sruell:ch:family-01",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "sruell",
+      "name": "Sruell",
+      "logainm_id": "14172",
+      "lat": 54.753927,
+      "lon": -8.114137,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "sruell:familycensus:01:1911"
+     },
+     "caption": "Sruell had one Battles household in 1911, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "sruell:familycensus:01:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Sruell",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Patrick Battles",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Anne Battles",
+        "rent": "55",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "sruell:family:01",
+      "label": "Battles"
+     }
     }
    ]
   },
@@ -859,238 +1358,6 @@
      "thread": {
       "id": "sruell:family:03",
       "label": "Kenney"
-     }
-    }
-   ]
-  },
-  {
-   "id": "sruell:ch:family-04",
-   "title": "The Kenny family",
-   "beats": [
-    {
-     "id": "sruell:beat:familyhead:04",
-     "kind": "familyhead",
-     "chapter": "sruell:ch:family-04",
-     "time": {
-      "label": "The Kenny family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "sruell",
-      "name": "Sruell",
-      "logainm_id": "14172",
-      "lat": 54.753927,
-      "lon": -8.114137,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "sruell:familypresence:04"
-     },
-     "caption": "The Kenny family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "sruell:familypresence:04"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "sruell:family:04",
-      "label": "Kenny"
-     }
-    },
-    {
-     "id": "sruell:beat:familycensus:04-1901",
-     "kind": "familycensus",
-     "chapter": "sruell:ch:family-04",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "sruell",
-      "name": "Sruell",
-      "logainm_id": "14172",
-      "lat": 54.753927,
-      "lon": -8.114137,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "sruell:familycensus:04:1901"
-     },
-     "caption": "Sruell had one Kenny household in 1901, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "sruell:familycensus:04:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Sruell",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James Kenny",
-        "rent": "70",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Kenny",
-        "rent": "70",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James Kenny",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Kenny",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "James Kenny",
-        "rent": "12",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Mary Kenny",
-        "rent": "10",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "sruell:family:04",
-      "label": "Kenny"
-     }
-    }
-   ]
-  },
-  {
-   "id": "sruell:ch:family-01",
-   "title": "The Battles family",
-   "beats": [
-    {
-     "id": "sruell:beat:familyhead:01",
-     "kind": "familyhead",
-     "chapter": "sruell:ch:family-01",
-     "time": {
-      "label": "The Battles family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "sruell",
-      "name": "Sruell",
-      "logainm_id": "14172",
-      "lat": 54.753927,
-      "lon": -8.114137,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "sruell:familypresence:01"
-     },
-     "caption": "The Battles family appear in the records in 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "sruell:familypresence:01"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "sruell:family:01",
-      "label": "Battles"
-     }
-    },
-    {
-     "id": "sruell:beat:familycensus:01-1911",
-     "kind": "familycensus",
-     "chapter": "sruell:ch:family-01",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "sruell",
-      "name": "Sruell",
-      "logainm_id": "14172",
-      "lat": 54.753927,
-      "lon": -8.114137,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "sruell:familycensus:01:1911"
-     },
-     "caption": "Sruell had one Battles household in 1911, headed by Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "sruell:familycensus:01:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Sruell",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Patrick Battles",
-        "rent": "45",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Anne Battles",
-        "rent": "55",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "sruell:family:01",
-      "label": "Battles"
      }
     }
    ]

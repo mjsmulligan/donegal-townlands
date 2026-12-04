@@ -6,7 +6,7 @@
  "title": "Greenan",
  "span": {
   "from": "1901",
-  "to": "1911"
+  "to": "1926"
  },
  "chapters": [
   {
@@ -35,13 +35,13 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Greenan, in Irish Na Grianáin. Here is the story of Greenan and its eighteen families, from 1901 to 1911.",
+     "caption": "Greenan, in Irish Na Grianáin. Here is the story of Greenan and its 22 families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "greenan:census:1901",
-       "greenan:census:1911"
+       "greenan:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
@@ -53,14 +53,14 @@
   },
   {
    "id": "greenan:ch:census",
-   "title": "1901 to 1911",
+   "title": "1901 to 1926",
    "beats": [
     {
      "id": "greenan:beat:census:returns",
      "kind": "census",
      "chapter": "greenan:ch:census",
      "time": {
-      "label": "1901 to 1911",
+      "label": "1901 to 1926",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -77,18 +77,19 @@
       "stage": "map",
       "open_card": "greenan:census:1901"
      },
-     "caption": "The censuses of 1901 and 1911 counted 64 and 69 people in Greenan, in 16 and 18 households. Heads of household included Kennedy, McElhar and Cassidy.",
+     "caption": "The censuses of 1901, 1911 and 1926 counted 64, 69 and 59 people in Greenan, in 16, 18 and 14 households. Heads of household included Kennedy, McElhar and Cassidy.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "greenan:census:1901",
-       "greenan:census:1911"
+       "greenan:census:1911",
+       "greenan:census:1926"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 12400,
+     "duration_ms": 14600,
      "audio": null,
      "counts": {
       "returns": [
@@ -138,6 +139,27 @@
          2,
          3,
          8
+        ]
+       },
+       {
+        "year": "1926",
+        "people": 59,
+        "households": 14,
+        "sizes": [
+         6,
+         2,
+         3,
+         2,
+         7,
+         2,
+         3,
+         2,
+         4,
+         9,
+         3,
+         8,
+         4,
+         4
         ]
        }
       ]
@@ -362,23 +384,115 @@
         }
        ],
        "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+      },
+      {
+       "title": "Heads of household, 1926, Greenan",
+       "refhead": "Household",
+       "renthead": "Age",
+       "rows": [
+        {
+         "ref": "1",
+         "name": "Patrick McElhar",
+         "rent": "38",
+         "note": ""
+        },
+        {
+         "ref": "2",
+         "name": "William Scott",
+         "rent": "68",
+         "note": ""
+        },
+        {
+         "ref": "3",
+         "name": "Anne Ward",
+         "rent": "69",
+         "note": ""
+        },
+        {
+         "ref": "4",
+         "name": "Lawrence McAlhar",
+         "rent": "79",
+         "note": ""
+        },
+        {
+         "ref": "5",
+         "name": "William Wray",
+         "rent": "46",
+         "note": ""
+        },
+        {
+         "ref": "6",
+         "name": "Francis Kennedy",
+         "rent": "70",
+         "note": ""
+        },
+        {
+         "ref": "7",
+         "name": "Edward Jenny",
+         "rent": "72",
+         "note": ""
+        },
+        {
+         "ref": "8",
+         "name": "James Gallagher",
+         "rent": "40",
+         "note": ""
+        },
+        {
+         "ref": "9",
+         "name": "Peter Cassidy",
+         "rent": "64",
+         "note": ""
+        },
+        {
+         "ref": "10",
+         "name": "Patrick Kennedy",
+         "rent": "58",
+         "note": ""
+        },
+        {
+         "ref": "11",
+         "name": "Matthew Harvey",
+         "rent": "50",
+         "note": ""
+        },
+        {
+         "ref": "12",
+         "name": "Patrick Ward",
+         "rent": "52",
+         "note": ""
+        },
+        {
+         "ref": "13",
+         "name": "Bridget McGlinchey",
+         "rent": "47",
+         "note": ""
+        },
+        {
+         "ref": "14",
+         "name": "John Kennedy",
+         "rent": "70",
+         "note": ""
+        }
+       ],
+       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
       }
      ]
     }
    ]
   },
   {
-   "id": "greenan:ch:1911",
-   "title": "1911",
+   "id": "greenan:ch:1926",
+   "title": "1926",
    "beats": [
     {
      "id": "greenan:beat:closing:end",
      "kind": "closing",
-     "chapter": "greenan:ch:1911",
+     "chapter": "greenan:ch:1926",
      "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
       "approximate": true
      },
      "place": {
@@ -391,14 +505,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:census:1911"
+      "open_card": "greenan:census:1926"
      },
-     "caption": "The story reaches 1911 here, with eighteen households in Greenan.",
+     "caption": "The story reaches 1926 here, with fourteen households in Greenan.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:census:1911"
+       "greenan:census:1926"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
@@ -409,13 +523,13 @@
    ]
   },
   {
-   "id": "greenan:ch:family-08",
+   "id": "greenan:ch:family-10",
    "title": "The Kennedy family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:08",
+     "id": "greenan:beat:familyhead:10",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-08",
+     "chapter": "greenan:ch:family-10",
      "time": {
       "label": "The Kennedy family",
       "iso": "1901",
@@ -432,14 +546,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:08"
+      "open_card": "greenan:familypresence:10"
      },
-     "caption": "The Kennedy family appear in the records from 1901 to 1911.",
+     "caption": "The Kennedy family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:08"
+       "greenan:familypresence:10"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -447,14 +561,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:08",
+      "id": "greenan:family:10",
       "label": "Kennedy"
      }
     },
     {
-     "id": "greenan:beat:familycensus:08-1901",
+     "id": "greenan:beat:familycensus:10-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-08",
+     "chapter": "greenan:ch:family-10",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -471,14 +585,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:08:1901"
+      "open_card": "greenan:familycensus:10:1901"
      },
      "caption": "Greenan had three Kennedy households in 1901, headed by Arthur, Francis and Ann.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:08:1901"
+       "greenan:familycensus:10:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -563,14 +677,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:08",
+      "id": "greenan:family:10",
       "label": "Kennedy"
      }
     },
     {
-     "id": "greenan:beat:familycensus:08-1911",
+     "id": "greenan:beat:familycensus:10-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-08",
+     "chapter": "greenan:ch:family-10",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -587,14 +701,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:08:1911"
+      "open_card": "greenan:familycensus:10:1911"
      },
      "caption": "Greenan had four Kennedy households in 1911, headed by John, Michael, Anne and Francis.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:08:1911"
+       "greenan:familycensus:10:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -740,20 +854,178 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:08",
+      "id": "greenan:family:10",
+      "label": "Kennedy"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:10-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-10",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:10:1926"
+     },
+     "caption": "Greenan had three Kennedy households in 1926, headed by Francis, Patrick and John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:10:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Francis Kennedy",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Winifred Kennedy",
+        "rent": "67",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Patrick Kennedy",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Bridget Kennedy",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Francis Kennedy",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah Kennedy",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Kennedy",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Michael Kennedy",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Kennedy",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margaret Kennedy",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Teresa Kennedy",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "John Kennedy",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Kennedy",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Charles Kennedy",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Kathleen Kennedy",
+        "rent": "23",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:10",
       "label": "Kennedy"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-10",
+   "id": "greenan:ch:family-13",
    "title": "The McElhar family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:10",
+     "id": "greenan:beat:familyhead:13",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-10",
+     "chapter": "greenan:ch:family-13",
      "time": {
       "label": "The McElhar family",
       "iso": "1901",
@@ -770,14 +1042,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:10"
+      "open_card": "greenan:familypresence:13"
      },
-     "caption": "The McElhar family appear in the records from 1901 to 1911.",
+     "caption": "The McElhar family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:10"
+       "greenan:familypresence:13"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -785,14 +1057,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:10",
+      "id": "greenan:family:13",
       "label": "McElhar"
      }
     },
     {
-     "id": "greenan:beat:familycensus:10-1901",
+     "id": "greenan:beat:familycensus:13-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-10",
+     "chapter": "greenan:ch:family-13",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -809,14 +1081,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:10:1901"
+      "open_card": "greenan:familycensus:13:1901"
      },
      "caption": "Greenan had two McElhar households in 1901, headed by Cathrine and James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:10:1901"
+       "greenan:familycensus:13:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -906,14 +1178,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:10",
+      "id": "greenan:family:13",
       "label": "McElhar"
      }
     },
     {
-     "id": "greenan:beat:familycensus:10-1911",
+     "id": "greenan:beat:familycensus:13-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-10",
+     "chapter": "greenan:ch:family-13",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -930,14 +1202,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:10:1911"
+      "open_card": "greenan:familycensus:13:1911"
      },
      "caption": "Greenan had two McElhar households in 1911, headed by Lawrence and James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:10:1911"
+       "greenan:familycensus:13:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1003,7 +1275,90 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:10",
+      "id": "greenan:family:13",
+      "label": "McElhar"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:13-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-13",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:13:1926"
+     },
+     "caption": "Greenan had one McElhar household in 1926, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:13:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Patrick McElhar",
+        "rent": "38",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rose A McElhar",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Teresa McElhar",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Katherine McElhar",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Agnes McElhar",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Kevin Patrick McElhar",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:13",
       "label": "McElhar"
      }
     }
@@ -1035,7 +1390,7 @@
       "stage": "map",
       "open_card": "greenan:familypresence:01"
      },
-     "caption": "The Cassidy family appear in the records from 1901 to 1911.",
+     "caption": "The Cassidy family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1199,6 +1554,77 @@
       "id": "greenan:family:01",
       "label": "Cassidy"
      }
+    },
+    {
+     "id": "greenan:beat:familycensus:01-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-01",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:01:1926"
+     },
+     "caption": "Greenan had one Cassidy household in 1926, headed by Peter.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:01:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Peter Cassidy",
+        "rent": "64",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary Cassidy",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Mary Cassidy",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Lodger",
+        "name": "Patrick Driver",
+        "rent": "68",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:01",
+      "label": "Cassidy"
+     }
     }
    ]
   },
@@ -1307,13 +1733,13 @@
    ]
   },
   {
-   "id": "greenan:ch:family-05",
+   "id": "greenan:ch:family-06",
    "title": "The Griffin family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:05",
+     "id": "greenan:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-05",
+     "chapter": "greenan:ch:family-06",
      "time": {
       "label": "The Griffin family",
       "iso": "1901",
@@ -1330,14 +1756,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:05"
+      "open_card": "greenan:familypresence:06"
      },
      "caption": "The Griffin family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:05"
+       "greenan:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1345,14 +1771,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "greenan:family:05",
+      "id": "greenan:family:06",
       "label": "Griffin"
      }
     },
     {
-     "id": "greenan:beat:familycensus:05-1901",
+     "id": "greenan:beat:familycensus:06-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-05",
+     "chapter": "greenan:ch:family-06",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1369,14 +1795,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:05:1901"
+      "open_card": "greenan:familycensus:06:1901"
      },
      "caption": "Greenan had one Griffin household in 1901, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:05:1901"
+       "greenan:familycensus:06:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1410,20 +1836,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:05",
+      "id": "greenan:family:06",
       "label": "Griffin"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-07",
+   "id": "greenan:ch:family-09",
    "title": "The Kenedy family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:07",
+     "id": "greenan:beat:familyhead:09",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-07",
+     "chapter": "greenan:ch:family-09",
      "time": {
       "label": "The Kenedy family",
       "iso": "1901",
@@ -1440,14 +1866,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:07"
+      "open_card": "greenan:familypresence:09"
      },
      "caption": "The Kenedy family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:07"
+       "greenan:familypresence:09"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1455,14 +1881,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "greenan:family:07",
+      "id": "greenan:family:09",
       "label": "Kenedy"
      }
     },
     {
-     "id": "greenan:beat:familycensus:07-1901",
+     "id": "greenan:beat:familycensus:09-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-07",
+     "chapter": "greenan:ch:family-09",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1479,14 +1905,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:07:1901"
+      "open_card": "greenan:familycensus:09:1901"
      },
      "caption": "Greenan had one Kenedy household in 1901, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:07:1901"
+       "greenan:familycensus:09:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1538,20 +1964,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:07",
+      "id": "greenan:family:09",
       "label": "Kenedy"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-09",
+   "id": "greenan:ch:family-11",
    "title": "The Lowry family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:09",
+     "id": "greenan:beat:familyhead:11",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-09",
+     "chapter": "greenan:ch:family-11",
      "time": {
       "label": "The Lowry family",
       "iso": "1901",
@@ -1568,14 +1994,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:09"
+      "open_card": "greenan:familypresence:11"
      },
      "caption": "The Lowry family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:09"
+       "greenan:familypresence:11"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1583,14 +2009,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "greenan:family:09",
+      "id": "greenan:family:11",
       "label": "Lowry"
      }
     },
     {
-     "id": "greenan:beat:familycensus:09-1901",
+     "id": "greenan:beat:familycensus:11-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-09",
+     "chapter": "greenan:ch:family-11",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1607,14 +2033,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:09:1901"
+      "open_card": "greenan:familycensus:11:1901"
      },
      "caption": "Greenan had one Lowry household in 1901, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:09:1901"
+       "greenan:familycensus:11:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1666,20 +2092,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:09",
+      "id": "greenan:family:11",
       "label": "Lowry"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-12",
+   "id": "greenan:ch:family-15",
    "title": "The McNulty family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:12",
+     "id": "greenan:beat:familyhead:15",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-12",
+     "chapter": "greenan:ch:family-15",
      "time": {
       "label": "The McNulty family",
       "iso": "1901",
@@ -1696,14 +2122,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:12"
+      "open_card": "greenan:familypresence:15"
      },
      "caption": "The McNulty family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:12"
+       "greenan:familypresence:15"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1711,14 +2137,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:12",
+      "id": "greenan:family:15",
       "label": "McNulty"
      }
     },
     {
-     "id": "greenan:beat:familycensus:12-1901",
+     "id": "greenan:beat:familycensus:15-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-12",
+     "chapter": "greenan:ch:family-15",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1735,14 +2161,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:12:1901"
+      "open_card": "greenan:familycensus:15:1901"
      },
      "caption": "Greenan had one McNulty household in 1901, headed by Edward.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:12:1901"
+       "greenan:familycensus:15:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1770,14 +2196,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:12",
+      "id": "greenan:family:15",
       "label": "McNulty"
      }
     },
     {
-     "id": "greenan:beat:familycensus:12-1911",
+     "id": "greenan:beat:familycensus:15-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-12",
+     "chapter": "greenan:ch:family-15",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1794,14 +2220,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:12:1911"
+      "open_card": "greenan:familycensus:15:1911"
      },
      "caption": "Greenan had one McNulty household in 1911, headed by Edward.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:12:1911"
+       "greenan:familycensus:15:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1829,20 +2255,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:12",
+      "id": "greenan:family:15",
       "label": "McNulty"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-14",
+   "id": "greenan:ch:family-17",
    "title": "The Scott family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:14",
+     "id": "greenan:beat:familyhead:17",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-14",
+     "chapter": "greenan:ch:family-17",
      "time": {
       "label": "The Scott family",
       "iso": "1901",
@@ -1859,14 +2285,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:14"
+      "open_card": "greenan:familypresence:17"
      },
-     "caption": "The Scott family appear in the records from 1901 to 1911.",
+     "caption": "The Scott family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:14"
+       "greenan:familypresence:17"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1874,14 +2300,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:14",
+      "id": "greenan:family:17",
       "label": "Scott"
      }
     },
     {
-     "id": "greenan:beat:familycensus:14-1901",
+     "id": "greenan:beat:familycensus:17-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-14",
+     "chapter": "greenan:ch:family-17",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1898,14 +2324,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:14:1901"
+      "open_card": "greenan:familycensus:17:1901"
      },
      "caption": "Greenan had one Scott household in 1901, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:14:1901"
+       "greenan:familycensus:17:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1939,14 +2365,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:14",
+      "id": "greenan:family:17",
       "label": "Scott"
      }
     },
     {
-     "id": "greenan:beat:familycensus:14-1911",
+     "id": "greenan:beat:familycensus:17-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-14",
+     "chapter": "greenan:ch:family-17",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1963,14 +2389,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:14:1911"
+      "open_card": "greenan:familycensus:17:1911"
      },
      "caption": "Greenan had one Scott household in 1911, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:14:1911"
+       "greenan:familycensus:17:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2004,20 +2430,79 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:14",
+      "id": "greenan:family:17",
+      "label": "Scott"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:17-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-17",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:17:1926"
+     },
+     "caption": "Greenan had one Scott household in 1926, headed by William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:17:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "William Scott",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Elizabeth Scott",
+        "rent": "55",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:17",
       "label": "Scott"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-15",
+   "id": "greenan:ch:family-18",
    "title": "The Thomas family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:15",
+     "id": "greenan:beat:familyhead:18",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-15",
+     "chapter": "greenan:ch:family-18",
      "time": {
       "label": "The Thomas family",
       "iso": "1901",
@@ -2034,14 +2519,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:15"
+      "open_card": "greenan:familypresence:18"
      },
      "caption": "The Thomas family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:15"
+       "greenan:familypresence:18"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2049,14 +2534,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:15",
+      "id": "greenan:family:18",
       "label": "Thomas"
      }
     },
     {
-     "id": "greenan:beat:familycensus:15-1901",
+     "id": "greenan:beat:familycensus:18-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-15",
+     "chapter": "greenan:ch:family-18",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2073,14 +2558,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:15:1901"
+      "open_card": "greenan:familycensus:18:1901"
      },
      "caption": "Greenan had one Thomas household in 1901, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:15:1901"
+       "greenan:familycensus:18:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2114,14 +2599,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:15",
+      "id": "greenan:family:18",
       "label": "Thomas"
      }
     },
     {
-     "id": "greenan:beat:familycensus:15-1911",
+     "id": "greenan:beat:familycensus:18-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-15",
+     "chapter": "greenan:ch:family-18",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2138,14 +2623,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:15:1911"
+      "open_card": "greenan:familycensus:18:1911"
      },
      "caption": "Greenan had one Thomas household in 1911, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:15:1911"
+       "greenan:familycensus:18:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2209,20 +2694,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:15",
+      "id": "greenan:family:18",
       "label": "Thomas"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-16",
+   "id": "greenan:ch:family-19",
    "title": "The Tinney family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:16",
+     "id": "greenan:beat:familyhead:19",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-16",
+     "chapter": "greenan:ch:family-19",
      "time": {
       "label": "The Tinney family",
       "iso": "1901",
@@ -2239,14 +2724,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:16"
+      "open_card": "greenan:familypresence:19"
      },
      "caption": "The Tinney family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:16"
+       "greenan:familypresence:19"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2254,14 +2739,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:16",
+      "id": "greenan:family:19",
       "label": "Tinney"
      }
     },
     {
-     "id": "greenan:beat:familycensus:16-1901",
+     "id": "greenan:beat:familycensus:19-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-16",
+     "chapter": "greenan:ch:family-19",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2278,14 +2763,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:16:1901"
+      "open_card": "greenan:familycensus:19:1901"
      },
      "caption": "Greenan had one Tinney household in 1901, headed by Ellen.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:16:1901"
+       "greenan:familycensus:19:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2325,14 +2810,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:16",
+      "id": "greenan:family:19",
       "label": "Tinney"
      }
     },
     {
-     "id": "greenan:beat:familycensus:16-1911",
+     "id": "greenan:beat:familycensus:19-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-16",
+     "chapter": "greenan:ch:family-19",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2349,14 +2834,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:16:1911"
+      "open_card": "greenan:familycensus:19:1911"
      },
      "caption": "Greenan had one Tinney household in 1911, headed by Edward.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:16:1911"
+       "greenan:familycensus:19:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2396,20 +2881,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:16",
+      "id": "greenan:family:19",
       "label": "Tinney"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-17",
+   "id": "greenan:ch:family-20",
    "title": "The Wallace family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:17",
+     "id": "greenan:beat:familyhead:20",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-17",
+     "chapter": "greenan:ch:family-20",
      "time": {
       "label": "The Wallace family",
       "iso": "1901",
@@ -2426,14 +2911,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:17"
+      "open_card": "greenan:familypresence:20"
      },
      "caption": "The Wallace family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:17"
+       "greenan:familypresence:20"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2441,14 +2926,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:17",
+      "id": "greenan:family:20",
       "label": "Wallace"
      }
     },
     {
-     "id": "greenan:beat:familycensus:17-1901",
+     "id": "greenan:beat:familycensus:20-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-17",
+     "chapter": "greenan:ch:family-20",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2465,14 +2950,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:17:1901"
+      "open_card": "greenan:familycensus:20:1901"
      },
      "caption": "Greenan had one Wallace household in 1901, headed by Arthur R.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:17:1901"
+       "greenan:familycensus:20:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2524,14 +3009,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:17",
+      "id": "greenan:family:20",
       "label": "Wallace"
      }
     },
     {
-     "id": "greenan:beat:familycensus:17-1911",
+     "id": "greenan:beat:familycensus:20-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-17",
+     "chapter": "greenan:ch:family-20",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2548,14 +3033,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:17:1911"
+      "open_card": "greenan:familycensus:20:1911"
      },
      "caption": "Greenan had one Wallace household in 1911, headed by Arthur Robert.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:17:1911"
+       "greenan:familycensus:20:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2601,20 +3086,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:17",
+      "id": "greenan:family:20",
       "label": "Wallace"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-18",
+   "id": "greenan:ch:family-21",
    "title": "The Ward family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:18",
+     "id": "greenan:beat:familyhead:21",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-18",
+     "chapter": "greenan:ch:family-21",
      "time": {
       "label": "The Ward family",
       "iso": "1901",
@@ -2631,14 +3116,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:18"
+      "open_card": "greenan:familypresence:21"
      },
-     "caption": "The Ward family appear in the records from 1901 to 1911.",
+     "caption": "The Ward family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:18"
+       "greenan:familypresence:21"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2646,14 +3131,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:18",
+      "id": "greenan:family:21",
       "label": "Ward"
      }
     },
     {
-     "id": "greenan:beat:familycensus:18-1901",
+     "id": "greenan:beat:familycensus:21-1901",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-18",
+     "chapter": "greenan:ch:family-21",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2670,14 +3155,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:18:1901"
+      "open_card": "greenan:familycensus:21:1901"
      },
      "caption": "Greenan had one Ward household in 1901, headed by Ann.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:18:1901"
+       "greenan:familycensus:21:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2729,14 +3214,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:18",
+      "id": "greenan:family:21",
       "label": "Ward"
      }
     },
     {
-     "id": "greenan:beat:familycensus:18-1911",
+     "id": "greenan:beat:familycensus:21-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-18",
+     "chapter": "greenan:ch:family-21",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2753,14 +3238,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:18:1911"
+      "open_card": "greenan:familycensus:21:1911"
      },
      "caption": "Greenan had one Ward household in 1911, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:18:1911"
+       "greenan:familycensus:21:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2806,7 +3291,134 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:18",
+      "id": "greenan:family:21",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:21-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-21",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:21:1926"
+     },
+     "caption": "Greenan had two Ward households in 1926, headed by Anne and Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:21:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Anne Ward",
+        "rent": "69",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Ward",
+        "rent": "32",
+        "note": ""
+       },
+       {
+        "ref": "Grandson",
+        "name": "Patrick Ward",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Patrick Ward",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Ward",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Ellen Ward",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Ward",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Alice Ward",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Kathleen Ward",
+        "rent": "11",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Thomas Ward",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Bernard Ward",
+        "rent": "7",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:21",
       "label": "Ward"
      }
     }
@@ -3039,13 +3651,13 @@
    ]
   },
   {
-   "id": "greenan:ch:family-06",
+   "id": "greenan:ch:family-07",
    "title": "The Harvey family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:06",
+     "id": "greenan:beat:familyhead:07",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-06",
+     "chapter": "greenan:ch:family-07",
      "time": {
       "label": "The Harvey family",
       "iso": "1911",
@@ -3062,29 +3674,29 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:06"
+      "open_card": "greenan:familypresence:07"
      },
-     "caption": "The Harvey family appear in the records in 1911.",
+     "caption": "The Harvey family appear in the records from 1911 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:06"
+       "greenan:familypresence:07"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:06",
+      "id": "greenan:family:07",
       "label": "Harvey"
      }
     },
     {
-     "id": "greenan:beat:familycensus:06-1911",
+     "id": "greenan:beat:familycensus:07-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-06",
+     "chapter": "greenan:ch:family-07",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3101,14 +3713,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:06:1911"
+      "open_card": "greenan:familycensus:07:1911"
      },
      "caption": "Greenan had one Harvey household in 1911, headed by Matthew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:06:1911"
+       "greenan:familycensus:07:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3142,20 +3754,85 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:06",
+      "id": "greenan:family:07",
+      "label": "Harvey"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:07-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-07",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:07:1926"
+     },
+     "caption": "Greenan had one Harvey household in 1926, headed by Matthew.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:07:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Matthew Harvey",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Maggie Harvey",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Patrick Harvey",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:07",
       "label": "Harvey"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-11",
+   "id": "greenan:ch:family-14",
    "title": "The McGlinchey family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:11",
+     "id": "greenan:beat:familyhead:14",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-11",
+     "chapter": "greenan:ch:family-14",
      "time": {
       "label": "The McGlinchey family",
       "iso": "1911",
@@ -3172,29 +3849,29 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:11"
+      "open_card": "greenan:familypresence:14"
      },
-     "caption": "The McGlinchey family appear in the records in 1911.",
+     "caption": "The McGlinchey family appear in the records from 1911 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:11"
+       "greenan:familypresence:14"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "greenan:family:11",
+      "id": "greenan:family:14",
       "label": "McGlinchey"
      }
     },
     {
-     "id": "greenan:beat:familycensus:11-1911",
+     "id": "greenan:beat:familycensus:14-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-11",
+     "chapter": "greenan:ch:family-14",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3211,14 +3888,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:11:1911"
+      "open_card": "greenan:familycensus:14:1911"
      },
      "caption": "Greenan had one McGlinchey household in 1911, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:11:1911"
+       "greenan:familycensus:14:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3252,20 +3929,91 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:11",
+      "id": "greenan:family:14",
+      "label": "McGlinchey"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:14-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-14",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:14:1926"
+     },
+     "caption": "Greenan had one McGlinchey household in 1926, headed by Bridget.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:14:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Bridget McGlinchey",
+        "rent": "47",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick McGlinchey",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McGlinchey",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Bernard McGlinchey",
+        "rent": "8",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:14",
       "label": "McGlinchey"
      }
     }
    ]
   },
   {
-   "id": "greenan:ch:family-13",
+   "id": "greenan:ch:family-16",
    "title": "The Meehan family",
    "beats": [
     {
-     "id": "greenan:beat:familyhead:13",
+     "id": "greenan:beat:familyhead:16",
      "kind": "familyhead",
-     "chapter": "greenan:ch:family-13",
+     "chapter": "greenan:ch:family-16",
      "time": {
       "label": "The Meehan family",
       "iso": "1911",
@@ -3282,14 +4030,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familypresence:13"
+      "open_card": "greenan:familypresence:16"
      },
      "caption": "The Meehan family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familypresence:13"
+       "greenan:familypresence:16"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3297,14 +4045,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "greenan:family:13",
+      "id": "greenan:family:16",
       "label": "Meehan"
      }
     },
     {
-     "id": "greenan:beat:familycensus:13-1911",
+     "id": "greenan:beat:familycensus:16-1911",
      "kind": "familycensus",
-     "chapter": "greenan:ch:family-13",
+     "chapter": "greenan:ch:family-16",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3321,14 +4069,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greenan:familycensus:13:1911"
+      "open_card": "greenan:familycensus:16:1911"
      },
      "caption": "Greenan had one Meehan household in 1911, headed by Hugh.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greenan:familycensus:13:1911"
+       "greenan:familycensus:16:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3356,8 +4104,460 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "greenan:family:13",
+      "id": "greenan:family:16",
       "label": "Meehan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "greenan:ch:family-05",
+   "title": "The Gallagher family",
+   "beats": [
+    {
+     "id": "greenan:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "greenan:ch:family-05",
+     "time": {
+      "label": "The Gallagher family",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familypresence:05"
+     },
+     "caption": "The Gallagher family appear in the records in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "greenan:family:05",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:05-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-05",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:05:1926"
+     },
+     "caption": "Greenan had one Gallagher household in 1926, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:05:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "James Gallagher",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Gallagher",
+        "rent": "50",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:05",
+      "label": "Gallagher"
+     }
+    }
+   ]
+  },
+  {
+   "id": "greenan:ch:family-08",
+   "title": "The Jenny family",
+   "beats": [
+    {
+     "id": "greenan:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "greenan:ch:family-08",
+     "time": {
+      "label": "The Jenny family",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familypresence:08"
+     },
+     "caption": "The Jenny family appear in the records in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familypresence:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "greenan:family:08",
+      "label": "Jenny"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:08-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-08",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:08:1926"
+     },
+     "caption": "Greenan had one Jenny household in 1926, headed by Edward.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:08:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Edward Jenny",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary Jenny",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Ellen Harvey",
+        "rent": "23",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:08",
+      "label": "Jenny"
+     }
+    }
+   ]
+  },
+  {
+   "id": "greenan:ch:family-12",
+   "title": "The McAlhar family",
+   "beats": [
+    {
+     "id": "greenan:beat:familyhead:12",
+     "kind": "familyhead",
+     "chapter": "greenan:ch:family-12",
+     "time": {
+      "label": "The McAlhar family",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familypresence:12"
+     },
+     "caption": "The McAlhar family appear in the records in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familypresence:12"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "greenan:family:12",
+      "label": "McAlhar"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:12-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-12",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:12:1926"
+     },
+     "caption": "Greenan had one McAlhar household in 1926, headed by Lawrence.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:12:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Lawrence McAlhar",
+        "rent": "79",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Anne McAlhar",
+        "rent": "66",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:12",
+      "label": "McAlhar"
+     }
+    }
+   ]
+  },
+  {
+   "id": "greenan:ch:family-22",
+   "title": "The Wray family",
+   "beats": [
+    {
+     "id": "greenan:beat:familyhead:22",
+     "kind": "familyhead",
+     "chapter": "greenan:ch:family-22",
+     "time": {
+      "label": "The Wray family",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familypresence:22"
+     },
+     "caption": "The Wray family appear in the records in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familypresence:22"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "greenan:family:22",
+      "label": "Wray"
+     }
+    },
+    {
+     "id": "greenan:beat:familycensus:22-1926",
+     "kind": "familycensus",
+     "chapter": "greenan:ch:family-22",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greenan",
+      "name": "Greenan",
+      "logainm_id": "14169",
+      "lat": 54.713821,
+      "lon": -8.060338,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greenan:familycensus:22:1926"
+     },
+     "caption": "Greenan had one Wray household in 1926, headed by William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greenan:familycensus:22:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Greenan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "William Wray",
+        "rent": "46",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rebecca Wray",
+        "rent": "37",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Joseph Wray",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Viola Ruth Wray",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Elizabeth Florence Wray",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Leona Maud Wray",
+        "rent": "4",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Olive Irene  Mona Wray",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greenan:family:22",
+      "label": "Wray"
      }
     }
    ]

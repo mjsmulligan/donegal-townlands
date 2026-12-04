@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Burns Mountain",
  "span": {
-  "from": "1911",
+  "from": "1901",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1911-01-01",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -35,12 +35,12 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Burns Mountain, in Irish Cruach an tSearraigh. Here is the story of Burns Mountain and its five families, from 1911 to 1926.",
+     "caption": "Burns Mountain, in Irish Cruach an tSearraigh. Here is the story of Burns Mountain and its five families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "burns mountain:census:1911",
+       "burns mountain:census:1901",
        "burns mountain:census:1926"
       ],
       "basis": "place_record",
@@ -53,16 +53,16 @@
   },
   {
    "id": "burns-mountain:ch:census",
-   "title": "1911 to 1926",
+   "title": "1901 to 1926",
    "beats": [
     {
      "id": "burns-mountain:beat:census:returns",
      "kind": "census",
      "chapter": "burns-mountain:ch:census",
      "time": {
-      "label": "1911 to 1926",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "label": "1901 to 1926",
+      "iso": "1901",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -75,23 +75,36 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "burns mountain:census:1911"
+      "open_card": "burns mountain:census:1901"
      },
-     "caption": "The censuses of 1911 and 1926 counted 26 and 20 people in Burns Mountain, in 5 and 4 households. Heads of household included Mcnulty, McElhar and Mundy.",
+     "caption": "The censuses of 1901, 1911 and 1926 counted 25, 26 and 20 people in Burns Mountain, in 5, 5 and 4 households. Heads of household included McNulty, McElhar and Mundy.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
+       "burns mountain:census:1901",
        "burns mountain:census:1911",
        "burns mountain:census:1926"
       ],
       "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 12800,
+     "duration_ms": 15000,
      "audio": null,
      "counts": {
       "returns": [
+       {
+        "year": "1901",
+        "people": 25,
+        "households": 5,
+        "sizes": [
+         7,
+         3,
+         5,
+         2,
+         8
+        ]
+       },
        {
         "year": "1911",
         "people": 26,
@@ -118,6 +131,44 @@
       ]
      },
      "lists": [
+      {
+       "title": "Heads of household, 1901, Burns Mountain",
+       "refhead": "Household",
+       "renthead": "Age",
+       "rows": [
+        {
+         "ref": "1",
+         "name": "James McNulty",
+         "rent": "50",
+         "note": ""
+        },
+        {
+         "ref": "2",
+         "name": "James McNulty",
+         "rent": "66",
+         "note": ""
+        },
+        {
+         "ref": "3",
+         "name": "Margaret Carr",
+         "rent": "60",
+         "note": ""
+        },
+        {
+         "ref": "4",
+         "name": "Maggie Margaret McNulty",
+         "rent": "60",
+         "note": ""
+        },
+        {
+         "ref": "5",
+         "name": "James Mundy",
+         "rent": "68",
+         "note": ""
+        }
+       ],
+       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+      },
       {
        "title": "Heads of household, 1911, Burns Mountain",
        "refhead": "Household",
@@ -235,16 +286,16 @@
   },
   {
    "id": "burns-mountain:ch:family-03",
-   "title": "The Mcnulty family",
+   "title": "The McNulty family",
    "beats": [
     {
      "id": "burns-mountain:beat:familyhead:03",
      "kind": "familyhead",
      "chapter": "burns-mountain:ch:family-03",
      "time": {
-      "label": "The Mcnulty family",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "label": "The McNulty family",
+      "iso": "1901",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -259,7 +310,7 @@
       "stage": "map",
       "open_card": "burns-mountain:familypresence:03"
      },
-     "caption": "The Mcnulty family appear in the records from 1911 to 1926.",
+     "caption": "The McNulty family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -273,7 +324,147 @@
      "audio": null,
      "thread": {
       "id": "burns-mountain:family:03",
-      "label": "Mcnulty"
+      "label": "McNulty"
+     }
+    },
+    {
+     "id": "burns-mountain:beat:familycensus:03-1901",
+     "kind": "familycensus",
+     "chapter": "burns-mountain:ch:family-03",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:familycensus:03:1901"
+     },
+     "caption": "Burns Mountain had three McNulty households in 1901, headed by two named James and Maggie Margaret.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:familycensus:03:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Burns Mountain",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "James McNulty",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Susan McNulty",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margret McNulty",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick McNulty",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McNulty",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James McNulty",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Charles McNulty",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "James McNulty",
+        "rent": "66",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Catherine McNulty",
+        "rent": "67",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McNulty",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Maggie Margaret McNulty",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Bridget Gallagher",
+        "rent": "39",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "burns-mountain:family:03",
+      "label": "McNulty"
      }
     },
     {
@@ -298,7 +489,7 @@
       "stage": "map",
       "open_card": "burns-mountain:familycensus:03:1911"
      },
-     "caption": "Burns Mountain had three Mcnulty households in 1911, headed by Margaret, James and John.",
+     "caption": "Burns Mountain had three McNulty households in 1911, headed by Margaret, James and John.",
      "people": [],
      "media": [],
      "evidence": {
@@ -431,7 +622,7 @@
      },
      "thread": {
       "id": "burns-mountain:family:03",
-      "label": "Mcnulty"
+      "label": "McNulty"
      }
     },
     {
@@ -456,7 +647,7 @@
       "stage": "map",
       "open_card": "burns-mountain:familycensus:03:1926"
      },
-     "caption": "Burns Mountain had one Mcnulty household in 1926, headed by Margaret.",
+     "caption": "Burns Mountain had one McNulty household in 1926, headed by Margaret.",
      "people": [],
      "media": [],
      "evidence": {
@@ -502,7 +693,7 @@
      },
      "thread": {
       "id": "burns-mountain:family:03",
-      "label": "Mcnulty"
+      "label": "McNulty"
      }
     }
    ]
@@ -517,8 +708,8 @@
      "chapter": "burns-mountain:ch:family-04",
      "time": {
       "label": "The Mundy family",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "iso": "1901",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -533,7 +724,7 @@
       "stage": "map",
       "open_card": "burns-mountain:familypresence:04"
      },
-     "caption": "The Mundy family appear in the records from 1911 to 1926.",
+     "caption": "The Mundy family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -545,6 +736,101 @@
      },
      "duration_ms": 4400,
      "audio": null,
+     "thread": {
+      "id": "burns-mountain:family:04",
+      "label": "Mundy"
+     }
+    },
+    {
+     "id": "burns-mountain:beat:familycensus:04-1901",
+     "kind": "familycensus",
+     "chapter": "burns-mountain:ch:family-04",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:familycensus:04:1901"
+     },
+     "caption": "Burns Mountain had one Mundy household in 1901, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:familycensus:04:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Burns Mountain",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Mundy",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Mundy",
+        "rent": "57",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Mundy",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Ellen Mundy",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph Mundy",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "Patrick Mundy",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "James Carr",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Mary Carr",
+        "rent": "4",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
      "thread": {
       "id": "burns-mountain:family:04",
       "label": "Mundy"
@@ -716,8 +1002,8 @@
      "chapter": "burns-mountain:ch:family-02",
      "time": {
       "label": "The McElhar family",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "iso": "1901",
+      "sort": "1901-01-01",
       "approximate": true
      },
      "place": {
@@ -732,7 +1018,7 @@
       "stage": "map",
       "open_card": "burns-mountain:familypresence:02"
      },
-     "caption": "The McElhar family appear in the records in 1911.",
+     "caption": "The McElhar family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
@@ -742,8 +1028,85 @@
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
+     "thread": {
+      "id": "burns-mountain:family:02",
+      "label": "McElhar"
+     }
+    },
+    {
+     "id": "burns-mountain:beat:familycensus:02-1901",
+     "kind": "familycensus",
+     "chapter": "burns-mountain:ch:family-02",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:familycensus:02:1901"
+     },
+     "caption": "Burns Mountain had one McElhar household in 1901, headed by Margaret.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:familycensus:02:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Burns Mountain",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Margaret Carr",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Denis Carr",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Carr",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Annie Carr",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "Charles McDermit",
+        "rent": "9",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
      "thread": {
       "id": "burns-mountain:family:02",
       "label": "McElhar"
@@ -1080,6 +1443,483 @@
      "thread": {
       "id": "burns-mountain:family:05",
       "label": "Ward"
+     }
+    }
+   ]
+  },
+  {
+   "id": "burns-mountain:ch:census1901",
+   "title": "1901 census",
+   "beats": [
+    {
+     "id": "burns-mountain:beat:householdindex:1901",
+     "kind": "householdindex",
+     "chapter": "burns-mountain:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:household:1901:1"
+     },
+     "caption": "Here are the five households of Burns Mountain in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:household:1901:1",
+       "burns-mountain:household:1901:2",
+       "burns-mountain:household:1901:3",
+       "burns-mountain:household:1901:4",
+       "burns-mountain:household:1901:5"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Burns Mountain, 1901: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "James McNulty",
+        "rent": "7",
+        "note": "",
+        "to": "burns-mountain:beat:household:1901-1"
+       },
+       {
+        "ref": "2",
+        "name": "James McNulty",
+        "rent": "3",
+        "note": "",
+        "to": "burns-mountain:beat:household:1901-2"
+       },
+       {
+        "ref": "3",
+        "name": "Margaret Carr",
+        "rent": "5",
+        "note": "",
+        "to": "burns-mountain:beat:household:1901-3"
+       },
+       {
+        "ref": "4",
+        "name": "Maggie Margaret McNulty",
+        "rent": "2",
+        "note": "",
+        "to": "burns-mountain:beat:household:1901-4"
+       },
+       {
+        "ref": "5",
+        "name": "James Mundy",
+        "rent": "8",
+        "note": "",
+        "to": "burns-mountain:beat:household:1901-5"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1901 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "burns-mountain:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "burns-mountain:beat:household:1901-1",
+     "kind": "household",
+     "chapter": "burns-mountain:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:household:1901:1"
+     },
+     "caption": "James McNulty headed a household of seven in Burns Mountain in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:household:1901:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Burns Mountain, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James McNulty",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Susan McNulty",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margret McNulty",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick McNulty",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McNulty",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James McNulty",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Charles McNulty",
+        "rent": "5",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "burns-mountain:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "burns-mountain:beat:household:1901-2",
+     "kind": "household",
+     "chapter": "burns-mountain:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:household:1901:2"
+     },
+     "caption": "James McNulty headed a household of three in Burns Mountain in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:household:1901:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Burns Mountain, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James McNulty",
+        "rent": "66",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Catherine McNulty",
+        "rent": "67",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McNulty",
+        "rent": "33",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "burns-mountain:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "burns-mountain:beat:household:1901-3",
+     "kind": "household",
+     "chapter": "burns-mountain:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:household:1901:3"
+     },
+     "caption": "Margaret Carr headed a household of five in Burns Mountain in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:household:1901:3"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Household 3, Burns Mountain, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Margaret Carr",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Denis Carr",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Carr",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Annie Carr",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "Charles McDermit",
+        "rent": "9",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "burns-mountain:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "burns-mountain:beat:household:1901-4",
+     "kind": "household",
+     "chapter": "burns-mountain:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:household:1901:4"
+     },
+     "caption": "Maggie Margaret McNulty headed a household of two in Burns Mountain in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:household:1901:4"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Household 4, Burns Mountain, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Maggie Margaret McNulty",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Bridget Gallagher",
+        "rent": "39",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "burns-mountain:source:census1901",
+      "label": "1901 census"
+     }
+    },
+    {
+     "id": "burns-mountain:beat:household:1901-5",
+     "kind": "household",
+     "chapter": "burns-mountain:ch:census1901",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "burns-mountain",
+      "name": "Burns Mountain",
+      "logainm_id": "14163",
+      "lat": 54.698437,
+      "lon": -8.07935,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "burns-mountain:household:1901:5"
+     },
+     "caption": "James Mundy headed a household of eight in Burns Mountain in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "burns-mountain:household:1901:5"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Household 5, Burns Mountain, 1901",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Mundy",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Mundy",
+        "rent": "57",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Mundy",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Ellen Mundy",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph Mundy",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "Patrick Mundy",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "James Carr",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Mary Carr",
+        "rent": "4",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "burns-mountain:source:census1901",
+      "label": "1901 census"
      }
     }
    ]
