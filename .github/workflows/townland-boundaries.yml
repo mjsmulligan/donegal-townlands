@@ -56,6 +56,12 @@ jobs:
       - name: Merge the townland outlines into DED outlines
         run: python tools/build_ded_boundaries.py | tee -a boundaries.txt
 
+      - name: Rebuild the story pages and the map index from the new outlines
+        run: |
+          python tools/build_story.py --all
+          python tools/build.py
+          python tools/validate.py
+
       - name: Summarise for the run page
         run: |
           {
@@ -96,7 +102,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git checkout -b "$b"
-          git add data/processed/places/townland_boundaries.geojson data/processed/places/townland_boundaries_review.csv data/processed/places/ded_boundaries.geojson
-          git commit -m "Townland boundaries from Tailte Eireann: outlines, DED outlines and review file"
+          git add data/processed/places/townland_boundaries.geojson data/processed/places/townland_boundaries_review.csv data/processed/places/ded_boundaries.geojson docs townlands/*/records/story.json
+          git commit -m "Townland boundaries from Tailte Eireann: outlines, DED outlines, review file and rebuilt pages"
           git push origin "$b"
           echo "Pushed branch $b" >> "$GITHUB_STEP_SUMMARY"

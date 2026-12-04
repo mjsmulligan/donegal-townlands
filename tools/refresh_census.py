@@ -5,6 +5,11 @@ Usage:
     python tools/refresh_census.py --year 1926 --all             # stage, validate, report (nothing replaced)
     python tools/refresh_census.py --year 1901 --year 1911 --all --apply   # as above, then replace every file or none
     python tools/refresh_census.py --year 1926 --ded-id 1372439  # stage and report one DED (never replaces)
+    python tools/refresh_census.py --year 1901 --ded-ids 1372490,1372513 [--apply]
+                                    # the DEDs listed, new ones acquired and held ones refreshed, all or none
+
+DED input: --ded-ids takes Logainm DED IDs separated by commas, the same convention as the
+ded_ids input of the "Logainm snapshot" workflow. IDs are resolved against places.csv.
 
 Source integrity (docs/DATA_ARCHITECTURE.md, "preserve the original unchanged"):
     The CSV saved is the NAI response as supplied. No column is added, removed,
@@ -92,7 +97,7 @@ MANIFEST_FIELDS = [
     "county", "census_year", "records_retrieved", "pages", "sha256_downloaded",
     "previous_sha256", "new_sha256", "byte_identical_to_previous", "rows_added",
     "rows_removed", "rows_changed", "rows_changed_serialisation_only", "rows_unchanged", "deds_in_file",
-    "columns_not_in_nai_file", "columns_only_in_nai_file", "validation_status", "replaced",
+    "columns_not_in_nai_file", "columns_only_in_nai_file", "validation_status", "replaced", "acquisition",
 ]
 COMMITTED_SKIP = "changes.csv"   # written to the report folder but not committed to the repository
 CHANGE_FIELDS = ["census_year", "ded", "record_id", "change", "field", "old_value", "new_value",
@@ -139,6 +144,7 @@ class Dataset:
     filename: str
     source_path: pathlib.Path
     year: int = 1926
+    new: bool = False            # no source file yet: this run acquires it
 
     @property
     def spec(self) -> "YearSpec":
@@ -174,6 +180,10 @@ class Result:
     removed_columns: list = field(default_factory=list)
     added_columns: list = field(default_factory=list)
     other_year_rows: int = 0
+
+    @property
+    def kind(self) -> str:
+        return "new" if self.dataset.new else "refresh"
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -220,6 +230,54 @@ def discover_datasets(paths: Paths, years: list[int] | tuple = (1926,)) -> list[
         if not found:
             raise RefreshError(f"No *_{year}.csv files found in {paths.source_dir}")
     return datasets
+
+
+def parse_ded_ids(text: str) -> list[str]:
+    """A comma separated list of Logainm DED IDs. Spaces are also accepted, as in the Logainm snapshot workflow."""
+    values = text.replace(",", " ").split()
+    if not values:
+        raise RefreshError("No Logainm DED IDs were given")
+    bad = [v for v in values if not re.fullmatch(r"[0-9]+", v)]
+    if bad:
+        raise RefreshError(f"Logainm DED IDs must be digits, separated by commas. Not understood: {bad}")
+    return list(dict.fromkeys(values))
+
+
+def resolve_datasets(paths: Paths, years: list[int] | tuple, ded_ids: list[str]) -> list[Dataset]:
+    """One dataset for every listed DED and year, whether or not its file is held yet."""
+    register = load_deds(paths.places)
+    by_id = {d["logainm_id"]: d for d in register}
+    unknown = [i for i in ded_ids if i not in by_id]
+    if unknown:
+        raise RefreshError(f"Logainm IDs that are not DEDs in the place register: {unknown}")
+    held = list(paths.source_dir.glob("*.csv"))
+    datasets = []
+    for year in years:
+        for ded_id in ded_ids:
+            ded = by_id[ded_id]
+            name = ded["name_en"]
+            if sum(d["name_en"].casefold() == name.casefold() for d in register) != 1:
+                raise RefreshError(f"More than one DED is named {name!r}, so its file name would be ambiguous")
+            if not re.fullmatch(r"[^\\/:*?\"<>|_]+", name):
+                raise RefreshError(f"DED name {name!r} cannot be used in a census file name")
+            county = COUNTY_NAMES.get(ded["county_id"])
+            if not county:
+                raise RefreshError(f"{name}: county ID {ded['county_id']!r} is not known to this tool")
+            filename = f"{name}_{year}.csv"
+            existing = [p for p in held if p.name.casefold() == filename.casefold()]
+            path = existing[0] if existing else paths.source_dir / filename
+            datasets.append(Dataset(ded_name=name, ded_id=ded_id, county=county, filename=path.name,
+                                    source_path=path, year=year, new=not existing))
+    return datasets
+
+
+def reference_header(ds: Dataset) -> bytes:
+    """The header line of a held file of the same year, which a new file's columns must match. Empty if none is held."""
+    for path in sorted(ds.source_path.parent.glob(f"*_{ds.year}.csv")):
+        records = split_records(path.read_bytes())
+        if records:
+            return records[0]
+    return b""
 
 
 # ---------------------------------------------------------------------- download
@@ -388,7 +446,7 @@ def validate_download(dl: Download, ds: Dataset, previous: bytes, allow_shrink: 
     locator = ds.spec.locator
     rows = parse_csv(dl.content)
     header, data = rows[0], rows[1:]
-    old_rows = parse_csv(previous)
+    old_rows = parse_csv(previous) or [header]      # nothing to compare with: a new file and none held for the year
     diff = schema_difference(old_rows[0], header)
     if header != old_rows[0] and not diff["expected"] and not allow_schema_change:
         raise RefreshError(
@@ -522,8 +580,11 @@ def stage_all(datasets: list[Dataset], get, staging: pathlib.Path, *, delay: flo
             spec = ds.spec
             key = (spec.endpoint, ds.ded_name, ds.county)
             print(f"Fetching {ds.ded_name} {ds.year} (Logainm {ds.ded_id}, {ds.county}) ...", flush=True)
-            previous = ds.source_path.read_bytes()
-            check_county_against_snapshot(ds, previous)
+            if ds.new:
+                previous = reference_header(ds)      # header only, so there is no earlier row count to fall short of
+            else:
+                previous = ds.source_path.read_bytes()
+                check_county_against_snapshot(ds, previous)
             if key not in cache:
                 if not first:
                     sleep(delay)
@@ -542,12 +603,12 @@ def stage_all(datasets: list[Dataset], get, staging: pathlib.Path, *, delay: flo
             staged.write_bytes(dl.content)
             if staged.read_bytes() != dl.content:
                 raise RefreshError("Staged file does not match the downloaded bytes")
-            cmp = compare(previous, dl.content, ds.ded_name, spec)
+            cmp = compare(split_records(dl.content)[0] if ds.new else previous, dl.content, ds.ded_name, spec)
             res.staged = staged
             res.records, res.pages = facts["records"], dl.pages
             res.sha256 = sha256_bytes(dl.content)
-            res.previous_sha256 = sha256_bytes(previous)
-            res.byte_identical = dl.content == previous
+            res.previous_sha256 = "" if ds.new else sha256_bytes(previous)
+            res.byte_identical = not ds.new and dl.content == previous
             res.added, res.removed = cmp["added"], cmp["removed"]
             res.changed, res.unchanged = cmp["changed"], cmp["unchanged"]
             res.changed_serialisation = cmp["changed_serialisation"]
@@ -594,13 +655,14 @@ def manifest_rows(results: list[Result], run_id: str, acquired: str, replaced: s
             "pages": r.pages if ok else "", "sha256_downloaded": r.sha256,
             "previous_sha256": r.previous_sha256,
             "new_sha256": r.sha256 if (ok and replaced == "yes") else "",
-            "byte_identical_to_previous": ("yes" if r.byte_identical else "no") if ok else "",
+            "byte_identical_to_previous": ("yes" if r.byte_identical else "no") if ok and not ds.new else "",
             "rows_added": r.added if ok else "", "rows_removed": r.removed if ok else "",
             "rows_changed": r.changed if ok else "",
             "rows_changed_serialisation_only": r.changed_serialisation if ok else "", "rows_unchanged": r.unchanged if ok else "",
             "deds_in_file": "; ".join(f"{d}={n}" for d, n in sorted(r.deds_in_file.items())),
             "columns_not_in_nai_file": "; ".join(r.removed_columns), "columns_only_in_nai_file": "; ".join(r.added_columns),
             "validation_status": "passed" if ok else f"failed: {r.error}", "replaced": replaced,
+            "acquisition": r.kind,
         })
     return rows
 
@@ -622,16 +684,18 @@ def render_report(results: list[Result], run_id: str, acquired: str, replaced: s
          f"- Files replaced in the repository: {replaced}",
          "- Source: National Archives of Ireland census, CC BY 4.0. The CSVs are saved as supplied by NAI.",
          "- This report is an audit aid. It does not modify any data.", "",
+         f"- New acquisitions: {sum(r.dataset.new for r in results)}. Refreshes of held files: {sum(not r.dataset.new for r in results)}.",
+         "",
          "## Summary", "",
-         "| Year | DED | Logainm ID | Previous records | New records | Added | Removed | Changed | of which serialisation only | Unchanged | Bytes identical | Status |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| Year | DED | Logainm ID | Previous records | New records | Added | Removed | Changed | of which serialisation only | Unchanged | Bytes identical | Status | Acquisition |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         ok = r.status == "passed"
         prev = r.removed + r.changed + r.unchanged if ok else "n/a"
         L.append(f"| {r.dataset.year} | {r.dataset.ded_name} | {r.dataset.ded_id} | {prev} | {r.records if ok else 'n/a'} | "
                  f"{r.added if ok else 'n/a'} | {r.removed if ok else 'n/a'} | {r.changed if ok else 'n/a'} | "
-                 f"{r.changed_serialisation if ok else 'n/a'} | {r.unchanged if ok else 'n/a'} | {('yes' if r.byte_identical else 'no') if ok else 'n/a'} | "
-                 f"{'passed' if ok else 'FAILED'} |")
+                 f"{r.changed_serialisation if ok else 'n/a'} | {r.unchanged if ok else 'n/a'} | {('yes' if r.byte_identical else 'no') if ok and not r.dataset.new else 'n/a'} | "
+                 f"{'passed' if ok else 'FAILED'} | {r.kind} |")
     L += ["", "Rows are matched on the record ID (`a_id` for 1926, `id` for 1901 and 1911) and compared on the columns "
           "both files have. The previous snapshots were written through pandas, which wrote the text `nan` "
           "for blanks and wrote whole numbers as floats (`70.0`). NAI's own file has neither. A difference that is "
@@ -650,7 +714,9 @@ def render_report(results: list[Result], run_id: str, acquired: str, replaced: s
             L.append(f"Columns in the previous file that NAI's file does not have: {', '.join(r.removed_columns) or 'none'}. "
                      f"Columns in NAI's file that the previous file did not have: {', '.join(r.added_columns) or 'none'}.")
         L.append("")
-        if r.added or r.removed or r.changed:
+        if r.dataset.new:
+            L += [f"New acquisition: {r.records} records, no earlier file to compare with.", ""]
+        elif r.added or r.removed or r.changed:
             L.append(f"Added {r.added}, removed {r.removed}, changed {r.changed} "
                      f"({r.changed_serialisation} serialisation only). First substantive changes "
                      "(full list in changes.csv in the workflow artifact, column kind):")
@@ -689,6 +755,27 @@ def write_outputs(results: list[Result], directory: pathlib.Path, run_id: str, a
 
 # ------------------------------------------------------ transactional replacement
 
+def direct_download_fields(res: Result, acquired_date: str) -> dict:
+    """The provenance columns of data/source/manifest.csv for a file downloaded from NAI."""
+    ds = res.dataset
+    return {
+        "county": ds.county, "census_year": str(ds.year), "ded": ds.ded_name,
+        "source": f"National Archives of Ireland {ds.year} census data, downloaded directly from the NAI API",
+        "origin_repository": ds.spec.endpoint,
+        "origin_path": query_text(ds).replace(" (all pages)", f" (all pages, limit {PAGE_SIZE})", 1)
+        if len(ds.spec.years_in_response) == 1 else
+        f"county={ds.county}&ded__icontains={ds.ded_name} (all pages, limit {PAGE_SIZE}); rows with census_year={ds.year} selected",
+        "repository_reference_commit": "not applicable (direct NAI download)",
+        "upstream_generation_commit": "not applicable (direct NAI download)",
+        "retrieval_method": (f"Direct download from the NAI {ds.year} census API by tools/refresh_census.py. "
+                             "Saved as supplied; pages joined with the repeated header lines dropped."
+                             + (f" The response holds 1901 and 1911 together; the rows of {ds.year} were selected "
+                                "and each is copied byte for byte." if len(ds.spec.years_in_response) > 1 else "")),
+        "date_acquired": acquired_date,
+        "sha256": res.sha256,
+    }
+
+
 def updated_source_manifest(paths: Paths, results: list[Result], acquired_date: str) -> bytes:
     import source_manifest
     with paths.manifest.open(encoding="utf-8", newline="") as stream:
@@ -702,23 +789,21 @@ def updated_source_manifest(paths: Paths, results: list[Result], acquired_date: 
         res = by_file.get(row["file"])
         if res is None:
             continue
+        if res.dataset.new:
+            raise RefreshError(f"data/source/manifest.csv already lists {row['file']} but the file is missing")
         seen.add(row["file"])
-        ds = res.dataset
-        row.update({
-            "source": f"National Archives of Ireland {ds.year} census data, downloaded directly from the NAI API",
-            "origin_repository": ds.spec.endpoint,
-            "origin_path": query_text(ds).replace(" (all pages)", f" (all pages, limit {PAGE_SIZE})", 1)
-            if len(ds.spec.years_in_response) == 1 else
-            f"county={ds.county}&ded__icontains={ds.ded_name} (all pages, limit {PAGE_SIZE}); rows with census_year={ds.year} selected",
-            "repository_reference_commit": "not applicable (direct NAI download)",
-            "upstream_generation_commit": "not applicable (direct NAI download)",
-            "retrieval_method": (f"Direct download from the NAI {ds.year} census API by tools/refresh_census.py. "
-                                 "Saved as supplied; pages joined with the repeated header lines dropped."
-                                 + (f" The response holds 1901 and 1911 together; the rows of {ds.year} were selected "
-                                    "and each is copied byte for byte." if len(ds.spec.years_in_response) > 1 else "")),
-            "date_acquired": acquired_date,
-            "sha256": res.sha256,
-        })
+        row.update(direct_download_fields(res, acquired_date))
+    added = []
+    for name, res in by_file.items():
+        if res.dataset.new:
+            row = source_manifest.source_metadata(res.staged)     # file, year, DED and licence note
+            row.update(direct_download_fields(res, acquired_date))
+            row["date_first_seen"] = acquired_date
+            added.append(row)
+            seen.add(name)
+    if added:                                                      # census rows by file name, ahead of the register rows
+        register = [r for r in rows if r["file"].startswith(source_manifest.REGISTER_DIR + "/")]
+        rows = sorted([r for r in rows if r not in register] + added, key=lambda r: r["file"]) + register
     missing = set(by_file) - seen
     if missing:
         raise RefreshError(f"Refreshed files missing from data/source/manifest.csv: {sorted(missing)}")
@@ -796,14 +881,16 @@ def run(paths: Paths, *, get, ded_ids: list[str] | None, apply: bool, staging: p
         sleep: Callable[[float], None] = time.sleep, verify: Callable[[], bool] | None = None,
         now: Callable[[], dt.datetime] = lambda: dt.datetime.now(dt.timezone.utc),
         page_size: int = PAGE_SIZE, years: list[int] | tuple = (1926,),
-        allow_schema_change: bool = False) -> int:
-    datasets = discover_datasets(paths, years)
+        allow_schema_change: bool = False, ded_list: list[str] | None = None) -> int:
+    """ded_ids narrows the held files (report only from the command line). ded_list names the DEDs to acquire or refresh."""
+    datasets = resolve_datasets(paths, years, ded_list) if ded_list else discover_datasets(paths, years)
     if ded_ids:
         unknown = set(ded_ids) - {d.ded_id for d in datasets}
         if unknown:
             raise RefreshError(f"Logainm DED IDs with no existing file for {list(years)}: {sorted(unknown)}")
         datasets = [d for d in datasets if d.ded_id in ded_ids]
-    print(f"Years {list(years)}. DEDs: {', '.join(f'{d.ded_name} {d.year} ({d.ded_id})' for d in datasets)}")
+    print(f"Years {list(years)}. DEDs: "
+          + ", ".join(f"{d.ded_name} {d.year} ({d.ded_id}, {'new' if d.new else 'refresh'})" for d in datasets))
     moment = now()
     run_id = moment.strftime("%Y%m%dT%H%M%SZ")
     acquired = moment.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -819,7 +906,11 @@ def run(paths: Paths, *, get, ded_ids: list[str] | None, apply: bool, staging: p
             print(f"ABORTED: {len(failed)} of {len(results)} DEDs failed. No repository file was changed.",
                   file=sys.stderr)
             return 1
-        print("All DEDs passed validation. Dry run: no repository file was changed. Use --all --apply to replace.")
+        for r in results:
+            print(f"  proposed {r.kind}: {r.dataset.filename}: {r.records} records"
+                  + ("" if r.dataset.new else f" (added {r.added}, removed {r.removed}, changed {r.changed})"))
+        print("All DEDs passed validation. Dry run: no repository file was changed. "
+              "Use --apply with --all or --ded-ids to write.")
         return 0
     try:
         replacements = []
@@ -838,7 +929,8 @@ def run(paths: Paths, *, get, ded_ids: list[str] | None, apply: bool, staging: p
         write_outputs(results, report_dir, run_id, acquired, "no (rolled back)")
         print(f"ABORTED during replacement: {exc}. Every file was restored.", file=sys.stderr)
         return 1
-    print(f"Replaced {len(results)} DED files and the source manifest. Report: {paths.refresh_dir / run_id}")
+    new = sum(r.dataset.new for r in results)
+    print(f"Wrote {len(results)} census files ({new} new, {len(results) - new} refreshed) and the source manifest. Report: {paths.refresh_dir / run_id}")
     return 0
 
 
@@ -852,7 +944,10 @@ def main(argv: list[str] | None = None) -> int:
                              "The absence of GRA's townland_clean and ded_clean columns is expected and needs no flag.")
     parser.add_argument("--ded-id", action="append", metavar="LOGAINM_ID",
                         help="one DED by Logainm ID (repeatable). Stages and reports only.")
-    parser.add_argument("--apply", action="store_true", help="replace the files after every DED passes (needs --all)")
+    parser.add_argument("--ded-ids", metavar="ID,ID",
+                        help="Logainm DED IDs, comma separated. Acquires files that are not held and refreshes those that are.")
+    parser.add_argument("--apply", action="store_true",
+                        help="write the files after every DED passes (needs --all or --ded-ids)")
     parser.add_argument("--staging", type=pathlib.Path, help="staging directory outside the repository (default: a new temp dir)")
     parser.add_argument("--delay", type=float, default=1.0, help="seconds between requests (default 1)")
     parser.add_argument("--timeout", type=float, default=60.0, help="seconds per request (default 60)")
@@ -861,10 +956,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--allow-shrink", action="store_true",
                         help="accept a DED with more than 10%% fewer records than before")
     args = parser.parse_args(argv)
-    if bool(args.all) == bool(args.ded_id):
-        parser.error("give exactly one of --all or --ded-id")
-    if args.apply and not args.all:
-        parser.error("--apply needs --all, so the repository never holds a mixture of old and new snapshots")
+    if sum((args.all, bool(args.ded_id), args.ded_ids is not None)) != 1:
+        parser.error("give exactly one of --all, --ded-id or --ded-ids")
+    if args.apply and args.ded_id:
+        parser.error("--apply needs --all or --ded-ids; --ded-id only reports")
+    ded_list = None
+    if args.ded_ids is not None:
+        try:
+            ded_list = parse_ded_ids(args.ded_ids)
+        except RefreshError as exc:
+            parser.error(str(exc))
     for value in args.ded_id or []:
         if not re.fullmatch(r"\d+", value):
             parser.error(f"Logainm ID must be digits: {value!r}")
@@ -877,7 +978,7 @@ def main(argv: list[str] | None = None) -> int:
         years = sorted(set(args.year))
         clients = {SPECS[y].endpoint: make_http_get(SPECS[y].endpoint, args.user_agent, args.timeout) for y in years}
         return run(paths, get=clients, years=years, allow_schema_change=args.allow_schema_change,
-                   ded_ids=args.ded_id, apply=args.apply, staging=staging, delay=args.delay,
+                   ded_ids=args.ded_id, ded_list=ded_list, apply=args.apply, staging=staging, delay=args.delay,
                    retries=args.retries, allow_shrink=args.allow_shrink,
                    verify=lambda: source_manifest.verify_manifest() == 0)
     except RefreshError as exc:

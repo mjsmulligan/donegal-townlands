@@ -38,7 +38,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "data" / "source" / "census"
 MANIFEST = ROOT / "data" / "source" / "manifest.csv"
-EXPECTED_FILES = 15
 FIRST_SEEN = "2026-07-10"
 GRA_REFERENCE_COMMIT = "1dab647"
 GRA_REPOSITORY = "https://github.com/mjsmulligan/irish-genealogy-research"
@@ -232,8 +231,8 @@ def create_manifest() -> int:
         print("Review it and use verify; do not recreate it to bless changed source files.", file=sys.stderr)
         return 1
     files = census_files()
-    if len(files) != EXPECTED_FILES:
-        print(f"Expected {EXPECTED_FILES} census CSV files, found {len(files)}.", file=sys.stderr)
+    if not files:
+        print("No census CSV files found.", file=sys.stderr)
         return 1
     rows = [source_metadata(path) for path in files]
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
@@ -262,8 +261,8 @@ def verify_manifest() -> int:
     names = [row.get("file", "") for row in rows]
     register_rows = [row for row in rows if row.get("file", "").startswith(REGISTER_DIR + "/")]
     rows = [row for row in rows if not row.get("file", "").startswith(REGISTER_DIR + "/")]
-    if len(rows) != EXPECTED_FILES:
-        errors.append(f"Manifest has {len(rows)} census entries; expected {EXPECTED_FILES}.")
+    if not rows:
+        errors.append("Manifest has no census entries.")
     if len(names) != len(set(names)):
         errors.append("Manifest contains duplicate filenames.")
     actual = {p.name: p for p in census_files()}

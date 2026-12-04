@@ -99,7 +99,6 @@ class Repo:
     def verify(self):
         with mock.patch.object(source_manifest, "SOURCE_DIR", self.paths.source_dir), \
                 mock.patch.object(source_manifest, "MANIFEST", self.paths.manifest), \
-                mock.patch.object(source_manifest, "EXPECTED_FILES", 4), \
                 mock.patch.object(source_manifest, "ROOT", self.root):
             return source_manifest.verify_manifest() == 0
 
@@ -110,6 +109,106 @@ def new_server(**kw):
         "Beta": [line(i, "Beta") for i in (10, 11, 12)],
     }
     return FakeNAI(data, **kw)
+
+
+class DedListTests(unittest.TestCase):
+    """--ded-ids: DEDs named by Logainm ID, acquired when not held and refreshed when held."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.repo = Repo(self.tmp.name + "/repo")
+        self.staging = pathlib.Path(self.tmp.name) / "staging"
+        with self.repo.paths.places.open("a", encoding="utf-8", newline="") as s:
+            for ded_id, name in (("1003", "Gamma"), ("1004", "Delta Lough")):
+                csv.writer(s).writerow([ded_id, name, "", "ded", "", "", "", "100013", "", "", "2026-12-04"])
+        self.src = self.repo.paths.source_dir
+
+    def server(self, **kw):
+        fake = new_server(**kw)
+        fake.data["Gamma"] = [line(i, "Gamma") for i in (20, 21)]
+        fake.data["Delta Lough"] = [line(i, "Delta Lough") for i in (30, 31, 32)]
+        return fake
+
+    def go(self, server, ids, apply=True, verify=None):
+        return rc.run(self.repo.paths, get=server.get, ded_ids=None, ded_list=ids, apply=apply, staging=self.staging,
+                      delay=0, sleep=no_sleep, verify=verify or self.repo.verify, now=lambda: NOW)
+
+    def manifest(self):
+        with self.repo.paths.manifest.open(encoding="utf-8", newline="") as s:
+            return {r["file"]: r for r in csv.DictReader(s)}
+
+    def test_a_new_ded_gets_its_file_as_supplied_and_a_manifest_row(self):
+        before = self.manifest()
+        self.assertEqual(self.go(self.server(), ["1003"]), 0)
+        content = (self.src / "Gamma_1926.csv").read_bytes()
+        self.assertEqual(content, HEADER + line(20, "Gamma") + line(21, "Gamma"))
+        after = self.manifest()
+        row = after.pop("Gamma_1926.csv")
+        self.assertEqual(after, before)                                   # held rows untouched
+        self.assertEqual((row["ded"], row["census_year"], row["county"], row["date_first_seen"]),
+                         ("Gamma", "1926", "Donegal", row["date_acquired"]))
+        self.assertEqual(row["sha256"], hashlib.sha256(content).hexdigest())
+        self.assertTrue(row["retrieval_method"].startswith("Direct download from the NAI"))
+        self.assertTrue(self.repo.verify())
+        (run_manifest,) = self.repo.paths.refresh_dir.glob("*/refresh_manifest.csv")
+        with run_manifest.open(encoding="utf-8", newline="") as s:
+            self.assertEqual([r["acquisition"] for r in csv.DictReader(s)], ["new"])
+
+    def test_new_and_held_deds_together(self):
+        self.assertEqual(self.go(self.server(), ["1001", "1003", "1004"]), 0)
+        self.assertIn(b"Corrected", (self.src / "Alpha_1926.csv").read_bytes())
+        self.assertTrue((self.src / "Delta Lough_1926.csv").is_file())
+        self.assertEqual((self.src / "Beta_1926.csv").read_bytes(), self.repo.old["Beta"])
+        self.assertTrue(self.repo.verify())
+
+    def test_dry_run_reports_and_writes_nothing(self):
+        before = self.repo.snapshot()
+        self.assertEqual(self.go(self.server(), ["1001", "1003"], apply=False), 0)
+        self.assertEqual(self.repo.snapshot(), before)
+        report = (self.staging / "report" / "comparison_report.md").read_text(encoding="utf-8")
+        self.assertIn("New acquisitions: 1. Refreshes of held files: 1.", report)
+
+    def test_one_failed_download_leaves_nothing_written(self):
+        before = self.repo.snapshot()
+        self.assertEqual(self.go(self.server(statuses={"Delta Lough": [404]}), ["1001", "1003", "1004"]), 1)
+        self.assertEqual(self.repo.snapshot(), before)
+
+    def test_failed_verification_removes_the_new_file_and_restores_the_rest(self):
+        before = self.repo.snapshot()
+        self.assertEqual(self.go(self.server(), ["1001", "1003"], verify=lambda: False), 1)
+        self.assertEqual(self.repo.snapshot(), before)
+
+    def test_a_new_file_with_different_columns_is_refused(self):
+        server = self.server()
+        server.header = HEADER.rstrip(b"\r\n") + b",extra\r\n"
+        server.data["Gamma"] = [r.rstrip(b"\r\n") + b",x\r\n" for r in server.data["Gamma"]]
+        before = self.repo.snapshot()
+        self.assertEqual(self.go(server, ["1003"]), 1)
+        self.assertEqual(self.repo.snapshot(), before)
+
+    def test_an_unknown_or_non_ded_id_stops_before_any_request(self):
+        for bad in ("999", "5"):                                          # 5 is a townland
+            server = self.server()
+            with self.assertRaisesRegex(rc.RefreshError, "not DEDs"):
+                self.go(server, ["1003", bad])
+            self.assertEqual(server.calls, [])
+
+    def test_list_convention_and_malformed_input(self):
+        self.assertEqual(rc.parse_ded_ids("1001, 1003,1001"), ["1001", "1003"])
+        for bad in ("", " , ", "1001;1003", "Gamma", "logainm_id,1001"):
+            with self.assertRaises(rc.RefreshError):
+                rc.parse_ded_ids(bad)
+        for argv in (["--year", "1926"], ["--year", "1926", "--ded-ids", ""],
+                     ["--year", "1926", "--ded-ids", "1001", "--all"]):
+            with self.assertRaises(SystemExit):
+                rc.main(argv)
+
+    def test_acquired_files_attach_to_their_townland_cases(self):
+        self.assertEqual(self.go(self.server(), ["1003"]), 0)
+        import attach_census
+        with mock.patch.object(attach_census, "CENSUS_DIR", self.src):
+            self.assertEqual(attach_census.discover_deds()["Gamma"], {1926: self.src / "Gamma_1926.csv"})
 
 
 class DownloadTests(unittest.TestCase):
@@ -420,7 +519,6 @@ class Repo19(Repo):
     def verify(self):
         with mock.patch.object(source_manifest, "SOURCE_DIR", self.paths.source_dir), \
                 mock.patch.object(source_manifest, "MANIFEST", self.paths.manifest), \
-                mock.patch.object(source_manifest, "EXPECTED_FILES", 5), \
                 mock.patch.object(source_manifest, "ROOT", self.root):
             return source_manifest.verify_manifest() == 0
 

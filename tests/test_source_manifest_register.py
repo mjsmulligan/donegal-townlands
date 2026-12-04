@@ -32,7 +32,6 @@ class RegisterManifest(unittest.TestCase):
         self.patches = [
             mock.patch.object(sm, "SOURCE_DIR", self.src / "census"),
             mock.patch.object(sm, "MANIFEST", self.manifest),
-            mock.patch.object(sm, "EXPECTED_FILES", 1),
             mock.patch.object(sm, "ROOT", self.root),
         ]
         for p in self.patches:
