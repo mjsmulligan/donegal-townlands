@@ -382,8 +382,8 @@ def civil_beats(thread, place):
         bkey = f"{n}-{c0['year']}-{kind}-{c0['row_id'].lower()}-{cert_word(doubt)}"
         b = beat('familycivil', bkey, f"{slug}:ch:{thread['key']}", first, cap, place,
                  certainty=cert_word(doubt), basis=first['association']['basis'], events=ids)
-        if one and kind == 'marriage' and (tr := cs.marriage_transcript(c0['row_id'])):
-            b['transcript'] = tr         # the entry as written, in the player's transcription panel; no image
+        if tr := cs.civil_transcript([e['civil']['row_id'] for e in group]):
+            b['transcript'] = tr         # what the source rows hold, in the player's transcription panel; no image
         out.append(b)
     return out
 

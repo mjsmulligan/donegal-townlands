@@ -269,8 +269,8 @@ class WorkflowRefinementTests(unittest.TestCase):
         self.assertEqual(thread['civil'], [ev])
 
 
-class MarriageTranscriptTests(unittest.TestCase):
-    ROW = {'row_id': 'CIV-M-x-1897-1', 'provenance': 'image_checked', 'entry_no': '1', 'registrar_district': 'Donegal',
+class CivilPanelTests(unittest.TestCase):
+    ROW = {'row_id': 'CIV-M-x-1897-1', 'record_type': 'marriage', 'provenance': 'image_checked', 'entry_no': '1', 'registrar_district': 'Donegal',
            'date_married': '10 July 1897', 'church': 'Roman Catholic Chapel of Donegal', 'minister': 'Hugh McFadden',
            'groom_name': 'Michael McAnaw', 'groom_age': 'full', 'groom_condition': 'Bachelor', 'groom_rank': 'Farmer',
            'groom_residence': 'Driminin', 'groom_father_name': 'John McNaw', 'groom_father_rank': 'Farmer',
@@ -279,28 +279,51 @@ class MarriageTranscriptTests(unittest.TestCase):
            'witness_1': 'Owen Gillespie', 'witness_2': 'Mary McAnaw'}
 
     def setUp(self):
-        self._rows = cs._marriage_rows
-        cs._marriage_rows = lambda: {self.ROW['row_id']: self.ROW}
+        self._rows = cs._source_rows
+        self.rows = {self.ROW['row_id']: dict(self.ROW)}
+        cs._source_rows = lambda: self.rows
 
     def tearDown(self):
-        cs._marriage_rows = self._rows
+        cs._source_rows = self._rows
+
+    def panel(self, *ids):
+        t = cs.civil_transcript(list(ids))
+        return t, {r['ref']: r['name'] for r in t['rows']}
 
     def test_the_entry_is_given_as_written_without_an_image(self):
-        t = cs.marriage_transcript('CIV-M-x-1897-1')
+        t, rows = self.panel('CIV-M-x-1897-1')
         self.assertEqual(t['title'], 'Marriage register, Donegal district, 1897, entry 1')
-        rows = {r['ref']: r['name'] for r in t['rows']}
         self.assertEqual(rows['Groom'], 'Michael McAnaw, age full, Bachelor, Farmer, Driminin')
         self.assertEqual(rows['Bride'], 'Margaret McGinty, age full, Spinster, Driminin')
         self.assertEqual(rows['Witnesses'], 'Owen Gillespie and Mary McAnaw')
         self.assertNotIn('image', ' '.join(t))
 
-    def test_a_study_note_row_has_no_transcript(self):
-        self.ROW['provenance'] = 'study_note'
-        try:
-            self.assertIsNone(cs.marriage_transcript('CIV-M-x-1897-1'))
-        finally:
-            self.ROW['provenance'] = 'image_checked'
+    def test_a_study_note_shows_only_what_it_holds_and_is_not_called_a_register(self):
+        self.rows['n'] = {'record_type': 'marriage', 'provenance': 'study_note', 'date_married': '25 Jan 1885',
+                          'bride_name': 'Margaret', 'bride_residence': 'Stranass', 'groom_name': 'Bernard Trower'}
+        t, rows = self.panel('n')
+        self.assertEqual(t['title'], 'Marriage: research note, 1885')
+        self.assertEqual(rows, {'Married': '25 Jan 1885', 'Groom': 'Bernard Trower', 'Bride': 'Margaret, Stranass'})
+        self.assertIn('not a transcription', t['credit'])
 
+    def test_births_and_deaths_have_panels_and_two_children_share_one(self):
+        for i, child in (('a', 'Joseph'), ('b', 'Andrew')):
+            self.rows[i] = {'record_type': 'birth', 'provenance': 'study_note', 'date_born': '24 Nov 1886',
+                            'child_name': child, 'father_name': 'N/A'}
+        t = cs.civil_transcript(['a', 'b'])
+        self.assertEqual(t['title'], 'Birth records')
+        self.assertEqual([r['name'] for r in t['rows'] if r['ref'] == 'Child'], ['Joseph', 'Andrew'])
+        self.assertFalse([r for r in t['rows'] if r['ref'] == 'Father'])
+        self.rows['d'] = {'record_type': 'death', 'provenance': 'study_note', 'date_died': '6 Jan 1933', 'age': '71'}
+        self.assertEqual(self.panel('d')[1], {'Died': '6 Jan 1933', 'Age': '71'})
+
+    def test_every_committed_civil_beat_has_a_panel(self):
+        cs._source_rows = self._rows
+        for path in bs.ROOT.glob('townlands/*/records/story.json'):
+            for c in json.loads(path.read_text(encoding='utf-8'))['chapters']:
+                for b in c['beats']:
+                    if b['kind'] == 'familycivil':
+                        self.assertTrue(b.get('transcript', {}).get('rows'), b['id'])
 
 class FamilyInclusionTests(unittest.TestCase):
     """What happens to a civil record whose surname has no thread (docs/CIVIL_RECORDS_DERIVED.md, section 4.1)."""
