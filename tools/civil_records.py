@@ -13,12 +13,21 @@ check() tests, for the files as a whole:
   5. provenance is one of study_note, site_transcript, image_read, image_checked, and a row read from an image
      carries an image_id
   6. batch_id names a row of batches.csv, and each batch's rows_added and files agree with the rows that carry it
-  7. the privacy rule of CLAUDE.md (births 100 years, marriages 75, deaths 50) holds for every dated row
+  7. the privacy rule of CLAUDE.md (births 100 years, marriages 75, deaths 50) holds for every dated row, by date
+     (tools/civil_dates.py)
+
+These are structural and provenance checks. Whether a place, surname or person has been identified is not tested:
+an unresolved association never fails a row. All four provenance values are acceptable.
 """
 import csv
 import datetime
 import pathlib
 import re
+
+try:
+    from tools import civil_dates as cd
+except ImportError:                  # run from the tools folder
+    import civil_dates as cd
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / 'data' / 'source' / 'civil_records'
@@ -44,7 +53,7 @@ BATCH_COLUMNS = ['batch_id', 'date', 'added_by', 'method', 'search_scope', 'rows
 LETTER = {'births': 'B', 'marriages': 'M', 'deaths': 'D'}
 RECORD_TYPE = {'births': 'birth', 'marriages': 'marriage', 'deaths': 'death'}
 DATE_FIELD = {'births': 'date_born', 'marriages': 'date_married', 'deaths': 'date_died'}
-LIMIT = {'births': 100, 'marriages': 75, 'deaths': 50}
+LIMIT = cd.LIMIT
 
 ID_FULL = re.compile(r'CIV-([BMD])-([a-z]+)-(\d{4})-(\d{3})')
 ID_PROV = re.compile(r'CIV-([BMD])-prov-(\d{3,})')
@@ -167,9 +176,11 @@ def check(directory=DIR, today=None):
             else:
                 counts[bid] = counts.get(bid, 0) + 1
                 files_used.setdefault(bid, set()).add(name + '.csv')
-            year = year_in(r.get(DATE_FIELD[name]))
-            if year and today.year - year < LIMIT[name]:
-                errors.append(f'{where}: {RECORD_TYPE[name]} of {year} is less than {LIMIT[name]} years old')
+            written = r.get(DATE_FIELD[name])
+            first = cd.eligible_from(written, name)
+            if first and today < first:
+                errors.append(f'{where}: {RECORD_TYPE[name]} dated {written!r} is less than {LIMIT[name]} years old; '
+                              f'it may not be held before {first.isoformat()}')
     for prev, rid in previous.items():
         if prev in seen_ids:
             errors.append(f'{rid}: previous_row_id {prev} is also a current row_id; IDs are never reused')

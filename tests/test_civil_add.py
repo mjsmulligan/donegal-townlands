@@ -144,7 +144,8 @@ class AddTests(unittest.TestCase):
     def test_a_scope_and_a_known_method_are_required(self):
         self.assertFalse(self.plan([birth()], scope=' ').ok)
         self.assertFalse(self.plan([birth()], method='guess').ok)
-        self.assertFalse(self.plan([birth()], method='study_note').ok)
+        self.assertFalse(self.plan([birth()], method='study_note').ok)     # no research basis given
+        self.assertTrue(self.plan([birth(comment='Research note.')], method='study_note').ok)
 
     def test_a_row_too_recent_for_the_privacy_rule_is_refused_by_the_check(self):
         plan = self.plan([birth(date_born='1 June 1950', date_registered='1950')])
@@ -163,9 +164,9 @@ class AddTests(unittest.TestCase):
             self.assertEqual(ca.stage(plan, self.dir, tmp), [])
             places, surnames = ca.review_places(plan, tmp, TODAY)
         self.assertIn('Nowhereatall', places)
-        self.assertIn('Zzzfake', surnames)
-        self.assertNotIn('McGettigan', surnames)     # a verified family needs no word from the user
-        self.assertIn('Ask the user about the place', ca.show(plan, places, surnames))
+        self.assertIn('Zzzfake (none)', surnames)
+        self.assertFalse([s for s in surnames if s.startswith('McGettigan')])     # a verified family needs no word from the user
+        self.assertIn('For review, does not block: place', ca.show(plan, places, surnames))
 
 
 if __name__ == '__main__':

@@ -349,9 +349,9 @@ def baptism_beats(events, place, media=()):
 
 def civil_beats(thread, place):
     """One family's births, marriages and deaths in the townland, told in the family's own thread (WP24). Each event
-    is a beat at its own date. Only children born on one day to the same parents are one beat. A place that matches
-    only through an unverified spelling, or a marriage's place read as a residence, is told with "possibly", once in
-    the beat (D5). The level of certainty is never mixed within a beat."""
+    is a beat at its own date. Only children born on one day to the same parents are one beat. An event with a
+    specific unresolved question about its place (an unverified spelling, or an open research question) is told with
+    "possibly", once in the beat (D5). The level of certainty is never mixed within a beat."""
     town, slug, n = place['name'], place['townland'], thread['id'].rsplit(':', 1)[1]
     cert_word = lambda doubt: 'possible' if doubt else 'stated'
     groups = {}
@@ -1103,7 +1103,8 @@ def join_civil(threads, civil_events, labels=None, slug=None):
     A surname that appears only in the civil records is a family too (a family is a surname, DECISIONS.md 2026-11-25):
     with `labels` and `slug` it gets its own thread, as a surname known only from the parish register does. A surname
     is grouped only through verified rows of the dictionary. Returns (left, added): the (id, reason) of the events no
-    family can tell, and how many families the civil records added. Only families told by the records alone take them."""
+    family can tell, and how many families the civil records added. Every family thread takes the civil events of its
+    surname, whether told by the records alone or captioned by the user."""
     attached, left = cs.attach(threads, civil_events)
     added = 0
     if labels is not None and slug and left:

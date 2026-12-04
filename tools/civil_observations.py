@@ -30,15 +30,19 @@ import re
 import sys
 
 try:
-    from tools import civil_records as cr, variants_reference as vr
+    from tools import civil_dates as cd, civil_records as cr, variants_reference as vr
 except ImportError:                  # run as a script from tools/
+    import civil_dates as cd
     import civil_records as cr
     import variants_reference as vr
 
 ROOT = cr.ROOT
+parse_date, day_from_words, is_month = cd.parse_date, cd.day_from_words, cd.is_month
 OUT_DIR = ROOT / 'data' / 'processed' / 'civil_records'
 OBSERVATIONS = OUT_DIR / 'observations.csv'
 PLACE_REVIEW = OUT_DIR / 'place_review.csv'
+SURNAME_REVIEW = OUT_DIR / 'surname_review.csv'
+QUESTIONS = ROOT / 'data' / 'reference' / 'civil_research_questions.csv'
 PLACES = ROOT / 'data' / 'processed' / 'places' / 'places.csv'
 ALIASES = ROOT / 'data' / 'reference' / 'civil_place_aliases.csv'
 BATCH_SURNAMES = ROOT / 'data' / 'reference' / 'civil_batch_surnames.csv'
@@ -48,71 +52,17 @@ FIELDS = ['obs_id', 'previous_obs_id', 'row_id', 'record_type', 'role', 'provena
           'family_id', 'family_label', 'family_status',
           'event_date_as_written', 'event_date_iso', 'date_precision', 'event_year',
           'place_as_written', 'place_role', 'logainm_id', 'townland', 'place_status',
-          'age_as_written', 'relationship_as_written', 'public', 'note']
+          'age_as_written', 'relationship_as_written', 'public', 'note', 'source_comment']
 ALIAS_FIELDS = ['alias', 'logainm_id', 'townland', 'status', 'authority', 'basis', 'added', 'notes']
 BATCH_SURNAME_FIELDS = ['batch_id', 'surname', 'basis']
 REVIEW_FIELDS = ['place_as_written', 'place_status', 'count', 'rows', 'suggestion']
 ALIAS_STATUSES = ('verified', 'proposed', 'rejected')
+SURNAME_REVIEW_FIELDS = ['surname_as_recorded', 'family_status', 'family_label', 'count', 'rows']
+QUESTION_FIELDS = ['row_id', 'role', 'question', 'status', 'authority', 'added']
+QUESTION_STATUSES = ('open', 'resolved')
+QUESTION_ROLES = ('', 'child', 'deceased', 'groom', 'bride')
 
-MONTHS = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10,
-          'nov': 11, 'dec': 12}
-ONES = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, 'fifth': 5, 'sixth': 6, 'seventh': 7, 'eighth': 8, 'ninth': 9,
-        'tenth': 10, 'eleventh': 11, 'twelfth': 12, 'thirteenth': 13, 'fourteenth': 14, 'fifteenth': 15,
-        'sixteenth': 16, 'seventeenth': 17, 'eighteenth': 18, 'nineteenth': 19, 'twentieth': 20, 'thirtieth': 30}
-TENS = {'twenty': 20, 'thirty': 30}
 PREFIXES = ('mc', 'mac', 'o', 'de', 'fitz')
-
-
-# ---------------------------------------------------------------- dates
-
-def day_from_words(words):
-    """'Twenty first' -> 21, 'Fourth' -> 4, 'Thirtieth' -> 30; None when it is not a day in words."""
-    words = [w.lower().strip('.,') for w in words]
-    if len(words) == 1 and words[0] in ONES:
-        return ONES[words[0]]
-    if len(words) == 2 and words[0] in TENS and words[1] in ONES and ONES[words[1]] < 10:
-        return TENS[words[0]] + ONES[words[1]]
-    return None
-
-
-def is_month(token):
-    """A month written in full or short ('February', 'Feb', 'Sept'). A day in words never starts like one."""
-    t = token.lower()
-    return token.isalpha() and len(t) >= 3 and t[:3] in MONTHS and t not in ONES and t not in TENS
-
-
-def parse_date(text):
-    """(iso, precision) for a date as written. '16th February 1878' and '20 Sept 1879' are days, 'Twenty first
-    August 1918' is read from the words, 'Feb 1878' is a month and '1867' a year. Anything else is ('', 'none'):
-    a date the clerk or the study left unclear is not guessed."""
-    text = (text or '').strip()
-    if not text:
-        return '', 'none'
-    if re.fullmatch(r'\d{4}', text):
-        return text, 'year'
-    tokens = re.findall(r"[A-Za-z]+|\d+", text)
-    year = next((int(t) for t in tokens if re.fullmatch(r'\d{4}', t)), None)
-    month = next((MONTHS[t[:3].lower()] for t in tokens if is_month(t)), None)
-    if year is None or month is None:
-        return '', 'none'
-    before = []
-    for t in tokens:
-        if is_month(t):
-            break
-        before.append(t)
-    day = None
-    nums = [t for t in before if t.isdigit()]
-    if nums and len(nums[0]) <= 2:
-        day = int(nums[0])
-    else:
-        words = [t for t in before if t.isalpha() and t.lower() not in ('st', 'nd', 'rd', 'th')]
-        day = day_from_words(words)
-    try:
-        if day:
-            return datetime.date(year, month, day).isoformat(), 'day'
-    except ValueError:
-        return '', 'none'
-    return f'{year:04d}-{month:02d}', 'month'
 
 
 # ---------------------------------------------------------------- names
@@ -226,7 +176,7 @@ def observations(directory=None, today=None, places=None, alias_rows=None, famil
         for r in rows:
             iso, precision = parse_date(r.get(date_field))
             year = int(iso[:4]) if iso else (cr.year_in(r.get(date_field)) or '')
-            public = bool(year) and today.year - int(year) >= cr.LIMIT[kind]
+            public = cd.eligible(r.get(date_field), kind, today)
             names = {role: r.get(col, '') for role, col in ROLES[kind]}
             child_surname = split_name(names.get('child', ''))[1]
             for role, col in ROLES[kind]:
@@ -272,7 +222,7 @@ def observations(directory=None, today=None, places=None, alias_rows=None, famil
                     'logainm_id': lid, 'townland': town, 'place_status': pstatus,
                     'age_as_written': r.get('age', '') if role == 'deceased' else '',
                     'relationship_as_written': r.get('informant_qualification', '') if role == 'informant' else '',
-                    'public': 'yes' if public else 'no', 'note': note,
+                    'public': 'yes' if public else 'no', 'note': note, 'source_comment': r.get('comment', ''),
                 })
     return out
 
@@ -296,6 +246,29 @@ def place_review(obs, alias_rows=None, held=None):
     return out
 
 
+def surname_review(obs):
+    """One row for each surname as recorded that no verified dictionary row holds (proposed or none), for the user."""
+    groups = {}
+    for o in obs:
+        if o['surname_as_recorded'] and o['family_status'] != 'verified':
+            key = (o['surname_as_recorded'], o['family_status'], o['family_label'])
+            groups.setdefault(key, set()).add(o['row_id'])
+    return [{'surname_as_recorded': s, 'family_status': st, 'family_label': label, 'count': len(ids),
+             'rows': ' '.join(sorted(ids)[:6]) + (' ...' if len(ids) > 6 else '')}
+            for (s, st, label), ids in sorted(groups.items(), key=lambda kv: (kv[0][0].casefold(), kv[0]))]
+
+
+def derived(obs):
+    """(path, fields, rows) of every derived file."""
+    return ((OBSERVATIONS, FIELDS, obs), (PLACE_REVIEW, REVIEW_FIELDS, place_review(obs)),
+            (SURNAME_REVIEW, SURNAME_REVIEW_FIELDS, surname_review(obs)))
+
+
+def research_questions():
+    """{(row_id, role): question} for the open research questions. A blank role covers every party of the row."""
+    return {(r['row_id'], r['role']): r['question'] for r in read_csv(QUESTIONS) if r['status'] == 'open'}
+
+
 def write_csv(path, fields, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w', encoding='utf-8', newline='') as h:
@@ -315,14 +288,41 @@ def render(fields, rows):
 
 def build():
     obs = observations()
-    write_csv(OBSERVATIONS, FIELDS, obs)
-    write_csv(PLACE_REVIEW, REVIEW_FIELDS, place_review(obs))
+    for path, fields, rows in derived(obs):
+        write_csv(path, fields, rows)
     return obs
 
 
-def check_reference():
-    """Problems with the two reference files."""
+def check_questions(path=None, row_ids=None):
+    """Problems with civil_research_questions.csv, the specific open questions about where a record places a person."""
+    path = pathlib.Path(path or QUESTIONS)
+    if not path.is_file():
+        return []
+    with path.open(encoding='utf-8-sig', newline='') as h:
+        header = next(csv.reader(h), [])
+    if header != QUESTION_FIELDS:
+        return [f'civil_research_questions.csv header is {header}, expected {QUESTION_FIELDS}']
+    if row_ids is None:
+        data = cr.load()
+        row_ids = {r['row_id'] for k in cr.COLUMNS for r in data[k]}
     errors = []
+    for i, r in enumerate(read_csv(path), 2):
+        where = f'civil_research_questions.csv line {i} ({r["row_id"]})'
+        if r['row_id'] not in row_ids:
+            errors.append(where + ': row_id is not a held civil record')
+        if r['role'] not in QUESTION_ROLES:
+            errors.append(where + ': role must be blank, child, deceased, groom or bride')
+        if r['status'] not in QUESTION_STATUSES:
+            errors.append(where + ': status must be open or resolved')
+        for field in ('question', 'authority'):
+            if not r[field].strip():
+                errors.append(where + ': needs ' + field)
+    return errors
+
+
+def check_reference():
+    """Problems with the reference files."""
+    errors = check_questions()
     ids = {r['logainm_id'] for r in read_csv(PLACES)}
     if ALIASES.is_file():
         with ALIASES.open(encoding='utf-8-sig', newline='') as h:
@@ -365,7 +365,7 @@ def check_repo():
     if errors:
         return errors
     obs = observations()
-    for path, fields, rows in ((OBSERVATIONS, FIELDS, obs), (PLACE_REVIEW, REVIEW_FIELDS, place_review(obs))):
+    for path, fields, rows in derived(obs):
         rel = path.relative_to(ROOT)
         if not path.is_file():
             if cr.DIR.is_dir() and any((cr.DIR / (n + '.csv')).is_file() for n in cr.COLUMNS):

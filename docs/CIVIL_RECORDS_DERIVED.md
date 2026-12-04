@@ -30,6 +30,8 @@ The source files are append only and keep every value as written. Everything bel
 | `logainm_id`, `townland`, `place_status` | `exact` (the spelling is a townland's name), `alias_verified` or `alias_proposed` (through `data/reference/civil_place_aliases.csv`), `unmatched`, `ambiguous`. Nothing is guessed. `data/processed/civil_records/place_review.csv` lists every spelling that is not exact, for the user. |
 | `public` | Whether the 100/75/50 rule lets the observation be published. |
 
+Each observation also carries `source_comment`, the source row's `comment` unchanged, so a research explanation stays traceable. `surname_review.csv` lists every surname as recorded that no verified dictionary row holds.
+
 ## 3. Place spellings
 
 `data/reference/civil_place_aliases.csv` holds one row for each spelling that is not a townland's own name. A row is `proposed`, `verified` or `rejected`. Only the user verifies a row. Six rows are held (Stranass, Leghowney, Clarlougheske, Drumadowney, Aughlin, Auchlin), all `verified` by the user on 2026-11-29, who verified every variant in the McCadden study.
@@ -38,17 +40,30 @@ The source files are append only and keep every value as written. Everything bel
 
 `tools/civil_story.py` makes one event for each birth, marriage or death that places a named person in a townland, and `tools/build_story.py` tells them in the thread of the family of that surname, in the same plain voice as the rest of the story. Rules:
 
-- A family is a surname as recorded, grouped only through verified dictionary rows. A surname with no family in the townland story is left out and listed in the build output; no family is made for it.
+- A family is a surname as recorded, grouped only through verified dictionary rows. A surname seen only in the civil records gets its own thread (section 4.1).
 - Every family thread takes its civil events, whether it is told by the records alone or carries a caption the user wrote (2026-11-30). A civil beat sits beside the family's own beats and is never written into the user's caption.
 - The townland intro and the families intro widen their years to the civil years, and each family's header slide names what the civil registers add (`widen_span`, `civil_sentence` in `tools/build_story.py`).
 - A birth is the child's, a death the person who died, a marriage each party whose residence is the townland.
 - Children of the same parents are one beat, told as a family. Other events of one kind in one year make one beat.
-- Certainty follows decision D5 of `docs/TOWNLAND_STORY_SPEC.md`. A beat is **stated** when the place is a townland's own name or a verified alias. It is **possible**, and says "possibly" once, when the place matches only through a proposed spelling, or when it is a marriage (a study table gives a place for the couple and does not say whose it is). Certainty is never mixed in one beat.
+- Certainty is a matter of research, not provenance (decision D5 of `docs/TOWNLAND_STORY_SPEC.md`). A beat is **stated** when the place is a townland's own name or a verified alias and no research question is open on it; a marriage's place is held as the residence of the party it is recorded for. It is **possible**, and says "possibly" once, only for a specific unresolved question: a proposed spelling, or an open row of `data/reference/civil_research_questions.csv`. Certainty is never mixed in one beat.
 - An age of 0 is not told. A marriage party's father is not named.
-- Births are told at 100 years, marriages at 75 and deaths at 50, measured against the current year.
+- Births are told from the 100th anniversary, marriages the 75th and deaths the 50th, by date (`tools/civil_dates.py`). A month alone counts as its last day, a year alone or an unclear date as 31 December; no year is never public. The source check, the `public` column and the story use this one rule. `public` depends on the day of the build, so rebuild the derived files if a held row reaches its anniversary.
 - The footnote names the source: the civil registration of births, marriages and deaths, from the study or the register image.
 
-When the user verifies a place alias, its beats are told plainly on the next build. The first stories to carry civil events are Aghlem and Straness. Meenadreen, Leghawny, Loughkip, Laghy and Clarlougheask also carry some, because the same rule runs for every case.
+When the user verifies a place alias, its beats are told plainly on the next build.
+
+### 4.1 Civil-only families
+
+Current behaviour, following the decisions of 2026-11-29 and 2026-11-30 and built in `join_civil`:
+
+| Case | Result |
+|---|---|
+| the surname (or a verified variant) has a thread | the event joins it |
+| the townland has threads but none for the surname | a thread is made for that surname, holding its civil events. No person is matched and no relationship is made |
+| the townland has no family thread at all | `join_civil` is not run: the events are not told as family beats, though the civil milestone counts them |
+| the case has no story, or the place or surname is missing or the place unresolved | the observation is kept and not told |
+
+`cs.attach` on its own never makes a family. The third row is a gap against "a surname seen only in the civil records is a family". Options: (a) leave it, with the milestone as the only trace; (b) run `join_civil` when there are no other threads, so civil surnames make threads there too; (c) list those events in the build output for review. Recommended: (b), once the user agrees, since it applies the existing decision without any matching. Not changed. The first stories to carry civil events are Aghlem and Straness. Meenadreen, Leghawny, Loughkip, Laghy and Clarlougheask also carry some, because the same rule runs for every case.
 
 ## 5. Not done
 

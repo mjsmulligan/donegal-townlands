@@ -87,6 +87,8 @@ Note on D5. The standing story rule allows no hedges on the page. The user agree
 - **Not told.** Where two households fit equally, the case stays in `held_open` and no beat is built.
 - Every beat records its `certainty` (`stated`, `accepted` or `possible`) so a caption's wording can be checked against it.
 
+For civil records, provenance is never a reason for "possibly": only a specific unresolved question is (`docs/CIVIL_RECORDS_DERIVED.md`, section 4).
+
 This applies to the story only. `docs/STORY_SPEC.md` and the family stories are unchanged until the user says otherwise (O5).
 
 ## 3. Data model
