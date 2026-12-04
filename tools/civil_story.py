@@ -53,41 +53,82 @@ def _observations():
 
 
 @functools.lru_cache(maxsize=1)
-def _marriage_rows():
-    return {r['row_id']: r for r in cr.read(cr.DIR / 'marriages.csv')[1]}
+def _source_rows():
+    return {r['row_id']: r for kind in cr.COLUMNS for r in cr.read(cr.DIR / (kind + '.csv'))[1]}
 
 
 def clear_cache():
     _observations.cache_clear()
-    _marriage_rows.cache_clear()
+    _source_rows.cache_clear()
 
 
-def marriage_transcript(row_id):
-    """A marriage entry as written, for the transcription panel of a family beat: the entry's own words in the register's
-    order, no image (the reuse terms of the register images are not clear, so none is shown, 2026-11-30). None when
-    the row has only a study note's few columns."""
-    r = _marriage_rows().get(row_id)
-    if not r or r.get('provenance') not in ('image_read', 'image_checked', 'site_transcript') or not r.get('entry_no'):
+def _cells(r, *cols):
+    return ', '.join(v for v in (_real((r.get(c) or '').strip()) for c in cols) if v)
+
+
+def _pairs(r):
+    """(label, value) for what a source row holds, in the register's order. An empty cell gives an empty value."""
+    kind = r['record_type']
+    if kind == 'marriage':
+        def party(side):
+            age = r.get(f'{side}_age')
+            bits = [_cells(r, f'{side}_name'), f'age {age}' if age else '',
+                    _cells(r, f'{side}_condition', f'{side}_rank', f'{side}_residence')]
+            return ', '.join(b for b in bits if b)
+
+        return [('Married', _cells(r, 'date_married')), ('Chapel', _cells(r, 'church')), ('Groom', party('groom')),
+                ("Groom's father", _cells(r, 'groom_father_name', 'groom_father_rank')), ('Bride', party('bride')),
+                ("Bride's father", _cells(r, 'bride_father_name', 'bride_father_rank')),
+                ('Married by', _cells(r, 'minister')),
+                ('Witnesses', ' and '.join(w for w in (r.get('witness_1'), r.get('witness_2')) if w))]
+    if kind == 'birth':
+        return [('Born', _cells(r, 'date_born')), ('Place', _cells(r, 'place_born')), ('Child', _cells(r, 'child_name')),
+                ('Sex', _cells(r, 'sex')), ('Father', _cells(r, 'father_name', 'father_rank', 'father_residence')),
+                ('Mother', _cells(r, 'mother_name')),
+                ('Informant', _cells(r, 'informant', 'informant_qualification', 'informant_residence')),
+                ('Registered', _cells(r, 'date_registered'))]
+    return [('Died', _cells(r, 'date_died')), ('Place', _cells(r, 'place_died')), ('Name', _cells(r, 'name')),
+            ('Sex', _cells(r, 'sex')), ('Condition', _cells(r, 'condition')), ('Age', _cells(r, 'age')),
+            ('Occupation', _cells(r, 'rank')), ('Cause', _cells(r, 'cause')),
+            ('Informant', _cells(r, 'informant', 'informant_qualification', 'informant_residence')),
+            ('Registered', _cells(r, 'date_registered'))]
+
+
+CREDIT = {
+    'study_note': 'From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown.',
+    'site_transcript': 'Copied from the record page. Civil Records, irishgenealogy.ie.',
+    'image_read': "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+}
+CREDIT['image_checked'] = CREDIT['image_read']
+
+
+def civil_transcript(row_ids):
+    """The panel of a civil beat: whatever each of its source rows holds, as written, no image (the reuse terms of
+    the register images are not clear, 2026-11-30). A study note is headed as a research note and never as a register
+    entry; a name it gives by forename alone is shown that way. None when no row is held."""
+    held = [r for r in (_source_rows().get(i) for i in row_ids) if r]
+    if not held:
         return None
 
-    def party(side, name):
-        bits = [r[f'{side}_name'], f"age {r[f'{side}_age']}" if r[f'{side}_age'] else '', r[f'{side}_condition'],
-                r[f'{side}_rank'], r[f'{side}_residence']]
-        return ', '.join(b for b in bits if b)
+    def title(r):
+        kind = r['record_type'].capitalize()
+        year = cr.year_in(r.get(cr.DATE_FIELD[r['record_type'] + 's']))
+        if r.get('provenance') == 'study_note':
+            return ', '.join(x for x in (f'{kind}: research note', year and str(year)) if x)
+        where = (r.get('registrar_district') and f"{r['registrar_district']} district", year and str(year),
+                 r.get('entry_no') and f"entry {r['entry_no']}")
+        return ', '.join([f'{kind} register'] + [x for x in where if x])
 
-    def father(side):
-        bits = [r[f'{side}_father_name'], r[f'{side}_father_rank']]
-        return ', '.join(b for b in bits if b)
-
-    year = cr.year_in(r['date_married'])
-    pairs = [('Married', r['date_married']), ('Chapel', r['church']), ('Groom', party('groom', 'groom')),
-             ("Groom's father", father('groom')), ('Bride', party('bride', 'bride')), ("Bride's father", father('bride')),
-             ('Married by', r['minister']),
-             ('Witnesses', ' and '.join(w for w in (r['witness_1'], r['witness_2']) if w))]
-    where = ', '.join(x for x in (r['registrar_district'] and f"{r['registrar_district']} district", year and str(year)) if x)
-    return {'title': f"Marriage register, {where}, entry {r['entry_no']}", 'refhead': 'Entry', 'renthead': '',
-            'rows': [{'ref': a, 'name': b, 'rent': '', 'note': ''} for a, b in pairs if b],
-            'credit': 'Transcribed as written from the register entry; spellings are the clerk\'s. Civil Records, irishgenealogy.ie.'}
+    rows = []
+    for r in held:
+        if len(held) > 1:
+            rows.append({'group': True, 'ref': '', 'name': title(r), 'rent': '', 'note': ''})
+        rows += [{'ref': a, 'name': b, 'rent': '', 'note': ''} for a, b in _pairs(r) if b]
+    heading = title(held[0])
+    if len(held) > 1:
+        heading = f"{held[0]['record_type'].capitalize()} records"
+    credits = list(dict.fromkeys(CREDIT.get(r.get('provenance'), CREDIT['study_note']) for r in held))
+    return {'title': heading, 'refhead': 'Entry', 'renthead': '', 'rows': rows, 'credit': ' '.join(credits)}
 
 
 def logainm_id(name):

@@ -351,3 +351,7 @@ The user's work package. A documented `study_note` is a valid basis for a record
 ## 2026-12-04: Civil records follow-up
 
 Decided by the user after reviewing WP1. (1) Civil records come from public sources that already apply their own privacy checks, so no 100/75/50 check is applied to them; the rule still applies elsewhere as before. This replaces the by-date civil rule of earlier the same day. (2) A birth or death needs no registration date; without one the year in the row ID is the event's. (3) The bride's residence in CIV-M-mountcharles-1878-006 is Tullyard; Tullyard is not matched to any held townland. (4) A townland with no other family thread takes threads from its civil surnames.
+
+## 2026-12-04: A panel for every civil record
+
+Decided by the user: every civil beat shows a panel with whatever data is held, as context for the viewer, and more is added as records improve. Births, marriages and deaths, study notes included. A study note is headed as a research note and shows only its own cells. This extends the 2026-11-30 rule, which gave panels only to marriages read from a register image or record page. No images are published.
