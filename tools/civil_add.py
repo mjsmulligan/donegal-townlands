@@ -21,8 +21,8 @@ name or names and its research basis in `comment`; without a district, entry num
 A row that replaces another takes the new ID, keeps the earlier ID in previous_row_id and keeps its original batch_id,
 so the earlier batch still counts its rows. Its comment carries the earlier comment and every value that differs.
 
-Nothing is written unless the whole result passes tools/civil_records.py (columns, unique IDs, provenance, batches, the
-100/75/50 rule). After `--apply` the derived files are rebuilt with tools/civil_observations.py build.
+Nothing is written unless the whole result passes tools/civil_records.py (columns, unique IDs, provenance, batches).
+No registration date is needed: without one the year in the row ID is the event's. After `--apply` the derived files are rebuilt with tools/civil_observations.py build.
 """
 import argparse
 import csv
@@ -43,9 +43,9 @@ KINDS = {'birth': 'births', 'marriage': 'marriages', 'death': 'deaths'}
 AUTO = ('row_id', 'record_type', 'previous_row_id', 'provenance', 'batch_id')
 RANK = {'study_note': 0, 'site_transcript': 1, 'image_read': 2, 'image_checked': 3}
 REQUIRED = {
-    'births': ['registrar_district', 'entry_no', 'image_id', 'date_registered', 'date_born', 'place_born', 'mother_name'],
+    'births': ['registrar_district', 'entry_no', 'image_id', 'date_born', 'place_born', 'mother_name'],
     'marriages': ['registrar_district', 'entry_no', 'image_id', 'church', 'date_married', 'groom_name', 'bride_name'],
-    'deaths': ['registrar_district', 'entry_no', 'image_id', 'date_registered', 'date_died', 'place_died', 'name'],
+    'deaths': ['registrar_district', 'entry_no', 'image_id', 'date_died', 'place_died', 'name'],
 }
 EVENT_DATE = cr.DATE_FIELD
 PRINCIPAL = {'births': ('child_name', 'mother_name'), 'marriages': ('groom_name', 'bride_name'), 'deaths': ('name',)}
@@ -96,7 +96,7 @@ def make_id(name, row):
     """The full row_id of a complete row, or None."""
     district = slug(row.get('registrar_district'))
     entry = (row.get('entry_no') or '').strip()
-    year = cr.year_in(row.get('date_registered')) or (cr.year_in(row.get(EVENT_DATE[name])) if name == 'marriages' else None)
+    year = cr.year_in(row.get('date_registered')) or cr.year_in(row.get(EVENT_DATE[name]))
     if not (district and entry.isdigit() and year):
         return None
     return f'CIV-{cr.LETTER[name]}-{district}-{year}-{int(entry):03d}'
@@ -137,7 +137,7 @@ def questions_for(name, row, method):
     if (row.get('entry_no') or '').strip() and not row['entry_no'].strip().isdigit():
         out.append('the entry number as digits')
     if not out and not make_id(name, row):
-        out.append('a year for the row ID (when it was registered)')
+        out.append("the registrar's district, for the row ID")
     return out
 
 
@@ -216,6 +216,8 @@ def plan_add(intake, directory, method, scope, note='', today=None):
             plan.fail(f'intake line {line}: {row["row_id"]} repeats intake line {seen_ids[row["row_id"]]}')
             continue
         seen_ids[row['row_id']] = line
+        if cr.ID_FULL.fullmatch(row['row_id']) and not cr.year_in(row.get('date_registered')):
+            row['comment'] = ' '.join(x for x in [row['comment'], 'No registration date read; the year in the row ID is that of the event.'] if x)
         clash = ids.get(row['row_id'])
         if clash and not (old_id and clash[1]['row_id'] == old_id):
             plan.fail(f'intake line {line}: {row["row_id"]} is already held; a record is not added twice')
@@ -264,13 +266,13 @@ def plan_add(intake, directory, method, scope, note='', today=None):
     return plan
 
 
-def stage(plan, directory, tmp, today=None):
+def stage(plan, directory, tmp):
     """Write the result to a copy and test it. Returns the problems."""
     tmp = pathlib.Path(tmp)
     for name, columns in cr.COLUMNS.items():
         write_rows(tmp / (name + '.csv'), columns, plan.held[name])
     write_rows(tmp / 'batches.csv', cr.BATCH_COLUMNS, plan.batches)
-    return cr.check(tmp, today)
+    return cr.check(tmp)
 
 
 def review_places(plan, tmp, today=None):
@@ -280,7 +282,7 @@ def review_places(plan, tmp, today=None):
     except ImportError:
         import civil_observations as co
     wanted = {r['row_id'] for _n, r in plan.new} | {r['row_id'] for _n, _o, r, _d in plan.moved}
-    obs = [o for o in co.observations(directory=tmp, today=today) if o['row_id'] in wanted]
+    obs = [o for o in co.observations(directory=tmp) if o['row_id'] in wanted]
     places = {}
     for o in obs:
         if o['place_as_written'] and o['place_status'] in ('unmatched', 'ambiguous', 'alias_proposed'):

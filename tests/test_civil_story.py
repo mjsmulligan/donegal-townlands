@@ -15,7 +15,7 @@ PLACE = {'townland': 'aghlem', 'name': 'Aghlem'}
 def obs(row_id, kind, role, name, **kw):
     forename, _, surname = name.rpartition(' ')
     base = dict(row_id=row_id, record_type=kind, role=role, provenance='study_note', name_as_written=name,
-                forename=forename or name, surname_as_recorded=surname if forename else '', public='yes',
+                forename=forename or name, surname_as_recorded=surname if forename else '', 
                 event_date_iso='1905-02-25', date_precision='day', logainm_id='14271', place_status='exact',
                 age_as_written='')
     base.update(kw)
@@ -80,16 +80,9 @@ class EventTests(unittest.TestCase):
         self.assertEqual(ev[0]['text'], 'Anthony McCadden died on 16 June 1891.')
         self.assertEqual(ev[1]['text'], 'Patrick McCadden died on 6 January 1933, aged 71.')
 
-    def test_other_townlands_and_non_public_rows_are_left_out(self):
-        rows = birth(1, 'Mary McCadden', '1879-09-20', logainm_id='99') + birth(2, 'Ann McCadden', '1880-01-02', public='no')
+    def test_other_townlands_are_left_out(self):
+        rows = birth(1, 'Mary McCadden', '1879-09-20', logainm_id='99')
         self.assertEqual(events(rows), [])
-
-    def test_the_privacy_rule_holds_for_each_kind(self):
-        rows = (birth(1, 'Ann McCadden', '1927-01-02') + birth(2, 'Bea McCadden', '1926-01-02')
-                + death(3, 'Cal McCadden', '1977-01-02') + death(4, 'Dan McCadden', '1976-01-02')
-                + marriage(5, 'Eoin McCadden', 'Fay Kelly', '1952-01-02') + marriage(6, 'Gus McCadden', 'Hal Kelly', '1951-01-02'))
-        got = {e['civil']['row_id'] for e in events(rows)}
-        self.assertEqual(got, {'CIV-B-prov-002', 'CIV-D-prov-004', 'CIV-M-prov-006'})
 
     def test_a_row_with_no_placeable_date_is_left_out(self):
         self.assertEqual(events(death(1, 'Ann McCadden', '', '70', date_precision='none')), [])
@@ -237,15 +230,8 @@ class CommittedStoryTests(unittest.TestCase):
         self.assertEqual(beats[0]['evidence']['certainty'], 'stated')
         ev = [e for e in cs.events_for('straness', TODAY) if e['civil']['row_id'] == 'CIV-M-prov-011']
         self.assertFalse(ev[0]['civil']['doubt'])
-        obs_row = [o for o in cs.co.observations(today=TODAY) if o['obs_id'] == 'civil:CIV-M-prov-011:bride'][0]
+        obs_row = [o for o in cs.co.observations() if o['obs_id'] == 'civil:CIV-M-prov-011:bride'][0]
         self.assertIn('residence of the McCadden party, an assumption', obs_row['source_comment'])
-
-    def test_no_civil_beat_names_a_person_under_the_privacy_rule(self):
-        for name in ('aghlem', 'straness'):
-            for c in self.story(name)['chapters']:
-                for b in c['beats']:
-                    if b['kind'] == 'familycivil':
-                        self.assertLess(int(b['time']['sort'][:4]), 2027 - 50)
 
 
 
@@ -335,6 +321,19 @@ class FamilyInclusionTests(unittest.TestCase):
         self.assertEqual((left, added), ([], 1))
         self.assertNotIn('civil', threads[0])
         self.assertEqual((threads[1]['label'], len(threads[1]['civil'])), ('Breslin', 1))
+
+    def test_a_townland_with_no_threads_takes_them_from_civil_surnames(self):
+        threads = []
+        left, added = bs.join_civil(threads, self.breslin(), self.Labels(), 'aghlem')
+        self.assertEqual((left, added, threads[0]['label']), ([], 1, 'Breslin'))
+        fam = {'threads': [], 'civil': self.breslin(), 'names': {'labels': self.Labels(), 'families': 0}}
+        census = [{'id': f'aghlem:census:{y}', 'type': 'census', 'date': {'kind': 'year', 'label': y, 'iso': y},
+                   'sort': y + '-01-01', 'text': '2 people in 1 households.', 'title': y, 'people': [], 'media': [],
+                   'association': {'basis': 'census', 'label': 'x'}, 'source': {'label': 'x', 'url': '', 'reference': 'x'}}
+                  for y in ('1901', '1911')]
+        doc = bs.generate('Aghlem', 'aghlem', {}, census, today=TODAY, fam=fam)[0]
+        self.assertIn('familycivil', [b['kind'] for c in doc['chapters'] for b in c['beats']])
+        self.assertEqual([t['label'] for t in fam['threads']], ['Breslin'])
 
     def test_without_a_way_to_name_a_family_the_event_is_listed_and_not_matched(self):
         threads = [thread()]

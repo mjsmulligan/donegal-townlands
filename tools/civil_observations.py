@@ -12,7 +12,6 @@ without touching them:
   townland       the place as written, resolved against Logainm (data/processed/places/places.csv): `exact` when the
                  spelling is a townland's name, `alias_verified` or `alias_proposed` through
                  data/reference/civil_place_aliases.csv, otherwise `unmatched` or `ambiguous`. Nothing is guessed.
-  public         whether the 100/75/50 rule (CLAUDE.md) lets the observation be published
 
 One row is one person named in one entry, in one role: birth (child, father, mother), marriage (groom, bride,
 groom_father, bride_father), death (deceased, informant). Observations of different rows are never linked here;
@@ -23,7 +22,6 @@ Commands (from the repo root):
     python tools/civil_observations.py check    fail if the committed files differ from a fresh build
 """
 import csv
-import datetime
 import difflib
 import pathlib
 import re
@@ -52,7 +50,7 @@ FIELDS = ['obs_id', 'previous_obs_id', 'row_id', 'record_type', 'role', 'provena
           'family_id', 'family_label', 'family_status',
           'event_date_as_written', 'event_date_iso', 'date_precision', 'event_year',
           'place_as_written', 'place_role', 'logainm_id', 'townland', 'place_status',
-          'age_as_written', 'relationship_as_written', 'public', 'note', 'source_comment']
+          'age_as_written', 'relationship_as_written', 'note', 'source_comment']
 ALIAS_FIELDS = ['alias', 'logainm_id', 'townland', 'status', 'authority', 'basis', 'added', 'notes']
 BATCH_SURNAME_FIELDS = ['batch_id', 'surname', 'basis']
 REVIEW_FIELDS = ['place_as_written', 'place_status', 'count', 'rows', 'suggestion']
@@ -162,9 +160,8 @@ EVENT = {'births': ('date_born', 'place_born', 'born'), 'marriages': ('date_marr
          'deaths': ('date_died', 'place_died', 'died')}
 
 
-def observations(directory=None, today=None, places=None, alias_rows=None, family_rows=None, defaults=None):
+def observations(directory=None, places=None, alias_rows=None, family_rows=None, defaults=None):
     """Every observation, as dicts keyed by FIELDS, in file then row order. Reads files and writes none."""
-    today = today or datetime.date.today()
     data = cr.load(directory or cr.DIR)
     held = townlands() if places is None else places
     alias_rows = aliases() if alias_rows is None else alias_rows
@@ -176,7 +173,6 @@ def observations(directory=None, today=None, places=None, alias_rows=None, famil
         for r in rows:
             iso, precision = parse_date(r.get(date_field))
             year = int(iso[:4]) if iso else (cr.year_in(r.get(date_field)) or '')
-            public = cd.eligible(r.get(date_field), kind, today)
             names = {role: r.get(col, '') for role, col in ROLES[kind]}
             child_surname = split_name(names.get('child', ''))[1]
             for role, col in ROLES[kind]:
@@ -222,7 +218,7 @@ def observations(directory=None, today=None, places=None, alias_rows=None, famil
                     'logainm_id': lid, 'townland': town, 'place_status': pstatus,
                     'age_as_written': r.get('age', '') if role == 'deceased' else '',
                     'relationship_as_written': r.get('informant_qualification', '') if role == 'informant' else '',
-                    'public': 'yes' if public else 'no', 'note': note, 'source_comment': r.get('comment', ''),
+                    'note': note, 'source_comment': r.get('comment', ''),
                 })
     return out
 

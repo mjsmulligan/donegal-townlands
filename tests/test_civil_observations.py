@@ -8,7 +8,6 @@ from pathlib import Path
 from tools import civil_observations as co
 from tools import civil_records as cr
 
-TODAY = datetime.date(2026, 11, 29)
 HELD = {'aghlem': [('14271', 'Aghlem')], 'straness': [('14300', 'Straness')], 'tully': [('1', 'Tully'), ('2', 'Tully')],
         'loughkip': [('14283', 'Loughkip')]}
 ALIASES = {'stranass': dict(alias='Stranass', logainm_id='14300', townland='Straness', status='proposed'),
@@ -104,7 +103,7 @@ class ObservationTests(unittest.TestCase):
         self.write('marriages', list(marriages))
         self.write('deaths', list(deaths))
         self.write('batches', [])
-        return co.observations(self.dir, TODAY, HELD, ALIASES, FAMILIES, DEFAULTS)
+        return co.observations(self.dir, HELD, ALIASES, FAMILIES, DEFAULTS)
 
     def test_a_study_birth_gives_child_father_and_mother(self):
         b = blank('births')
@@ -121,7 +120,6 @@ class ObservationTests(unittest.TestCase):
         self.assertEqual((obs['father']['surname_as_recorded'], obs['father']['surname_basis']), ('McCadden', 'child'))
         self.assertEqual(obs['mother']['surname_as_recorded'], 'Kelly')
         self.assertEqual(obs['mother']['family_status'], 'none')
-        self.assertEqual(obs['child']['public'], 'yes')
 
     def test_a_father_given_as_na_has_no_surname_and_a_note(self):
         b = blank('births')
@@ -172,14 +170,6 @@ class ObservationTests(unittest.TestCase):
         o = self.build(deaths=[d])[0]
         self.assertEqual(o['obs_id'], 'civil:CIV-D-laghey-1930-324:deceased')
         self.assertEqual(o['previous_obs_id'], 'civil:CIV-D-prov-001:deceased')
-
-    def test_a_recent_event_is_not_public_and_a_missing_date_is_not_public(self):
-        d = blank('deaths')
-        d.update(row_id='CIV-D-prov-001', record_type='death', provenance='study_note', batch_id='B-2',
-                 date_died='3 March 1990', name='A B')
-        e = dict(d, row_id='CIV-D-prov-002', date_died='')
-        obs = self.build(deaths=[d, e])
-        self.assertEqual([o['public'] for o in obs], ['no', 'no'])
 
     def test_the_review_lists_places_that_are_not_exact(self):
         b = blank('births')

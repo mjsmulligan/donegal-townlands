@@ -60,7 +60,7 @@ class AddTests(unittest.TestCase):
         self.assertEqual(plan.batch['rows_added'], '1')
         self.assertEqual(plan.batch['files'], 'births.csv')
         self.apply(plan)
-        self.assertEqual(cr.check(self.dir, TODAY), [])
+        self.assertEqual(cr.check(self.dir), [])
         ids = [r['row_id'] for r in cr.read(self.dir / 'births.csv')[1]]
         self.assertIn('CIV-B-donegal-1874-079', ids)
 
@@ -112,7 +112,7 @@ class AddTests(unittest.TestCase):
         self.assertIn('Moved up from CIV-M-prov-001', row['comment'])
         held = len(cr.read(self.dir / 'marriages.csv')[1])
         self.apply(plan)
-        self.assertEqual(cr.check(self.dir, TODAY), [])
+        self.assertEqual(cr.check(self.dir), [])
         rows = cr.read(self.dir / 'marriages.csv')[1]
         self.assertNotIn('CIV-M-prov-001', [r['row_id'] for r in rows])
         self.assertEqual(len(rows), held)
@@ -139,20 +139,13 @@ class AddTests(unittest.TestCase):
         ca.apply_plan(plan, self.dir)
         row = next(r for r in cr.read(self.dir / 'marriages.csv')[1] if r['row_id'] == 'CIV-M-mountcharles-1874-007')
         self.assertEqual((row['previous_row_id'], row['entry_no'], row['registrar_district']), ('CIV-M-prov-002', '7', 'Mountcharles'))
-        self.assertEqual(cr.check(self.dir, TODAY), [])
+        self.assertEqual(cr.check(self.dir), [])
 
     def test_a_scope_and_a_known_method_are_required(self):
         self.assertFalse(self.plan([birth()], scope=' ').ok)
         self.assertFalse(self.plan([birth()], method='guess').ok)
         self.assertFalse(self.plan([birth()], method='study_note').ok)     # no research basis given
         self.assertTrue(self.plan([birth(comment='Research note.')], method='study_note').ok)
-
-    def test_a_row_too_recent_for_the_privacy_rule_is_refused_by_the_check(self):
-        plan = self.plan([birth(date_born='1 June 1950', date_registered='1950')])
-        self.assertTrue(plan.ok)
-        with tempfile.TemporaryDirectory() as tmp:
-            problems = ca.stage(plan, self.dir, tmp)
-        self.assertTrue(any('less than 100 years old' in p for p in problems), problems)
 
     def test_an_unknown_or_automatic_column_is_refused(self):
         self.assertFalse(self.plan([birth(row_id='CIV-B-x-1874-001')]).ok)

@@ -28,7 +28,6 @@ The source files are append only and keep every value as written. Everything bel
 | `event_date_as_written`, `event_date_iso`, `date_precision` | The date as written and as ISO (`day`, `month`, `year`). A date that is not clear is left empty, not guessed. |
 | `place_as_written`, `place_role` | The place and what it is: `born`, `died` or `residence`. |
 | `logainm_id`, `townland`, `place_status` | `exact` (the spelling is a townland's name), `alias_verified` or `alias_proposed` (through `data/reference/civil_place_aliases.csv`), `unmatched`, `ambiguous`. Nothing is guessed. `data/processed/civil_records/place_review.csv` lists every spelling that is not exact, for the user. |
-| `public` | Whether the 100/75/50 rule lets the observation be published. |
 
 Each observation also carries `source_comment`, the source row's `comment` unchanged, so a research explanation stays traceable. `surname_review.csv` lists every surname as recorded that no verified dictionary row holds.
 
@@ -47,8 +46,7 @@ Each observation also carries `source_comment`, the source row's `comment` uncha
 - Children of the same parents are one beat, told as a family. Other events of one kind in one year make one beat.
 - Certainty is a matter of research, not provenance (decision D5 of `docs/TOWNLAND_STORY_SPEC.md`). A beat is **stated** when the place is a townland's own name or a verified alias and no research question is open on it; a marriage's place is held as the residence of the party it is recorded for. It is **possible**, and says "possibly" once, only for a specific unresolved question: a proposed spelling, or an open row of `data/reference/civil_research_questions.csv`. Certainty is never mixed in one beat.
 - An age of 0 is not told. A marriage party's father is not named.
-- Births are told from the 100th anniversary, marriages the 75th and deaths the 50th, by date (`tools/civil_dates.py`). A month alone counts as its last day, a year alone or an unclear date as 31 December; no year is never public. The source check, the `public` column and the story use this one rule. `public` depends on the day of the build, so rebuild the derived files if a held row reaches its anniversary.
-- The footnote names the source: the civil registration of births, marriages and deaths, from the study or the register image.
+- No age limit is applied to civil records: the public sources they come from have already applied their own privacy checks (2026-12-04).
 
 When the user verifies a place alias, its beats are told plainly on the next build.
 
@@ -60,10 +58,10 @@ Current behaviour, following the decisions of 2026-11-29 and 2026-11-30 and buil
 |---|---|
 | the surname (or a verified variant) has a thread | the event joins it |
 | the townland has threads but none for the surname | a thread is made for that surname, holding its civil events. No person is matched and no relationship is made |
-| the townland has no family thread at all | `join_civil` is not run: the events are not told as family beats, though the civil milestone counts them |
+| the townland has no family thread at all | threads are made from the civil surnames in the same way (2026-12-04). They are played only where the case has enough events for a story |
 | the case has no story, or the place or surname is missing or the place unresolved | the observation is kept and not told |
 
-`cs.attach` on its own never makes a family. The third row is a gap against "a surname seen only in the civil records is a family". Options: (a) leave it, with the milestone as the only trace; (b) run `join_civil` when there are no other threads, so civil surnames make threads there too; (c) list those events in the build output for review. Recommended: (b), once the user agrees, since it applies the existing decision without any matching. Not changed. The first stories to carry civil events are Aghlem and Straness. Meenadreen, Leghawny, Loughkip, Laghy and Clarlougheask also carry some, because the same rule runs for every case.
+`cs.attach` on its own never makes a family.
 
 ## 5. Not done
 
