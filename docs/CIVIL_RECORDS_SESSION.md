@@ -10,7 +10,7 @@ Only the first two of these decide whether a row is accepted.
 
 | Check | What it asks | Blocks a row |
 |---|---|---|
-| Structure | known columns, an event date with a four digit year that exists on the calendar, a well formed unique ID, permitted values, no duplicate, the 100/75/50 rule | yes |
+| Structure | known columns, an event date with a four digit year that exists on the calendar, a well formed unique ID, permitted values, no duplicate | yes |
 | Provenance | a known provenance, a logged batch with its scope, and what that provenance needs (below) | yes |
 | Research resolution | which townland, which family, which person, which relationship | no |
 
@@ -20,7 +20,7 @@ All four provenance values are accepted. No row has to be checked against an ori
 |---|---|
 | `study_note` | event date, principal name or names (both parties for a marriage), and the research basis in `comment`. District, entry number and year together give an entry ID; with a blank entry number the row takes a provisional ID |
 | `site_transcript` | the columns for an image row, with `source_url` in place of `image_id` |
-| `image_read`, `image_checked` | registrar's district, entry number, image number, event date; a marriage also the chapel, groom and bride; a birth also the place, mother's name and registration date; a death also the place, name and registration date |
+| `image_read`, `image_checked` | registrar's district, entry number, image number, event date; a marriage also the chapel, groom and bride; a birth also the place and mother's name; a death also the place and name. No registration date is needed |
 
 ## The loop
 
@@ -57,7 +57,7 @@ batch, and its comment records the earlier comment and every value that differs.
 
 ## What the story does with them
 
-A record is recorded as written first. The registrar is nice to have, never a reason to hold a record up, and a marriage needs no registration date.
+A record is recorded as written first. The registrar is nice to have, never a reason to hold a record up, and no record needs a registration date.
 A row is told where its place matches a townland (its own name, or a spelling the user verified) and its surname belongs to
 a family, which is a surname, grouped only through verified dictionary rows. A surname seen only in the civil records is a
 family too. Each event is its own beat at its own date, in its family's thread, including a family the user wrote; the townland and families intros widen their years to take it in, and the family's header slide names it; only children born on one day to the same

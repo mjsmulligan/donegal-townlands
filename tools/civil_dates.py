@@ -1,19 +1,7 @@
-"""Dates of the civil records as written, and when each may be published (WP24).
-
-One rule for the whole civil records workflow (source check, observations and story). A record may be published once
-the full anniversary has passed: births 100 years, marriages 75, deaths 50 (CLAUDE.md). It is public on the
-anniversary itself. Where the date is not a single full day, the latest day it could be is used:
-
-  full date                        that day (29 February reaches its anniversary on 1 March in a common year)
-  month and year, or unclear day   the last day of that month
-  year only, or anything unclear   31 December of the latest year written
-  no year                          never public
-"""
-import calendar
+"""Dates of the civil records as written (WP24). No age limit is applied to civil records: they come from public
+sources whose custodians have already applied their own privacy checks (DECISIONS.md, 2026-12-04)."""
 import datetime
 import re
-
-LIMIT = {'births': 100, 'marriages': 75, 'deaths': 50}
 
 MONTHS = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6, 'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10,
           'nov': 11, 'dec': 12}
@@ -81,47 +69,3 @@ def impossible(text):
     """True for a date that reads as a day, month and year that no calendar holds (31 February 1880)."""
     year, month, day, _ = _parts((text or '').strip())
     return bool(year and month and day) and parse_date(text)[1] == 'none'
-
-
-def _month_end(year, month):
-    return datetime.date(year, month, calendar.monthrange(year, month)[1])
-
-
-def latest_date(text):
-    """The latest day a date as written (or an ISO date, month or year) could be, or None when it has no year."""
-    text = (text or '').strip()
-    iso = re.fullmatch(r'(\d{4})-(\d\d)(?:-(\d\d))?', text)
-    if iso:
-        y, m, d = (int(x) if x else None for x in iso.groups())
-        try:
-            return datetime.date(y, m, d) if d else _month_end(y, m)
-        except ValueError:
-            return datetime.date(y, 12, 31)
-    years = [int(y) for y in re.findall(r'\b(1[5-9]\d\d|20\d\d)\b', text)]
-    if not years:
-        return None
-    year, month, day, tokens = _parts(text)
-    if len(years) == 1 and month and sum(is_month(t) for t in tokens) == 1:
-        precision = parse_date(text)[1]
-        short = [t for t in tokens if t.isdigit() and len(t) <= 2]
-        if precision == 'day' and len(short) <= 1:
-            return datetime.date(year, month, day)
-        if precision in ('day', 'month'):
-            return _month_end(year, month)
-    return datetime.date(max(years), 12, 31)
-
-
-def eligible_from(text, kind):
-    """The first day a record of `kind` (births, marriages, deaths) with this date may be published, or None."""
-    d = latest_date(text)
-    if d is None:
-        return None
-    try:
-        return d.replace(year=d.year + LIMIT[kind])
-    except ValueError:                       # 29 February into a common year
-        return datetime.date(d.year + LIMIT[kind], 3, 1)
-
-
-def eligible(text, kind, today):
-    first = eligible_from(text, kind)
-    return first is not None and today >= first

@@ -785,7 +785,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                      'sort': top['time']['sort'], 'approximate_sort': True}
     fam = fam or {}
     nm = fam.get('names') or {}
-    threads = fam.get('threads') or []
+    threads = fam['threads'] if fam.get('threads') is not None else []
     for t in threads:
         t['key'] = 'family-' + t['id'].rsplit(':', 1)[1]
     parish, barony = place_names(place_record)
@@ -795,7 +795,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
             x.setdefault('key', 'family-' + x['id'].rsplit(':', 1)[1])
         if added:
             nm = dict(nm, families=nm.get('families', 0) + added)
-    if threads:     # a civil record joins the thread of its family, told by the records or written by the user
+    if fam.get('civil'):     # a civil record joins the thread of its family, told by the records or written by the user
         left, civil_added = join_civil(threads, fam.get('civil') or [], nm.get('labels'), slug)
         refused = refused + left
         if civil_added:
@@ -1139,8 +1139,7 @@ def threads_with_register(name, today=None):
     if found and all(x.get('auto') for x in found):
         baps = [e for e in bt.events_for(name, today or datetime.date.today())['events'] if e['type'] == 'baptism']
         added = register_families(found, baps, sf.names(base)['labels'], name)
-    if found:
-        added += join_civil(found, cs.events_for(name, today or datetime.date.today()), sf.names(base)['labels'], name)[1]
+    added += join_civil(found, cs.events_for(name, today or datetime.date.today()), sf.names(base)['labels'], name)[1]
     return found, added
 
 

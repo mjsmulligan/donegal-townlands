@@ -29,7 +29,7 @@ There is no hand-typed adjudication layer like the register's. The register form
 
 ## 3. Keys
 
-- `row_id` is `CIV-<B|M|D>-<district>-<year>-<entry_no>`, where the district is in lower case with no spaces, the year is the year of registration and the entry number has three digits. Example: `CIV-M-mountcharles-1878-006`.
+- `row_id` is `CIV-<B|M|D>-<district>-<year>-<entry_no>`, where the district is in lower case with no spaces, the year is the year of registration (the year of the event where no registration date is read) and the entry number has three digits. Example: `CIV-M-mountcharles-1878-006`.
 - The entry number is the number printed on the register entry. It restarts each year in each registrar's district, so district, year and entry number together identify a record. A second row with the same key is refused on load.
 - A row sourced without an entry number (for example from a research note, loaded through `tools/civil_add.py` as `study_note`) gets a provisional ID `CIV-<B|M|D>-prov-<serial>` and the `comment` says so. When the entry is found the row is renamed and the old ID goes in `previous_row_id`. IDs are never reused.
 - `image_id` is the identifier printed on the register image, where there is one. One image can hold several entries.
@@ -99,10 +99,10 @@ One row for each sourcing session: `batch_id`, `date`, `added_by`, `method`, `se
 
 ## 9. Rules
 
-- **Privacy** is applied by the source. The registers withhold births under 100 years, marriages under 75 and deaths under 50. The repo's own privacy validator still applies to anything built from these files.
+- **Privacy** is applied by the source. The registers withhold births under 100 years, marriages under 75 and deaths under 50, so the repo applies no further age check to civil records (2026-12-04).
 - **Images** are not committed to the repo. `image_id` and `source_url` point at them. The user keeps the originals.
 - **Source manifest.** These files are not entered in `data/source/manifest.csv`, because they change with every batch and a checksum would fail each time. `batches.csv` is their log.
-- **Validation.** `tools/civil_records.py` (run by `tools/validate.py`) confirms that the columns match this schema, that every row has a unique, well formed ID that agrees with its entry number, a known provenance (a row read from an image needs an `image_id`) and a known batch, that each batch's `rows_added` and `files` agree with the rows that carry its ID, that a previous ID is never a current one, and that the 100/75/50 rule holds for every dated row, by date (`tools/civil_dates.py`). Unresolved places, surnames and persons never fail a row.
+- **Validation.** `tools/civil_records.py` (run by `tools/validate.py`) confirms that the columns match this schema, that every row has a unique, well formed ID that agrees with its entry number, a known provenance (a row read from an image needs an `image_id`) and a known batch, that each batch's `rows_added` and `files` agree with the rows that carry its ID, that a previous ID is never a current one. Unresolved places, surnames and persons never fail a row.
 - **Study rows.** A row with provenance `study_note` that comes from a table of forenames (the McCadden study) keeps each cell as the study gives it. The study's own row is quoted in `comment`. Where the study table does not say something the schema needs (which party is the groom, what its Location column means), the row carries an assumption and says so in `comment`.
 - **Surnames.** Variant spellings such as McAdden for McCadden go through `data/reference/surname_variants.csv` as proposed rows. The user verifies them (McCadden, McAdden and McAdam were verified on 2026-11-29).
 

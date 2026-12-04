@@ -66,7 +66,7 @@ class CivilRecordsTests(unittest.TestCase):
         self.write('batches', [batch()] if batches is None else batches)
 
     def problems(self):
-        return cr.check(self.dir, TODAY)
+        return cr.check(self.dir)
 
     def has(self, text):
         found = [p for p in self.problems() if text in p]
@@ -75,7 +75,7 @@ class CivilRecordsTests(unittest.TestCase):
     def test_good_files_pass_and_an_absent_folder_is_empty(self):
         self.good()
         self.assertEqual(self.problems(), [])
-        self.assertEqual(cr.check(self.dir / 'none', TODAY), [])
+        self.assertEqual(cr.check(self.dir / 'none'), [])
 
     def test_a_row_id_repeating_within_or_across_files_is_refused(self):
         self.good(marriages=[marriage(), marriage()], batches=[batch(rows_added='4')])
@@ -138,16 +138,6 @@ class CivilRecordsTests(unittest.TestCase):
                              marriage(row_id='CIV-M-mountcharles-1878-007', entry_no='7', previous_row_id='CIV-M-prov-001')],
                   batches=[batch(rows_added='4')])
         self.has('already used')
-
-    def test_the_privacy_rule_is_applied(self):
-        self.good(births=[birth(date_born='4 May 1930')])
-        self.has('less than 100 years')
-        self.good(marriages=[marriage(date_married='10 June 1960')])
-        self.has('less than 75 years')
-        self.good(deaths=[death(date_died='3 March 1990')])
-        self.has('less than 50 years')
-        self.good(deaths=[death(date_died='1 January 1976')])
-        self.assertEqual(self.problems(), [])
 
     def test_a_source_url_must_be_a_web_address(self):
         self.good(marriages=[marriage(source_url='C:/images/x.png')])

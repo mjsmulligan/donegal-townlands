@@ -19,8 +19,7 @@ Nothing here is linked across records: each event stands on its own, as a stage 
 as recorded, grouped only through verified rows of the dictionary; a proposed row changes nothing here. The event's
 `family_key` is the surname as recorded, in the dictionary's key form, and the story matches it to a thread.
 
-Privacy (CLAUDE.md, 100/75/50): a birth is told only from its 100th anniversary, a marriage its 75th, a death its 50th
-(tools/civil_dates.py).
+No age limit is applied: civil records come from public sources that have already applied their own privacy checks.
 """
 import datetime
 import functools
@@ -28,9 +27,8 @@ import json
 import pathlib
 
 try:
-    from tools import civil_dates as cd, civil_observations as co, civil_records as cr, events as bt, variants_reference as vr
+    from tools import civil_observations as co, civil_records as cr, events as bt, variants_reference as vr
 except ImportError:                  # run from the tools folder
-    import civil_dates as cd
     import civil_observations as co
     import civil_records as cr
     import events as bt
@@ -135,8 +133,7 @@ def _age(text):
 
 
 def events_for(name, today=None, observations=None, questions=None):
-    """The civil events of the townland `name` (its folder name), in time order. A person under the privacy rule is
-    left out. Each event has `civil`, the data its beat is told from."""
+    """The civil events of the townland `name` (its folder name), in time order. Each event has `civil`, the data its beat is told from."""
     today = today or datetime.date.today()
     lid = logainm_id(name)
     if not lid:
@@ -150,14 +147,12 @@ def events_for(name, today=None, observations=None, questions=None):
         kind = next(iter(roles.values()))['record_type']
         for role in SUBJECT.get(kind, ()):
             o = roles.get(role)
-            if not o or o.get('logainm_id') != lid or o.get('public') != 'yes':
+            if not o or o.get('logainm_id') != lid:
                 continue
             when = _date(o)
             if not when:
                 continue
             date, sort, precise = when
-            if not cd.eligible(o.get('event_date_as_written') or o.get('event_date_iso'), kind + 's', today):
-                continue
             surname = (o.get('surname_as_recorded') or '').strip()
             if not surname:
                 continue
