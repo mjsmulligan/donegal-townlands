@@ -31,8 +31,13 @@ html,body{height:100%;overflow:hidden}
 .leaflet-tooltip-top:before{display:none}
 .ded-label{background:rgba(251,252,250,.94)!important;border:1px solid var(--rule)!important;border-radius:14px!important;padding:6px 14px!important;font:500 14px/1.3 var(--body);color:var(--ink)!important;box-shadow:none!important;text-align:center;pointer-events:none}
 .ded-label small{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
-.deds-off .ded-label{display:none}
-.titlecard{position:fixed;left:12px;top:12px;z-index:500;max-width:min(360px,calc(100vw - 150px));background:rgba(251,252,250,.92);border:1px solid var(--rule);border-radius:16px;padding:10px 16px}
+.ded-label.parish{font-size:15px}
+.card-places{border-top:1px solid var(--rule);padding-top:6px}
+.views{position:fixed;right:12px;top:68px;z-index:500;display:flex;flex-direction:column;gap:2px;padding:4px;background:rgba(251,252,250,.94);border:1px solid var(--ink);border-radius:24px}
+.views[hidden]{display:none}
+.views button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:500 14px var(--body);cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.titlecard{position:fixed;left:12px;top:12px;z-index:500;max-width:min(360px,calc(100vw - 180px));background:rgba(251,252,250,.92);border:1px solid var(--rule);border-radius:16px;padding:10px 16px}
 .eyebrow{font:500 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:0 0 2px}
 h1{font:300 clamp(24px,5vw,34px)/1.05 var(--display);margin:0;letter-spacing:-.01em}
 .intro{font:italic 300 15px/1.3 var(--display);color:var(--ink2);margin:4px 0 0}
@@ -89,9 +94,10 @@ body.sheet-open .key{display:none}
 <div class="titlecard">
   <p class="eyebrow">Donegal Historical Placename Study</p>
   <h1>Donegal Townlands</h1>
-  <p class="intro">Choose a district on the map, then a townland to zoom in on it.</p>
+  <p class="intro">Choose an area on the map, then a townland to zoom in on it.</p>
 </div>
 <button type="button" class="pill" id="seelist" aria-expanded="false" aria-controls="listpanel">See list</button>
+<div class="views" id="views" role="group" aria-label="Parish view" hidden><button type="button" data-view="civil" aria-pressed="true">Civil parish</button><button type="button" data-view="catholic" aria-pressed="false">Catholic parish</button></div>
 <div id="sheet" role="dialog" aria-label="Townland details" hidden></div>
 <div class="key" aria-label="Map key"><span class="k-census">Records held</span><span class="k-record">Place name only</span></div>
 <div id="listpanel" class="off" role="dialog" aria-label="List of townlands" hidden>
@@ -210,46 +216,81 @@ __CARDS__    </div>
     else { group.addTo(map); map.on('click',closeSheet); if(data.features.length>1){ map.fitBounds(group.getBounds().pad(.08)); } }
   } else { showList(true); }
 
-  /* The map opens on the DEDs. A tap on one flies in to it, and the townlands appear once the view is close
-     enough. Zooming back out hides them and the DEDs return. The cut-off is a fixed step in from the opening
-     view, so it holds on any screen size. */
+  /* The map opens on parishes. Civil view: civil parish, then DED, then townland. Catholic view: Catholic
+     parish, then townland. Each level is a fixed step in from the opening view, so it holds on any screen size.
+     Switching view keeps the map position and the selected townland. */
   function dedLevel(deds){
-    var dedStyle={color:'#FBFCFA',weight:3,dashArray:'2 7',lineCap:'round',fillColor:'#FBFCFA',fillOpacity:.14};
-    var dedGroup=L.featureGroup().addTo(map), layers=[], close=false, reveal=0;
+    var areaStyle={color:'#FBFCFA',weight:3,dashArray:'2 7',lineCap:'round',fillColor:'#FBFCFA',fillOpacity:.14};
+    var cathStyle={color:'#EBC94B',weight:3,dashArray:'2 7',lineCap:'round',fillColor:'#EBC94B',fillOpacity:.25};
+    var view='civil', base=0, STEP=.75;
     function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
+    function layer(features,style,kind){
+      var g=L.featureGroup(), shapes=[], names=L.featureGroup();
+      features.forEach(function(f){
+        var p=f.properties, own=p.colour?Object.assign({},style,{color:p.colour,fillColor:p.colour}):style, l=L.geoJSON(f,{style:function(){return own}});
+        l.own=own; l.colour=p.colour;
+        var title=kind?p.name+' '+kind:p.name, count=p.count||p.townlands+' townlands';
+        if(p.label) L.tooltip({permanent:true,direction:'center',className:'ded-label'+(kind?' parish':'')}).setLatLng(p.label).setContent('<b>'+esc(title)+'</b><small>'+esc(count)+'</small>').addTo(names);
+        l.on('click',function(){ if(l.live) focus(l) });
+        l.addTo(g); shapes.push(l);
+      });
+      return {group:g,shapes:shapes,names:names,style:style};
+    }
+    var civil=layer(data.civil||[],areaStyle,'civil parish'), cath=layer(data.catholic||[],cathStyle,'Catholic parish');
+    var ded=layer(deds,areaStyle,'');
+    var all=L.featureGroup(deds.map(function(f){return L.geoJSON(f)}));
+    function levels(){ return view==='civil'?(civil.shapes.length?2:1):(cath.shapes.length?1:0) }
+    function level(){ return Math.min(levels(),Math.max(0,Math.ceil((map.getZoom()-base-.001)/STEP))) }
     function focus(l){
-      var b=l.getBounds(), z=Math.min(16,Math.max(map.getBoundsZoom(b.pad(.04)),reveal+.25));
+      var b=l.getBounds(), next=level()+1;
+      var z=Math.min(16,Math.max(map.getBoundsZoom(b.pad(.04)),base+STEP*(next-1)+.25));
+      if(next<levels()) z=Math.min(z,base+STEP*next);
       if(reduce) map.setView(b.getCenter(),z,{animate:false}); else map.flyTo(b.getCenter(),z,{duration:.9});
     }
-    deds.forEach(function(f){
-      var p=f.properties, l=L.geoJSON(f,{style:function(){return dedStyle}});
-      /* the name sits at its hand-checked point (data/reference/ded_label_positions.csv). Leaflet's own centre is
-         used only for a DED that has no row yet, which the build warns about */
-      var text='<b>'+esc(p.name)+'</b><small>'+p.townlands+' townlands</small>', opts={permanent:true,direction:'center',className:'ded-label'};
-      if(p.label) L.tooltip(opts).setLatLng(p.label).setContent(text).addTo(dedGroup);
-      else l.bindTooltip(text,opts);
-      l.on('mouseover',function(){ if(!close) l.setStyle({fillOpacity:.3}) });
-      l.on('mouseout',function(){ if(!close) l.setStyle(dedStyle) });
-      l.on('click',function(){ if(!close) focus(l) });
-      l.addTo(dedGroup); layers.push(l);
+    function show(set,on,live,labels,style){
+      if(on&&!map.hasLayer(set.group)) set.group.addTo(map);
+      if(!on&&map.hasLayer(set.group)) map.removeLayer(set.group);
+      if(on&&labels){ set.names.addTo(map) } else map.removeLayer(set.names);
+      set.shapes.forEach(function(l){ l.live=live; if(on){ l.setStyle(style?(l.colour?Object.assign({},style,{color:l.colour}):style):l.own); l.bringToBack() } });
+    }
+    var line={color:'#FBFCFA',weight:4,dashArray:null,opacity:.95,fillOpacity:0};
+    function sync(){
+      var n=level(), close=n===levels();
+      if(view==='civil'){
+        var two=civil.shapes.length>0, dedAt=two?1:0;
+        show(cath,false);
+        show(ded,n>=dedAt,n===dedAt,n===dedAt,close?{color:'#FBFCFA',weight:2,dashArray:null,opacity:.9,fillOpacity:0}:null);
+        if(two) show(civil,true,n===0,n===0,n===0?null:{color:'#EBC94B',weight:close?5:4,dashArray:'10 8',opacity:.95,fillOpacity:0});
+      } else {
+        show(civil,false); show(ded,false);
+        show(cath,true,!close,!close,close?{color:'#EBC94B',weight:4,dashArray:null,fillOpacity:0}:null);
+      }
+      if(close&&!map.hasLayer(group)) group.addTo(map);
+      if(!close&&map.hasLayer(group)) map.removeLayer(group);
+      if(close) group.eachLayer(function(l){ l.bringToFront&&l.bringToFront() }); else closeSheet();
+    }
+    var views=document.getElementById('views');
+    if(cath.shapes.length) views.hidden=false;
+    [].forEach.call(views.querySelectorAll('button'),function(btn){
+      btn.addEventListener('click',function(){
+        var townClose=level()===levels();
+        view=btn.dataset.view;
+        [].forEach.call(views.querySelectorAll('button'),function(o){ o.setAttribute('aria-pressed',String(o===btn)) });
+        /* townlands on screen stay on screen: the position is never moved, only the zoom thresholds change */
+        keep=townClose; sync(); keep=false;
+      });
     });
-    map.fitBounds(dedGroup.getBounds().pad(.06),{animate:false});
-    reveal=map.getZoom()+.75;
+    var keep=false, plain=level;
+    level=function(){ return keep?levels():plain() };
+    map.fitBounds(all.getBounds().pad(.06),{animate:false});
+    base=map.getZoom();
     /* coming back from a story's Return: open where its zoom-out ended, never further out than the level where the
        townlands show, so the two pages meet without a jump to the districts */
     try{
       var raw=sessionStorage.getItem('dt-return'); sessionStorage.removeItem('dt-return');
       var r=raw&&JSON.parse(raw);
-      if(r&&isFinite(r.lat)&&isFinite(r.lng)&&isFinite(r.zoom)&&Date.now()-r.t<120000) map.setView([r.lat,r.lng],Math.max(r.zoom,reveal+.25),{animate:false});
+      if(r&&isFinite(r.lat)&&isFinite(r.lng)&&isFinite(r.zoom)&&Date.now()-r.t<120000) map.setView([r.lat,r.lng],Math.max(r.zoom,base+STEP*levels()+.25),{animate:false});
     }catch(e){}
-    function sync(){
-      close=map.getZoom()>reveal+.001;
-      if(close&&!map.hasLayer(group)) group.addTo(map);
-      if(!close&&map.hasLayer(group)) map.removeLayer(group);
-      if(!close) closeSheet();
-      map.getContainer().classList.toggle('deds-off',close);
-      layers.forEach(function(l){ l.setStyle(close?{fillOpacity:0,weight:4,dashArray:null,opacity:.95}:dedStyle) });
-    }
     map.on('zoomend',sync); sync();
     map.on('click',closeSheet);
   }
