@@ -17,6 +17,10 @@ try:
     from tools import media, variants_reference
 except ImportError:                  # run as a script: python tools/build.py
     import media, variants_reference
+try:
+    from tools import parishes as parish_layers
+except ImportError:
+    import parishes as parish_layers
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NEEDED = ('townland.json', 'content.json', 'records/census.json')
 EVIDENCE = NEEDED + ('records/events.csv', 'records/corrections.json')
@@ -150,7 +154,7 @@ def load_ded_outlines():
 KIND = {'ready': 'census', 'partial': 'census', 'empty': 'record'}   # one colour for every townland with records (DECISIONS.md, 2026-11-30)
 
 
-def index_page(entries, template, deds=None):
+def index_page(entries, template, deds=None, parishes=None):
     """The index page: a satellite map and a card for each case, from engine/index.html. entries are dicts with
     slug, name, state, name_ga, lat, lng and doc (True when docs/data/<slug>.js exists). Where a case is on the
     map depends only on what is known of its place: its outline, or failing that its point, whatever its state.
@@ -170,6 +174,14 @@ def index_page(entries, template, deds=None):
                 '<li><b>%s</b> %s</li>' % (q(k), q(v)) for k, v in e['summary'])
         else:
             held = '<p class="card-sum none">No records held yet, only the place name from Logainm.</p>'
+        place = (parishes or {}).get('townlands', {}).get(e['slug'])
+        if place:
+            catholic = place['catholic'] if place['catholic'] else 'Not assigned'
+            if place['baptisms']:
+                catholic += ', Tawnawilly baptism entries: %d' % place['baptisms']
+            held += '<ul class="card-sum card-places">%s</ul>' % ''.join(
+                '<li><b>%s</b> %s</li>' % (q(k), q(v)) for k, v in
+                (('Civil parish', place['civil']), ('DED', place['ded']), ('Catholic parish', catholic)))
         cards.append(
             '        <article class="townland-card" data-slug="%s" data-name="%s"%s>\n'
             '            %s\n'
@@ -181,6 +193,7 @@ def index_page(entries, template, deds=None):
             '            </div>\n'
             '        </article>\n' % (q(e['slug']), q(e['name']), where, name_link, ga, held, INDEX_TAGS[e['state']], links))
     features = []
+    place_of = (parishes or {}).get('townlands', {})
     for e in entries:
         point = bool(e['lat'] and e['lng'])
         if not (point or e.get('outline')):
@@ -188,6 +201,8 @@ def index_page(entries, template, deds=None):
         props = {'name': e['name'], 'name_ga': e['name_ga'], 'slug': e['slug'], 'kind': KIND[e['state']],
                  'doc': bool(e.get('doc')), 'ded': str(e.get('ded', '')),
                  'href': './story.html?t=%s' % e['slug'] if e.get('doc') else ''}
+        if place_of.get(e['slug']):
+            props.update(place_of[e['slug']])
         if e.get('outline'):
             props['outline'] = e['outline']          # drawn instead of the dot; the point stays as the centre
         features.append({'type': 'Feature', 'properties': props,
@@ -195,6 +210,8 @@ def index_page(entries, template, deds=None):
     collection = {'type': 'FeatureCollection', 'features': features}
     if deds:
         collection['deds'] = deds
+    if deds and parishes:
+        collection['civil'], collection['catholic'] = parishes['civil'], parishes['catholic']
     if deds or any(f['properties'].get('outline') for f in features):
         collection['attribution'] = BOUNDARY_CREDIT
     geo = json.dumps(collection, ensure_ascii=False).replace('</', '<\\/')
@@ -205,7 +222,8 @@ def index_page(entries, template, deds=None):
 
 def write_index(entries):
     """Rewrite docs/index.html from engine/index.html. Never edit docs/index.html by hand."""
-    page = index_page(entries, (ROOT / 'engine' / 'index.html').read_text(encoding='utf-8'), load_ded_outlines())
+    page = index_page(entries, (ROOT / 'engine' / 'index.html').read_text(encoding='utf-8'), load_ded_outlines(),
+                      parish_layers.load(entries))
     (ROOT / 'docs').mkdir(exist_ok=True)
     (ROOT / 'docs' / 'index.html').write_text(page, encoding='utf-8')
     states = [e['state'] for e in entries]
