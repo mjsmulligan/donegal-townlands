@@ -221,14 +221,12 @@ __CARDS__    </div>
      Switching view keeps the map position and the selected townland. */
   function dedLevel(deds){
     var areaStyle={color:'#FBFCFA',weight:3,dashArray:'2 7',lineCap:'round',fillColor:'#FBFCFA',fillOpacity:.14};
-    var cathStyle={color:'#EBC94B',weight:3,dashArray:'2 7',lineCap:'round',fillColor:'#EBC94B',fillOpacity:.25};
     var view='civil', base=0, STEP=.75;
     function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
     function layer(features,style,kind){
       var g=L.featureGroup(), shapes=[], names=L.featureGroup();
       features.forEach(function(f){
-        var p=f.properties, own=p.colour?Object.assign({},style,{color:p.colour,fillColor:p.colour}):style, l=L.geoJSON(f,{style:function(){return own}});
-        l.own=own; l.colour=p.colour;
+        var p=f.properties, l=L.geoJSON(f,{style:function(){return style}});
         var title=kind?p.name+' '+kind:p.name, count=p.count||p.townlands+' townlands';
         if(p.label) L.tooltip({permanent:true,direction:'center',className:'ded-label'+(kind?' parish':'')}).setLatLng(p.label).setContent('<b>'+esc(title)+'</b><small>'+esc(count)+'</small>').addTo(names);
         l.on('click',function(){ if(l.live) focus(l) });
@@ -236,7 +234,7 @@ __CARDS__    </div>
       });
       return {group:g,shapes:shapes,names:names,style:style};
     }
-    var civil=layer(data.civil||[],areaStyle,'civil parish'), cath=layer(data.catholic||[],cathStyle,'Catholic parish');
+    var civil=layer(data.civil||[],areaStyle,'civil parish'), cath=layer(data.catholic||[],areaStyle,'Catholic parish');
     var ded=layer(deds,areaStyle,'');
     var all=L.featureGroup(deds.map(function(f){return L.geoJSON(f)}));
     function levels(){ return view==='civil'?(civil.shapes.length?2:1):(cath.shapes.length?1:0) }
@@ -251,7 +249,7 @@ __CARDS__    </div>
       if(on&&!map.hasLayer(set.group)) set.group.addTo(map);
       if(!on&&map.hasLayer(set.group)) map.removeLayer(set.group);
       if(on&&labels){ set.names.addTo(map) } else map.removeLayer(set.names);
-      set.shapes.forEach(function(l){ l.live=live; if(on){ l.setStyle(style?(l.colour?Object.assign({},style,{color:l.colour}):style):l.own); l.bringToBack() } });
+      set.shapes.forEach(function(l){ l.live=live; if(on){ l.setStyle(style||set.style); l.bringToBack() } });
     }
     var line={color:'#FBFCFA',weight:4,dashArray:null,opacity:.95,fillOpacity:0};
     function sync(){
@@ -260,10 +258,10 @@ __CARDS__    </div>
         var two=civil.shapes.length>0, dedAt=two?1:0;
         show(cath,false);
         show(ded,n>=dedAt,n===dedAt,n===dedAt,close?{color:'#FBFCFA',weight:2,dashArray:null,opacity:.9,fillOpacity:0}:null);
-        if(two) show(civil,true,n===0,n===0,n===0?null:{color:'#EBC94B',weight:close?5:4,dashArray:'10 8',opacity:.95,fillOpacity:0});
+        if(two) show(civil,true,n===0,n===0,n===0?null:line);
       } else {
         show(civil,false); show(ded,false);
-        show(cath,true,!close,!close,close?{color:'#EBC94B',weight:4,dashArray:null,fillOpacity:0}:null);
+        show(cath,true,!close,!close,close?line:null);
       }
       if(close&&!map.hasLayer(group)) group.addTo(map);
       if(!close&&map.hasLayer(group)) map.removeLayer(group);

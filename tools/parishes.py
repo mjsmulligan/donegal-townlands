@@ -74,6 +74,5 @@ def load(entries):
     for name in sorted(catholic):
         f = feature(name, catholic[name], '%d townlands' % len(catholic[name]))
         if f:
-            f['properties']['colour'] = {'Tawnawilly': '#EBC94B', 'Drumhome': '#8FD3C8', 'Killymard': '#E8A6B8'}[name]
             church.append(f)
     return {'townlands': townlands, 'civil': [f for f in out if f], 'catholic': church}
