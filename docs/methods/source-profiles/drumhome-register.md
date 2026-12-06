@@ -2,13 +2,13 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft, started from the NLI parish page before any images have been read. Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism page 4 re-read from native-size crops, page 5 and the marriage page still from reduced views. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
 | Source name and holder | Drumholm parish register, Diocese of Raphoe, County Donegal. National Library of Ireland parish registers site: https://registers.nli.ie/parishes/1005 |
 | Name forms | NLI heading is Drumholm. NLI lists the variant forms Ballintra and Drumhome. The repo uses Drumhome. Record the form as written on each page, and the Logainm form separately |
-| Reference number and image address pattern | Baptisms: microfilm 04599/06. Marriages: microfilm 04599/07. Image address pattern to confirm. Tawnawilly used `https://registers.nli.ie/pages/vtls000631954_0NN`, but this parish will have its own identifier and may differ for each microfilm |
+| Reference number and image address pattern | Baptisms: microfilm 04599/06, image identifier `vtls000631918_NNN`, where NNN is the three-digit image number (image 5 is `vtls000631918_005`, and the supplied image files for images 4 and 5 are named the same way). High-resolution image files: `https://registers.nli.ie/static/high/000631918/vtls000631918_NNN.jpg` (confirmed by Mike for image 001, the title page). The viewer page address used in the `image_url` column is `https://registers.nli.ie/pages/vtls000631918_NNN`, the same pattern as the Tawnawilly files, not yet opened for Drumhome. The site disallows automated fetching, so images have to be supplied by hand. Marriages: microfilm 04599/07, image identifier `vtls000631919_NNN`, high-resolution files at `https://registers.nli.ie/static/high/000631919/vtls000631919_NNN.jpg` (confirmed by Mike for image 004) |
 | Date range and pages supplied | Baptisms 17 Jun 1866 to 25 Mar 1881, 74 images. Marriages 12 Aug 1866 to 27 Feb 1881, 34 images. Baptism images, from the NLI multi-page view: images 1 to 3 are front matter (a title page, a small loose slip and a plain cover), records run from image 4 to image 73, and image 74 is the plain back cover. That is 70 record images. The marriage file's structure is still to check |
 | Pages missing or not supplied | None apparent in the baptism thumbnails, since the sequence runs unbroken from image 4 to 73. Continuity of the entry numbering still needs checking against the images. Marriage file to check |
 | Unit of record | An event: one baptism or one marriage per entry. Two microfilms, so two separate files as for Tawnawilly |
@@ -19,10 +19,10 @@ Follows the template in `docs/methods/image-only-source-method.md`. Status: draf
 | What the source cannot prove | Correct spelling, and legal identity of parties from the register alone |
 | Corroborating sources, in order of use | Surname and townland dictionaries (see risks), then internal links (same couple, siblings, repeat sponsors, marriage witnesses who reappear as sponsors), then 1901, 1911 and 1926 census, then civil records captured as their own source, then local knowledge |
 | Known risks | The townland dictionary in the project was built for the current area of work and does not cover the whole parish. Decision (Mike, 5 Dec 2026): the wider parish is out of current scope, and townlands or surnames missing from the dictionaries are added as they turn up, each with its source. Damage on the first spread: a torn left edge near entries 5, 6 and 16, plus staining. From the thumbnails, many spreads from roughly image 30 to image 60 look darker or unevenly exposed, often on one side of the spread, so legibility may drop in the middle of the volume. The loose slip at image 2 and the title page at image 1 should be read, since they may carry information about the register. Everything else to confirm from the images |
-| Key format | Proposed: source prefix plus type, page and record number, as for Tawnawilly. Prefix to decide (for example DRH or DRM). Example: `DRH-B-p015-r180`. Record numbers may repeat across pages, so page stays in the key |
-| Schema differences from the register template | Likely none, but check against the Tawnawilly `SCHEMA.md`. One entry is split across two pages and the right page has no entry number, so the raw string should run the left-page columns first, then the right-page columns, joined by `\|`, with the halves matched by row. There are two dates per row, birth and baptism |
+| Key format | Same `row_id` pattern as the Tawnawilly files: prefix, type letter, three-digit page and unpadded record number, for example `DRH-B-p004-r1` and `DRH-M-p004-r1`. The prefix DRH is provisional. Record numbers may repeat across pages, so page stays in the key |
+| Schema differences from the register template | Same file columns as the Tawnawilly raw files: `row_id`, `record_type`, `page`, `record_no`, `image_url`, `reading_1_source`, `reading_1`, `reading_2_source`, `reading_2`, `status`, the `resolved_reading` and `resolution_*` columns, and `comment`. New rows start as `single_reader` with the resolution columns empty. The reading string needs more fields than Tawnawilly because Drumhome records more. Baptisms: `baptism date | forename surname | B: birth date | F: father | M: mother | residence | S: sponsors | baptiser`, with `Rem:` added when the clerk wrote a remark. Marriages: `date | groom x bride | R: residences | Imp: impediment | W: witnesses | WR: witness residences | priest`, with `Rem:` added for remarks. Tawnawilly's own markers (F:, M:, S:, W:) are kept, and B:, R:, Imp:, WR: and Rem: are the proposed additions. As in the Tawnawilly files, Latin months are written as English abbreviations and the year is carried from the page heading, with a note. Uncertain readings carry `[?]`. The right page has no entry number, so each reading joins the left and right page by row. The marriage parties' parents, their residences and the Latin banns note are not yet read and are left out of the string |
 | Position in the source hierarchy | Primary record of the event, with an interpretive spelling layer. Civil and census evidence take precedence where they conflict on dates |
-| Repo location | Proposed: raw files under `data/source/nli_parish/drumhome/` with a `SCHEMA.md`, mirroring Tawnawilly |
+| Repo location | Raw files in `data/source/nli_parish/drumhome/raw/` (`drumhome_baptisms_raw.csv`, `drumhome_marriages_raw.csv`), listed in `data/source/manifest.csv`. `SCHEMA.md` in `data/source/nli_parish/drumhome/` records the differences from Tawnawilly. Folder name drumhome, to confirm against drumholm |
 
 ## Observations from image 4 (first record spread)
 
@@ -37,15 +37,44 @@ These are layout observations from a first look, not a transcription. Readings o
 - The clerk prints leaf numbers at the top of each page (3 and 4 on image 5), so the NLI image number differs from the clerk's leaf number. Keep the key on the image number and record the leaf numbers in the comment or a separate column.
 - Image quality varies between spreads. On image 5 the left page is clear, but a tear along the binding crosses the residence column, and the right page fades toward the lower right.
 
+## Observations from marriage image 4
+
+First look at the marriage volume (microfilm 04599/07). Layout observations only. Readings are in `drumhome_marriages_raw.csv` and are provisional.
+
+- Image 4 carries the title "Liber Matrimoniorum", entry number 1 and a first date of 12 August (1866), which matches NLI's start date of 12 Aug 1866. It looks like the first record spread, but the structure of the other images in the 34 is still to check.
+- The spread holds 13 entries, each taking two lines, groom on the first line and bride on the second. Baptisms had 16 rows per spread.
+- Left page columns: entry number, forenames, surnames, residences, parents (filius or filia of father and mother), parents' residences, and a Latin note on the banns (denuntiationes), which often records a dispensation.
+- Right page columns: impediment (usually Nullum, or a dispensation for consanguinity), date, officiating priest, two witnesses, witnesses' residences, and remarks (for example that the groom or bride was a widower or widow).
+- The printed heading gives the year as 1866-67, and the year 1867 is written beside the date in January. Dates give only day and month, so the year has to be carried from the heading and any inline year.
+- The priest is Joannes Ward on nearly every row, with the abbreviated title as in the baptism register.
+- No leaf numbers are printed on this spread, unlike the baptism pages. Key format: `DRH-M-p004-r001`, using the NLI image number.
+- Entry 7 appears struck through or faded across both pages. Numeric marks in the remarks column look like later archive marks.
+- Entry 3 may be the same couple as the parents at baptism p004 r001 (Joannes Brady and Anna Scott of Ballintra), but the marriage date is after the baptism, so this is only a lead.
+- Each row holds two people, so the reading follows the Tawnawilly marriage format (`date | groom x bride | W: witnesses | priest`) and adds residence, impediment and witness residence fields. See the schema row above.
+
 ## Notes from the NLI page
 
 - Same microfilm series as Tawnawilly (04599), same diocese (Raphoe), and the date ranges overlap, so the clerk conventions and the template may carry over. Do not assume this until the pages are read.
 - The baptism register starts about six years earlier than Tawnawilly's, and the marriage register begins in 1866 as well. This extends the span for linking families to the 1901 census and to civil records, which began in 1864.
 - NLI notes that more information on the registers may be found at Irish Ancestors and Roots Ireland. Treat those as separate sources with their own stage 1 capture if used.
 
+## Transcription protocol for this register
+
+The general protocol is section 3A of `docs/methods/image-only-source-method.md`. Drumhome specifics:
+
+- **Image size.** Baptism images are about 6792 x 4392 (image 4) and 6720 x 4368 (image 5), grayscale. Row lines sit about 202 px apart at native size, 16 rows per page, starting near y = 584 on image 4. Marriage images are to be measured when next read.
+- **Four crops per row band.** A: entry number, forename, surname (left of x about 1550). B: birth day and month, parents, residence (x about 1450 to 3250). C: baptism day and month and baptiser (x about 3050 to 4750). D: sponsors and remarks (x about 4650 to 6650). Bands of four rows.
+- **Baptism day.** The baptism day sits against the binding shadow on the right page, and its first digit is often lost. Entries 4 and 6 to 9 on image 4 stay unresolved for this reason. Give column C extra margin on the left and try a second contrast setting there.
+- **Margin marks.** Numbers such as 66, 58 and 1919 in the remarks column look like later archive marks. Leave them out of the reading and mention them in the comment.
+- **Torn rows.** Entry numbers torn away are inferred from sequence and said so in the comment.
+
+### Test on baptism page 4 (6 Dec 2026)
+
+Rows 1 to 16 re-read from crops (reading_1 in the raw file was replaced by the crop reading). Uncertain marks fell from 59 to 26. Corrections to the overview reading included the father of entry 12 (Nicholas McCabe, not Jacobus), the sponsors of entry 12 (Jacobus and Brigida Kelly, not Hilley), the mother of entry 11 (Regan, not Ryan), the father of entry 16 (Joannes Kennedy, not Jacobus), the birth day of entry 9 (10 Aug, not 15 Aug) and the forename of entry 4 (Eleanora). Entry 15 gained a `[?]` because Jamieson against Jamison is now flagged. Still open: baptism days for entries 4 and 6 to 9, and several residences (Mullynash, Roscully, Birragh, Drumaneel). A second reader is still needed.
+
 ## First steps
 
-1. Confirm the image address pattern and obtain the page images for both microfilms.
+1. Re-read baptism page 5 and the marriage page from crops, then continue page by page.
 2. Read a sample of pages to fill in layout, clerk conventions and date conventions above.
 3. Decide the key prefix and file locations.
 4. Add townlands to the dictionary only as they turn up, noting the source of each addition.

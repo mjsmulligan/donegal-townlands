@@ -47,6 +47,11 @@ DIRECT_FROM_NAI = "Direct download from the NAI"
 OWN_TRANSCRIPTION = "Own transcription"
 REGISTER_DIR = "nli_parish"
 NLI_PAGE_PATTERN = "https://registers.nli.ie/pages/vtls000631954_NNN"
+# Page pattern per register where it differs from the Tawnawilly one.
+REGISTER_PAGE_PATTERNS = {
+    "nli_parish/drumhome/raw/drumhome_baptisms_raw.csv": "https://registers.nli.ie/pages/vtls000631918_NNN",
+    "nli_parish/drumhome/raw/drumhome_marriages_raw.csv": "https://registers.nli.ie/pages/vtls000631919_NNN",
+}
 REGISTER_LICENCE = (
     "The transcription is the project's own work. The register images are National "
     "Library of Ireland material and are not held in this repository. Confirm NLI "
@@ -62,6 +67,14 @@ REGISTER_DESCRIPTIONS = {
     "nli_parish/tawnawilly/raw/tawnawilly_marriages_raw.csv": (
         "NLI Catholic parish register, Tawnawilly (Raphoe), marriages: own transcription of the page images",
         "Microfilm 04599/04, marriages, pages 037 to 043",
+    ),
+    "nli_parish/drumhome/raw/drumhome_baptisms_raw.csv": (
+        "NLI Catholic parish register, Drumholm (Drumhome, Raphoe), baptisms: own transcription of the page images",
+        "Microfilm 04599/06, baptisms, images 004 and 005 so far",
+    ),
+    "nli_parish/drumhome/raw/drumhome_marriages_raw.csv": (
+        "NLI Catholic parish register, Drumholm (Drumhome, Raphoe), marriages: own transcription of the page images",
+        "Microfilm 04599/07, marriages, image 004 so far",
     ),
 }
 FIELDS = [
@@ -157,14 +170,19 @@ def register_metadata(path: Path, acquired: str) -> dict[str, str]:
         "county": "Donegal",
         "census_year": "not applicable",
         "ded": "not applicable",
-        "origin_repository": NLI_PAGE_PATTERN,
+        "origin_repository": REGISTER_PAGE_PATTERNS.get(name, NLI_PAGE_PATTERN),
         "origin_path": locator,
         "repository_reference_commit": "not applicable (own transcription)",
         "upstream_generation_commit": "not applicable (own transcription)",
         "retrieval_method": (
+            (
             f"{OWN_TRANSCRIPTION} from the NLI page images: first reading by Claude, second reading by "
             "Gemini, differences adjudicated by the user. Changed only by reviewed adjudication commits; "
             "run register-update after each one. See data/source/nli_parish/tawnawilly/SCHEMA.md."
+            ) if "tawnawilly" in name else
+            f"{OWN_TRANSCRIPTION} from the NLI page images: first reading by Claude, second reading and "
+            "adjudication to follow. Changed only by reviewed commits; run register-update after each one. "
+            "See docs/methods/source-profiles/drumhome-register.md."
         ),
         "date_acquired": acquired,
         "date_first_seen": acquired,
