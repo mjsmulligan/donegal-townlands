@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 and 5 read from native-size crops, the marriage page still from a reduced view. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage image 4 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
@@ -86,9 +86,21 @@ The image is cleaner than page 4, with sharp ruling, and the right-page day colu
 
 Native size is 6768 x 4224. Entries are 237.5 px apart and start near y = 600, with two lines per entry (groom, then bride), 13 entries. Different crop profile from baptisms: bands of three or four entries, and five column groups. A is entry number, forenames, surnames and residences (x 3 to 23.5 percent of width). B is parents (22 to 37 percent). C is parents' residences and the banns note (35 to 48 percent). D is impediment, date and priest (50 to 70 percent). E is witnesses, their residences and remarks (68 to 97 percent). Results: parents, parents' residences and banns notes are all readable, and entries 1 to 6 and 8 to 13 are legible. Entry 7 is faded across both pages and cannot be read even at native size, so it is recorded as illegible with the legible fragments noted. Entry 8's groom is also too faint to read. Several entries carry dispensations for consanguinity (entries 6, 10 and 11) and for banns. The right page is darker near the binding, and numeric marks (92, 93, 1923, 1889) in the remarks column look like later archive marks.
 
+### Pages 6 to 9 (6 Dec 2026)
+
+Entries 33 to 95, read from row-aligned crops. Findings:
+
+- Entry numbers do not restart at the new year: entry 33 (25 Dec 1866) is followed by entry 34 (7 Jan 1867). Image 6 is headed 1866-7. They may restart at some later year end, still to check.
+- Image 7 numbers two entries 52, so the second is keyed `DRH-B-p007-r52b`. Image 7 therefore holds 16 rows (49 to 63 plus 52b), and image 8 begins at entry 64.
+- Image 8 entry 64 carries a later note in a different hand about a marriage in 1909. It is recorded in `Rem:` and flagged in the comment, since it is not part of the 1867 entry.
+- From image 8 on there are remarks of private baptism, conditionally baptised ("Privatim baptizatum. Sub conditione baptizari"), and several rows with a blank surname, father or first sponsor.
+- Some birth days are later than the baptism day (entries 54, 75, 89). They are marked `[?]` and left for the second reader.
+- Image 9 is the cleanest, with the column headings visible (Baptizandi Nomen, Cognomen, Nomina Parentum, Nomina Patrinorum), and the right page darkens toward the binding on all four images.
+- Uncertain marks: 78 across the 64 rows, from first reading only.
+
 ## First steps
 
-1. Re-read baptism page 5 and the marriage page from crops, then continue page by page.
+1. Continue page by page with the next baptism images and the remaining marriage images, then run a second reader.
 2. Read a sample of pages to fill in layout, clerk conventions and date conventions above.
 3. Decide the key prefix and file locations.
 4. Add townlands to the dictionary only as they turn up, noting the source of each addition.
