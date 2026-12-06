@@ -52,6 +52,7 @@ What every profile's protocol covers:
 - **Enhancement allowed.** What may be done to a working copy, and that originals stay untouched and nothing is sharpened or thresholded so far that it invents strokes.
 - **Known trouble spots.** Binding shadow, tears, fading, ink bleed, marginal marks that are not the clerk's, and how to record each.
 - **Doubt markers.** The markers the source's reading strings use, and the rule that gaps are never filled from sequence or another source inside the reading.
+- **Reference check.** Where the source's names come from a finite known list (the townlands of a parish, the surnames of an area), the profile names the list and how readings are checked against it. A check flags and suggests, it never rewrites a reading, and a name that is not on the list is kept as written, since it may be a local name, an incomer or another parish.
 - **Evidence kept.** Which crops or notes are saved for doubtful readings, and where.
 - **Second reader.** How the second reading is made independently.
 - **Source-specific checks.** Sequence and date checks that fit the source.
