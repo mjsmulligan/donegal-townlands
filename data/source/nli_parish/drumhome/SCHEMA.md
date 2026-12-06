@@ -12,4 +12,4 @@ Location: `data/source/nli_parish/drumhome/raw/`. The stage 1 and stage 2 design
 - The year is printed once in the page heading, so it is carried onto each row and said so in the comment. Latin months are written as English abbreviations.
 - Marriage parents, their residences and the banns note are not yet read and are left out of the string.
 - Extra markers: `[?]`, `[illegible]`, `[torn]`, `[struck: ...]`, `[blank]`, `[not read]`.
-- Rows read from native-size crops say so in the comment. Baptism page 4 is read that way. Page 5 and the marriage page are still from reduced views.
+- Rows read from native-size crops say so in the comment. Baptism pages 4 and 5 are read that way. The marriage page is still from a reduced view.

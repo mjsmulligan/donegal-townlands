@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism page 4 re-read from native-size crops, page 5 and the marriage page still from reduced views. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 and 5 read from native-size crops, the marriage page still from a reduced view. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
@@ -77,6 +77,10 @@ This protocol is specific to this register's images. The method (section 3A of `
 ### Test on baptism page 4 (6 Dec 2026)
 
 Rows 1 to 16 re-read from crops (reading_1 in the raw file was replaced by the crop reading). Uncertain marks fell from 59 to 26. Corrections to the overview reading included the father of entry 12 (Nicholas McCabe, not Jacobus), the sponsors of entry 12 (Jacobus and Brigida Kelly, not Hilley), the mother of entry 11 (Regan, not Ryan), the father of entry 16 (Joannes Kennedy, not Jacobus), the birth day of entry 9 (10 Aug, not 15 Aug) and the forename of entry 4 (Eleanora). Entry 15 gained a `[?]` because Jamieson against Jamison is now flagged. Still open: baptism days for entries 4 and 6 to 9, and several residences (Mullynash, Roscully, Birragh, Drumaneel). A second reader is still needed.
+
+### Page 5 (6 Dec 2026)
+
+The image is cleaner than page 4, with sharp ruling, and the right-page day column is readable throughout (the binding shadow is much weaker). Uncertain marks fell from 45 to 28 across the 16 rows. The overview reading was already good here, so the gain was smaller than on page 4. The crops settled the entry 20 mother and sponsors (Gildea), the entry 31 father (Daniel Carron, not David), the residences of entries 22 (Roscilly), 26 (Laghey Mountain) and 28 (Ballintra), and the birth day of entry 19 (23 Sep). The remarks note at entry 32 stays largely illegible.
 
 ## First steps
 
