@@ -41,22 +41,23 @@ Each source gets its own profile in `docs/methods/source-profiles/`. The profile
 7. **Cross-links.** Link records to each other and to census, civil and map evidence. Each external source needs its own stage 1 capture before it is used.
 8. **Hand-off.** Update the repo files and schema file, and leave a short handoff note for the next session.
 
-## 3A. Transcription protocol for images
+## 3A. Transcription protocol belongs to the source
 
-Tested on Drumhome baptism page 4 (see the Drumhome profile): reading from native-size row crops cut the number of uncertain marks from 59 to 26 across the 16 rows and corrected several names that the first reading had got wrong. A reading from a reduced overview is a draft, not a first reading.
+How to get the best reading depends on the images: their resolution, contrast, ruling, hand, damage and layout. A parish register, an estate rental and an estate map need different handling, and even two registers differ. So the method does not fix the steps. Each source profile records its own transcription protocol, written after a test on a sample page, and a reader follows the profile.
 
-1. **Use the highest-resolution file.** Check the pixel size of the file and note it in the profile. An overview image shown on screen is often a third of the native size or less. Work from the original download, never a screenshot or thumbnail.
-2. **Overview first.** Look at the whole page once for layout, columns, tears, stains and the page heading, then stop reading from it.
-3. **Find the ruled lines and cut along them.** Locate the printed row lines (a row-darkness profile finds them) and cut one crop per band of three or four rows, aligned to the lines. Fixed pixel bands cut rows in half and are not used.
-4. **Cut one crop per column group.** Group the columns so that each crop carries related fields at a legible size (for example names, dates and parents, the right-page date and priest, sponsors and remarks). Give any column that sits next to a binding shadow or tear its own crop with a generous margin on that side, because the first digit of a date is easily lost there.
-5. **Enhance lightly.** Autocontrast on grayscale is usually enough. Apply it to the crop only, keep the original untouched, and do not sharpen or threshold, since that invents strokes.
-6. **Compare letterforms and repeat names.** Read an unclear letter against the same letter and the same name elsewhere on the page and in the register before choosing a reading. Record the evidence in the comment.
-7. **Mark doubt honestly.** Use `[?]` after the doubtful word or figure, `[illegible]`, `[torn]`, `[struck: ...]`, `[blank]` or `[not read]`. Never fill a gap from sequence or from another source in the reading string. A value inferred from sequence (such as an entry number) goes in the comment.
-8. **Save the crops that matter.** Keep the crop for every `[?]` and every disagreement, named by `row_id`, so an adjudicator sees what the reader saw. Crops are working files and stay out of the repo unless the licence allows them.
-9. **Second reader works blind.** The second reader cuts and reads their own crops without seeing the first reading, then differences are adjudicated as in section 3.
-10. **Final checks.** Entry numbers run in sequence, dates run in order, a baptism date is not earlier than the birth date, a marriage date is not earlier than the banns, and repeated names are spelled consistently or the difference is noted.
+What every profile's protocol covers:
 
-Record the reading method in the `comment` (for example "read from native-size row crops") so rows read from an overview can be told apart and re-read later.
+- **Image to read from.** The highest-resolution file available, its pixel size, and what not to use (screenshots, thumbnails, overviews).
+- **How the page is cut.** Whether the page is cropped, along what lines (printed rules, row bands, column groups, parcels), at what size, and any area that needs extra margin or its own crop.
+- **Enhancement allowed.** What may be done to a working copy, and that originals stay untouched and nothing is sharpened or thresholded so far that it invents strokes.
+- **Known trouble spots.** Binding shadow, tears, fading, ink bleed, marginal marks that are not the clerk's, and how to record each.
+- **Doubt markers.** The markers the source's reading strings use, and the rule that gaps are never filled from sequence or another source inside the reading.
+- **Evidence kept.** Which crops or notes are saved for doubtful readings, and where.
+- **Second reader.** How the second reading is made independently.
+- **Source-specific checks.** Sequence and date checks that fit the source.
+- **Test result.** The page tested, the method compared, and what it showed, so the protocol is shown to earn its place.
+
+A profile that has not yet been tested says so, and readings made without a recorded protocol are noted in the comment so they can be re-read later.
 
 ## 4. Evidence hierarchy for interpretation
 
@@ -85,6 +86,7 @@ Copy this table into a new file in `docs/methods/source-profiles/` for each new 
 | What the source can prove, and what it cannot | |
 | Corroborating sources, in order of use | |
 | Known risks (binding loss, faded ink, gaps, missing pages) | |
+| Transcription protocol (see section 3A) | |
 | Key format | |
 | Schema differences from the register template | |
 | Position in the source hierarchy | |

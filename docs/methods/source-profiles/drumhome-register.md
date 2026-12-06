@@ -60,13 +60,19 @@ First look at the marriage volume (microfilm 04599/07). Layout observations only
 
 ## Transcription protocol for this register
 
-The general protocol is section 3A of `docs/methods/image-only-source-method.md`. Drumhome specifics:
+This protocol is specific to this register's images. The method (section 3A of `docs/methods/image-only-source-method.md`) only says what a protocol must cover. Another register, or an estate paper, needs its own.
 
+
+- **Image to read from.** The original high-resolution download, never an overview. Reading from a reduced view is a draft, not a first reading.
 - **Image size.** Baptism images are about 6792 x 4392 (image 4) and 6720 x 4368 (image 5), grayscale. Row lines sit about 202 px apart at native size, 16 rows per page, starting near y = 584 on image 4. Marriage images are to be measured when next read.
-- **Four crops per row band.** A: entry number, forename, surname (left of x about 1550). B: birth day and month, parents, residence (x about 1450 to 3250). C: baptism day and month and baptiser (x about 3050 to 4750). D: sponsors and remarks (x about 4650 to 6650). Bands of four rows.
+- **How the page is cut.** Cut along the printed row lines (found from a row-darkness profile), not at fixed pixel heights, which split rows. Four crops per row band. A: entry number, forename, surname (left of x about 1550). B: birth day and month, parents, residence (x about 1450 to 3250). C: baptism day and month and baptiser (x about 3050 to 4750). D: sponsors and remarks (x about 4650 to 6650). Bands of four rows.
+- **Enhancement.** Autocontrast on the crop only. Originals are kept, no sharpening or thresholding.
 - **Baptism day.** The baptism day sits against the binding shadow on the right page, and its first digit is often lost. Entries 4 and 6 to 9 on image 4 stay unresolved for this reason. Give column C extra margin on the left and try a second contrast setting there.
 - **Margin marks.** Numbers such as 66, 58 and 1919 in the remarks column look like later archive marks. Leave them out of the reading and mention them in the comment.
 - **Torn rows.** Entry numbers torn away are inferred from sequence and said so in the comment.
+- **Doubt markers and evidence.** `[?]`, `[illegible]`, `[torn]`, `[struck: ...]`, `[blank]`, `[not read]`. Gaps are not filled in the reading. Keep the crop for every `[?]`, named by `row_id`, outside the repo.
+- **Second reader.** Cuts and reads their own crops without seeing the first reading.
+- **Checks.** Entry numbers in sequence, dates in order, baptism not before birth, repeated names spelled consistently or the difference noted.
 
 ### Test on baptism page 4 (6 Dec 2026)
 
