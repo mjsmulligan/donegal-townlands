@@ -71,6 +71,7 @@ This protocol is specific to this register's images. The method (section 3A of `
 - **Margin marks.** Numbers such as 66, 58 and 1919 in the remarks column look like later archive marks. Leave them out of the reading and mention them in the comment.
 - **Torn rows.** Entry numbers torn away are inferred from sequence and said so in the comment.
 - **Doubt markers and evidence.** `[?]`, `[illegible]`, `[torn]`, `[struck: ...]`, `[blank]`, `[not read]`. Gaps are not filled in the reading. Keep the crop for every `[?]`, named by `row_id`, outside the repo.
+- **Reference check against the parish townlands.** The residences are a finite list: Logainm gives 106 townlands for Drumhome civil parish (`data/reference/drumhome_parish_townlands.csv`, English forms, 44 matched to a Logainm id in `places.csv`). Read each residence blind from the crop first, so the list does not steer the reading. Then run `python tools/register_places_check.py baptisms|marriages --out FILE`. It classes each residence as `in_parish` (same name apart from case and suffixes such as Mountain or Uplands), `verified_alias`, `near_parish` (a spelling variant, with candidates and a similarity score), `known_elsewhere` or `near_elsewhere` (a place held in `places.csv` outside the parish), or `unmatched`. Then take a second look at the crop for every doubtful, near or unmatched residence, with the candidates in mind, and record in the comment when a candidate settled the reading. The reading string keeps the clerk's spelling. A near match is a lead for the user's review, not a correction, and an unmatched residence is kept as written, since it may be a local name, a place in another parish (Ballyshannon, Glenties) or a misreading. The check is read-only.
 - **Second reader.** Cuts and reads their own crops without seeing the first reading.
 - **Checks.** Entry numbers in sequence, dates in order, baptism not before birth, repeated names spelled consistently or the difference noted.
 
@@ -97,6 +98,12 @@ Entries 33 to 95, read from row-aligned crops. Findings:
 - Some birth days are later than the baptism day (entries 54, 75, 89). They are marked `[?]` and left for the second reader.
 - Image 9 is the cleanest, with the column headings visible (Baptizandi Nomen, Cognomen, Nomina Parentum, Nomina Patrinorum), and the right page darkens toward the binding on all four images.
 - Uncertain marks: 78 across the 64 rows, from first reading only.
+
+### Residence check on the first 77 baptisms and 13 marriages (7 Dec 2026)
+
+Of 96 baptism residences, 33 match a parish townland exactly, 44 are near spellings (Mullinasole for Mullanasole, Cornullin for Cormullin, Glasbolly for Glasbolie, Ballymagroarty for Ballymagrorty) and 19 are unmatched. Of the 78 marriage residences (R, PR and WR), 14 match, 36 are near, 20 are unmatched and 6 are unreadable. The clerk's own spellings are consistent and differ from Logainm's in a regular way, so near is the normal result and a variant list would settle most of them. The commonest unmatched names are Bradley and Trower's Mountain (6 each), Ballycolone (4) and Drumennellen (3). Several unmatched names look like misreadings of listed townlands and are worth a second look at the crop (Lashey, Ought, Pulneveny, Lignonagh, Loughnadrogher, Cruckbawn, Kildomy). Whether Bradley and Trower's Mountain are townlands, sub-townland names or places in a neighbouring parish needs the user's local knowledge.
+
+The marriage register ranges per NLI are page 4 (Aug 1866 to Feb 1867) followed directly by page 5 (Oct 1867 to Jun 1868), so entries 14 to 26 are not on the film. They are not missing from our set.
 
 ## First steps
 
