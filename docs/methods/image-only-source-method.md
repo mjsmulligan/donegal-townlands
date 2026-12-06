@@ -41,6 +41,24 @@ Each source gets its own profile in `docs/methods/source-profiles/`. The profile
 7. **Cross-links.** Link records to each other and to census, civil and map evidence. Each external source needs its own stage 1 capture before it is used.
 8. **Hand-off.** Update the repo files and schema file, and leave a short handoff note for the next session.
 
+## 3A. Transcription protocol belongs to the source
+
+How to get the best reading depends on the images: their resolution, contrast, ruling, hand, damage and layout. A parish register, an estate rental and an estate map need different handling, and even two registers differ. So the method does not fix the steps. Each source profile records its own transcription protocol, written after a test on a sample page, and a reader follows the profile.
+
+What every profile's protocol covers:
+
+- **Image to read from.** The highest-resolution file available, its pixel size, and what not to use (screenshots, thumbnails, overviews).
+- **How the page is cut.** Whether the page is cropped, along what lines (printed rules, row bands, column groups, parcels), at what size, and any area that needs extra margin or its own crop.
+- **Enhancement allowed.** What may be done to a working copy, and that originals stay untouched and nothing is sharpened or thresholded so far that it invents strokes.
+- **Known trouble spots.** Binding shadow, tears, fading, ink bleed, marginal marks that are not the clerk's, and how to record each.
+- **Doubt markers.** The markers the source's reading strings use, and the rule that gaps are never filled from sequence or another source inside the reading.
+- **Evidence kept.** Which crops or notes are saved for doubtful readings, and where.
+- **Second reader.** How the second reading is made independently.
+- **Source-specific checks.** Sequence and date checks that fit the source.
+- **Test result.** The page tested, the method compared, and what it showed, so the protocol is shown to earn its place.
+
+A profile that has not yet been tested says so, and readings made without a recorded protocol are noted in the comment so they can be re-read later.
+
 ## 4. Evidence hierarchy for interpretation
 
 Adjust the order per source, and record in the comment which evidence was actually used.
@@ -68,6 +86,7 @@ Copy this table into a new file in `docs/methods/source-profiles/` for each new 
 | What the source can prove, and what it cannot | |
 | Corroborating sources, in order of use | |
 | Known risks (binding loss, faded ink, gaps, missing pages) | |
+| Transcription protocol (see section 3A) | |
 | Key format | |
 | Schema differences from the register template | |
 | Position in the source hierarchy | |
