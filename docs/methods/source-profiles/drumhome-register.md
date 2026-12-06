@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 and 5 read from native-size crops, the marriage page still from a reduced view. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 read from native-size crops, the marriage page still from a reduced view. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
@@ -81,6 +81,18 @@ Rows 1 to 16 re-read from crops (reading_1 in the raw file was replaced by the c
 ### Page 5 (6 Dec 2026)
 
 The image is cleaner than page 4, with sharp ruling, and the right-page day column is readable throughout (the binding shadow is much weaker). Uncertain marks fell from 45 to 28 across the 16 rows. The overview reading was already good here, so the gain was smaller than on page 4. The crops settled the entry 20 mother and sponsors (Gildea), the entry 31 father (Daniel Carron, not David), the residences of entries 22 (Roscilly), 26 (Laghey Mountain) and 28 (Ballintra), and the birth day of entry 19 (23 Sep). The remarks note at entry 32 stays largely illegible.
+
+### Pages 6 to 9 (6 Dec 2026)
+
+Entries 33 to 95, read from row-aligned crops. Findings:
+
+- Entry numbers do not restart at the new year: entry 33 (25 Dec 1866) is followed by entry 34 (7 Jan 1867). Image 6 is headed 1866-7. They may restart at some later year end, still to check.
+- Image 7 numbers two entries 52, so the second is keyed `DRH-B-p007-r52b`. Image 7 therefore holds 16 rows (49 to 63 plus 52b), and image 8 begins at entry 64.
+- Image 8 entry 64 carries a later note in a different hand about a marriage in 1909. It is recorded in `Rem:` and flagged in the comment, since it is not part of the 1867 entry.
+- From image 8 on there are remarks of private baptism, conditionally baptised ("Privatim baptizatum. Sub conditione baptizari"), and several rows with a blank surname, father or first sponsor.
+- Some birth days are later than the baptism day (entries 54, 75, 89). They are marked `[?]` and left for the second reader.
+- Image 9 is the cleanest, with the column headings visible (Baptizandi Nomen, Cognomen, Nomina Parentum, Nomina Patrinorum), and the right page darkens toward the binding on all four images.
+- Uncertain marks: 78 across the 64 rows, from first reading only.
 
 ## First steps
 
