@@ -6,10 +6,10 @@ Location: `data/source/nli_parish/drumhome/raw/`. The stage 1 and stage 2 design
 
 ## Differences from Tawnawilly
 
-- Key prefix `DRH`, for example `DRH-B-p004-r1` and `DRH-M-p004-r1`. The page number is the NLI image number, not the clerk's leaf number. Prefix is provisional.
-- Rows start as `single_reader` with the resolution columns empty. A second reader and adjudication are still to come.
-- More fields per entry, so the reading string is longer. Baptisms: `baptism date | forename surname | B: birth date | F: father | M: mother | residence | S: sponsors | baptiser`, with `Rem:` when the clerk wrote a remark. Marriages: `date | groom x bride | R: residences | Imp: impediment | W: witnesses | WR: witness residences | priest`, with `Rem:` for remarks. B:, R:, Imp:, WR: and Rem: are additions to the Tawnawilly markers.
+- Key prefix `DRH`, for example `DRH-B-p004-r1` and `DRH-M-p004-r1`. The page number is the NLI image number, not the clerk's leaf number. Prefix agreed 2026-12-06. The folder name follows Logainm (Drumhome, 785).
+- Rows start as `single_reader` with the resolution columns empty. A second reader and adjudication are still to come, and the user expects to resolve many readings himself.
+- More fields per entry, so the reading string is longer. Baptisms: `baptism date | forename surname | B: birth date | F: father | M: mother | residence | S: sponsors | baptiser`, with `Rem:` when the clerk wrote a remark. Marriages: `date | groom x bride | R: residences | Imp: impediment | W: witnesses | WR: witness residences | priest`, with `Rem:` for remarks. B:, R:, Imp:, WR: and Rem: are additions to the Tawnawilly markers, agreed 2026-12-06.
 - The year is printed once in the page heading, so it is carried onto each row and said so in the comment. Latin months are written as English abbreviations.
 - Marriage parents, their residences and the banns note are not yet read and are left out of the string.
 - Extra markers: `[?]`, `[illegible]`, `[torn]`, `[struck: ...]`, `[blank]`, `[not read]`.
-- Rows read from native-size crops say so in the comment. Baptism page 4 is read that way. Page 5 and the marriage page are still from reduced views.
+- Rows read from native-size crops say so in the comment. Baptism pages 4 and 5 are read that way. The marriage page is still from a reduced view.
