@@ -29,6 +29,13 @@ concurrency:
   group: townland-boundaries
   cancel-in-progress: false
 
+# An explicit bash shell runs with pipefail, so a tool that fails inside "| tee" fails its step.
+# Without it, a DED merge that stopped (for example a DED with no row in places.csv) was hidden,
+# the old DED outlines were pushed, and the Tests run failed only after the merge.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   boundaries:
     runs-on: ubuntu-latest

@@ -379,6 +379,64 @@ def merge_rows(existing: list[dict], new: list[dict]) -> list[dict]:
     return [merged[k] for k in sorted(merged)]
 
 
+PARENT_FIELDS = ("ded_id", "civil_parish_id", "barony_id", "county_id")
+CORRECTIONS_CSV = ROOT / "data" / "reference" / "place_corrections.csv"
+CORRECTABLE_FIELDS = PARENT_FIELDS
+
+
+def read_corrections(path: pathlib.Path = CORRECTIONS_CSV) -> list[dict]:
+    """Verified researcher corrections to Logainm fields (data/reference/place_corrections.csv)."""
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    for r in rows:
+        if r["field"] not in CORRECTABLE_FIELDS:
+            raise ValueError(f"place correction for {r['logainm_id']}: field {r['field']} cannot be corrected")
+    return [r for r in rows if r["status"] == "verified"]
+
+
+def apply_corrections(rows: list[dict], corrections: list[dict]) -> tuple[list[dict], list[str]]:
+    """Apply verified corrections. A correction applies only while Logainm still gives the value it corrects,
+    so a fix made upstream is reported rather than overwritten. Returns (rows, notes)."""
+    by_id = {str(r["logainm_id"]): r for r in rows}
+    notes = []
+    for c in corrections:
+        row = by_id.get(str(c["logainm_id"]))
+        if row is None:
+            continue
+        have = str(row.get(c["field"], "") or "")
+        if have == c["corrected_value"]:
+            continue
+        if have != c["logainm_value"]:
+            notes.append(f"{c['name_en']} ({c['logainm_id']}): Logainm {c['field']} is now {have or 'blank'}, "
+                         f"not {c['logainm_value']}; correction to {c['corrected_value']} not applied, review it")
+            continue
+        row[c["field"]] = c["corrected_value"]
+        notes.append(f"{c['name_en']} ({c['logainm_id']}): {c['field']} {c['logainm_value']} corrected to {c['corrected_value']}")
+    return rows, notes
+
+
+def filter_parish(rows: list[dict], parish: int) -> list[dict]:
+    """Keep the places in one civil parish, and the parent places they point to.
+
+    A DED sits only under its county in Logainm, so its own row has no civil parish. Without this,
+    a parish filter would drop the DED rows that the parish's townlands name in ded_id.
+    """
+    kept = [r for r in rows if str(r["civil_parish_id"]) == str(parish)]
+    parents = {str(r[f]) for r in kept for f in PARENT_FIELDS if str(r.get(f, "") or "")}
+    kept_ids = {str(r["logainm_id"]) for r in kept}
+    kept += [r for r in rows if str(r["logainm_id"]) in parents and str(r["logainm_id"]) not in kept_ids]
+    return sorted(kept, key=lambda r: int(r["logainm_id"]))
+
+
+def missing_parents(rows: list[dict]) -> list[str]:
+    """DED ids that a townland names but that have no DED row (the DED outlines need one)."""
+    deds = {str(r["logainm_id"]) for r in rows if r.get("place_type") == "ded"}
+    wanted = {str(r["ded_id"]) for r in rows if r.get("place_type") == "townland" and str(r.get("ded_id", "") or "")}
+    return sorted(wanted - deds)
+
+
 def build(date: str, replace: bool = False, parish: int | None = None) -> int:
     errors = verify_snapshot(date)
     if errors:
@@ -386,11 +444,19 @@ def build(date: str, replace: bool = False, parish: int | None = None) -> int:
         return 1
     rows = build_rows(date)
     if parish is not None:
-        rows = [r for r in rows if str(r["civil_parish_id"]) == str(parish)]
+        rows = filter_parish(rows, parish)
     if not replace:
         before = read_places()
         rows = merge_rows(before, rows)
         print(f"merged with {len(before)} existing places (use --replace to rewrite from this snapshot only)")
+    rows, notes = apply_corrections(rows, read_corrections())
+    for note in notes:
+        print("place correction: " + note)
+    missing = missing_parents(rows)
+    if missing:
+        print("Not written: townlands name DEDs with no DED row: " + ", ".join(missing)
+              + ". Fetch with those DED ids in the list.", file=sys.stderr)
+        return 1
     write_places(rows)
     print(f"wrote {PLACES_CSV.relative_to(ROOT)}: {len(rows)} places")
     return 0
