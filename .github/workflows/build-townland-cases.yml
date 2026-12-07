@@ -27,6 +27,9 @@ jobs:
       - name: Create or update townland cases
         run: python tools/create_townland_cases.py
 
+      - name: Rebuild derived civil observations
+        run: python tools/civil_observations.py build
+
       - name: Build presentation index
         run: python tools/build.py
 
@@ -48,5 +51,6 @@ jobs:
 
             - Reconciles places.csv with townland_cases.csv
             - Creates missing townland records
+            - Rebuilds derived civil observation files
             - Rebuilds the presentation index
             - Runs tests and repository validation
