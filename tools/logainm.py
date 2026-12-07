@@ -380,6 +380,41 @@ def merge_rows(existing: list[dict], new: list[dict]) -> list[dict]:
 
 
 PARENT_FIELDS = ("ded_id", "civil_parish_id", "barony_id", "county_id")
+CORRECTIONS_CSV = ROOT / "data" / "reference" / "place_corrections.csv"
+CORRECTABLE_FIELDS = PARENT_FIELDS
+
+
+def read_corrections(path: pathlib.Path = CORRECTIONS_CSV) -> list[dict]:
+    """Verified researcher corrections to Logainm fields (data/reference/place_corrections.csv)."""
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    for r in rows:
+        if r["field"] not in CORRECTABLE_FIELDS:
+            raise ValueError(f"place correction for {r['logainm_id']}: field {r['field']} cannot be corrected")
+    return [r for r in rows if r["status"] == "verified"]
+
+
+def apply_corrections(rows: list[dict], corrections: list[dict]) -> tuple[list[dict], list[str]]:
+    """Apply verified corrections. A correction applies only while Logainm still gives the value it corrects,
+    so a fix made upstream is reported rather than overwritten. Returns (rows, notes)."""
+    by_id = {str(r["logainm_id"]): r for r in rows}
+    notes = []
+    for c in corrections:
+        row = by_id.get(str(c["logainm_id"]))
+        if row is None:
+            continue
+        have = str(row.get(c["field"], "") or "")
+        if have == c["corrected_value"]:
+            continue
+        if have != c["logainm_value"]:
+            notes.append(f"{c['name_en']} ({c['logainm_id']}): Logainm {c['field']} is now {have or 'blank'}, "
+                         f"not {c['logainm_value']}; correction to {c['corrected_value']} not applied, review it")
+            continue
+        row[c["field"]] = c["corrected_value"]
+        notes.append(f"{c['name_en']} ({c['logainm_id']}): {c['field']} {c['logainm_value']} corrected to {c['corrected_value']}")
+    return rows, notes
 
 
 def filter_parish(rows: list[dict], parish: int) -> list[dict]:
@@ -414,6 +449,9 @@ def build(date: str, replace: bool = False, parish: int | None = None) -> int:
         before = read_places()
         rows = merge_rows(before, rows)
         print(f"merged with {len(before)} existing places (use --replace to rewrite from this snapshot only)")
+    rows, notes = apply_corrections(rows, read_corrections())
+    for note in notes:
+        print("place correction: " + note)
     missing = missing_parents(rows)
     if missing:
         print("Not written: townlands name DEDs with no DED row: " + ", ".join(missing)

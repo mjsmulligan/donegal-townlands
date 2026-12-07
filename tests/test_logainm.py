@@ -123,6 +123,48 @@ class LogainmTests(unittest.TestCase):
         town = logainm.place_row(TOWNLAND, 900002, DATE, 900001, "ded")
         self.assertEqual(logainm.missing_parents([town]), ["900001"])
 
+    def correction(self, **kw):
+        c = {"logainm_id": "900002", "name_en": "Testland Upper", "field": "ded_id",
+             "logainm_value": "900001", "corrected_value": "900009", "status": "verified"}
+        c.update(kw)
+        return c
+
+    def test_a_verified_correction_replaces_the_logainm_value(self):
+        town = logainm.place_row(TOWNLAND, 900002, DATE, 900001, "ded")
+        rows, notes = logainm.apply_corrections([town], [self.correction()])
+        self.assertEqual(rows[0]["ded_id"], "900009")
+        self.assertIn("corrected", notes[0])
+
+    def test_a_correction_is_not_applied_once_logainm_has_changed(self):
+        town = dict(logainm.place_row(TOWNLAND, 900002, DATE, 900001, "ded"), ded_id=900005)
+        rows, notes = logainm.apply_corrections([town], [self.correction()])
+        self.assertEqual(rows[0]["ded_id"], 900005)
+        self.assertIn("review it", notes[0])
+
+    def test_an_already_applied_correction_is_silent(self):
+        town = dict(logainm.place_row(TOWNLAND, 900002, DATE, 900001, "ded"), ded_id="900009")
+        self.assertEqual(logainm.apply_corrections([town], [self.correction()])[1], [])
+
+    def test_only_verified_corrections_of_parent_fields_are_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "c.csv"
+            fields = list(self.correction())
+            with path.open("w", encoding="utf-8", newline="") as h:
+                w = csv.DictWriter(h, fieldnames=fields)
+                w.writeheader()
+                w.writerow(self.correction())
+                w.writerow(self.correction(logainm_id="900003", status="proposed"))
+            self.assertEqual([r["logainm_id"] for r in logainm.read_corrections(path)], ["900002"])
+            with path.open("a", encoding="utf-8", newline="") as h:
+                csv.DictWriter(h, fieldnames=fields).writerow(self.correction(field="name_en"))
+            with self.assertRaises(ValueError):
+                logainm.read_corrections(path)
+
+    def test_committed_place_table_carries_every_verified_correction(self):
+        rows = {str(r["logainm_id"]): r for r in logainm.read_places()}
+        for c in logainm.read_corrections():
+            self.assertEqual(rows[c["logainm_id"]][c["field"]], c["corrected_value"], c["name_en"])
+
     def test_committed_place_table_has_a_row_for_every_ded_a_townland_names(self):
         rows = logainm.read_places()
         self.assertEqual(logainm.missing_parents(rows), [],
