@@ -2,6 +2,8 @@ name: Logainm snapshot
 
 # Manual run only. Fetches a dated Logainm snapshot, checks it, builds the place
 # table and pushes the manifest and place table to a new branch for review.
+# The build merges into the existing places.csv: places already there are kept, a place in the
+# snapshot replaces its own row. The optional parish_id input keeps only that civil parish.
 # Needs a repository secret named LOGAINM_API_KEY (Settings, Secrets and variables, Actions).
 # Raw responses are NOT committed. They are kept as a workflow artifact
 # only when the check finds no note or citation fields. In a public repository any
@@ -13,6 +15,10 @@ on:
       ded_ids:
         description: "Logainm IDs of the DEDs, comma separated"
         required: true
+        type: string
+      parish_id:
+        description: "Optional civil parish Logainm ID. Keeps only places in that parish (for example 785)"
+        required: false
         type: string
 
 permissions:
@@ -43,7 +49,13 @@ jobs:
         shell: bash
         run: python tools/logainm.py check --date "$(date -u +%F)" | tee check.txt
       - name: Build place table
-        run: python tools/logainm.py build --date "$(date -u +%F)"
+        env:
+          PARISH_ID: ${{ inputs.parish_id }}
+        run: |
+          case "$PARISH_ID" in *[!0-9]*) echo "Bad parish ID"; exit 1;; esac
+          extra=""
+          if [ -n "$PARISH_ID" ]; then extra="--parish $PARISH_ID"; fi
+          python tools/logainm.py build --date "$(date -u +%F)" $extra
       - name: Keep raw files if clean
         run: |
           if grep -q "may be notes or citations" check.txt; then
