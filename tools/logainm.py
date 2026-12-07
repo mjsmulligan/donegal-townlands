@@ -364,12 +364,33 @@ def write_places(rows: list[dict], path: pathlib.Path = PLACES_CSV) -> None:
         writer.writerows(rows)
 
 
-def build(date: str) -> int:
+def read_places(path: pathlib.Path = PLACES_CSV) -> list[dict]:
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def merge_rows(existing: list[dict], new: list[dict]) -> list[dict]:
+    """Keep every existing place; a place in the new snapshot replaces the row with the same id."""
+    merged = {int(r["logainm_id"]): r for r in existing}
+    for r in new:
+        merged[int(r["logainm_id"])] = r
+    return [merged[k] for k in sorted(merged)]
+
+
+def build(date: str, replace: bool = False, parish: int | None = None) -> int:
     errors = verify_snapshot(date)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
     rows = build_rows(date)
+    if parish is not None:
+        rows = [r for r in rows if str(r["civil_parish_id"]) == str(parish)]
+    if not replace:
+        before = read_places()
+        rows = merge_rows(before, rows)
+        print(f"merged with {len(before)} existing places (use --replace to rewrite from this snapshot only)")
     write_places(rows)
     print(f"wrote {PLACES_CSV.relative_to(ROOT)}: {len(rows)} places")
     return 0
@@ -380,13 +401,15 @@ def main() -> int:
     parser.add_argument("command", choices=("fetch", "check", "build"))
     parser.add_argument("--id", type=int, action="append", help="Logainm ID of a DED (repeatable)")
     parser.add_argument("--date", default=dt.date.today().isoformat(), help="snapshot date, YYYY-MM-DD")
+    parser.add_argument("--replace", action="store_true", help="build: rewrite places.csv from this snapshot only (old behaviour)")
+    parser.add_argument("--parish", type=int, help="build: keep only places in this civil parish id, e.g. 785")
     parser.add_argument("--rate-delay", type=float, default=0.1)
     args = parser.parse_args()
     if args.command == "fetch":
         if not args.id:
             parser.error("fetch needs at least one --id")
         return fetch(args.id, args.date, args.rate_delay)
-    return check(args.date) if args.command == "check" else build(args.date)
+    return check(args.date) if args.command == "check" else build(args.date, args.replace, args.parish)
 
 
 if __name__ == "__main__":

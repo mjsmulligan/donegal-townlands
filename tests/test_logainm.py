@@ -102,6 +102,12 @@ class LogainmTests(unittest.TestCase):
         self.assertTrue(any("citations" in p for p in paths))
         self.assertEqual(logainm.suspect_paths(TOWNLAND), [])
 
+    def test_merge_keeps_existing_and_replaces_same_id(self):
+        old = [{"logainm_id": "1", "name_en": "Old"}, {"logainm_id": "2", "name_en": "Keep"}]
+        new = [{"logainm_id": 1, "name_en": "New"}, {"logainm_id": 3, "name_en": "Added"}]
+        merged = logainm.merge_rows(old, new)
+        self.assertEqual([r["name_en"] for r in merged], ["New", "Keep", "Added"])
+
 
 if __name__ == "__main__":
     unittest.main()
