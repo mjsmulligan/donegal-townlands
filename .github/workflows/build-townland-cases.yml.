@@ -1,0 +1,52 @@
+
+name: Build townland cases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pytest requests
+
+      - name: Create or update townland cases
+        run: python tools/create_townland_cases.py
+
+      - name: Build presentation index
+        run: python tools/build.py
+
+      - name: Run tests
+        run: python -m pytest -q tests
+
+      - name: Validate repository
+        run: python tools/validate.py
+
+      - name: Create review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/townland-case-build
+          delete-branch: true
+          commit-message: "Create missing Logainm townland cases"
+          title: "Create missing townland cases and rebuild index"
+          body: |
+            Automated townland case generation.
+
+            - Reconciles places.csv with townland_cases.csv
+            - Creates missing townland records
+            - Rebuilds the presentation index
+            - Runs tests and repository validation
