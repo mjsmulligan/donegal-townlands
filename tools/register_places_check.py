@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/source/nli_parish/drumhome/raw"
 PARISH = ROOT / "data/reference/drumhome_parish_townlands.csv"
 PLACES = ROOT / "data/processed/places/places.csv"
-ALIASES = ROOT / "data/reference/civil_place_aliases.csv"
+ALIASES = [ROOT / "data/reference/register_place_aliases.csv", ROOT / "data/reference/civil_place_aliases.csv"]
 SUFFIX = re.compile(r"\b(mountain|mountains|uplands|toplands|tops|upper|lower|east|west|barr|glebe|irish|scotch)\b")
 
 
@@ -29,9 +29,10 @@ def load():
             parish.setdefault(key(part), r["name_en"])
     for r in csv.DictReader(open(PLACES)):
         elsewhere.setdefault(key(r["name_en"]), r["name_en"])
-    for r in csv.DictReader(open(ALIASES)):
-        if r["status"] == "verified":
-            alias[key(r["alias"])] = r["townland"]
+    for path in ALIASES:
+        for r in csv.DictReader(open(path)):
+            if r["status"] == "verified":
+                alias.setdefault(key(r["alias"]), r["townland"])
     return parish, elsewhere, alias
 
 
