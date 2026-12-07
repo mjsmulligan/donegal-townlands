@@ -236,7 +236,7 @@ def fetch(ids: list[int], date: str, rate_delay: float = 0.1) -> int:
     base = snapshot_dir(date)
     raw = base / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    manifest = {r["file"]: r for r in read_manifest(date)} if (base / "snapshot_manifest.csv").exists() else {}
+    manifest = {r["file"]: r for r in read_manifest(date) if (base / r["file"]).is_file()} if (base / "snapshot_manifest.csv").exists() else {}
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     session = requests.Session()
     session.headers.update({"Accept": "application/json", "X-Api-Key": api_key})
