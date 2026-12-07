@@ -379,6 +379,29 @@ def merge_rows(existing: list[dict], new: list[dict]) -> list[dict]:
     return [merged[k] for k in sorted(merged)]
 
 
+PARENT_FIELDS = ("ded_id", "civil_parish_id", "barony_id", "county_id")
+
+
+def filter_parish(rows: list[dict], parish: int) -> list[dict]:
+    """Keep the places in one civil parish, and the parent places they point to.
+
+    A DED sits only under its county in Logainm, so its own row has no civil parish. Without this,
+    a parish filter would drop the DED rows that the parish's townlands name in ded_id.
+    """
+    kept = [r for r in rows if str(r["civil_parish_id"]) == str(parish)]
+    parents = {str(r[f]) for r in kept for f in PARENT_FIELDS if str(r.get(f, "") or "")}
+    kept_ids = {str(r["logainm_id"]) for r in kept}
+    kept += [r for r in rows if str(r["logainm_id"]) in parents and str(r["logainm_id"]) not in kept_ids]
+    return sorted(kept, key=lambda r: int(r["logainm_id"]))
+
+
+def missing_parents(rows: list[dict]) -> list[str]:
+    """DED ids that a townland names but that have no DED row (the DED outlines need one)."""
+    deds = {str(r["logainm_id"]) for r in rows if r.get("place_type") == "ded"}
+    wanted = {str(r["ded_id"]) for r in rows if r.get("place_type") == "townland" and str(r.get("ded_id", "") or "")}
+    return sorted(wanted - deds)
+
+
 def build(date: str, replace: bool = False, parish: int | None = None) -> int:
     errors = verify_snapshot(date)
     if errors:
@@ -386,11 +409,16 @@ def build(date: str, replace: bool = False, parish: int | None = None) -> int:
         return 1
     rows = build_rows(date)
     if parish is not None:
-        rows = [r for r in rows if str(r["civil_parish_id"]) == str(parish)]
+        rows = filter_parish(rows, parish)
     if not replace:
         before = read_places()
         rows = merge_rows(before, rows)
         print(f"merged with {len(before)} existing places (use --replace to rewrite from this snapshot only)")
+    missing = missing_parents(rows)
+    if missing:
+        print("Not written: townlands name DEDs with no DED row: " + ", ".join(missing)
+              + ". Fetch with those DED ids in the list.", file=sys.stderr)
+        return 1
     write_places(rows)
     print(f"wrote {PLACES_CSV.relative_to(ROOT)}: {len(rows)} places")
     return 0

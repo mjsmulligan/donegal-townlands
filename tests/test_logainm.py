@@ -108,6 +108,26 @@ class LogainmTests(unittest.TestCase):
         merged = logainm.merge_rows(old, new)
         self.assertEqual([r["name_en"] for r in merged], ["New", "Keep", "Added"])
 
+    def test_parish_filter_keeps_the_ded_rows_its_townlands_name(self):
+        # A DED has no civil parish in Logainm (it sits under the county), as in the 2026-12-07 Drumhome build.
+        ded = logainm.place_row(DED, 900001, DATE)
+        self.assertEqual(ded["civil_parish_id"], "")
+        town = logainm.place_row(TOWNLAND, 900002, DATE, 900001, "ded")
+        other = dict(town, logainm_id=900003, name_en="Elsewhere", civil_parish_id=900999)
+        other_ded = dict(ded, logainm_id=900004, name_en="Other DED")
+        kept = logainm.filter_parish([other_ded, ded, town, other], 900300)
+        self.assertEqual([r["logainm_id"] for r in kept], [900001, 900002])
+        self.assertEqual(logainm.missing_parents(kept), [])
+
+    def test_missing_parents_names_a_ded_without_a_row(self):
+        town = logainm.place_row(TOWNLAND, 900002, DATE, 900001, "ded")
+        self.assertEqual(logainm.missing_parents([town]), ["900001"])
+
+    def test_committed_place_table_has_a_row_for_every_ded_a_townland_names(self):
+        rows = logainm.read_places()
+        self.assertEqual(logainm.missing_parents(rows), [],
+                         "re-run the Logainm snapshot workflow with these DED ids so their rows are added")
+
 
 if __name__ == "__main__":
     unittest.main()

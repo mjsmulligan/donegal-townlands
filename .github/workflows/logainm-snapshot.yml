@@ -24,6 +24,11 @@ on:
 permissions:
   contents: write
 
+# Explicit bash runs every step with pipefail, so a failure inside "| tee" stops the job.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   snapshot:
     runs-on: ubuntu-latest
@@ -75,7 +80,9 @@ jobs:
           d="$(date -u +%F)"
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git checkout -b "logainm-snapshot-$d"
+          b="logainm-snapshot-$d-${{ github.run_number }}"
+          git checkout -b "$b"
           git add "data/source/logainm/$d/snapshot_manifest.csv" data/processed/places/places.csv
           git commit -m "Logainm snapshot $d: manifest and place table"
-          git push origin "logainm-snapshot-$d"
+          git push origin "$b"
+          echo "Pushed branch $b" >> "$GITHUB_STEP_SUMMARY"
