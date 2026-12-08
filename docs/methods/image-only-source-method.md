@@ -166,6 +166,8 @@ The comment or review record keeps these apart:
 
 In a register `comment` these can be written as `Visible:`, `Register:`, `Census:` and `Local:`. Both the primary reader and the companion (section 3B) follow this section, and the companion says whether a census form only made a candidate plausible or whether the strokes support it.
 
+Worked example, Drumhome baptism `DRH-B-p005-r28` (18 Nov 1866, Ballintra). The surname was first read Rain[?] at all four places in the entry: child, father and both sponsors. Local knowledge (the user) says Rain is not a surname of this locality and Quinn is. Rain is not in any census return held. Quinn is in Laghy DED, inside Drumhome parish, in 1901, 1911 and 1926. The register itself has Quinn on the same page at `DRH-B-p005-r32`, which shows the clerk's capital Q. Quinn is therefore a strong candidate, but the census and local knowledge generated it, so they cannot also confirm it. The reading changes only if the strokes allow Quinn when compared with the clerk's Q and R elsewhere. Until then the row keeps Rain[?], and the comment records the question and each kind of evidence under its label.
+
 Census evidence supplements the evidence hierarchy above. It does not override the original image or turn a plausible surname into a confirmed identification. In the parish register files census is still not a `resolution_basis` tag for the raw layer (register `SCHEMA.md`, section 6): a raw reading is resolved on the image, the hand, the register or local knowledge, with the census check recorded in `comment`. A spelling that only the census can settle goes to the stage 2 override file.
 
 ## 5. Source profile template
