@@ -95,7 +95,7 @@ The companion looks at the image and gives their own judgement. They do not simp
 - think more than one reading is plausible;
 - cannot settle the passage from the image.
 
-Each material judgement has a short reason, for example the visible letter forms or pen strokes, the same clerk's writing elsewhere, the spacing or structure of the entry, the same name or phrase elsewhere in the source, or a convention recorded in the source profile. The companion says which parts of the reason are visible on the image and which are inferred from context (section 1, principle 10).
+Each material judgement has a short reason, for example the visible letter forms or pen strokes, the same clerk's writing elsewhere, the spacing or structure of the entry, the same name or phrase elsewhere in the source, or a convention recorded in the source profile. Census surname evidence may be used only as section 4A allows. The companion says which parts of the reason are visible on the image and which are inferred from context (section 1, principle 10).
 
 ### Stage 3: resolution
 
@@ -140,6 +140,57 @@ Adjust the order per source, and record in the comment which evidence was actual
 3. Census returns (1901, 1911, 1926) and civil records, each handled as a separate source.
 4. Maps, rentals and valuation records for place and holding evidence.
 5. Local knowledge.
+
+## 4A. Surname plausibility checks using census evidence
+
+When a surname reading is uncertain, census data may be used as contextual evidence to judge whether a proposed form is historically and geographically plausible, and to suggest alternatives that may not be obvious from the source alone.
+
+Use the 1901, 1911 and 1926 returns held for the locality (`data/source/census/`), where they exist. Check the surname in its local and townland context rather than relying only on county-wide frequency. Consider the spelling variants already recorded in `data/reference/surname_variants.csv`, and distinguish an exact spelling from a plausible variant.
+
+Safeguards:
+
+- Make the palaeographic reading from the image before consulting census surname evidence, so the census does not steer the reading.
+- Use census occurrences to generate or assess candidate readings, not to decide what the clerk wrote.
+- Record the census returns, locality and surname form consulted, and label this as census (contextual) evidence, separately from the visible letter forms.
+- A surname's presence in the local census makes a reading more plausible. It does not prove the reading or identify the person in the source.
+- A surname's absence from the census does not disprove it. The family may have moved, died, emigrated, been missed by the return, or used another spelling.
+- Do not silently replace an unfamiliar surname with a common local one. Keep the alternatives and the uncertainty unless the handwriting and the combined evidence justify a resolution.
+- Avoid circular reasoning: if census evidence helped generate a candidate, do not later present the same census occurrence as independent confirmation of it.
+
+The comment or review record keeps these apart:
+
+1. **Visible reading:** what the letters and strokes on the image support.
+2. **Source context:** repetitions elsewhere in the source, including parents, siblings, sponsors and witnesses.
+3. **Census context:** locally attested surname forms and their distribution.
+4. **Local knowledge:** the researcher's knowledge of families and names in the area.
+
+In a register `comment` these can be written as `Visible:`, `Register:`, `Census:` and `Local:`. Both the primary reader and the companion (section 3B) follow this section, and the companion says whether a census form only made a candidate plausible or whether the strokes support it.
+
+Worked example, Drumhome baptism `DRH-B-p005-r28` (18 Nov 1866, Ballintra). The surname was first read Rain[?] at all four places in the entry: child, father and both sponsors. Local knowledge (the user) says Rain is not a surname of this locality and Quinn is. Rain is not in any census return held. Quinn is in Laghy DED, inside Drumhome parish, in 1901, 1911 and 1926. The register itself has Quinn on the same page at `DRH-B-p005-r32`, which shows the clerk's capital Q. Quinn is therefore a strong candidate, but the census and local knowledge generated it, so they cannot also confirm it. The reading changes only if the strokes allow Quinn when compared with the clerk's Q and R elsewhere. Until then the row keeps Rain[?], and the comment records the question and each kind of evidence under its label.
+
+### Surname and townland screening
+
+Families in this area, landholders above all, often stayed in one townland for generations. So a surname that the census or Griffith's holds for the same townland the entry gives is stronger support than the surname somewhere in the parish, and a surname held nowhere locally is worth a second look. `tools/register_surname_check.py` applies this to every register: it reads every person named in every entry, takes the townland the entry ties to that person, and puts each surname in one tier:
+
+| Tier | Meaning |
+|---|---|
+| `townland` | Held for the same townland in a census return (1901, 1911, 1926) or the Griffith's index |
+| `area` | Held in a DED of the register's civil parish, but not for that townland |
+| `elsewhere` | Held only in DEDs outside the parish |
+| `not_found` | Held nowhere in the files held: the review queue |
+
+How to read the tiers:
+
+- A tier is screening, not a reading. `townland` supports plausibility; it does not show what the clerk wrote, and `not_found` does not show that the reading is wrong. The image decides, as above.
+- Only the same spelling, or a verified row of the surname dictionary, counts as a match. Similar spellings and proposed variants are listed in `near_forms` for the user's review and never move a surname up a tier.
+- A townland counts only where the entry ties one to the person (baptism residence for the child and parents; R, PR and WR in a marriage) and the residence matches a townland or verified alias. Sponsors have none. When both the surname and the residence carry a doubt mark, a `townland` match leans on two readings at once and is weaker than it looks.
+- The `coverage` column says when the townland's DED or part of the parish has no census held, or the residence was not matched to a townland. A weak tier there can mean missing data.
+- The tool works on string spellings. It does not suggest letter-shape confusions (Rain for Quin, say): it raises the flag, and a reader looks at the strokes.
+- The further an entry is from 1901, the weaker absence is. Griffith's is nearer to the early register years than the census is.
+
+The tool is read-only and writes `data/processed/register_surname_check.csv` (not committed). A register is added to it by naming its civil parish in the tool.
+
+Census evidence supplements the evidence hierarchy above. It does not override the original image or turn a plausible surname into a confirmed identification. In the parish register files census is still not a `resolution_basis` tag for the raw layer (register `SCHEMA.md`, section 6): a raw reading is resolved on the image, the hand, the register or local knowledge, with the census check recorded in `comment`. A spelling that only the census can settle goes to the stage 2 override file.
 
 ## 5. Source profile template
 
