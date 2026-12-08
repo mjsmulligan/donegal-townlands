@@ -12,4 +12,4 @@ Location: `data/source/nli_parish/drumhome/raw/`. The stage 1 and stage 2 design
 - The year is printed once in the page heading, so it is carried onto each row and said so in the comment. Latin months are written as English abbreviations.
 - Marriage readings also carry the parents (`Par:`), their residences (`PR:`) and the Latin banns note (`Banns:`), in the order `date | groom x bride | R: | Par: | PR: | Imp: | W: | WR: | priest | Banns: | Rem:`. These three markers are proposed and await the user's confirmation.
 - Extra markers: `[?]`, `[illegible]`, `[torn]`, `[struck: ...]`, `[blank]`, `[not read]`.
-- Rows read from native-size crops say so in the comment. Baptism pages 4 and 5 are read that way. Marriage images 4 to 9 are read that way too.
+- Rows read from native-size crops say so in the comment. Baptism pages 4 and 5 are read that way. Marriage images 4 to 10 are read that way too.
