@@ -109,6 +109,10 @@ The marriage register ranges per NLI are page 4 (Aug 1866 to Feb 1867) followed 
 
 The user agreed the near spellings, and 18 are now verified aliases: Mullinasole and Mullynasoly (Mullanasole), Cornullin (Cormullin), Glasbolly (Glasbolie), Ballymagroarty (Ballymagrorty), Inisfad (Inishfad), Drumcroil (Drumnacroil), Drumosk (Drumoske), Roscully and Roscilly (Rossilly), Birragh (Birra), Aghadoey (Aghadowey), Rafragan (Rathfragan), Kilgoul (Kilgole), Greagh (Greaghs), Drimholme (Drumhome), Lashey (Laghy) and Ballycolone (Ballykillowen, where Logainm 14133 lists the historical form Ballycollone, 1775). Rerun on the 174 residences read so far this leaves 27 near matches, all ambiguous between several townlands (Tummon, Raneny, Ballynakillen, Carrickbrone, Drumanul and others), and 35 unmatched. Those wait for the user.
 
+### Residence review file
+
+The residence check for the marriages is committed as `data/processed/places/drumhome_marriages_place_review.csv`: one row per residence as read (field R, PR or WR), with a `doubtful` flag where the reading carries `[?]`, the match status and the candidate townlands. It is generated, never edited by hand; rebuild it after each batch of readings with `python tools/register_places_check.py marriages --out data/processed/places/drumhome_marriages_place_review.csv`. The user's decisions on places go in the aliases file and the raw rows' adjudication, not in this file.
+
 ### Marriage images 5 to 9 (8 Dec 2026)
 
 Entries 27 to 91 (27 Oct 1867 to 21 Feb 1871), 13 entries per spread, read from native-size crops in the marriage profile set out above (bands of three or four entries, five column groups, row lines found from a darkness profile). Native sizes are 6744 x 4128 to 6792 x 4152. Image 9 is the cleanest; image 6 is the worst, with entries 42 and 43 faded on the left page beyond reading even with a stronger contrast setting, and entry 56 on image 7 is faint and in a different hand. Findings:
