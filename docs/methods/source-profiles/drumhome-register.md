@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage image 4 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 9 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
@@ -64,7 +64,7 @@ This protocol is specific to this register's images. The method (section 3A of `
 
 
 - **Image to read from.** The original high-resolution download, never an overview. Reading from a reduced view is a draft, not a first reading.
-- **Image size.** Baptism images are about 6792 x 4392 (image 4) and 6720 x 4368 (image 5), grayscale. Row lines sit about 202 px apart at native size, 16 rows per page, starting near y = 584 on image 4. Marriage images are to be measured when next read.
+- **Image size.** Baptism images are about 6792 x 4392 (image 4) and 6720 x 4368 (image 5), grayscale. Row lines sit about 202 px apart at native size, 16 rows per page, starting near y = 584 on image 4. Marriage images are about 6744 to 6792 wide and 4128 to 4224 high, with entries about 237 px apart (see the marriage notes below).
 - **How the page is cut.** Cut along the printed row lines (found from a row-darkness profile), not at fixed pixel heights, which split rows. Four crops per row band. A: entry number, forename, surname (left of x about 1550). B: birth day and month, parents, residence (x about 1450 to 3250). C: baptism day and month and baptiser (x about 3050 to 4750). D: sponsors and remarks (x about 4650 to 6650). Bands of four rows.
 - **Enhancement.** Autocontrast on the crop only. Originals are kept, no sharpening or thresholding.
 - **Baptism day.** The baptism day sits against the binding shadow on the right page, and its first digit is often lost. Entries 4 and 6 to 9 on image 4 stay unresolved for this reason. Give column C extra margin on the left and try a second contrast setting there.
@@ -108,6 +108,20 @@ The marriage register ranges per NLI are page 4 (Aug 1866 to Feb 1867) followed 
 ### Aliases verified (7 Dec 2026)
 
 The user agreed the near spellings, and 18 are now verified aliases: Mullinasole and Mullynasoly (Mullanasole), Cornullin (Cormullin), Glasbolly (Glasbolie), Ballymagroarty (Ballymagrorty), Inisfad (Inishfad), Drumcroil (Drumnacroil), Drumosk (Drumoske), Roscully and Roscilly (Rossilly), Birragh (Birra), Aghadoey (Aghadowey), Rafragan (Rathfragan), Kilgoul (Kilgole), Greagh (Greaghs), Drimholme (Drumhome), Lashey (Laghy) and Ballycolone (Ballykillowen, where Logainm 14133 lists the historical form Ballycollone, 1775). Rerun on the 174 residences read so far this leaves 27 near matches, all ambiguous between several townlands (Tummon, Raneny, Ballynakillen, Carrickbrone, Drumanul and others), and 35 unmatched. Those wait for the user.
+
+### Marriage images 5 to 9 (8 Dec 2026)
+
+Entries 27 to 91 (27 Oct 1867 to 21 Feb 1871), 13 entries per spread, read from native-size crops in the marriage profile set out above (bands of three or four entries, five column groups, row lines found from a darkness profile). Native sizes are 6744 x 4128 to 6792 x 4152. Image 9 is the cleanest; image 6 is the worst, with entries 42 and 43 faded on the left page beyond reading even with a stronger contrast setting, and entry 56 on image 7 is faint and in a different hand. Findings:
+
+- Entry numbers run on without a break from 27 to 91 across the year ends, and the heading year changes each spread (1867-68, 1868-69, 1869-70, 1870, 1870-71). Several numbers are written over other figures (53, 54, 55, 62, 75, 76); keys follow the sequence.
+- Officiants: Joannes Ward P.chus on most rows; the curate Joannes Collins Vic. at entries 66, 68, 78 and 81, and probably 56 and 60.
+- Banns notes sometimes name the dispensing priest of another parish: the Bishop of Raphoe (27), Pettigoe (37, 54, 61), Elphin (39), Donegal (68), and a Rev. D. Spencer (82, 88). These names are uncertain readings.
+- Remarks include widowers (Sponsus viduus fuit, often), a groom twice widowed (29) and a soldier of the 23rd Royal Welsh Fusiliers (30).
+- Internal links that support readings: the same parents recur for siblings or the same family at 44 and 57 (Cassidy), 54 and 62 (Magee of Tully), 70 and 76 (Gallagher), 78 and 79 (Gallagher and Bell), 79 and 82 (Mulhartagh), 67 and 86 (Doherty and Ireland), and 51 and 91 (Kelly of Drummanus). Entries 55 and 87 have the same parents, Robertus and Maria Trower, but the surname reads Beatty at 55 and Barthy at 87; left for review.
+- Witnesses are often a recently married couple (74 at 76, 75 at 77) or the same pair over several entries (Gulielmus Ward and Catherina McCay of the Parochial House, 68, 69, 73).
+- Uncertain marks: 376 `[?]` and 5 `[illegible]` across the 65 rows, from first reading only. A second reader is still needed.
+
+Residence check after reading: of the 334 marriage residences now held (R, PR and WR), 155 match a parish townland, 23 are verified aliases, 77 are near, 1 is ambiguous (Carrick), 9 are places known outside the parish (Drumgowan, Donegal, Milltown, Garvanagh, Meenacally), 13 are not read and 111 unmatched. A second look with the candidates in mind settled Drummanus (91, and probably 51), Tullyearl (85, possible), Tobernahoory (57) and Rafragan (59). The clerk writes Lisminton, kept as written. The commonest names still waiting for the user are Trower's Mountain (20), Glentown (12), Oughtt or Olight (8), Tummon (10), Tully (7), Shanagh or Shannagh (7), Ballymacarrick (6), Mullanacolle (5, possibly Mullanasole) and Ardahin (4). Several residences are clearly outside the parish (Sligo, Ballyshannon, Enniskillen, Kilkenny[?], Fivemiletown[?], and Clogher written beside a place at 61).
 
 ## First steps
 

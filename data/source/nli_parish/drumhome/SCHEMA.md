@@ -10,6 +10,6 @@ Location: `data/source/nli_parish/drumhome/raw/`. The stage 1 and stage 2 design
 - Rows start as `single_reader` with the resolution columns empty. A second reader and adjudication are still to come, and the user expects to resolve many readings himself.
 - More fields per entry, so the reading string is longer. Baptisms: `baptism date | forename surname | B: birth date | F: father | M: mother | residence | S: sponsors | baptiser`, with `Rem:` when the clerk wrote a remark. Marriages: `date | groom x bride | R: residences | Imp: impediment | W: witnesses | WR: witness residences | priest`, with `Rem:` for remarks. B:, R:, Imp:, WR: and Rem: are additions to the Tawnawilly markers, agreed 2026-12-06.
 - The year is printed once in the page heading, so it is carried onto each row and said so in the comment. Latin months are written as English abbreviations.
-- Marriage parents, their residences and the banns note are not yet read and are left out of the string.
+- Marriage readings also carry the parents (`Par:`), their residences (`PR:`) and the Latin banns note (`Banns:`), in the order `date | groom x bride | R: | Par: | PR: | Imp: | W: | WR: | priest | Banns: | Rem:`. These three markers are proposed and await the user's confirmation.
 - Extra markers: `[?]`, `[illegible]`, `[torn]`, `[struck: ...]`, `[blank]`, `[not read]`.
-- Rows read from native-size crops say so in the comment. Baptism pages 4 and 5 are read that way. The marriage page is still from a reduced view.
+- Rows read from native-size crops say so in the comment. Baptism pages 4 and 5 are read that way. Marriage images 4 to 9 are read that way too.
