@@ -95,7 +95,7 @@ The companion looks at the image and gives their own judgement. They do not simp
 - think more than one reading is plausible;
 - cannot settle the passage from the image.
 
-Each material judgement has a short reason, for example the visible letter forms or pen strokes, the same clerk's writing elsewhere, the spacing or structure of the entry, the same name or phrase elsewhere in the source, or a convention recorded in the source profile. The companion says which parts of the reason are visible on the image and which are inferred from context (section 1, principle 10).
+Each material judgement has a short reason, for example the visible letter forms or pen strokes, the same clerk's writing elsewhere, the spacing or structure of the entry, the same name or phrase elsewhere in the source, or a convention recorded in the source profile. Census surname evidence may be used only as section 4A allows. The companion says which parts of the reason are visible on the image and which are inferred from context (section 1, principle 10).
 
 ### Stage 3: resolution
 
@@ -140,6 +140,33 @@ Adjust the order per source, and record in the comment which evidence was actual
 3. Census returns (1901, 1911, 1926) and civil records, each handled as a separate source.
 4. Maps, rentals and valuation records for place and holding evidence.
 5. Local knowledge.
+
+## 4A. Surname plausibility checks using census evidence
+
+When a surname reading is uncertain, census data may be used as contextual evidence to judge whether a proposed form is historically and geographically plausible, and to suggest alternatives that may not be obvious from the source alone.
+
+Use the 1901, 1911 and 1926 returns held for the locality (`data/source/census/`), where they exist. Check the surname in its local and townland context rather than relying only on county-wide frequency. Consider the spelling variants already recorded in `data/reference/surname_variants.csv`, and distinguish an exact spelling from a plausible variant.
+
+Safeguards:
+
+- Make the palaeographic reading from the image before consulting census surname evidence, so the census does not steer the reading.
+- Use census occurrences to generate or assess candidate readings, not to decide what the clerk wrote.
+- Record the census returns, locality and surname form consulted, and label this as census (contextual) evidence, separately from the visible letter forms.
+- A surname's presence in the local census makes a reading more plausible. It does not prove the reading or identify the person in the source.
+- A surname's absence from the census does not disprove it. The family may have moved, died, emigrated, been missed by the return, or used another spelling.
+- Do not silently replace an unfamiliar surname with a common local one. Keep the alternatives and the uncertainty unless the handwriting and the combined evidence justify a resolution.
+- Avoid circular reasoning: if census evidence helped generate a candidate, do not later present the same census occurrence as independent confirmation of it.
+
+The comment or review record keeps these apart:
+
+1. **Visible reading:** what the letters and strokes on the image support.
+2. **Source context:** repetitions elsewhere in the source, including parents, siblings, sponsors and witnesses.
+3. **Census context:** locally attested surname forms and their distribution.
+4. **Local knowledge:** the researcher's knowledge of families and names in the area.
+
+In a register `comment` these can be written as `Visible:`, `Register:`, `Census:` and `Local:`. Both the primary reader and the companion (section 3B) follow this section, and the companion says whether a census form only made a candidate plausible or whether the strokes support it.
+
+Census evidence supplements the evidence hierarchy above. It does not override the original image or turn a plausible surname into a confirmed identification. In the parish register files census is still not a `resolution_basis` tag for the raw layer (register `SCHEMA.md`, section 6): a raw reading is resolved on the image, the hand, the register or local knowledge, with the census check recorded in `comment`. A spelling that only the census can settle goes to the stage 2 override file.
 
 ## 5. Source profile template
 
