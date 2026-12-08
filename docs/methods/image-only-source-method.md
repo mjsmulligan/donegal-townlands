@@ -10,13 +10,15 @@ Each source gets its own profile in `docs/methods/source-profiles/`. The profile
 
 1. **Evidence layer first.** Capture exactly what the clerk wrote, as close to the exact characters as possible. No normalising, no parsing, no role assignment at this stage.
 2. **Interpretation is a separate layer.** Normalised names, places and dates are derived from the raw layer and can be regenerated as readings improve. Normalisation and interpretation never overwrite the raw string.
-3. **Every interpreted row carries its reasoning.** Each row holds the raw string, an independent second reading, and a comment explaining why the interpretation was made. The raw string is always retrievable and the interpretation carries its reasoning.
+3. **Every interpreted row carries its reasoning.** Each row holds the raw string, any companion reading (section 3B), and a comment explaining why a reading or interpretation was made. The raw string is always retrievable and every reading or correction has an identifiable evidential basis.
 4. **Trace everything to an image.** Each record has a stable key built from source, page and record number, so any claim can be checked against the page.
 5. **Do not guess; generate candidates with evidence.** For each doubtful reading, list the candidate readings and the evidence for each. Record which evidence was used, to avoid circular reasoning (for example, do not use the census to read a name and then cite the census as confirmation).
 6. **Confidence is graded.** Certain, probable or possible, growing as agreeing evidence accumulates. Lower-confidence material may be used in a story if the wording says so, for example "possible".
 7. **Hold discrepancies open.** Small date and name differences from manual recording are expected. Note them and leave them unresolved rather than speculate.
 8. **Local knowledge is evidence.** Local knowledge of Donegal names and places can settle readings, but it is recorded as such in the comment.
 9. **Oral tradition is a lead, not proof.** It never upgrades a claim without a specific documentary source.
+10. **What is seen and what is inferred are kept apart.** A palaeographic observation (the letter forms, the pen strokes on the page), a contextual clue (the same name elsewhere in the source, the structure of the entry) and local knowledge are different kinds of evidence, and the record says which one a reading rests on.
+11. **Disagreements stay open until resolved.** A plausible suggestion, from either reader, is not an accepted reading until it has been reviewed and the reason recorded.
 
 ## 2. Standing rules
 
@@ -33,9 +35,9 @@ Each source gets its own profile in `docs/methods/source-profiles/`. The profile
 ## 3. Workflow
 
 1. **Scope.** Identify the source, the pages supplied and any pages missing. Fill in the source profile (section 5) before transcribing anything.
-2. **Stage 1: raw transcription.** One string per entry, with a bar (`|`) between printed columns. Keep the schema simple and atomic.
-3. **Second independent reading.** A different reader, human or model, transcribes the same pages without seeing the first. Where the two disagree, the disagreement is listed.
-4. **Adjudicate.** Disagreements are reviewed and ruled on. Rulings are applied back to the raw layer. A corrections log records every change and its basis. Hints from either reader are hints only.
+2. **Stage 1: primary reading.** One string per entry, with a bar (`|`) between printed columns. Keep the schema simple and atomic. The primary reader marks doubt with the source's doubt markers and writes a short question for each material uncertainty where a second opinion would help (section 3B).
+3. **Companion reading, where needed.** A companion, human or model, is shown the primary reading, the image crop and the question, and gives their own judgement with reasons (section 3B). Clear entries need no companion.
+4. **Resolution.** The primary reader reviews the companion's response and records the outcome and its basis. Rulings are applied to the raw layer only through the resolution columns, so the original reading and the reason for any change are kept. A third opinion is sought only for a material disagreement that is worth escalating.
 5. **Open-issue crops.** Keep image crops of every unresolved reading so review is quick.
 6. **Stage 2: interpretation.** Normalised surname, forename, townland and date, with basis, confidence and a comment, using the evidence hierarchy below.
 7. **Cross-links.** Link records to each other and to census, civil and map evidence. Each external source needs its own stage 1 capture before it is used.
@@ -54,11 +56,80 @@ What every profile's protocol covers:
 - **Doubt markers.** The markers the source's reading strings use, and the rule that gaps are never filled from sequence or another source inside the reading.
 - **Reference check.** Where the source's names come from a finite known list (the townlands of a parish, the surnames of an area), the profile names the list and how readings are checked against it. A check flags and suggests, it never rewrites a reading, and a name that is not on the list is kept as written, since it may be a local name, an incomer or another parish.
 - **Evidence kept.** Which crops or notes are saved for doubtful readings, and where.
-- **Second reader.** How the second reading is made independently.
+- **Companion reading.** How a companion is given the crop, the primary reading and the question for this source (which crop set, what layout or hand notes they need from the profile), following section 3B.
 - **Source-specific checks.** Sequence and date checks that fit the source.
 - **Test result.** The page tested, the method compared, and what it showed, so the protocol is shown to earn its place.
 
 A profile that has not yet been tested says so, and readings made without a recorded protocol are noted in the comment so they can be re-read later.
+
+## 3B. Companion reading
+
+Companion reading is the only second-reading process. The companion is like an experienced reader whom the primary reader calls over for a second opinion on a hard passage: they see the primary reading and the question, look at the original image, and say what they read there and why. The change from the earlier method is in the review relationship, not in the evidential standard (section 1 still applies in full).
+
+Blind independent transcription, where a second reader transcribes whole pages without seeing the first reading, is not part of this method. It proved too costly for what it added. There is no option or requirement for further blind readings. Blind readings already made (Tawnawilly) are kept as they are and described as the earlier method (section 3C).
+
+### Stage 1: primary reading
+
+The primary reader reads the original high-resolution image, following the source profile's protocol, and records:
+
+- the transcription, with the source's doubt markers on uncertain words, letters or dates;
+- the `row_id` (or other record key);
+- a crop or image reference for each material uncertainty;
+- a short question where a second opinion would help, for example "Is the father's surname Kelly or Hilley? First letter unclear."
+
+The primary reading is the starting point, not an established answer.
+
+### Stage 2: companion review
+
+The companion is given:
+
+- the original image, or the relevant high-resolution crop;
+- the primary reading;
+- the specific question or uncertainty;
+- whatever the source profile says about the page layout, the hand and the clerk's conventions.
+
+The companion looks at the image and gives their own judgement. They do not simply endorse the primary reading. For each question they say whether they:
+
+- agree with the primary reading;
+- prefer another reading;
+- think more than one reading is plausible;
+- cannot settle the passage from the image.
+
+Each material judgement has a short reason, for example the visible letter forms or pen strokes, the same clerk's writing elsewhere, the spacing or structure of the entry, the same name or phrase elsewhere in the source, or a convention recorded in the source profile. The companion says which parts of the reason are visible on the image and which are inferred from context (section 1, principle 10).
+
+### Stage 3: resolution
+
+The primary reader reviews the companion's response. The outcome is one of:
+
+| Outcome | Meaning |
+|---|---|
+| Agreed | Both readers support the same reading |
+| Primary retained | The primary reading stands, with the reason recorded |
+| Companion preferred | The companion's reading is accepted, with the reason recorded |
+| Revised reading | A third reading is adopted, with the reason recorded |
+| Unresolved | The evidence does not justify a decision |
+
+Agreement is not forced. Unresolved is a legitimate outcome, and the doubt marker and crop stay in place. Any change to the raw reading goes through the source's resolution columns, so the original reading and the reason for the change are kept (see the source's `SCHEMA.md`).
+
+### Stage 4: third opinion, only when justified
+
+A third reader is not routine. Use one only when the primary and companion readers disagree materially, or when both readings stay uncertain and a further opinion is likely to help. The third reader is given the image, the competing readings and the points of disagreement, and answers those points; they do not repeat the whole transcription. If the third opinion does not settle it, the reading stays unresolved.
+
+### Proportionate review
+
+How much review an entry gets depends on how hard it is to read and how much it matters to settle it. Two readers on every row is not the aim.
+
+- **Single reader:** the reading is clear, or further review is not worth its cost.
+- **Primary plus companion:** the normal approach for material uncertainties and difficult readings.
+- **Third opinion:** only for a meaningful disagreement or an unresolved point worth escalating.
+
+### Recording companion review
+
+Each source's `SCHEMA.md` says how companion review is held in its files. For the parish registers the existing raw columns are used unchanged: `reading_1` is the primary reading, `reading_2` the companion reading, the `*_source` columns name each reader, the resolution columns record the outcome and its basis, and `comment` keeps the question, the companion's reasons and what was seen against what was inferred. A row with no companion review leaves the second-reading columns empty.
+
+## 3C. Earlier method: blind independent reading (historical)
+
+Tawnawilly, the first register in the repo, was read under an earlier method: a second reader (another model) transcribed every page without seeing the first reading, the two readings were compared row by row, and the disagreements were adjudicated. That record is kept as it is: the second readings in the Tawnawilly raw files are blind readings, not companion reviews, and the adjudications made on them stand. The method is described here only so that those files can be understood. It is not an option for new work. Re-reading under section 3B is how any later review of those pages is done.
 
 ## 4. Evidence hierarchy for interpretation
 

@@ -17,17 +17,19 @@ Follows the template in `docs/methods/image-only-source-method.md`. Written as a
 | What the source can prove | That a baptism or marriage was recorded on the page, with the names, townlands, sponsors and witnesses as the clerk heard and wrote them |
 | What the source cannot prove | Correct spelling. Names are the clerk's rendering, so surname and townland spellings need interpretation. Legal identity of parties is not established by the register alone |
 | Corroborating sources, in order of use | Surname and townland dictionaries, then internal links (same couple, siblings, repeat sponsors, marriage witnesses who reappear as baptism sponsors), then 1901, 1911 and 1926 census, then civil records (stage 2 only, each captured as its own source), then local knowledge |
-| Known risks | Text lost in the binding, struck surnames, out-of-sequence dates, two readers disagreeing on faded or cramped hands, unfamiliar incomer surnames being wrongly smoothed into local names |
-| Transcription protocol | Not recorded. The Tawnawilly pages were read before a protocol existed, with a second reading by another reader and adjudication. If pages are re-read, test and record a protocol for these images first (method section 3A) |
+| Known risks | Text lost in the binding, struck surnames, out-of-sequence dates, readers disagreeing on faded or cramped hands, unfamiliar incomer surnames being wrongly smoothed into local names |
+| Transcription protocol | Not recorded. The Tawnawilly pages were read before a protocol existed, under the earlier method of a blind independent second reading by another reader followed by adjudication (method section 3C). If pages are re-read, test and record a protocol for these images first (method section 3A), and use companion reading (method section 3B) for any second opinion |
 | Key format | Page plus record number, because record numbers repeat across pages. Example: `TAW-B-p015-r180` for a baptism on page 15, record 180 |
 | Schema differences from the register template | None. This is the template. Raw reading is one string per entry with `|` between printed columns. Normalised file holds one row per entry plus the raw string, the second reading as a single string, and a comment note |
 | Position in the source hierarchy | Primary record of the event, but the spelling layer is interpretive. Civil and census evidence take precedence where they conflict on dates |
 | Repo location | Raw files under `data/source/nli_parish/tawnawilly/` with `SCHEMA.md`. Normalised file is derived from raw and regenerated as transcription improves |
 
-## How it was run
+## How it was run (earlier method, historical)
+
+This is a record of how the Tawnawilly transcription was made in November 2026, under the earlier blind independent reading method. It is not the method for new work: future re-reading of these pages, and every new source, uses companion reading (method section 3B). The second readings and adjudications below stand as they were made, and are not companion reviews.
 
 1. Stage 1 raw transcription of baptisms and marriages from the page images.
-2. A second independent reading by another model, compared row by row against the first.
+2. A second independent (blind) reading of every page by another model, compared row by row against the first.
 3. Disagreements reviewed and ruled on in a judgements file. Clear rulings (accepted ours, accepted the other reading, or a custom correction) were applied to the raw register. Rulings still pending stayed open.
 4. Every change recorded in a corrections log with its basis. Doubts needing civil records went on a separate lookup list.
 5. Image crops kept for every open reading.
