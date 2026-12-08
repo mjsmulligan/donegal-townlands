@@ -50,10 +50,10 @@ Rule of thumb: stage 1 is a reading task, stage 2 is an interpretation task. Che
 | `record_type` | baptism or marriage |
 | `page`, `record_no` | As on the register |
 | `image_url` | Page image |
-| `reading_1_source` | claude or manual |
-| `reading_1` | First reading, one string |
-| `reading_2_source` | gemini or manual (blank if no second reading) |
-| `reading_2` | Second reading, one string |
+| `reading_1_source` | Who made the primary reading: the model (e.g. claude) or manual |
+| `reading_1` | Primary reading, one string |
+| `reading_2_source` | Who made the second reading: the model (e.g. gemini) or manual. Blank if there is none |
+| `reading_2` | Second reading, one string. For Tawnawilly as transcribed in 2026-11 this is a blind independent reading (decision E below). For new work it is a companion reading (section 5A). Blank if there is none |
 | `status` | See section 5 |
 | `resolved_reading` | The single adopted string. Blank until status is agreed or resolved |
 | `resolution_basis` | See section 6 |
@@ -103,12 +103,31 @@ The text used is `resolved_reading` where it exists, otherwise `reading_1`. Deri
 | Status | Meaning | `resolved_reading` |
 |---|---|---|
 | `agreed` | Both readings match | filled automatically |
-| `single_reader` | Only one reading exists | filled from `reading_1`, flagged for second reading |
+| `single_reader` | Only one reading exists. Under companion reading this can be the final state of a clear row (section 5A) | filled from `reading_1` |
 | `disputed` | Readings differ, not yet reviewed | empty |
 | `resolved` | Reviewed and decided | filled by adjudication |
 | `unresolved` | Reviewed, image or evidence cannot settle it | empty, or both candidates in `resolution_note` |
 
 Migration from the current `row_status`: agreed to agreed, single_reader to single_reader, disputed to disputed, adjudicated to resolved. Current `interpreted` rows move to `overrides.csv` and the raw row keeps the page reading.
+
+## 5A. Companion reading in these columns (from 2026-12-08)
+
+Companion reading is the only second-reading process for new work (`docs/methods/image-only-source-method.md`, section 3B). It uses the columns above unchanged, so no existing file or tool changes. This section applies to every register that follows this schema, Drumhome included.
+
+| Column | Under companion reading |
+|---|---|
+| `reading_1`, `reading_1_source` | The primary reading and who made it |
+| `reading_2`, `reading_2_source` | The companion's reading of the whole entry, and who made it. Parts the companion was not asked about are carried over from `reading_1` unchanged, so the diff at review time shows only the companion's judgements. Left blank where no companion review was requested |
+| `status` | `single_reader` where no companion was asked (a clear row can stay so). `agreed` where the companion supports the primary reading. `disputed` while the companion differs and the primary reader has not yet reviewed it. `resolved` or `unresolved` after review |
+| `resolved_reading` | The adopted string, as in section 5 |
+| `resolution_basis` | The evidence tags of section 6, unchanged |
+| `resolution_note` | Starts with the outcome (Agreed, Primary retained, Companion preferred, Revised reading or Unresolved), then the part decided and why, in a sentence. A third opinion, where one was sought, is named here with its source |
+| `resolution_by`, `resolution_date` | As in section 3 |
+| `comment` | Keeps the transcription notes, and adds `Q:` for the primary reader's question and `Companion:` for the companion's reasons, saying what is visible on the image and what is inferred from context |
+
+A third opinion is not a third reading column. It answers the named points of disagreement and is recorded in `resolution_note` and `comment`.
+
+The Tawnawilly `reading_2` strings are blind readings made under the earlier method (decision E) and are left as they are. They are not companion readings, and their adjudications are not rewritten.
 
 ## 6. Resolution basis tags (raw)
 
@@ -158,7 +177,7 @@ Decided 2026-11-17:
 - C: two files (baptisms, marriages) with the same raw schema; `record_type` stays as a column for safety
 - D: the older as-written files are not needed. The current work is the base. They may be used later for comparisons if that adds value.
 
-- E: existing raw strings are accepted as they are. `reading_1` is the Claude reading and `reading_2` is the Gemini reading, copied unchanged (so reading_2 keeps its F:/M:/S: labels, and reading_1 keeps its expanded Do. and completed dates). The Do. positions stay recoverable from reading_2. Four full passes (two each by Claude and Gemini) are judged enough, no further verbatim pass is planned.
+- E: existing raw strings are accepted as they are. `reading_1` is the Claude reading and `reading_2` is the Gemini reading, copied unchanged (so reading_2 keeps its F:/M:/S: labels, and reading_1 keeps its expanded Do. and completed dates). The Do. positions stay recoverable from reading_2. Four full passes (two each by Claude and Gemini) are judged enough, no further verbatim pass is planned. These were blind independent readings under the earlier method; any later re-reading uses companion reading (section 5A).
 
 Notes on the first build:
 - 21 baptism rows are `resolved` from the 2026-11-17 judgments, 5 stay `disputed` with the settled and open parts in `resolution_note`, and 76 stay `disputed` awaiting review. `resolution_date` is the date the judgments were entered, not the date each page was checked.
