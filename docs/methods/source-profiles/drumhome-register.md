@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 9 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 10 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
@@ -122,6 +122,15 @@ Entries 27 to 91 (27 Oct 1867 to 21 Feb 1871), 13 entries per spread, read from 
 - Uncertain marks: 376 `[?]` and 5 `[illegible]` across the 65 rows, from first reading only. A second reader is still needed.
 
 Residence check after reading: of the 334 marriage residences now held (R, PR and WR), 155 match a parish townland, 23 are verified aliases, 77 are near, 1 is ambiguous (Carrick), 9 are places known outside the parish (Drumgowan, Donegal, Milltown, Garvanagh, Meenacally), 13 are not read and 111 unmatched. A second look with the candidates in mind settled Drummanus (91, and probably 51), Tullyearl (85, possible), Tobernahoory (57) and Rafragan (59). The clerk writes Lisminton, kept as written. The commonest names still waiting for the user are Trower's Mountain (20), Glentown (12), Oughtt or Olight (8), Tummon (10), Tully (7), Shanagh or Shannagh (7), Ballymacarrick (6), Mullanacolle (5, possibly Mullanasole) and Ardahin (4). Several residences are clearly outside the parish (Sligo, Ballyshannon, Enniskillen, Kilkenny[?], Fivemiletown[?], and Clogher written beside a place at 61).
+
+### Marriage image 10 (8 Dec 2026)
+
+Entries 92 to 104 (16 Apr to 22 Nov 1871), the same layout and method as images 5 to 9; native size 6696 x 4296. Entries 98 and 100 are faded on the left page beyond reading even with a stronger contrast setting (only witnesses and dates read); entry 95 is faint. Findings:
+
+- Entry 93 is written as 13. The bride's forename is written Nappy and kept as written.
+- More family links: entry 92 is a third child of Patricius Doherty and Isabella Ireland of Dromore (67, 86); entry 93's bride has the same parents as the bride at 78 (Patricius McIntyre and Isabella Kelly of Foyagh), which gives McIntyre for the father unread at 78; the witnesses at 99 are the couple married at 87 (Barthy and Shiel); entry 103's groom has the same parents as the bride at 84 (Michael O'Donnell and Sara Langan).
+- The curate Joannes Collins officiates at 94. Banns dispensed by Daly (92, 93) and Spencer (102), both uncertain.
+- Residence check on these 13 rows: 40 in the parish, 2 verified aliases, 10 near, 17 unmatched, 8 not read. A second look gave Tullyearl at 100 (written Tullyearl or Tullycarl), and possibly Oughtnadrin for Aghnadrin (94), Carrickbreeny for Carrickbrahone (102) and Raneany for Rannyhoe Uplands (101). New names outside the list: Bradley, Bridgetown, Brickbaun, Buncrana[?] and Keelogs (Inver).
 
 ## First steps
 
