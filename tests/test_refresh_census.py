@@ -200,6 +200,21 @@ class DedListTests(unittest.TestCase):
             found = [d for d in rc.discover_datasets(self.repo.paths, (1926,)) if d.filename == "Eps_1926.csv"]
             self.assertEqual([(d.ded_name, d.ded_id) for d in found], [("Eps", "1005;1006")])
 
+    def test_a_shared_ded_nai_divides_into_parts_keeps_every_part(self):
+        names = self.shared_names()
+        server = self.server()
+        server.data["Eps"] = [line(60, "Eps Rural"), line(61, "Eps Town")]
+        with mock.patch.object(rc.census_ded_names, "FILE", names):
+            self.assertEqual(self.go(server, ["1005", "1006"]), 0)
+        self.assertEqual((self.src / "Eps_1926.csv").read_bytes(), HEADER + line(60, "Eps Rural") + line(61, "Eps Town"))
+
+    def test_a_ded_of_its_own_still_needs_its_own_name_in_the_rows(self):
+        server = self.server()
+        server.data["Gamma"] = [line(70, "Gamma Rural")]
+        before = self.repo.snapshot()
+        self.assertEqual(self.go(server, ["1003"]), 1)
+        self.assertEqual(self.repo.snapshot(), before)
+
     def test_one_ded_of_a_shared_pair_still_fetches_the_shared_file(self):
         names = self.shared_names()
         server = self.server()

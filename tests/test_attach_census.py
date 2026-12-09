@@ -164,6 +164,25 @@ class AttachCensusTests(unittest.TestCase):
         self.assertIn("Quin", json.dumps(north))
         self.assertNotIn("Quin", json.dumps(south))
 
+    def test_a_shared_file_keeps_rows_of_every_part_nai_divides_it_into(self):
+        from unittest import mock
+        names = self.root / "names.csv"
+        names.write_text("ded_id,name_en,census_year,nai_name,note\n"
+                         "910,Pair (North),1901,Pair,x\n911,Pair (South),1901,Pair,x\n", encoding="utf-8")
+        self.places([place("1", "Alpha"), place("2", "Beta"), place("900", "Clogher", "ded"),
+                     place("910", "Pair (North)", "ded"), place("911", "Pair (South)", "ded"),
+                     place("5", "Northtown", ded="910"), place("6", "Southtown", ded="911")])
+        fields = C_FIELDS + ["ded"]
+        with (ac.CENSUS_DIR / "Pair_1901.csv").open("w", encoding="utf-8", newline="") as h:
+            w = csv.DictWriter(h, fieldnames=fields)
+            w.writeheader()
+            w.writerows([dict(self.p("Northtown", "Quin"), ded="Pair Rural"),
+                         dict(self.p("Southtown", "Kelly"), ded="Pair Town")])
+        with mock.patch.object(ac.census_ded_names, "FILE", names):
+            self.run_attach()
+        self.assertIn("Quin", self.case_file("northtown", "census.json").read_text(encoding="utf-8"))
+        self.assertIn("Kelly", self.case_file("southtown", "census.json").read_text(encoding="utf-8"))
+
     def test_a_shared_name_without_its_mapping_is_skipped(self):
         self.assertEqual(ac.register_ded_ids("Nowhere", [place("900", "Clogher", "ded")]), [])
 
