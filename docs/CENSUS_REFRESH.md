@@ -45,6 +45,8 @@ The DED input is a comma separated list of Logainm DED IDs (`--ded-ids`, or `ded
 
 If NAI spells a DED differently from the place register, the run fails with the spellings it found, or with no rows. Add a row to `data/reference/census_ded_names.csv` (DED ID, register name, year, NAI spelling). The file keeps the register name and its contents stay as supplied.
 
+If NAI holds as one DED what the register divides into two or more, give each register DED a row in `census_ded_names.csv` with the same NAI name for each year. Ballintra is the first case: NAI has one Ballintra DED, the register has Ballintra (Ballyshannon) (1372410) and Ballintra (Donegal) (1372411). NAI's rows cannot be split by DED without changing the file, so the DEDs share one file named after NAI's DED (`Ballintra_1901.csv`), downloaded once, saved as supplied, with one manifest row whose `ded` is NAI's name. Listing either ID, or both, in `--ded-ids` fetches it. `tools/attach_census.py` then places each row in its register DED by its townland, as it does for any file, and lists spellings it cannot place for review (DECISIONS.md, 2026-12-09).
+
 A new file's columns must match those of the held files of the same year, or the run stops.
 
 ## How a download is checked

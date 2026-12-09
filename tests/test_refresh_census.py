@@ -174,6 +174,47 @@ class DedListTests(unittest.TestCase):
         self.assertEqual(row["ded"], "Gamma")
         self.assertIn("ded__icontains=Gamme", row["origin_path"])
 
+    def shared_names(self):
+        with self.repo.paths.places.open("a", encoding="utf-8", newline="") as s:
+            for ded_id, name in (("1005", "Eps (North)"), ("1006", "Eps (South)")):
+                csv.writer(s).writerow([ded_id, name, "", "ded", "", "", "", "100013", "", "", "2026-12-09"])
+        names = pathlib.Path(self.tmp.name) / "shared_names.csv"
+        names.write_text("ded_id,name_en,census_year,nai_name,note\n"
+                         "1005,Eps (North),1926,Eps,x\n1006,Eps (South),1926,Eps,x\n"
+                         "1003,Gamma,1926,Gamme,x\n", encoding="utf-8")
+        return names
+
+    def test_deds_nai_holds_as_one_share_one_file_named_after_nai(self):
+        names = self.shared_names()
+        server = self.server()
+        server.data["Eps"] = [line(50, "Eps"), line(51, "Eps")]
+        with mock.patch.object(rc.census_ded_names, "FILE", names):
+            self.assertEqual(self.go(server, ["1005", "1006"]), 0)
+            self.assertEqual(sum(c["ded__icontains"] == "Eps" and c["offset"] == 0 for c in server.calls), 1)
+            self.assertEqual((self.src / "Eps_1926.csv").read_bytes(), HEADER + line(50, "Eps") + line(51, "Eps"))
+            self.assertFalse(list(self.src.glob("Eps (*")))
+            row = self.manifest()["Eps_1926.csv"]
+            self.assertEqual(row["ded"], "Eps")
+            self.assertIn("ded__icontains=Eps", row["origin_path"])
+            self.assertTrue(self.repo.verify())
+            found = [d for d in rc.discover_datasets(self.repo.paths, (1926,)) if d.filename == "Eps_1926.csv"]
+            self.assertEqual([(d.ded_name, d.ded_id) for d in found], [("Eps", "1005;1006")])
+
+    def test_one_ded_of_a_shared_pair_still_fetches_the_shared_file(self):
+        names = self.shared_names()
+        server = self.server()
+        server.data["Eps"] = [line(50, "Eps")]
+        with mock.patch.object(rc.census_ded_names, "FILE", names):
+            self.assertEqual(self.go(server, ["1006"]), 0)
+        self.assertTrue((self.src / "Eps_1926.csv").is_file())
+
+    def test_a_single_respelt_ded_is_not_shared(self):
+        names = self.shared_names()
+        self.assertEqual(rc.census_ded_names.sharing("Gamme", 1926, names), [])
+        self.assertEqual(rc.census_ded_names.shared_name("1003", 1926, names), None)
+        self.assertEqual(rc.census_ded_names.shared_name("1005", 1926, names), "Eps")
+        self.assertEqual([r["ded_id"] for r in rc.census_ded_names.sharing("Eps", None, names)], ["1005", "1006"])
+
     def test_dry_run_reports_and_writes_nothing(self):
         before = self.repo.snapshot()
         self.assertEqual(self.go(self.server(), ["1001", "1003"], apply=False), 0)
