@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Laghy, in Irish An Lathaigh. Here is the story of Laghy and its 31 families, from 1901 to 1930.",
+     "caption": "Laghy, in Irish An Lathaigh. Here is the story of Laghy and its 30 families, from 1901 to 1930.",
      "people": [],
      "media": [],
      "evidence": {
@@ -663,15 +663,15 @@
    ]
   },
   {
-   "id": "laghy:ch:family-18",
-   "title": "The McClay family",
+   "id": "laghy:ch:family-01",
+   "title": "The Bartley family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:18",
+     "id": "laghy:beat:familyhead:01",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-18",
+     "chapter": "laghy:ch:family-01",
      "time": {
-      "label": "The McClay family",
+      "label": "The Bartley family",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -686,14 +686,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:18"
+      "open_card": "laghy:familypresence:01"
      },
-     "caption": "The McClay family appear in the records from 1901 to 1926.",
+     "caption": "The Bartley family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:18"
+       "laghy:familypresence:01"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -701,14 +701,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:18",
-      "label": "McClay"
+      "id": "laghy:family:01",
+      "label": "Bartley"
      }
     },
     {
-     "id": "laghy:beat:familycensus:18-1901",
+     "id": "laghy:beat:familycensus:01-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-18",
+     "chapter": "laghy:ch:family-01",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -725,14 +725,246 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:18:1901"
+      "open_card": "laghy:familycensus:01:1901"
+     },
+     "caption": "Laghy had three Bartley households in 1901, headed by Francis, Patrick and William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familycensus:01:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Laghy",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Francis Bartley",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Patrick Bartley",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Ellen Bartley",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie Bartley",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Bartley",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "John Edwards",
+        "rent": "0",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "William Bartley",
+        "rent": "32",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Bridget Bartley",
+        "rent": "23",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick J Bartley",
+        "rent": "2",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "laghy:family:01",
+      "label": "Bartley"
+     }
+    },
+    {
+     "id": "laghy:beat:familycensus:01-1911",
+     "kind": "familycensus",
+     "chapter": "laghy:ch:family-01",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familycensus:01:1911"
+     },
+     "caption": "Laghy had one Bartley household in 1911, headed by William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familycensus:01:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Laghy",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "William Bartly",
+        "rent": "43",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Bridget Bartly",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick John Bartly",
+        "rent": "12",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "laghy:family:01",
+      "label": "Bartley"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laghy:ch:family-17",
+   "title": "The McClay family",
+   "beats": [
+    {
+     "id": "laghy:beat:familyhead:17",
+     "kind": "familyhead",
+     "chapter": "laghy:ch:family-17",
+     "time": {
+      "label": "The McClay family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familypresence:17"
+     },
+     "caption": "The McClay family appear in the records from 1901 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familypresence:17"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:17",
+      "label": "McClay"
+     }
+    },
+    {
+     "id": "laghy:beat:familycensus:17-1901",
+     "kind": "familycensus",
+     "chapter": "laghy:ch:family-17",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familycensus:17:1901"
      },
      "caption": "Laghy had seven McClay households in 1901, headed by three named Adam, Joseph, James, Andrew and Mary Jane.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:18:1901"
+       "laghy:familycensus:17:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1013,14 +1245,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:18",
+      "id": "laghy:family:17",
       "label": "McClay"
      }
     },
     {
-     "id": "laghy:beat:familycensus:18-1911",
+     "id": "laghy:beat:familycensus:17-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-18",
+     "chapter": "laghy:ch:family-17",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1037,14 +1269,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:18:1911"
+      "open_card": "laghy:familycensus:17:1911"
      },
      "caption": "Laghy had nine McClay households in 1911, headed by two named Adam, Fanny, Joseph, James, Mary Jane, two named Andrew and Arthur Adam.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:18:1911"
+       "laghy:familycensus:17:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1321,14 +1553,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:18",
+      "id": "laghy:family:17",
       "label": "McClay"
      }
     },
     {
-     "id": "laghy:beat:familycensus:18-1926",
+     "id": "laghy:beat:familycensus:17-1926",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-18",
+     "chapter": "laghy:ch:family-17",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1345,14 +1577,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:18:1926"
+      "open_card": "laghy:familycensus:17:1926"
      },
      "caption": "Laghy had one McClay household in 1926, headed by Elizabeth.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:18:1926"
+       "laghy:familycensus:17:1926"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1428,402 +1660,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:18",
+      "id": "laghy:family:17",
       "label": "McClay"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-29",
-   "title": "The Stewart family",
-   "beats": [
-    {
-     "id": "laghy:beat:familyhead:29",
-     "kind": "familyhead",
-     "chapter": "laghy:ch:family-29",
-     "time": {
-      "label": "The Stewart family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familypresence:29"
-     },
-     "caption": "The Stewart family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familypresence:29"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "laghy:family:29",
-      "label": "Stewart"
-     }
-    },
-    {
-     "id": "laghy:beat:familycensus:29-1901",
-     "kind": "familycensus",
-     "chapter": "laghy:ch:family-29",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familycensus:29:1901"
-     },
-     "caption": "Laghy had two Stewart households in 1901, headed by Joseph and Jane.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familycensus:29:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Laghy",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Joseph Stewart",
-        "rent": "43",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "Fanny McClay",
-        "rent": "65",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Jane Stewart",
-        "rent": "73",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Kate Stewart",
-        "rent": "33",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "laghy:family:29",
-      "label": "Stewart"
-     }
-    },
-    {
-     "id": "laghy:beat:familycensus:29-1911",
-     "kind": "familycensus",
-     "chapter": "laghy:ch:family-29",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familycensus:29:1911"
-     },
-     "caption": "Laghy had two Stewart households in 1911, headed by Joseph and Adam.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familycensus:29:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Laghy",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Joseph Stewart",
-        "rent": "57",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Adam Stewart",
-        "rent": "62",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Bella Stewart",
-        "rent": "58",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bella Jane Stewart",
-        "rent": "24",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "laghy:family:29",
-      "label": "Stewart"
-     }
-    }
-   ]
-  },
-  {
-   "id": "laghy:ch:family-01",
-   "title": "The Bartley family",
-   "beats": [
-    {
-     "id": "laghy:beat:familyhead:01",
-     "kind": "familyhead",
-     "chapter": "laghy:ch:family-01",
-     "time": {
-      "label": "The Bartley family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familypresence:01"
-     },
-     "caption": "The Bartley family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familypresence:01"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "laghy:family:01",
-      "label": "Bartley"
-     }
-    },
-    {
-     "id": "laghy:beat:familycensus:01-1901",
-     "kind": "familycensus",
-     "chapter": "laghy:ch:family-01",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familycensus:01:1901"
-     },
-     "caption": "Laghy had three Bartley households in 1901, headed by Francis, Patrick and William.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familycensus:01:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 5200,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Laghy",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Francis Bartley",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Patrick Bartley",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Ellen Bartley",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Lizzie Bartley",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie Bartley",
-        "rent": "25",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "John Edwards",
-        "rent": "0",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 3",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "William Bartley",
-        "rent": "32",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Bridget Bartley",
-        "rent": "23",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick J Bartley",
-        "rent": "2",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "laghy:family:01",
-      "label": "Bartley"
-     }
-    }
-   ]
-  },
-  {
-   "id": "laghy:ch:family-03",
+   "id": "laghy:ch:family-02",
    "title": "The Brodbin family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:03",
+     "id": "laghy:beat:familyhead:02",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-03",
+     "chapter": "laghy:ch:family-02",
      "time": {
       "label": "The Brodbin family",
       "iso": "1901",
@@ -1840,14 +1690,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:03"
+      "open_card": "laghy:familypresence:02"
      },
      "caption": "The Brodbin family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:03"
+       "laghy:familypresence:02"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1855,14 +1705,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:03",
+      "id": "laghy:family:02",
       "label": "Brodbin"
      }
     },
     {
-     "id": "laghy:beat:familycensus:03-1901",
+     "id": "laghy:beat:familycensus:02-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-03",
+     "chapter": "laghy:ch:family-02",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1879,14 +1729,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:03:1901"
+      "open_card": "laghy:familycensus:02:1901"
      },
      "caption": "Laghy had one Brodbin household in 1901, headed by Patrick.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:03:1901"
+       "laghy:familycensus:02:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1938,20 +1788,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:03",
+      "id": "laghy:family:02",
       "label": "Brodbin"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-04",
+   "id": "laghy:ch:family-03",
    "title": "The Collins family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:04",
+     "id": "laghy:beat:familyhead:03",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-04",
+     "chapter": "laghy:ch:family-03",
      "time": {
       "label": "The Collins family",
       "iso": "1901",
@@ -1968,14 +1818,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:04"
+      "open_card": "laghy:familypresence:03"
      },
      "caption": "The Collins family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:04"
+       "laghy:familypresence:03"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1983,14 +1833,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:04",
+      "id": "laghy:family:03",
       "label": "Collins"
      }
     },
     {
-     "id": "laghy:beat:familycensus:04-1901",
+     "id": "laghy:beat:familycensus:03-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-04",
+     "chapter": "laghy:ch:family-03",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2007,14 +1857,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:04:1901"
+      "open_card": "laghy:familycensus:03:1901"
      },
      "caption": "Laghy had two Collins households in 1901, headed by Mary and James V.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:04:1901"
+       "laghy:familycensus:03:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2086,14 +1936,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:04",
+      "id": "laghy:family:03",
       "label": "Collins"
      }
     },
     {
-     "id": "laghy:beat:familycensus:04-1911",
+     "id": "laghy:beat:familycensus:03-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-04",
+     "chapter": "laghy:ch:family-03",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2110,14 +1960,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:04:1911"
+      "open_card": "laghy:familycensus:03:1911"
      },
      "caption": "Laghy had one Collins household in 1911, headed by James V.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:04:1911"
+       "laghy:familycensus:03:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2157,20 +2007,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:04",
+      "id": "laghy:family:03",
       "label": "Collins"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-08",
+   "id": "laghy:ch:family-07",
    "title": "The Edwards family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:08",
+     "id": "laghy:beat:familyhead:07",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-08",
+     "chapter": "laghy:ch:family-07",
      "time": {
       "label": "The Edwards family",
       "iso": "1901",
@@ -2187,14 +2037,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:08"
+      "open_card": "laghy:familypresence:07"
      },
      "caption": "The Edwards family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:08"
+       "laghy:familypresence:07"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2202,14 +2052,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:08",
+      "id": "laghy:family:07",
       "label": "Edwards"
      }
     },
     {
-     "id": "laghy:beat:familycensus:08-1901",
+     "id": "laghy:beat:familycensus:07-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-08",
+     "chapter": "laghy:ch:family-07",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2226,14 +2076,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:08:1901"
+      "open_card": "laghy:familycensus:07:1901"
      },
      "caption": "Laghy had one Edwards household in 1901, headed by Hannah.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:08:1901"
+       "laghy:familycensus:07:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2273,20 +2123,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:08",
+      "id": "laghy:family:07",
       "label": "Edwards"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-09",
+   "id": "laghy:ch:family-08",
    "title": "The Elliott family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:09",
+     "id": "laghy:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-09",
+     "chapter": "laghy:ch:family-08",
      "time": {
       "label": "The Elliott family",
       "iso": "1901",
@@ -2303,14 +2153,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:09"
+      "open_card": "laghy:familypresence:08"
      },
      "caption": "The Elliott family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:09"
+       "laghy:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2318,14 +2168,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:09",
+      "id": "laghy:family:08",
       "label": "Elliott"
      }
     },
     {
-     "id": "laghy:beat:familycensus:09-1901",
+     "id": "laghy:beat:familycensus:08-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-09",
+     "chapter": "laghy:ch:family-08",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2342,14 +2192,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:09:1901"
+      "open_card": "laghy:familycensus:08:1901"
      },
      "caption": "Laghy had one Elliott household in 1901, headed by Francis.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:09:1901"
+       "laghy:familycensus:08:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2395,14 +2245,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:09",
+      "id": "laghy:family:08",
       "label": "Elliott"
      }
     },
     {
-     "id": "laghy:beat:familycensus:09-1911",
+     "id": "laghy:beat:familycensus:08-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-09",
+     "chapter": "laghy:ch:family-08",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2419,14 +2269,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:09:1911"
+      "open_card": "laghy:familycensus:08:1911"
      },
      "caption": "Laghy had one Elliott household in 1911, headed by Eliza J.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:09:1911"
+       "laghy:familycensus:08:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2466,20 +2316,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:09",
+      "id": "laghy:family:08",
       "label": "Elliott"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-10",
+   "id": "laghy:ch:family-09",
    "title": "The Gorman family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:10",
+     "id": "laghy:beat:familyhead:09",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-10",
+     "chapter": "laghy:ch:family-09",
      "time": {
       "label": "The Gorman family",
       "iso": "1901",
@@ -2496,14 +2346,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:10"
+      "open_card": "laghy:familypresence:09"
      },
      "caption": "The Gorman family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:10"
+       "laghy:familypresence:09"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2511,14 +2361,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:10",
+      "id": "laghy:family:09",
       "label": "Gorman"
      }
     },
     {
-     "id": "laghy:beat:familycensus:10-1901",
+     "id": "laghy:beat:familycensus:09-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-10",
+     "chapter": "laghy:ch:family-09",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2535,14 +2385,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:10:1901"
+      "open_card": "laghy:familycensus:09:1901"
      },
      "caption": "Laghy had one Gorman household in 1901, headed by Jaeih.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:10:1901"
+       "laghy:familycensus:09:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2588,14 +2438,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:10",
+      "id": "laghy:family:09",
       "label": "Gorman"
      }
     },
     {
-     "id": "laghy:beat:familycensus:10-1911",
+     "id": "laghy:beat:familycensus:09-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-10",
+     "chapter": "laghy:ch:family-09",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2612,14 +2462,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:10:1911"
+      "open_card": "laghy:familycensus:09:1911"
      },
      "caption": "Laghy had one Gorman household in 1911, headed by Jacob.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:10:1911"
+       "laghy:familycensus:09:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2659,20 +2509,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:10",
+      "id": "laghy:family:09",
       "label": "Gorman"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-11",
+   "id": "laghy:ch:family-10",
    "title": "The Graham family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:11",
+     "id": "laghy:beat:familyhead:10",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-11",
+     "chapter": "laghy:ch:family-10",
      "time": {
       "label": "The Graham family",
       "iso": "1901",
@@ -2689,14 +2539,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:11"
+      "open_card": "laghy:familypresence:10"
      },
      "caption": "The Graham family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:11"
+       "laghy:familypresence:10"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2704,14 +2554,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:11",
+      "id": "laghy:family:10",
       "label": "Graham"
      }
     },
     {
-     "id": "laghy:beat:familycensus:11-1901",
+     "id": "laghy:beat:familycensus:10-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-11",
+     "chapter": "laghy:ch:family-10",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2728,14 +2578,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:11:1901"
+      "open_card": "laghy:familycensus:10:1901"
      },
      "caption": "Laghy had one Graham household in 1901, headed by Mary.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:11:1901"
+       "laghy:familycensus:10:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2757,14 +2607,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:11",
+      "id": "laghy:family:10",
       "label": "Graham"
      }
     },
     {
-     "id": "laghy:beat:familycensus:11-1911",
+     "id": "laghy:beat:familycensus:10-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-11",
+     "chapter": "laghy:ch:family-10",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2781,14 +2631,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:11:1911"
+      "open_card": "laghy:familycensus:10:1911"
      },
      "caption": "Laghy had one Graham household in 1911, headed by Mary.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:11:1911"
+       "laghy:familycensus:10:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2810,20 +2660,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:11",
+      "id": "laghy:family:10",
       "label": "Graham"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-13",
+   "id": "laghy:ch:family-12",
    "title": "The Hilley family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:13",
+     "id": "laghy:beat:familyhead:12",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-13",
+     "chapter": "laghy:ch:family-12",
      "time": {
       "label": "The Hilley family",
       "iso": "1901",
@@ -2840,14 +2690,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:13"
+      "open_card": "laghy:familypresence:12"
      },
      "caption": "The Hilley family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:13"
+       "laghy:familypresence:12"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2855,14 +2705,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:13",
+      "id": "laghy:family:12",
       "label": "Hilley"
      }
     },
     {
-     "id": "laghy:beat:familycensus:13-1901",
+     "id": "laghy:beat:familycensus:12-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-13",
+     "chapter": "laghy:ch:family-12",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2879,14 +2729,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:13:1901"
+      "open_card": "laghy:familycensus:12:1901"
      },
      "caption": "Laghy had one Hilley household in 1901, headed by Cormar Joseph.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:13:1901"
+       "laghy:familycensus:12:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -2914,20 +2764,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:13",
+      "id": "laghy:family:12",
       "label": "Hilley"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-17",
+   "id": "laghy:ch:family-16",
    "title": "The McCadden family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:17",
+     "id": "laghy:beat:familyhead:16",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-17",
+     "chapter": "laghy:ch:family-16",
      "time": {
       "label": "The McCadden family",
       "iso": "1901",
@@ -2944,14 +2794,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:17"
+      "open_card": "laghy:familypresence:16"
      },
      "caption": "The McCadden family appear in the records from 1901 to 1930. The civil registers add one death, in 1930.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:17",
+       "laghy:familypresence:16",
        "laghy:civil:CIV-D-prov-009:deceased"
       ],
       "basis": "census_surname",
@@ -2960,14 +2810,14 @@
      "duration_ms": 7600,
      "audio": null,
      "thread": {
-      "id": "laghy:family:17",
+      "id": "laghy:family:16",
       "label": "McCadden"
      }
     },
     {
-     "id": "laghy:beat:familycensus:17-1901",
+     "id": "laghy:beat:familycensus:16-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-17",
+     "chapter": "laghy:ch:family-16",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2984,14 +2834,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:17:1901"
+      "open_card": "laghy:familycensus:16:1901"
      },
      "caption": "Laghy had one McCadden household in 1901, headed by Anne.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:17:1901"
+       "laghy:familycensus:16:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3031,14 +2881,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:17",
+      "id": "laghy:family:16",
       "label": "McCadden"
      }
     },
     {
-     "id": "laghy:beat:familycensus:17-1911",
+     "id": "laghy:beat:familycensus:16-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-17",
+     "chapter": "laghy:ch:family-16",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3055,14 +2905,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:17:1911"
+      "open_card": "laghy:familycensus:16:1911"
      },
      "caption": "Laghy had one McCadden household in 1911, headed by Anne.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:17:1911"
+       "laghy:familycensus:16:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3102,14 +2952,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:17",
+      "id": "laghy:family:16",
       "label": "McCadden"
      }
     },
     {
-     "id": "laghy:beat:familycivil:17-1930-death-civ-d-prov-009-stated",
+     "id": "laghy:beat:familycivil:16-1930-death-civ-d-prov-009-stated",
      "kind": "familycivil",
-     "chapter": "laghy:ch:family-17",
+     "chapter": "laghy:ch:family-16",
      "time": {
       "label": "26 October 1930",
       "iso": "1930-10-26",
@@ -3179,22 +3029,22 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "laghy:family:17",
+      "id": "laghy:family:16",
       "label": "McCadden"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-19",
-   "title": "The McCollom family",
+   "id": "laghy:ch:family-18",
+   "title": "The McCollum family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:19",
+     "id": "laghy:beat:familyhead:18",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-19",
+     "chapter": "laghy:ch:family-18",
      "time": {
-      "label": "The McCollom family",
+      "label": "The McCollum family",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -3209,14 +3059,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:19"
+      "open_card": "laghy:familypresence:18"
      },
-     "caption": "The McCollom family appear in the records from 1901 to 1911.",
+     "caption": "The McCollum family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:19"
+       "laghy:familypresence:18"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3224,14 +3074,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:19",
-      "label": "McCollom"
+      "id": "laghy:family:18",
+      "label": "McCollum"
      }
     },
     {
-     "id": "laghy:beat:familycensus:19-1901",
+     "id": "laghy:beat:familycensus:18-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-19",
+     "chapter": "laghy:ch:family-18",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -3248,14 +3098,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:19:1901"
+      "open_card": "laghy:familycensus:18:1901"
      },
-     "caption": "Laghy had one McCollom household in 1901, headed by Maggie I.",
+     "caption": "Laghy had one McCollum household in 1901, headed by Maggie I.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:19:1901"
+       "laghy:familycensus:18:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3283,14 +3133,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:19",
-      "label": "McCollom"
+      "id": "laghy:family:18",
+      "label": "McCollum"
      }
     },
     {
-     "id": "laghy:beat:familycensus:19-1911",
+     "id": "laghy:beat:familycensus:18-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-19",
+     "chapter": "laghy:ch:family-18",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3307,14 +3157,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:19:1911"
+      "open_card": "laghy:familycensus:18:1911"
      },
-     "caption": "Laghy had one McCollom household in 1911, headed by Thomas.",
+     "caption": "Laghy had one McCollum household in 1911, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:19:1911"
+       "laghy:familycensus:18:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3354,20 +3204,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:19",
-      "label": "McCollom"
+      "id": "laghy:family:18",
+      "label": "McCollum"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-20",
+   "id": "laghy:ch:family-19",
    "title": "The McHugh family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:20",
+     "id": "laghy:beat:familyhead:19",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-20",
+     "chapter": "laghy:ch:family-19",
      "time": {
       "label": "The McHugh family",
       "iso": "1901",
@@ -3384,14 +3234,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:20"
+      "open_card": "laghy:familypresence:19"
      },
      "caption": "The McHugh family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:20"
+       "laghy:familypresence:19"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3399,14 +3249,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:20",
+      "id": "laghy:family:19",
       "label": "McHugh"
      }
     },
     {
-     "id": "laghy:beat:familycensus:20-1901",
+     "id": "laghy:beat:familycensus:19-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-20",
+     "chapter": "laghy:ch:family-19",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -3423,14 +3273,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:20:1901"
+      "open_card": "laghy:familycensus:19:1901"
      },
      "caption": "Laghy had one McHugh household in 1901, headed by Patrick.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:20:1901"
+       "laghy:familycensus:19:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3470,14 +3320,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:20",
+      "id": "laghy:family:19",
       "label": "McHugh"
      }
     },
     {
-     "id": "laghy:beat:familycensus:20-1911",
+     "id": "laghy:beat:familycensus:19-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-20",
+     "chapter": "laghy:ch:family-19",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3494,14 +3344,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:20:1911"
+      "open_card": "laghy:familycensus:19:1911"
      },
      "caption": "Laghy had two McHugh households in 1911, headed by Charles and Patrick.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:20:1911"
+       "laghy:familycensus:19:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3585,20 +3435,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:20",
+      "id": "laghy:family:19",
       "label": "McHugh"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-21",
+   "id": "laghy:ch:family-20",
    "title": "The McMurray family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:21",
+     "id": "laghy:beat:familyhead:20",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-21",
+     "chapter": "laghy:ch:family-20",
      "time": {
       "label": "The McMurray family",
       "iso": "1901",
@@ -3615,14 +3465,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:21"
+      "open_card": "laghy:familypresence:20"
      },
      "caption": "The McMurray family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:21"
+       "laghy:familypresence:20"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3630,14 +3480,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:21",
+      "id": "laghy:family:20",
       "label": "McMurray"
      }
     },
     {
-     "id": "laghy:beat:familycensus:21-1901",
+     "id": "laghy:beat:familycensus:20-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-21",
+     "chapter": "laghy:ch:family-20",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -3654,14 +3504,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:21:1901"
+      "open_card": "laghy:familycensus:20:1901"
      },
      "caption": "Laghy had one McMurray household in 1901, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:21:1901"
+       "laghy:familycensus:20:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3689,14 +3539,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:21",
+      "id": "laghy:family:20",
       "label": "McMurray"
      }
     },
     {
-     "id": "laghy:beat:familycensus:21-1911",
+     "id": "laghy:beat:familycensus:20-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-21",
+     "chapter": "laghy:ch:family-20",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3713,14 +3563,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:21:1911"
+      "open_card": "laghy:familycensus:20:1911"
      },
      "caption": "Laghy had two McMurray households in 1911, headed by two named John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:21:1911"
+       "laghy:familycensus:20:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3774,20 +3624,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:21",
+      "id": "laghy:family:20",
       "label": "McMurray"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-22",
+   "id": "laghy:ch:family-21",
    "title": "The McShea family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:22",
+     "id": "laghy:beat:familyhead:21",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-22",
+     "chapter": "laghy:ch:family-21",
      "time": {
       "label": "The McShea family",
       "iso": "1901",
@@ -3804,14 +3654,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:22"
+      "open_card": "laghy:familypresence:21"
      },
      "caption": "The McShea family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:22"
+       "laghy:familypresence:21"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3819,14 +3669,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:22",
+      "id": "laghy:family:21",
       "label": "McShea"
      }
     },
     {
-     "id": "laghy:beat:familycensus:22-1901",
+     "id": "laghy:beat:familycensus:21-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-22",
+     "chapter": "laghy:ch:family-21",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -3843,14 +3693,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:22:1901"
+      "open_card": "laghy:familycensus:21:1901"
      },
      "caption": "Laghy had one McShea household in 1901, headed by Mary.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:22:1901"
+       "laghy:familycensus:21:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3878,20 +3728,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:22",
+      "id": "laghy:family:21",
       "label": "McShea"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-23",
+   "id": "laghy:ch:family-22",
    "title": "The ODonnell family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:23",
+     "id": "laghy:beat:familyhead:22",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-23",
+     "chapter": "laghy:ch:family-22",
      "time": {
       "label": "The ODonnell family",
       "iso": "1901",
@@ -3908,14 +3758,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:23"
+      "open_card": "laghy:familypresence:22"
      },
      "caption": "The ODonnell family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:23"
+       "laghy:familypresence:22"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -3923,14 +3773,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:23",
+      "id": "laghy:family:22",
       "label": "ODonnell"
      }
     },
     {
-     "id": "laghy:beat:familycensus:23-1901",
+     "id": "laghy:beat:familycensus:22-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-23",
+     "chapter": "laghy:ch:family-22",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -3947,14 +3797,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:23:1901"
+      "open_card": "laghy:familycensus:22:1901"
      },
      "caption": "Laghy had one ODonnell household in 1901, headed by Mary.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:23:1901"
+       "laghy:familycensus:22:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4018,14 +3868,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:23",
+      "id": "laghy:family:22",
       "label": "ODonnell"
      }
     },
     {
-     "id": "laghy:beat:familycensus:23-1911",
+     "id": "laghy:beat:familycensus:22-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-23",
+     "chapter": "laghy:ch:family-22",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -4042,14 +3892,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:23:1911"
+      "open_card": "laghy:familycensus:22:1911"
      },
      "caption": "Laghy had one ODonnell household in 1911, headed by Mary.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:23:1911"
+       "laghy:familycensus:22:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4101,20 +3951,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:23",
+      "id": "laghy:family:22",
       "label": "ODonnell"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-24",
+   "id": "laghy:ch:family-23",
    "title": "The Robinson family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:24",
+     "id": "laghy:beat:familyhead:23",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-24",
+     "chapter": "laghy:ch:family-23",
      "time": {
       "label": "The Robinson family",
       "iso": "1901",
@@ -4131,14 +3981,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:24"
+      "open_card": "laghy:familypresence:23"
      },
      "caption": "The Robinson family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:24"
+       "laghy:familypresence:23"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4146,14 +3996,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:24",
+      "id": "laghy:family:23",
       "label": "Robinson"
      }
     },
     {
-     "id": "laghy:beat:familycensus:24-1901",
+     "id": "laghy:beat:familycensus:23-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-24",
+     "chapter": "laghy:ch:family-23",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -4170,14 +4020,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:24:1901"
+      "open_card": "laghy:familycensus:23:1901"
      },
      "caption": "Laghy had one Robinson household in 1901, headed by William J.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:24:1901"
+       "laghy:familycensus:23:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4247,14 +4097,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:24",
+      "id": "laghy:family:23",
       "label": "Robinson"
      }
     },
     {
-     "id": "laghy:beat:familycensus:24-1911",
+     "id": "laghy:beat:familycensus:23-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-24",
+     "chapter": "laghy:ch:family-23",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -4271,14 +4121,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:24:1911"
+      "open_card": "laghy:familycensus:23:1911"
      },
      "caption": "Laghy had one Robinson household in 1911, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:24:1911"
+       "laghy:familycensus:23:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4372,20 +4222,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:24",
+      "id": "laghy:family:23",
       "label": "Robinson"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-26",
+   "id": "laghy:ch:family-25",
    "title": "The Scott family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:26",
+     "id": "laghy:beat:familyhead:25",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-26",
+     "chapter": "laghy:ch:family-25",
      "time": {
       "label": "The Scott family",
       "iso": "1901",
@@ -4402,14 +4252,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:26"
+      "open_card": "laghy:familypresence:25"
      },
      "caption": "The Scott family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:26"
+       "laghy:familypresence:25"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4417,14 +4267,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:26",
+      "id": "laghy:family:25",
       "label": "Scott"
      }
     },
     {
-     "id": "laghy:beat:familycensus:26-1901",
+     "id": "laghy:beat:familycensus:25-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-26",
+     "chapter": "laghy:ch:family-25",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -4441,14 +4291,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:26:1901"
+      "open_card": "laghy:familycensus:25:1901"
      },
      "caption": "Laghy had one Scott household in 1901, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:26:1901"
+       "laghy:familycensus:25:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4476,20 +4326,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:26",
+      "id": "laghy:family:25",
       "label": "Scott"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-28",
+   "id": "laghy:ch:family-27",
    "title": "The Steuart family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:28",
+     "id": "laghy:beat:familyhead:27",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-28",
+     "chapter": "laghy:ch:family-27",
      "time": {
       "label": "The Steuart family",
       "iso": "1901",
@@ -4506,14 +4356,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:28"
+      "open_card": "laghy:familypresence:27"
      },
      "caption": "The Steuart family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:28"
+       "laghy:familypresence:27"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4521,14 +4371,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:28",
+      "id": "laghy:family:27",
       "label": "Steuart"
      }
     },
     {
-     "id": "laghy:beat:familycensus:28-1901",
+     "id": "laghy:beat:familycensus:27-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-28",
+     "chapter": "laghy:ch:family-27",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -4545,14 +4395,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:28:1901"
+      "open_card": "laghy:familycensus:27:1901"
      },
      "caption": "Laghy had one Steuart household in 1901, headed by Adam.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:28:1901"
+       "laghy:familycensus:27:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4592,22 +4442,22 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:28",
+      "id": "laghy:family:27",
       "label": "Steuart"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-30",
-   "title": "The Thompson family",
+   "id": "laghy:ch:family-28",
+   "title": "The Stewart family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:30",
+     "id": "laghy:beat:familyhead:28",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-30",
+     "chapter": "laghy:ch:family-28",
      "time": {
-      "label": "The Thompson family",
+      "label": "The Stewart family",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -4622,29 +4472,29 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:30"
+      "open_card": "laghy:familypresence:28"
      },
-     "caption": "The Thompson family appear in the records in 1901.",
+     "caption": "The Stewart family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:30"
+       "laghy:familypresence:28"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "laghy:family:30",
-      "label": "Thompson"
+      "id": "laghy:family:28",
+      "label": "Stewart"
      }
     },
     {
-     "id": "laghy:beat:familycensus:30-1901",
+     "id": "laghy:beat:familycensus:28-1901",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-30",
+     "chapter": "laghy:ch:family-28",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -4661,14 +4511,229 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:30:1901"
+      "open_card": "laghy:familycensus:28:1901"
+     },
+     "caption": "Laghy had two Stewart households in 1901, headed by Joseph and Jane.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familycensus:28:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Laghy",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Joseph Stewart",
+        "rent": "43",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "Fanny McClay",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Jane Stewart",
+        "rent": "73",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Kate Stewart",
+        "rent": "33",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "laghy:family:28",
+      "label": "Stewart"
+     }
+    },
+    {
+     "id": "laghy:beat:familycensus:28-1911",
+     "kind": "familycensus",
+     "chapter": "laghy:ch:family-28",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familycensus:28:1911"
+     },
+     "caption": "Laghy had two Stewart households in 1911, headed by Joseph and Adam.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familycensus:28:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Laghy",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Joseph Stewart",
+        "rent": "57",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Adam Stewart",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Bella Stewart",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bella Jane Stewart",
+        "rent": "24",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "laghy:family:28",
+      "label": "Stewart"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laghy:ch:family-29",
+   "title": "The Thompson family",
+   "beats": [
+    {
+     "id": "laghy:beat:familyhead:29",
+     "kind": "familyhead",
+     "chapter": "laghy:ch:family-29",
+     "time": {
+      "label": "The Thompson family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familypresence:29"
+     },
+     "caption": "The Thompson family appear in the records in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familypresence:29"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:29",
+      "label": "Thompson"
+     }
+    },
+    {
+     "id": "laghy:beat:familycensus:29-1901",
+     "kind": "familycensus",
+     "chapter": "laghy:ch:family-29",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familycensus:29:1901"
      },
      "caption": "Laghy had one Thompson household in 1901, headed by Catherine.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:30:1901"
+       "laghy:familycensus:29:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4720,130 +4785,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:30",
+      "id": "laghy:family:29",
       "label": "Thompson"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-02",
-   "title": "The Bartly family",
-   "beats": [
-    {
-     "id": "laghy:beat:familyhead:02",
-     "kind": "familyhead",
-     "chapter": "laghy:ch:family-02",
-     "time": {
-      "label": "The Bartly family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familypresence:02"
-     },
-     "caption": "The Bartly family appear in the records in 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familypresence:02"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "laghy:family:02",
-      "label": "Bartly"
-     }
-    },
-    {
-     "id": "laghy:beat:familycensus:02-1911",
-     "kind": "familycensus",
-     "chapter": "laghy:ch:family-02",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familycensus:02:1911"
-     },
-     "caption": "Laghy had one Bartly household in 1911, headed by William.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familycensus:02:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Laghy",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "William Bartly",
-        "rent": "43",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Bridget Bartly",
-        "rent": "36",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick John Bartly",
-        "rent": "12",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "laghy:family:02",
-      "label": "Bartly"
-     }
-    }
-   ]
-  },
-  {
-   "id": "laghy:ch:family-05",
+   "id": "laghy:ch:family-04",
    "title": "The Craig family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:05",
+     "id": "laghy:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-05",
+     "chapter": "laghy:ch:family-04",
      "time": {
       "label": "The Craig family",
       "iso": "1911",
@@ -4860,14 +4815,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:05"
+      "open_card": "laghy:familypresence:04"
      },
      "caption": "The Craig family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:05"
+       "laghy:familypresence:04"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4875,14 +4830,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:05",
+      "id": "laghy:family:04",
       "label": "Craig"
      }
     },
     {
-     "id": "laghy:beat:familycensus:05-1911",
+     "id": "laghy:beat:familycensus:04-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-05",
+     "chapter": "laghy:ch:family-04",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -4899,14 +4854,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:05:1911"
+      "open_card": "laghy:familycensus:04:1911"
      },
      "caption": "Laghy had one Craig household in 1911, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:05:1911"
+       "laghy:familycensus:04:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -4976,20 +4931,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:05",
+      "id": "laghy:family:04",
       "label": "Craig"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-07",
+   "id": "laghy:ch:family-06",
    "title": "The Darrian family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:07",
+     "id": "laghy:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-07",
+     "chapter": "laghy:ch:family-06",
      "time": {
       "label": "The Darrian family",
       "iso": "1911",
@@ -5006,14 +4961,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:07"
+      "open_card": "laghy:familypresence:06"
      },
      "caption": "The Darrian family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:07"
+       "laghy:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5021,14 +4976,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:07",
+      "id": "laghy:family:06",
       "label": "Darrian"
      }
     },
     {
-     "id": "laghy:beat:familycensus:07-1911",
+     "id": "laghy:beat:familycensus:06-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-07",
+     "chapter": "laghy:ch:family-06",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -5045,14 +5000,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:07:1911"
+      "open_card": "laghy:familycensus:06:1911"
      },
      "caption": "Laghy had one Darrian household in 1911, headed by Hugh.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:07:1911"
+       "laghy:familycensus:06:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5086,20 +5041,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:07",
+      "id": "laghy:family:06",
       "label": "Darrian"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-12",
+   "id": "laghy:ch:family-11",
    "title": "The Harron family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:12",
+     "id": "laghy:beat:familyhead:11",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-12",
+     "chapter": "laghy:ch:family-11",
      "time": {
       "label": "The Harron family",
       "iso": "1911",
@@ -5116,14 +5071,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:12"
+      "open_card": "laghy:familypresence:11"
      },
      "caption": "The Harron family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:12"
+       "laghy:familypresence:11"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5131,14 +5086,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:12",
+      "id": "laghy:family:11",
       "label": "Harron"
      }
     },
     {
-     "id": "laghy:beat:familycensus:12-1911",
+     "id": "laghy:beat:familycensus:11-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-12",
+     "chapter": "laghy:ch:family-11",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -5155,14 +5110,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:12:1911"
+      "open_card": "laghy:familycensus:11:1911"
      },
      "caption": "Laghy had two Harron households in 1911, headed by Wm and Samuel.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:12:1911"
+       "laghy:familycensus:11:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5228,20 +5183,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:12",
+      "id": "laghy:family:11",
       "label": "Harron"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-14",
+   "id": "laghy:ch:family-13",
    "title": "The Kelly family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:14",
+     "id": "laghy:beat:familyhead:13",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-14",
+     "chapter": "laghy:ch:family-13",
      "time": {
       "label": "The Kelly family",
       "iso": "1911",
@@ -5258,9 +5213,107 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:14"
+      "open_card": "laghy:familypresence:13"
      },
      "caption": "The Kelly family appear in the records in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familypresence:13"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:13",
+      "label": "Kelly"
+     }
+    },
+    {
+     "id": "laghy:beat:familycensus:13-1911",
+     "kind": "familycensus",
+     "chapter": "laghy:ch:family-13",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familycensus:13:1911"
+     },
+     "caption": "Laghy had one Kelly household in 1911, headed by Bridget.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familycensus:13:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Laghy",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Bridget Kelly",
+        "rent": "50",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "laghy:family:13",
+      "label": "Kelly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laghy:ch:family-14",
+   "title": "The Loyns family",
+   "beats": [
+    {
+     "id": "laghy:beat:familyhead:14",
+     "kind": "familyhead",
+     "chapter": "laghy:ch:family-14",
+     "time": {
+      "label": "The Loyns family",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familypresence:14"
+     },
+     "caption": "The Loyns family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
@@ -5274,7 +5327,7 @@
      "audio": null,
      "thread": {
       "id": "laghy:family:14",
-      "label": "Kelly"
+      "label": "Loyns"
      }
     },
     {
@@ -5299,110 +5352,12 @@
       "stage": "map",
       "open_card": "laghy:familycensus:14:1911"
      },
-     "caption": "Laghy had one Kelly household in 1911, headed by Bridget.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familycensus:14:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Laghy",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Bridget Kelly",
-        "rent": "50",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "laghy:family:14",
-      "label": "Kelly"
-     }
-    }
-   ]
-  },
-  {
-   "id": "laghy:ch:family-15",
-   "title": "The Loyns family",
-   "beats": [
-    {
-     "id": "laghy:beat:familyhead:15",
-     "kind": "familyhead",
-     "chapter": "laghy:ch:family-15",
-     "time": {
-      "label": "The Loyns family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familypresence:15"
-     },
-     "caption": "The Loyns family appear in the records in 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familypresence:15"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "laghy:family:15",
-      "label": "Loyns"
-     }
-    },
-    {
-     "id": "laghy:beat:familycensus:15-1911",
-     "kind": "familycensus",
-     "chapter": "laghy:ch:family-15",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familycensus:15:1911"
-     },
      "caption": "Laghy had one Loyns household in 1911, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:15:1911"
+       "laghy:familycensus:14:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5454,20 +5409,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:15",
+      "id": "laghy:family:14",
       "label": "Loyns"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-16",
+   "id": "laghy:ch:family-15",
    "title": "The Mahon family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:16",
+     "id": "laghy:beat:familyhead:15",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-16",
+     "chapter": "laghy:ch:family-15",
      "time": {
       "label": "The Mahon family",
       "iso": "1911",
@@ -5484,14 +5439,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:16"
+      "open_card": "laghy:familypresence:15"
      },
      "caption": "The Mahon family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:16"
+       "laghy:familypresence:15"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5499,14 +5454,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:16",
+      "id": "laghy:family:15",
       "label": "Mahon"
      }
     },
     {
-     "id": "laghy:beat:familycensus:16-1911",
+     "id": "laghy:beat:familycensus:15-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-16",
+     "chapter": "laghy:ch:family-15",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -5523,14 +5478,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:16:1911"
+      "open_card": "laghy:familycensus:15:1911"
      },
      "caption": "Laghy had one Mahon household in 1911, headed by Kate.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:16:1911"
+       "laghy:familycensus:15:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5552,20 +5507,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:16",
+      "id": "laghy:family:15",
       "label": "Mahon"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-25",
+   "id": "laghy:ch:family-24",
    "title": "The Scanlon family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:25",
+     "id": "laghy:beat:familyhead:24",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-25",
+     "chapter": "laghy:ch:family-24",
      "time": {
       "label": "The Scanlon family",
       "iso": "1911",
@@ -5582,14 +5537,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:25"
+      "open_card": "laghy:familypresence:24"
      },
      "caption": "The Scanlon family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:25"
+       "laghy:familypresence:24"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5597,14 +5552,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:25",
+      "id": "laghy:family:24",
       "label": "Scanlon"
      }
     },
     {
-     "id": "laghy:beat:familycensus:25-1911",
+     "id": "laghy:beat:familycensus:24-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-25",
+     "chapter": "laghy:ch:family-24",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -5621,14 +5576,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:25:1911"
+      "open_card": "laghy:familycensus:24:1911"
      },
      "caption": "Laghy had one Scanlon household in 1911, headed by Mary Anne.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:25:1911"
+       "laghy:familycensus:24:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5656,20 +5611,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:25",
+      "id": "laghy:family:24",
       "label": "Scanlon"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-27",
+   "id": "laghy:ch:family-26",
    "title": "The Shea family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:27",
+     "id": "laghy:beat:familyhead:26",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-27",
+     "chapter": "laghy:ch:family-26",
      "time": {
       "label": "The Shea family",
       "iso": "1911",
@@ -5686,14 +5641,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:27"
+      "open_card": "laghy:familypresence:26"
      },
      "caption": "The Shea family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:27"
+       "laghy:familypresence:26"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5701,14 +5656,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:27",
+      "id": "laghy:family:26",
       "label": "Shea"
      }
     },
     {
-     "id": "laghy:beat:familycensus:27-1911",
+     "id": "laghy:beat:familycensus:26-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-27",
+     "chapter": "laghy:ch:family-26",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -5725,14 +5680,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:27:1911"
+      "open_card": "laghy:familycensus:26:1911"
      },
      "caption": "Laghy had one Shea household in 1911, headed by Paddy.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:27:1911"
+       "laghy:familycensus:26:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5754,20 +5709,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:27",
+      "id": "laghy:family:26",
       "label": "Shea"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-31",
+   "id": "laghy:ch:family-30",
    "title": "The Waugh family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:31",
+     "id": "laghy:beat:familyhead:30",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-31",
+     "chapter": "laghy:ch:family-30",
      "time": {
       "label": "The Waugh family",
       "iso": "1911",
@@ -5784,14 +5739,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:31"
+      "open_card": "laghy:familypresence:30"
      },
      "caption": "The Waugh family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:31"
+       "laghy:familypresence:30"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5799,14 +5754,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:31",
+      "id": "laghy:family:30",
       "label": "Waugh"
      }
     },
     {
-     "id": "laghy:beat:familycensus:31-1911",
+     "id": "laghy:beat:familycensus:30-1911",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-31",
+     "chapter": "laghy:ch:family-30",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -5823,14 +5778,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:31:1911"
+      "open_card": "laghy:familycensus:30:1911"
      },
      "caption": "Laghy had one Waugh household in 1911, headed by George.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:31:1911"
+       "laghy:familycensus:30:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5876,20 +5831,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:31",
+      "id": "laghy:family:30",
       "label": "Waugh"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-06",
+   "id": "laghy:ch:family-05",
    "title": "The Curry family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:06",
+     "id": "laghy:beat:familyhead:05",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-06",
+     "chapter": "laghy:ch:family-05",
      "time": {
       "label": "The Curry family",
       "iso": "1926",
@@ -5906,14 +5861,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:06"
+      "open_card": "laghy:familypresence:05"
      },
      "caption": "The Curry family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:06"
+       "laghy:familypresence:05"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5921,14 +5876,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:06",
+      "id": "laghy:family:05",
       "label": "Curry"
      }
     },
     {
-     "id": "laghy:beat:familycensus:06-1926",
+     "id": "laghy:beat:familycensus:05-1926",
      "kind": "familycensus",
-     "chapter": "laghy:ch:family-06",
+     "chapter": "laghy:ch:family-05",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -5945,14 +5900,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familycensus:06:1926"
+      "open_card": "laghy:familycensus:05:1926"
      },
      "caption": "Laghy had one Curry household in 1926, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familycensus:06:1926"
+       "laghy:familycensus:05:1926"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -5974,7 +5929,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "laghy:family:06",
+      "id": "laghy:family:05",
       "label": "Curry"
      }
     }
