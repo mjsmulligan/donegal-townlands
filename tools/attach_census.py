@@ -239,16 +239,30 @@ def discover_deds():
     return found
 
 
+def register_ded_ids(ded, places_all):
+    """The register DED IDs a census file's DED name stands for.
+
+    One DED of that name, or every register DED that NAI holds under that one name (NAI's Ballintra
+    for Ballintra (Ballyshannon) and Ballintra (Donegal)); rows are then placed by their townland."""
+    ids = [r["logainm_id"] for r in places_all if r["place_type"] == "ded" and r["name_en"] == ded]
+    if len(ids) == 1:
+        return ids
+    if ids:
+        return []
+    known = {r["logainm_id"] for r in places_all if r["place_type"] == "ded"}
+    shared = [r["ded_id"] for r in census_ded_names.sharing(ded)]
+    return shared if shared and all(i in known for i in shared) else []
+
+
 def attach_ded(ded, files, places_all, index, review_old):
     """Attach one DED. Returns (review_rows, counts)."""
-    ded_ids = [r["logainm_id"] for r in places_all
-               if r["place_type"] == "ded" and r["name_en"] == ded]
-    if len(ded_ids) != 1:
+    ded_ids = register_ded_ids(ded, places_all)
+    if not ded_ids:
         print(f"SKIPPED {ded} DED: expected exactly one DED of that name in places.csv, "
-              f"found {len(ded_ids)}. Its townlands need adding to the place layer first (WP3).")
+              f"or DEDs that NAI holds under that one name. Its townlands need adding to the place layer first (WP3).")
         return None
     places = [r for r in places_all
-              if r["place_type"] == "townland" and r["ded_id"] == ded_ids[0]]
+              if r["place_type"] == "townland" and r["ded_id"] in ded_ids]
     if not places:
         print(f"SKIPPED {ded} DED: no townlands of this DED in places.csv yet (WP3).")
         return None

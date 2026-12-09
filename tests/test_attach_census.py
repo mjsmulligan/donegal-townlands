@@ -140,6 +140,33 @@ class AttachCensusTests(unittest.TestCase):
         self.assertEqual(match["ded"], "Second")
         self.assertEqual([r["ded"] for r in self.review()], ["Second"])
 
+    def test_one_nai_ded_shared_by_two_register_deds_places_rows_by_townland(self):
+        from unittest import mock
+        names = self.root / "names.csv"
+        names.write_text("ded_id,name_en,census_year,nai_name,note\n"
+                         "910,Pair (North),1901,Pair,x\n911,Pair (South),1901,Pair,x\n", encoding="utf-8")
+        self.places([place("1", "Alpha"), place("2", "Beta"), place("900", "Clogher", "ded"),
+                     place("910", "Pair (North)", "ded"), place("911", "Pair (South)", "ded"),
+                     place("5", "Northtown", ded="910"), place("6", "Southtown", ded="911")])
+        fields = C_FIELDS
+        with (ac.CENSUS_DIR / "Pair_1901.csv").open("w", encoding="utf-8", newline="") as h:
+            w = csv.DictWriter(h, fieldnames=fields)
+            w.writeheader()
+            w.writerows([self.p("Northtown", "Quin"), self.p("Southtown", "Kelly"), self.p("Southtown", "Ward")])
+        with mock.patch.object(ac.census_ded_names, "FILE", names):
+            self.assertEqual(ac.register_ded_ids("Pair", [place("910", "Pair (North)", "ded"),
+                                                          place("911", "Pair (South)", "ded")]), ["910", "911"])
+            self.run_attach()
+        north = json.loads(self.case_file("northtown", "census.json").read_text(encoding="utf-8"))
+        south = json.loads(self.case_file("southtown", "census.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(north["1901"]), 1)
+        self.assertEqual(len(south["1901"]), 2)
+        self.assertIn("Quin", json.dumps(north))
+        self.assertNotIn("Quin", json.dumps(south))
+
+    def test_a_shared_name_without_its_mapping_is_skipped(self):
+        self.assertEqual(ac.register_ded_ids("Nowhere", [place("900", "Clogher", "ded")]), [])
+
     def test_ded_not_in_place_layer_is_skipped_and_its_review_rows_are_kept(self):
         self.census(1901, [self.p("Alpha")])
         self.second_ded(1901, [self.p("Elsewhere")])

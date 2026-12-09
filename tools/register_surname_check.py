@@ -151,7 +151,7 @@ class Evidence:
     def _census(self):
         review = attach_census.read_review()
         for ded, files in attach_census.discover_deds().items():
-            ded_ids = [i for i, n in self.ded_name.items() if n == ded]
+            ded_ids = attach_census.register_ded_ids(ded, self.places)
             self.held_deds.update(ded_ids)
             names = {attach_census.normalise_name(r["name_en"]): r["logainm_id"] for r in self.places
                      if r["place_type"] == "townland" and r["ded_id"] in ded_ids}
@@ -163,8 +163,10 @@ class Evidence:
                         r = review.get((ded, str(year), spelling))
                         if r and r.get("status", "").startswith("accepted"):
                             tid = r.get("accepted_logainm_id") or None
-                    ded_id = self.by_id[tid]["ded_id"] if tid in self.by_id else (ded_ids[0] if ded_ids else "")
-                    self._add(row.get("surname", ""), tid, ded_id, f"{year} census")
+                    # a row whose townland is not placed counts for every DED its file stands for
+                    targets = [self.by_id[tid]["ded_id"]] if tid in self.by_id else ded_ids
+                    for i, ded_id in enumerate(targets or [""]):
+                        self._add(row.get("surname", ""), tid if i == 0 else None, ded_id, f"{year} census")
 
     def _griffiths(self):
         master = GRIFFITHS / "donegal_griffiths_parish_master_complete.csv"

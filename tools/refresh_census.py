@@ -224,6 +224,18 @@ def discover_datasets(paths: Paths, years: list[int] | tuple = (1926,)) -> list[
             found = True
             name = path.name[: -len(f"_{year}.csv")]
             matches = [d for d in deds if d["name_en"].casefold() == name.casefold()]
+            shared = census_ded_names.sharing(name, year) if not matches else []
+            if shared:
+                by_id = {d["logainm_id"]: d for d in deds}
+                group = [by_id[r["ded_id"]] for r in shared if r["ded_id"] in by_id]
+                if len(group) != len(shared):
+                    raise RefreshError(f"{path.name}: a DED sharing NAI's {name!r} is missing from the place register")
+                county = COUNTY_NAMES.get(group[0]["county_id"])
+                if not county:
+                    raise RefreshError(f"{path.name}: county ID {group[0]['county_id']!r} is not known to this tool")
+                datasets.append(Dataset(ded_name=name, ded_id=";".join(d["logainm_id"] for d in group),
+                                        county=county, filename=path.name, source_path=path, year=year))
+                continue
             if len(matches) != 1:
                 raise RefreshError(
                     f"{path.name}: expected exactly one DED named {name!r} in the place register, found {len(matches)}")
@@ -260,9 +272,33 @@ def resolve_datasets(paths: Paths, years: list[int] | tuple, ded_ids: list[str])
     held = list(paths.source_dir.glob("*.csv"))
     datasets = []
     for year in years:
+        done = set()
         for ded_id in ded_ids:
             ded = by_id[ded_id]
             name = ded["name_en"]
+            nai = census_ded_names.shared_name(ded_id, year)
+            if nai:
+                # NAI holds this DED together with another under one name: one file for all of them
+                if nai.casefold() in done:
+                    continue
+                done.add(nai.casefold())
+                group = [r["ded_id"] for r in census_ded_names.sharing(nai, year)]
+                unknown_group = [i for i in group if i not in by_id]
+                if unknown_group:
+                    raise RefreshError(f"DEDs sharing NAI's {nai!r} are not in the place register: {unknown_group}")
+                if any(d["name_en"].casefold() == nai.casefold() for d in register):
+                    raise RefreshError(f"NAI's shared DED name {nai!r} is also a register DED name, so its file name would be ambiguous")
+                if not re.fullmatch(r"[^\\/:*?\"<>|_]+", nai):
+                    raise RefreshError(f"DED name {nai!r} cannot be used in a census file name")
+                county = COUNTY_NAMES.get(ded["county_id"])
+                if not county:
+                    raise RefreshError(f"{nai}: county ID {ded['county_id']!r} is not known to this tool")
+                filename = f"{nai}_{year}.csv"
+                existing = [p for p in held if p.name.casefold() == filename.casefold()]
+                path = existing[0] if existing else paths.source_dir / filename
+                datasets.append(Dataset(ded_name=nai, ded_id=";".join(group), county=county, filename=path.name,
+                                        source_path=path, year=year, new=not existing))
+                continue
             if sum(d["name_en"].casefold() == name.casefold() for d in register) != 1:
                 raise RefreshError(f"More than one DED is named {name!r}, so its file name would be ambiguous")
             if not re.fullmatch(r"[^\\/:*?\"<>|_]+", name):
