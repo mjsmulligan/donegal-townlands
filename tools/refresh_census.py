@@ -154,6 +154,13 @@ class Dataset:
         return census_ded_names.nai_name(self.ded_name, self.year)
 
     @property
+    def shared(self) -> bool:
+        """One NAI file standing for two or more register DEDs (Ballintra). NAI may divide it again in a
+        year (Ballintra Rural and Ballintra Town in 1926): every DED the query returns is then accepted,
+        as each contains the query name, and attach_census places the rows by townland."""
+        return ";" in self.ded_id
+
+    @property
     def spec(self) -> "YearSpec":
         return SPECS[self.year]
 
@@ -512,7 +519,7 @@ def validate_download(dl: Download, ds: Dataset, previous: bytes, allow_shrink: 
     deds: dict[str, int] = {}
     for r in data:
         deds[r[idx["ded"]]] = deds.get(r[idx["ded"]], 0) + 1
-    if ds.nai_name.casefold() not in {d.casefold() for d in deds}:
+    if ds.nai_name.casefold() not in {d.casefold() for d in deds} and not (ds.shared and deds):
         raise RefreshError(f"DED {ds.nai_name!r} is not represented; found {sorted(deds)}")
     stray = [d for d in deds if ds.nai_name.casefold() not in d.casefold()]
     if stray:
