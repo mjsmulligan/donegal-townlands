@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Trumman West Barr, in Irish Barr an Tromáin Thiar. Here is the story of Trumman West Barr and its six families, from 1901 to 1926.",
+     "caption": "Trumman West Barr, in Irish Barr an Tromáin Thiar. Here is the story of Trumman West Barr and its five families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -832,13 +832,13 @@
    ]
   },
   {
-   "id": "trumman-west-barr:ch:family-05",
+   "id": "trumman-west-barr:ch:family-04",
    "title": "The McGlinchy family",
    "beats": [
     {
-     "id": "trumman-west-barr:beat:familyhead:05",
+     "id": "trumman-west-barr:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "trumman-west-barr:ch:family-05",
+     "chapter": "trumman-west-barr:ch:family-04",
      "time": {
       "label": "The McGlinchy family",
       "iso": "1901",
@@ -855,29 +855,29 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "trumman-west-barr:familypresence:05"
+      "open_card": "trumman-west-barr:familypresence:04"
      },
-     "caption": "The McGlinchy family appear in the records in 1901.",
+     "caption": "The McGlinchy family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "trumman-west-barr:familypresence:05"
+       "trumman-west-barr:familypresence:04"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "trumman-west-barr:family:05",
+      "id": "trumman-west-barr:family:04",
       "label": "McGlinchy"
      }
     },
     {
-     "id": "trumman-west-barr:beat:familycensus:05-1901",
+     "id": "trumman-west-barr:beat:familycensus:04-1901",
      "kind": "familycensus",
-     "chapter": "trumman-west-barr:ch:family-05",
+     "chapter": "trumman-west-barr:ch:family-04",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -894,14 +894,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "trumman-west-barr:familycensus:05:1901"
+      "open_card": "trumman-west-barr:familycensus:04:1901"
      },
      "caption": "Trumman West Barr had one McGlinchy household in 1901, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "trumman-west-barr:familycensus:05:1901"
+       "trumman-west-barr:familycensus:04:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -959,20 +959,127 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "trumman-west-barr:family:05",
+      "id": "trumman-west-barr:family:04",
+      "label": "McGlinchy"
+     }
+    },
+    {
+     "id": "trumman-west-barr:beat:familycensus:04-1911",
+     "kind": "familycensus",
+     "chapter": "trumman-west-barr:ch:family-04",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "trumman-west-barr",
+      "name": "Trumman West Barr",
+      "logainm_id": "14158",
+      "lat": 54.606119,
+      "lon": -8.043288,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "trumman-west-barr:familycensus:04:1911"
+     },
+     "caption": "Trumman West Barr had one McGlinchy household in 1911, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "trumman-west-barr:familycensus:04:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Trumman West Barr",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James McGlinchey",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary McGlinchey",
+        "rent": "38",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah Jane McGlinchey",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick McGlinchey",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Anne McGlinchey",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Cassie McGlinchey",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James McGlinchey",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McGlinchey",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph McGlinchey",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Hugh McGlinchey",
+        "rent": "4",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "trumman-west-barr:family:04",
       "label": "McGlinchy"
      }
     }
    ]
   },
   {
-   "id": "trumman-west-barr:ch:family-06",
+   "id": "trumman-west-barr:ch:family-05",
    "title": "The Melley family",
    "beats": [
     {
-     "id": "trumman-west-barr:beat:familyhead:06",
+     "id": "trumman-west-barr:beat:familyhead:05",
      "kind": "familyhead",
-     "chapter": "trumman-west-barr:ch:family-06",
+     "chapter": "trumman-west-barr:ch:family-05",
      "time": {
       "label": "The Melley family",
       "iso": "1901",
@@ -989,14 +1096,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "trumman-west-barr:familypresence:06"
+      "open_card": "trumman-west-barr:familypresence:05"
      },
      "caption": "The Melley family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "trumman-west-barr:familypresence:06"
+       "trumman-west-barr:familypresence:05"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1004,14 +1111,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "trumman-west-barr:family:06",
+      "id": "trumman-west-barr:family:05",
       "label": "Melley"
      }
     },
     {
-     "id": "trumman-west-barr:beat:familycensus:06-1901",
+     "id": "trumman-west-barr:beat:familycensus:05-1901",
      "kind": "familycensus",
-     "chapter": "trumman-west-barr:ch:family-06",
+     "chapter": "trumman-west-barr:ch:family-05",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1028,14 +1135,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "trumman-west-barr:familycensus:06:1901"
+      "open_card": "trumman-west-barr:familycensus:05:1901"
      },
      "caption": "Trumman West Barr had one Melley household in 1901, headed by Edward.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "trumman-west-barr:familycensus:06:1901"
+       "trumman-west-barr:familycensus:05:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1087,14 +1194,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "trumman-west-barr:family:06",
+      "id": "trumman-west-barr:family:05",
       "label": "Melley"
      }
     },
     {
-     "id": "trumman-west-barr:beat:familycensus:06-1911",
+     "id": "trumman-west-barr:beat:familycensus:05-1911",
      "kind": "familycensus",
-     "chapter": "trumman-west-barr:ch:family-06",
+     "chapter": "trumman-west-barr:ch:family-05",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1111,14 +1218,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "trumman-west-barr:familycensus:06:1911"
+      "open_card": "trumman-west-barr:familycensus:05:1911"
      },
      "caption": "Trumman West Barr had one Melley household in 1911, headed by Edward.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "trumman-west-barr:familycensus:06:1911"
+       "trumman-west-barr:familycensus:05:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1164,7 +1271,7 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "trumman-west-barr:family:06",
+      "id": "trumman-west-barr:family:05",
       "label": "Melley"
      }
     }
@@ -1306,158 +1413,6 @@
      "thread": {
       "id": "trumman-west-barr:family:01",
       "label": "Curristen"
-     }
-    }
-   ]
-  },
-  {
-   "id": "trumman-west-barr:ch:family-04",
-   "title": "The McGlinchey family",
-   "beats": [
-    {
-     "id": "trumman-west-barr:beat:familyhead:04",
-     "kind": "familyhead",
-     "chapter": "trumman-west-barr:ch:family-04",
-     "time": {
-      "label": "The McGlinchey family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "trumman-west-barr",
-      "name": "Trumman West Barr",
-      "logainm_id": "14158",
-      "lat": 54.606119,
-      "lon": -8.043288,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "trumman-west-barr:familypresence:04"
-     },
-     "caption": "The McGlinchey family appear in the records in 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "trumman-west-barr:familypresence:04"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "trumman-west-barr:family:04",
-      "label": "McGlinchey"
-     }
-    },
-    {
-     "id": "trumman-west-barr:beat:familycensus:04-1911",
-     "kind": "familycensus",
-     "chapter": "trumman-west-barr:ch:family-04",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "trumman-west-barr",
-      "name": "Trumman West Barr",
-      "logainm_id": "14158",
-      "lat": 54.606119,
-      "lon": -8.043288,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "trumman-west-barr:familycensus:04:1911"
-     },
-     "caption": "Trumman West Barr had one McGlinchey household in 1911, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "trumman-west-barr:familycensus:04:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Trumman West Barr",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James McGlinchey",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary McGlinchey",
-        "rent": "38",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Sarah Jane McGlinchey",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick McGlinchey",
-        "rent": "16",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Anne McGlinchey",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Cassie McGlinchey",
-        "rent": "14",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James McGlinchey",
-        "rent": "12",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John McGlinchey",
-        "rent": "10",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Joseph McGlinchey",
-        "rent": "7",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Hugh McGlinchey",
-        "rent": "4",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "trumman-west-barr:family:04",
-      "label": "McGlinchey"
      }
     }
    ]

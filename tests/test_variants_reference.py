@@ -92,21 +92,14 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(vr.warnings(), [])
         verified = [r["family_id"] for r in vr.load() if r["status"] == "verified"]
         # An assistant adds rows only as proposed (CLAUDE.md). McCadden was proposed on 2026-11-28 with the first
-        # civil record and verified by the user on 2026-11-29; a new proposed row goes in this list. The rows
-        # below were proposed on 2026-12-09 from the register surname screening, for the user's review.
+        # civil record and verified by the user on 2026-11-29. The 55 families proposed on 2026-12-09 from the
+        # register surname screening were verified by the user the same day (kerins merged into kearns,
+        # heraghty into harraghy-hanaghey and mullen-mullin into mcmullin-mcmullen at the user's direction).
+        # A new proposed row goes in this list.
         proposed = [r["family_id"] for r in vr.load() if r["status"] == "proposed"]
-        self.assertEqual(proposed, [
-            "quinn", "mccaffrey", "mcbrearty", "helferty", "mcgrory", "brodbin", "bartley",
-            "obrien", "mcquaid", "mccloskey", "doherty", "glackin", "mcglinchy", "shiels", "carbin",
-            "bradley", "mcgahern", "lawn", "mccollum", "mcneely", "mundy", "mangan", "beirne",
-            "mckee", "hegarty", "kearns", "mcgarrigle", "orourke", "mccrudden", "flaherty",
-            "kerins", "mcginty", "gillen", "mclaughlin", "mcgarvey", "mulhern", "erwin", "mcgrane",
-            "harte", "glancey", "mcelhinney", "lenaghan", "mccormick", "quigley", "mcdaid",
-            "mckelvey", "scallon", "pilkington", "tinney", "mccauley", "mcphelim", "stevens",
-            "heraghty", "cunney", "deane",
-        ])
+        self.assertEqual(proposed, [])
         self.assertEqual(len(verified) + len(proposed), len(vr.load()))
-        self.assertEqual(len(verified), 22)
+        self.assertEqual(len(verified), 74)
         self.assertEqual([r["family_id"] for r in vr.lookup("McKenna")], ["mcanaw"])
 
 
