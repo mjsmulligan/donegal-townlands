@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 10 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 12 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
@@ -137,6 +137,18 @@ Entries 92 to 104 (16 Apr to 22 Nov 1871), the same layout and method as images 
 - More family links: entry 92 is a third child of Patricius Doherty and Isabella Ireland of Dromore (67, 86); entry 93's bride has the same parents as the bride at 78 (Patricius McIntyre and Isabella Kelly of Foyagh), which gives McIntyre for the father unread at 78; the witnesses at 99 are the couple married at 87 (Barthy and Shiel); entry 103's groom has the same parents as the bride at 84 (Michael O'Donnell and Sara Langan).
 - The curate Joannes Collins officiates at 94. Banns dispensed by Daly (92, 93) and Spencer (102), both uncertain.
 - Residence check on these 13 rows: 40 in the parish, 2 verified aliases, 10 near, 17 unmatched, 8 not read. A second look gave Tullyearl at 100 (written Tullyearl or Tullycarl), and possibly Oughtnadrin for Aghnadrin (94), Carrickbreeny for Carrickbrahone (102) and Raneany for Rannyhoe Uplands (101). New names outside the list: Bradley, Bridgetown, Brickbaun, Buncrana[?] and Keelogs (Inver).
+
+### Marriage images 11 and 12 (9 Dec 2026)
+
+Entries 105 to 130 (30 Nov 1871 to Mar 1873), 13 entries per spread, same layout and method as images 5 to 10. Native sizes are 6792 x 4224 (image 11) and 6768 x 4296 (image 12). Both images are legible apart from the faint entry 115, and the right page of image 12 darkens at the binding. Findings:
+
+- Headings read 1871-2 (image 11) and 1872-3 (image 12), with 1873 written beside entry 122. Entry numbers continue without a break from 104.
+- Curate Joannes Collins officiates at entries 105 and 114; Joannes Ward P.chus on the rest.
+- Banns notes name priests of other parishes: Pettigoe (107, 108, 111), Donegal (116), All Saints (117), and uncertain readings of Spencer, Mulreany and a Rev. R. Madden with a V.G. mark (126).
+- Family links: the groom at 106 and the bride at 130 have the same parents (Patricius Kerr and Margarita Brodbin of Cornullin); the groom at 118 is a Mulhartagh, whose sister married at 105; the Tunney entries 119, 127 and 128 share forenames and may be related.
+- Entry 116 is a Donegal parish couple and entry 117 a Bundoran (written Bundrain) groom from All Saints parish, both outside the Drumhome townland list.
+- Uncertain readings are concentrated in the surnames and residences of entries 108, 111, 112, 115 and 129, which are the best candidates for a companion reading.
+- Residence check on these 26 rows: of 156 residences, 37 are in the parish, 26 verified aliases, 22 near, 1 ambiguous, 66 unmatched, 2 known elsewhere and 1 not read. Trower's Mountain, Oughtt, Pulmeney, Ardahin, Carnmore and Bradley are the commonest names waiting for a decision.
 
 ## First steps
 
