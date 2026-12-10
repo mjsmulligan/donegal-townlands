@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 13 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 15 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
@@ -159,6 +159,16 @@ Entries 131 to 143 (11 May 1873 to 8 May 1874), 13 entries, same layout and meth
 - Entry 135 is faint and mostly unread on the left page. Entries 139 and 140 have residences that need a second look.
 - Family links by name: the bride at 138 is a Devenny of Cornullin, as at 106; Brodbin recurs at 141, 106 and 130; the McGrane bride at 136 and 143 both give Moneymore[?]; the bride at 140 is a McCadden of Tully, daughter of Jacobus McCadden and Grace McGee[?].
 - Residence check on these 13 rows: of 78 residences, 35 are in the parish, 11 verified aliases, 11 near, 3 near elsewhere, 17 unmatched and 1 not read. Pettigo and Co. Leitrim[?] are outside the parish.
+
+### Marriage images 14 and 15 (10 Dec 2026)
+
+Entries 144 to 169 (27 Jul 1874 to 24 May 1876), 13 entries per spread, same layout and method as image 13. Native sizes are 6792 x 4272 (image 14) and 6816 x 4224 (image 15). Headings read 1874-75 and 1875-76. Findings:
+
+- Hugo McFadden P.P. officiates throughout, except entry 168 (the curate Franciscus Gallagher). The banns note is shorter again, and from entry 144 to 155 it carries a short phrase after "pro" that is not read (probably a form of promulgatio).
+- Dates run on without a gap from entry 156 (2 May 1875) to 157 (6 May 1875). Entries 157 to 161 are May to Nov 1875, then 1876 is written below the date of entry 161 and entries 162 to 169 are Jan to May 1876. Entries 158 and 159 are out of date order (19 May before 16 May).
+- Entry 156 is very faint on the left page, and entries 147, 149, 157 are faint in the witness columns.
+- Family links: Walsh of Glasbolly at 150, 151, 159; Langan of Rockhill at 152 and 163; Mullen and Cleary parents of the bride at 166 and the groom at 167 (siblings); Tunney at 155, 165, 169; Trower at 148, 157, 169 (with the groom of DRH-M-p011-r113 as the bride's father at 169).
+- Residence check on these 26 rows: of 156 residences, 38 are in the parish, 31 verified aliases, 35 near, 5 ambiguous, 38 unmatched, 2 known elsewhere, 2 near elsewhere and 5 not read. Brady (10), Trower's Mountain, Ardaling, Glentown and Drumond are the commonest names waiting for a decision.
 
 ## First steps
 
