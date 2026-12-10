@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/source-profiles/drumhome-register.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 12 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: draft. Baptism pages 4 to 9 and marriage images 4 to 13 read from native-size crops. Built from the NLI parish page and the first record spreads (baptism images 4 and 5, marriage image 4). Items marked "to confirm" need checking against the images.
 
 | Question | Answer |
 |---|---|
@@ -149,6 +149,16 @@ Entries 105 to 130 (30 Nov 1871 to Mar 1873), 13 entries per spread, same layout
 - Entry 116 is a Donegal parish couple and entry 117 a Bundoran (written Bundrain) groom from All Saints parish, both outside the Drumhome townland list.
 - Uncertain readings are concentrated in the surnames and residences of entries 108, 111, 112, 115 and 129, which are the best candidates for a companion reading.
 - Residence check on these 26 rows: of 156 residences, 37 are in the parish, 26 verified aliases, 22 near, 1 ambiguous, 66 unmatched, 2 known elsewhere and 1 not read. Trower's Mountain, Oughtt, Pulmeney, Ardahin, Carnmore and Bradley are the commonest names waiting for a decision.
+
+### Marriage image 13 (10 Dec 2026)
+
+Entries 131 to 143 (11 May 1873 to 8 May 1874), 13 entries, same layout and method as the earlier images; native size 6768 x 4200. The heading reads 1873-74, with 1874 written beside entry 137. Findings:
+
+- The officiant changes from Joannes Ward P.chus to Hugo McFadden P.P. on every entry, and the banns notes follow a new short form ("In 3bus bannis dispensatum fuit a Hugone McFadden P.P."). The profile's marriage notes on the priest apply to entries 1 to 130 only.
+- There is a gap from 28 Mar 1873 (entry 130) to 11 May 1873 (entry 131) with consecutive numbers, so no entries are missing.
+- Entry 135 is faint and mostly unread on the left page. Entries 139 and 140 have residences that need a second look.
+- Family links by name: the bride at 138 is a Devenny of Cornullin, as at 106; Brodbin recurs at 141, 106 and 130; the McGrane bride at 136 and 143 both give Moneymore[?]; the bride at 140 is a McCadden of Tully, daughter of Jacobus McCadden and Grace McGee[?].
+- Residence check on these 13 rows: of 78 residences, 35 are in the parish, 11 verified aliases, 11 near, 3 near elsewhere, 17 unmatched and 1 not read. Pettigo and Co. Leitrim[?] are outside the parish.
 
 ## First steps
 
