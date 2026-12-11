@@ -170,6 +170,15 @@ Entries 144 to 169 (27 Jul 1874 to 24 May 1876), 13 entries per spread, same lay
 - Family links: Walsh of Glasbolly at 150, 151, 159; Langan of Rockhill at 152 and 163; Mullen and Cleary parents of the bride at 166 and the groom at 167 (siblings); Tunney at 155, 165, 169; Trower at 148, 157, 169 (with the groom of DRH-M-p011-r113 as the bride's father at 169).
 - Residence check on these 26 rows: of 156 residences, 38 are in the parish, 31 verified aliases, 35 near, 5 ambiguous, 38 unmatched, 2 known elsewhere, 2 near elsewhere and 5 not read. Brady (10), Trower's Mountain, Ardaling, Glentown and Drumond are the commonest names waiting for a decision.
 
+## Civil cross-check: marriage images 4 to 6 (11 Oct to 24 Nov 1868)
+
+A certified GRO copy of the Laghey registrar's district marriage register, St Brigid's Ballintra, 1868, entries 26 to 29 (image 08217636, page 63), was supplied by Mike on 10 Dec 2026 and loaded as civil rows `CIV-M-laghey-1868-026` to `029` (batch B-2026-12-10-01, `image_read`). It covers the four parish rows DRH-M-p006-r43 to r46.
+
+- All four entries match a parish row by date, names and witnesses. The civil register uses English forenames where the parish register uses Latin ones (Owen for Eugenius, Daniel for Dionysius, Margaret for Margarita).
+- Trowers Mountain is written as the residence of both parties in civil entry 28 (Daniel Gettins and Margaret Trower), the same couple as DRH-M-p006-r45. So the locality name appears in two independent sources. It is not a Logainm townland and is not added to the place aliases. Mike's approach is to find corroborating sources for the individuals that allow the locality to be resolved to a townland. Census checks so far (Laghy DED, 1901 to 1926) place the distinctive surnames Gettins, Bartley and McCafferty at Carrick Upper and Lower Bar, with some Smith, McGrory and Kildea at Carrick East or West. This is moderate support only.
+- Differences from the parish readings, held open and left as read in the raw file: civil bride Mary where r43 reads Anna; civil residences Ardnagallagh and Ballintra where r43 residences are unreadable; civil groom's father Bryan Timmony where r44 reads Eduardi Timony; civil bride Winifred where r44's forename is unclear; civil bride Catherine where r46 reads Joanna[?].
+- The civil record for r43 gives the couple's residences as Ardnagallagh and Ballintra, while the parish witness residences read Trower's Mountain and Dromore. Not resolved.
+
 ## First steps
 
 1. Continue page by page with the next baptism images and the remaining marriage images, then put the open `[?]` readings that matter to a companion (see the protocol above), starting with those the user cannot settle himself.
