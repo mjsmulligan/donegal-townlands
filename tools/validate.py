@@ -91,9 +91,6 @@ bad += civil_observations.check_repo()
 media_errors, media_warnings, media_summary = media.check_repo(ROOT)
 bad += media_errors
 
-for _w in variants_reference.warnings():
-    print("warning: " + _w)
-
 for warning in media_warnings:
     print('warning: ' + warning)
 print(media_summary)

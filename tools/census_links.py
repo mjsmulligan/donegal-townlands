@@ -25,10 +25,9 @@ needs before bulk accepting could be considered (WP23). It changes nothing and r
 (data/research/associations/tree_census_links.csv) and reports how many it recovers and at what
 confidence, and whether any known link is replaced by a wrong one.
 
-Matching is within one DED. Surnames match only when identical or in a verified family in
-data/reference/surname_variants.csv. A given name variant counts as verified, or as a lead
-only, according to data/reference/given_name_variants.csv (verified rows only, unless --include-proposed-given-names, and
-then a link is capped at medium). Thresholds are in
+Matching is within one DED. Surnames match only when identical or in one family in
+data/reference/surname_variants.csv. A given name variant counts when
+data/reference/given_name_variants.csv lists it. Thresholds are in
 data/reference/census_link_config.json. Original spellings are kept. Normalisation is used
 only to compare.
 """
@@ -72,7 +71,7 @@ DEFAULTS = {
     "old_age_from": 60, "age_drift_max_old": 12, "place_variants": [],
     "household_min_supporters": 2, "household_support_min_confidence": "medium",
     "weights": {
-        "given_exact": 3, "given_verified": 2, "given_proposed": 1, "surname_exact": 2,
+        "given_exact": 3, "given_verified": 2, "surname_exact": 2,
         "surname_variant": 1, "age_drift_0_1": 3, "age_drift_2_3": 2, "age_drift_wide": 1,
         "household_support_each": 1, "household_support_max": 3, "household_conflict_each": -1,
         "household_conflict_max": 2, "same_townland": 1,
@@ -107,7 +106,7 @@ _VARIANTS: dict = {}
 
 
 def _variant_map(path: Path = CONFIG) -> dict:
-    """Spelling to canonical base spelling, from "place_variants" in the config (groups the user verified)."""
+    """Spelling to canonical base spelling, from "place_variants" in the config (groups the user agreed)."""
     key = str(path)
     if key not in _VARIANTS:
         out = {}
@@ -242,18 +241,17 @@ def first_key(first: str) -> str:
 
 
 class Names:
-    """Given names from the reference file and surnames from the verified surname families."""
+    """Given names from the reference file and surnames from the surname families."""
 
-    def __init__(self, given_rows=None, surname_rows=None, include_proposed=False):
+    def __init__(self, given_rows=None, surname_rows=None):
         self.surname_family = {}
-        self.given_map, self.given_proposed = given_names_reference.groups(include_proposed, given_rows or [])
+        self.given_map = given_names_reference.groups(given_rows or [])
         self.family_keys = collections.defaultdict(set)
         for k, fam in self.given_map.items():
             self.family_keys[fam].add(k)
         for r in (surname_rows or []):
-            if r["status"] == "verified":
-                for sp in r["spellings"]:
-                    self.surname_family[variants_reference.key(sp)] = r["family_id"]
+            for sp in r["spellings"]:
+                self.surname_family[variants_reference.key(sp)] = r["family_id"]
 
     def given(self, a: str, b: str) -> str:
         ka, kb = first_key(a), first_key(b)
@@ -263,7 +261,7 @@ class Names:
             return "exact"           # includes a spacing difference: Maryanne and Mary Anne
         fa = self.given_map.get(ka)
         if fa and fa == self.given_map.get(kb):
-            return "proposed" if fa in self.given_proposed else "verified"
+            return "verified"
         return ""
 
     def given_keys(self, first: str) -> set:
@@ -541,8 +539,6 @@ def grade(c: dict, household: bool = True) -> tuple[str, list[str]]:
         severe.append("relationship unlikely")
     if c["given"] == "verified":
         weak.append("given name variant")
-    if c["given"] == "proposed":
-        weak.append("given name variant not verified")
     if c["drift"] > c["limit"]:
         severe.append("age drift %d, beyond the limit for an older age at the later return" % c["drift"])
     elif c["drift"] > c["tol"]:
@@ -563,7 +559,7 @@ def grade(c: dict, household: bool = True) -> tuple[str, list[str]]:
 
 
 def method_text(c: dict) -> str:
-    bits = ["given " + {"exact": "exact", "verified": "verified variant", "proposed": "variant not verified"}[c["given"]],
+    bits = ["given " + {"exact": "exact", "verified": "verified variant"}[c["given"]],
             "surname " + {"exact": "exact", "variant": "verified family", "change": "differs, single in earlier return"}[c["surname"]],
             "age drift %d" % c["drift"]]
     bits.append("same townland" if c["same_townland"] else "different townland")
@@ -724,8 +720,8 @@ def surname_matches(rec: dict, wanted: str, names: Names) -> bool:
 
 
 def run_propose(census_dir: Path, out: Path, cfg: dict, only_ded=None, townland=None, surname=None, names=None,
-                include_proposed=False, decisions: Path | None = DECISIONS) -> dict:
-    names = names or Names(given_names_reference.load(GIVEN), variants_reference.load(), include_proposed)
+                decisions: Path | None = DECISIONS) -> dict:
+    names = names or Names(given_names_reference.load(GIVEN), variants_reference.load())
     rows = load_census(census_dir)
     reviewed = load_decisions(decisions) if decisions else {}
     per_ded = collections.defaultdict(list)
@@ -885,7 +881,7 @@ def calibrate(census_dir: Path, cfg: dict, records: Path = DECISIONS, names=None
     """Counts of accepted and rejected decisions by band, flag, pair of returns and DED. The band is the
     one the user saw when he decided. Flags are recomputed by proposing again with no decisions, because a
     decided link is stored without its flags; a decision the matcher no longer proposes is counted apart."""
-    names = names or Names(given_names_reference.load(GIVEN), variants_reference.load(), False)
+    names = names or Names(given_names_reference.load(GIVEN), variants_reference.load())
     return calibrate_rows(load_census(census_dir), cfg, load_decisions(records), names)
 
 
@@ -984,8 +980,8 @@ def tree_pairs(path: Path = TREE):
     return pairs
 
 
-def run_check(census_dir: Path, cfg: dict, decisions: Path = TREE, names=None, out=sys.stdout, include_proposed=False) -> dict:
-    names = names or Names(given_names_reference.load(GIVEN), variants_reference.load(), include_proposed)
+def run_check(census_dir: Path, cfg: dict, decisions: Path = TREE, names=None, out=sys.stdout) -> dict:
+    names = names or Names(given_names_reference.load(GIVEN), variants_reference.load())
     rows = load_census(census_dir)
     per_ded = collections.defaultdict(list)
     for r in rows:
@@ -1045,12 +1041,10 @@ def main(argv=None) -> int:
     for p in (p1, p2, p4):
         p.add_argument("--census-dir", type=Path, default=CENSUS_DIR)
         p.add_argument("--config", type=Path, default=CONFIG)
-        p.add_argument("--include-proposed-given-names", action="store_true",
-                       help="also treat proposed given-name families as equivalent, capped at medium")
     p1.add_argument("--out", type=Path, default=OUT_DIR)
     p1.add_argument("--ded")
     p1.add_argument("--townland", help="only links that involve this townland")
-    p1.add_argument("--surname", help="only links whose names have this surname or a verified spelling of it")
+    p1.add_argument("--surname", help="only links whose names have this surname or a listed spelling of it")
     p2.add_argument("--decisions", type=Path, default=TREE)
     args = ap.parse_args(argv)
     if args.cmd == "accept":
@@ -1058,8 +1052,7 @@ def main(argv=None) -> int:
         return run_accept(text, args.records, args.census_dir, args.reviewer, args.date, args.dry_run)
     cfg = load_config(args.config)
     if args.cmd == "propose":
-        summary = run_propose(args.census_dir, args.out, cfg, args.ded, args.townland, args.surname,
-                              include_proposed=args.include_proposed_given_names)
+        summary = run_propose(args.census_dir, args.out, cfg, args.ded, args.townland, args.surname)
         for ded, s in summary.items():
             print("%s: %d rows, %d links (high %d, medium %d, low %d; %d ambiguous; %d accepted and %d rejected by review)"
                   % (ded, s["rows"], s["links"], s["high"], s["medium"], s["low"], s["ambiguous"], s["accepted"], s["rejected"]))
@@ -1070,7 +1063,7 @@ def main(argv=None) -> int:
     if args.cmd == "calibrate":
         run_calibrate(args.census_dir, cfg, args.records)
         return 0
-    run_check(args.census_dir, cfg, args.decisions, include_proposed=args.include_proposed_given_names)
+    run_check(args.census_dir, cfg, args.decisions)
     return 0
 
 

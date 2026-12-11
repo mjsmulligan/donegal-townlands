@@ -1,6 +1,6 @@
 """Build a single-file review page for one townland's proposed census links (WP18).
 
-    python tools/census_review.py cullionboy [--include-proposed-given-names] [--out PATH]
+    python tools/census_review.py cullionboy [--out PATH]
 
 Runs the linker for the townland and writes an HTML page with accept and reject buttons.
 The page does not change the project. It produces a list of decisions that the user downloads (or
@@ -137,15 +137,13 @@ def main(argv=None) -> int:
     ap.add_argument("townland")
     ap.add_argument("--census-dir", type=Path, default=cl.CENSUS_DIR)
     ap.add_argument("--config", type=Path, default=cl.CONFIG)
-    ap.add_argument("--include-proposed-given-names", action="store_true")
     ap.add_argument("--show-all", action="store_true",
                     help="do not hide low links across townlands with no household support")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     out = args.out or cl.OUT_DIR / ("review_%s.html" % args.townland.lower().replace(" ", "_"))
     with tempfile.TemporaryDirectory() as tmp:
-        cl.run_propose(args.census_dir, Path(tmp), cl.load_config(args.config), townland=args.townland,
-                       include_proposed=args.include_proposed_given_names)
+        cl.run_propose(args.census_dir, Path(tmp), cl.load_config(args.config), townland=args.townland)
         rows = build_rows(sorted(Path(tmp).glob("*_links.csv")), hide=not args.show_all)
     if not rows:
         print("No proposed links involve %s." % args.townland)

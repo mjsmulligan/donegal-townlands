@@ -1102,7 +1102,7 @@ def join_civil(threads, civil_events, labels=None, slug=None):
     """Give the families of a townland their civil events and widen where each family appears to take them in.
     A surname that appears only in the civil records is a family too (a family is a surname, DECISIONS.md 2026-11-25):
     with `labels` and `slug` it gets its own thread, as a surname known only from the parish register does. A surname
-    is grouped only through verified rows of the dictionary. Returns (left, added): the (id, reason) of the events no
+    is grouped only through rows of the dictionary. Returns (left, added): the (id, reason) of the events no
     family can tell, and how many families the civil records added. Every family thread takes the civil events of its
     surname, whether told by the records alone or captioned by the user."""
     attached, left = cs.attach(threads, civil_events)

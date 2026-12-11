@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ballintra",
  "span": {
-  "from": "1901",
+  "from": "1868",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballintra, in Irish Baile an tSratha. Here is the story of Ballintra and its 94 families, from 1901 to 1926.",
+     "caption": "Ballintra, in Irish Baile an tSratha. Here is the story of Ballintra and its 94 families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "ballintra:census:1901",
-       "ballintra:census:1926"
+       "ballintra:census:1926",
+       "ballintra:civil:CIV-M-laghey-1868-026:bride"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "ballintra:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ballintra:ch:civil",
+     "time": {
+      "label": "1868",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Ballintra in one marriage, in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -2519,6 +2561,398 @@
      "thread": {
       "id": "ballintra:family:29",
       "label": "Gallagher"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-88",
+   "title": "The Travers family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:88",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-88",
+     "time": {
+      "label": "The Travers family",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:88"
+     },
+     "caption": "The Travers family appear in the records from 1868 to 1926. The civil registers add one marriage, in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:88",
+       "ballintra:civil:CIV-M-laghey-1868-026:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:88",
+      "label": "Travers"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycivil:88-1868-marriage-civ-m-laghey-1868-026-stated",
+     "kind": "familycivil",
+     "chapter": "ballintra:ch:family-88",
+     "time": {
+      "label": "11 October 1868",
+      "iso": "1868-10-11",
+      "sort": "1868-10-11",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:civil:CIV-M-laghey-1868-026:bride"
+     },
+     "caption": "Mary Trower married Owen Trower on 11 October 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:civil:CIV-M-laghey-1868-026:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Laghey district, 1868, entry 26",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "11th Oct 1868",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of St Brigid, Ballintra",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Owen Trower, age Full age, Widower, Flaxdresser, Ardnagallagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Andrew Trower, Labourer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary Trower, age Full age, Spinster, Ballintra",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Laurence Trower, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "John Ward P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Peter Trower and Thos McCormick",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "ballintra:family:88",
+      "label": "Travers"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:88-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-88",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:88:1901"
+     },
+     "caption": "Ballintra had two Travers households in 1901, headed by Mary and Ann.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:88:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Mary Travers",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Travers",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie Travers",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Ann Travers",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Cousin",
+        "name": "Catherine Travers",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Ann Trower",
+        "rent": "75",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "Catherine Ward",
+        "rent": "50",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:88",
+      "label": "Travers"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:88-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-88",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:88:1911"
+     },
+     "caption": "Ballintra had one Travers household in 1911, headed by Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:88:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Mary Travers",
+        "rent": "70",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:88",
+      "label": "Travers"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:88-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-88",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:88:1926"
+     },
+     "caption": "Ballintra had one Travers household in 1926, headed by Michael.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:88:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Michael Travers",
+        "rent": "41",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Lucy Travers",
+        "rent": "32",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Ellen Gaguire",
+        "rent": "63",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Josephen Travers",
+        "rent": "4",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary Fravers",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "John Travers",
+        "rent": "0",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Ann Gallagher",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Joseph Collie",
+        "rent": "10",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:88",
+      "label": "Travers"
      }
     }
    ]
@@ -14019,302 +14453,6 @@
      "thread": {
       "id": "ballintra:family:87",
       "label": "Torrens"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-88",
-   "title": "The Travers family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:88",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-88",
-     "time": {
-      "label": "The Travers family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:88"
-     },
-     "caption": "The Travers family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:88"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:88",
-      "label": "Travers"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:88-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-88",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:88:1901"
-     },
-     "caption": "Ballintra had two Travers households in 1901, headed by Mary and Ann.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:88:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Mary Travers",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James Travers",
-        "rent": "25",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Lizzie Travers",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Ann Travers",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Cousin",
-        "name": "Catherine Travers",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Ann Trower",
-        "rent": "75",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "Catherine Ward",
-        "rent": "50",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:88",
-      "label": "Travers"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:88-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-88",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:88:1911"
-     },
-     "caption": "Ballintra had one Travers household in 1911, headed by Mary.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:88:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Mary Travers",
-        "rent": "70",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:88",
-      "label": "Travers"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:88-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-88",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:88:1926"
-     },
-     "caption": "Ballintra had one Travers household in 1926, headed by Michael.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:88:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Michael Travers",
-        "rent": "41",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Lucy Travers",
-        "rent": "32",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Ellen Gaguire",
-        "rent": "63",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Josephen Travers",
-        "rent": "4",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary Fravers",
-        "rent": "2",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "John Travers",
-        "rent": "0",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Ann Gallagher",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Joseph Collie",
-        "rent": "10",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:88",
-      "label": "Travers"
      }
     }
    ]

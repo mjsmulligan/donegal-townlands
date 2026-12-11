@@ -73,9 +73,8 @@ class PeopleTests(unittest.TestCase):
 
 
 class MatchTests(unittest.TestCase):
-    def test_only_verified_variants_link_spellings(self):
-        rows = [{"status": "verified", "spellings": ["Gildea", "Guildea"]},
-                {"status": "proposed", "spellings": ["Quin", "Quinn"]}]
+    def test_only_listed_variants_link_spellings(self):
+        rows = [{"spellings": ["Gildea", "Guildea"]}]
         v = rsc.variant_keys(rows)
         table = {"guildea": {"1901 census"}, "quinn": {"1911 census"}}
         self.assertEqual(rsc.find("gildea", v, table), ("guildea", {"1901 census"}))

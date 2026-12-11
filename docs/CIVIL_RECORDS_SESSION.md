@@ -32,9 +32,9 @@ All four provenance values are accepted. No row has to be checked against an ori
    structural or provenance gap as a question. Put the answers in the intake and run again.
 4. **Optional check**: if the user checks a transcription against the image, the method is `image_checked`.
 5. **Review, without blocking**: the dry run lists places that are not resolved and surnames that are in no verified
-   dictionary row. They stay listed in `data/processed/civil_records/place_review.csv` and `surname_review.csv`. Only the
-   user verifies a place (`data/reference/civil_place_aliases.csv`) or a surname variant
-   (`data/reference/surname_variants.csv`).
+   dictionary row. They stay listed in `data/processed/civil_records/place_review.csv` and `surname_review.csv`. A place
+   spelling (`data/reference/place_aliases.csv`) or a surname variant (`data/reference/surname_variants.csv`) is
+   added only after it has been discussed with the user and agreed.
 6. **Apply**: the same command with `--apply`. It writes the rows, logs the batch in `batches.csv` and rebuilds
    `data/processed/civil_records/`. Nothing is written unless the whole result passes `tools/civil_records.py`.
 7. **Rebuild and check**: `python tools/build_story.py --all`, `python tools/build.py`, `python tools/validate.py`,

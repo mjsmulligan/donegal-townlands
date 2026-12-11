@@ -7,19 +7,19 @@ a reading more plausible, absence does not disprove it, and neither decides what
 
 Each surname is put in one tier, the strongest that applies:
 
-  townland   the surname (or a verified variant) is held for the townland the entry gives for that
+  townland   the surname (or a listed variant) is held for the townland the entry gives for that
              person, in a census return (1901, 1911, 1926) or the Griffith's index
   area       held in a DED that covers the register's civil parish, but not for that townland
   elsewhere  held only in DEDs outside the register's parish
   not_found  not held anywhere: the review queue
 
 A surname counts as matched only when the spelling is the same once case and punctuation are set aside,
-or when a verified row of `data/reference/surname_variants.csv` links the two spellings. Proposed
-variants and similar spellings are listed for review in `near_forms` but never make a match.
+or when a row of `data/reference/surname_variants.csv` links the two spellings. Similar spellings are
+listed for review in `near_forms` but never make a match.
 
 A person has a townland only where the entry ties one to them: the residence for the child and parents
 of a baptism, R for the couple, PR for the parents and WR for the witnesses of a marriage. Sponsors
-have none. A residence counts only where it matches a place-table townland by name or a verified alias.
+have none. A residence counts only where it matches a place-table townland by name or a listed alias.
 The `coverage` column says when the townland's DED, or part of the parish area, has no census held, so
 a weak tier there can mean missing data rather than a doubtful reading.
 
@@ -32,20 +32,20 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import attach_census  # noqa: E402
+import place_match as pm  # noqa: E402
 import variants_reference  # noqa: E402
 from register_places_check import full as place_full, key as place_key  # noqa: E402
 
 NLI = ROOT / "data/source/nli_parish"
 PLACES = ROOT / "data/processed/places/places.csv"
 GRIFFITHS = ROOT / "data/source/griffiths"
-ALIASES = [ROOT / "data/reference/register_place_aliases.csv", ROOT / "data/reference/civil_place_aliases.csv"]
 OUT = ROOT / "data/processed/register_surname_check.csv"
 
 # The register's civil parish (Logainm id) and whether a baptism names the child with a surname.
 # Tawnawilly gives the child's forename only. Add a register here when its raw files are committed.
 REGISTERS = {
-    "drumhome": {"civil_parish": "785", "child_surname": True},
-    "tawnawilly": {"civil_parish": "784", "child_surname": False},
+    "drumhome": {"civil_parish": pm.REGISTER_PARISH["drumhome"], "child_surname": True},
+    "tawnawilly": {"civil_parish": pm.REGISTER_PARISH["tawnawilly"], "child_surname": False},
 }
 TIERS = ("townland", "area", "elsewhere", "not_found")
 PREFIXES = {"mc", "mac", "o", "o'"}
@@ -182,11 +182,9 @@ class Evidence:
 
 
 def variant_keys(rows):
-    """key -> set of keys linked to it by verified rows of the surname dictionary (itself included)."""
+    """key -> set of keys linked to it by rows of the surname dictionary (itself included)."""
     out = collections.defaultdict(set)
     for r in rows:
-        if r["status"] != "verified":
-            continue
         ks = {skey(s) for s in r["spellings"]}
         for k in ks:
             out[k] |= ks
@@ -202,26 +200,27 @@ def find(k, variants, table):
 
 
 def place_index(civil_parish):
-    """Residence key -> logainm ids, preferring townlands in the register's parish, then verified aliases."""
+    """The shared matcher's inputs for a register's parish, and this check's looser tables (suffixes dropped) for the
+    residences the matcher does not settle."""
     places = list(csv.DictReader(open(PLACES, encoding="utf-8-sig", newline="")))
-    by_name = {r["name_en"]: r["logainm_id"] for r in places if r["place_type"] == "townland"}
     inside, outside = collections.defaultdict(list), collections.defaultdict(list)
     for r in places:
         if r["place_type"] == "townland":
             for k in {place_full(r["name_en"]), place_key(r["name_en"])}:
                 (inside if r["civil_parish_id"] == civil_parish else outside)[k].append(r["logainm_id"])
-    for path in ALIASES:
-        if path.is_file():
-            for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
-                tid = r.get("logainm_id") or by_name.get(r.get("townland", ""))
-                if r.get("status") == "verified" and tid:
-                    inside[place_full(r["alias"])].append(tid)
-    return inside, outside
+    shared = (pm.townlands(), pm.aliases(), pm.townland_ids(civil_parish_id=civil_parish))
+    return shared, inside, outside
 
 
-def resolve_place(text, inside, outside):
+def resolve_place(text, index):
+    """Logainm IDs for a residence. The shared matcher goes first, with the register's parish settling a name shared
+    by two townlands; a residence it cannot place is tried against the looser tables."""
     if not text or not place_key(text):
         return []
+    (held, alias_rows, parish_ids), inside, outside = index
+    lid, _, how = pm.resolve(text, held, alias_rows, prefer=parish_ids)
+    if lid:
+        return [lid]
     for table in (inside, outside):
         for k in (place_full(text), place_key(text)):
             if table.get(k):
@@ -241,7 +240,7 @@ def check(register, ev, variants, verbose_forms=True):
     area_forms = collections.Counter()
     for d in area_held:
         area_forms.update(ev.forms[d])
-    inside, outside = place_index(cfg["civil_parish"])
+    index = place_index(cfg["civil_parish"])
     for path in sorted((NLI / register / "raw").glob("*_raw.csv")):
         for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
             reading = r.get("resolved_reading") or r.get("reading_1") or ""
@@ -250,7 +249,7 @@ def check(register, ev, variants, verbose_forms=True):
                 if not surname:
                     continue
                 k = skey(surname)
-                tids = resolve_place(residence, inside, outside)
+                tids = resolve_place(residence, index)
                 t_key, t_ev = None, set()
                 for tid in tids:
                     t_key, t_ev = find(k, variants, ev.townland.get(tid, {}))
@@ -282,9 +281,7 @@ def check(register, ev, variants, verbose_forms=True):
                 if tier != "townland":
                     pool = {skey(f): f for f in area_forms}
                     hits = difflib.get_close_matches(k, [p for p in pool if p != k], n=3, cutoff=0.75)
-                    lead = [f"{s} (proposed variant)" for fam in variants_reference.lookup(surname)
-                            if fam["status"] == "proposed" for s in fam["spellings"] if skey(s) != k]
-                    near = "; ".join(lead + [pool[h] for h in hits])
+                    near = "; ".join(pool[h] for h in hits)
                 yield {
                     "register": register, "row_id": r["row_id"], "record_type": r["record_type"], "role": role,
                     "name_as_read": name, "surname": surname, "doubtful": "yes" if doubtful else "",

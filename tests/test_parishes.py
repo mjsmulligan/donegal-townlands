@@ -43,7 +43,7 @@ class ParishLayerTests(unittest.TestCase):
             "civil_parish_id,name_en,townlands_listed,source,checked_date\n"
             "784,Donegal,73,x,2026-12-05\n785,Drumhome,106,x,2026-12-05\n", encoding="utf-8")
         baptisms = root / "baptisms.csv"
-        baptisms.write_text("townland,townland_status\nAlpha,verified\nAlpha,dictionary\nAlpha,unresolved\nBeta,proposed\n",
+        baptisms.write_text("townland,townland_status,logainm_id\nAlpha,verified,1\nAlpha,dictionary,1\nAlpha,unresolved,1\nBeta,proposed,2\n",
                             encoding="utf-8")
         self.saved = parishes.ROOT, parishes.PLACES, parishes.BAPTISMS
         parishes.ROOT, parishes.PLACES, parishes.BAPTISMS = root, places, baptisms

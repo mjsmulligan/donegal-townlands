@@ -14,10 +14,28 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import register_places_check as rpc  # noqa: E402
 
-PARISH = {rpc.key("Mullanasole"): "Mullanasole", rpc.key("Ballintra"): "Ballintra",
-          rpc.key("Cormullin"): "Cormullin"}
-ELSEWHERE = {rpc.key("Clogher"): "Clogher", rpc.key("Druminnin"): "Druminnin"}
-ALIAS = {rpc.key("Mullinasole"): "Mullanasole"}
+import place_match as pm  # noqa: E402
+
+
+def make_ctx(parish=(), elsewhere=(), aliases=()):
+    """A Context from small invented lists: parish [(id, name)], elsewhere [name], aliases [(alias, id, name)]."""
+    p, e, al = rpc.Names(), rpc.Names(), rpc.Names()
+    held, alias_rows, ids = {}, {}, set()
+    for lid, name in parish:
+        ids.add(lid)
+        held.setdefault(pm.key(name), []).append((lid, name))
+        for part in name.split(" or "):
+            p.add(part, name)
+    for name in elsewhere:
+        e.add(name, name)
+    for alias, lid, name in aliases:
+        al.add(alias, name)
+        alias_rows[pm.key(alias)] = {"alias": alias, "logainm_id": lid, "townland": name}
+    return rpc.Context(p, e, al, held, alias_rows, ids)
+
+
+CTX = make_ctx(parish=[("1", "Mullanasole"), ("2", "Ballintra"), ("3", "Cormullin")],
+               elsewhere=["Clogher", "Druminnin"], aliases=[("Mullinasole", "1", "Mullanasole")])
 
 
 class KeyTests(unittest.TestCase):
@@ -56,7 +74,7 @@ class FieldTests(unittest.TestCase):
 
 class ClassifyTests(unittest.TestCase):
     def check(self, raw):
-        return rpc.classify(raw, PARISH, ELSEWHERE, ALIAS)
+        return rpc.classify(raw, CTX)
 
     def test_exact_parish_name(self):
         self.assertEqual(self.check("Ballintra"), ("in_parish", "Ballintra", "1.00"))
@@ -65,8 +83,8 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(self.check("Mullinasole"), ("verified_alias", "Mullanasole", "1.00"))
 
     def test_parish_name_wins_over_alias(self):
-        alias = {rpc.key("Ballintra"): "Something else"}
-        self.assertEqual(rpc.classify("Ballintra", PARISH, ELSEWHERE, alias)[0], "in_parish")
+        ctx = make_ctx(parish=[("2", "Ballintra")], aliases=[("Ballintra", "9", "Something else")])
+        self.assertEqual(rpc.classify("Ballintra", ctx)[0], "in_parish")
 
     def test_near_parish_offers_candidates_and_a_similarity(self):
         status, cand, sim = self.check("Ballintrae")
@@ -91,15 +109,12 @@ class ClassifyTests(unittest.TestCase):
 class SuffixCollisionTests(unittest.TestCase):
     """Townlands that differ only by a suffix must not hide each other (found 2026-12-07)."""
     def setUp(self):
-        self.parish = rpc.Names()
-        for name in ("Mullanasole", "Mullanasole Barr", "Ardeelan Lower", "Ardeelan Upper", "Rath Mountain", "Rath"):
-            self.parish.add(name, name)
-        self.parish.add("Laghy Barr", "Ardbane or Laghy Barr")
-        self.parish.add("Ardbane", "Ardbane or Laghy Barr")
-        self.parish.add("Laghy", "Laghy")
+        names = ("Mullanasole", "Mullanasole Barr", "Ardeelan Lower", "Ardeelan Upper", "Rath Mountain", "Rath",
+                 "Ardbane or Laghy Barr", "Laghy")
+        self.ctx = make_ctx(parish=[(str(i), n) for i, n in enumerate(names, 1)])
 
-    def check(self, raw):
-        return rpc.classify(raw, self.parish, rpc.Names(), rpc.Names())
+    def check(self, raw, ctx=None):
+        return rpc.classify(raw, ctx or self.ctx)
 
     def test_a_full_name_matches_its_own_townland(self):
         self.assertEqual(self.check("Mullanasole"), ("in_parish", "Mullanasole", "1.00"))
@@ -119,27 +134,26 @@ class SuffixCollisionTests(unittest.TestCase):
         self.assertEqual(set(cand.split("; ")), {"Mullanasole", "Mullanasole Barr"})
 
     def test_an_exact_alias_beats_a_suffix_match(self):
-        alias = rpc.Names()
-        alias.add("Mullinasole Barr", "Mullanasole Barr")
-        self.assertEqual(rpc.classify("Mullinasole Barr", self.parish, rpc.Names(), alias),
-                         ("verified_alias", "Mullanasole Barr", "1.00"))
+        ctx = make_ctx(parish=[("1", "Mullanasole"), ("2", "Mullanasole Barr")],
+                       aliases=[("Mullinasole Barr", "2", "Mullanasole Barr")])
+        self.assertEqual(self.check("Mullinasole Barr", ctx), ("verified_alias", "Mullanasole Barr", "1.00"))
 
 
 class RealFileTests(unittest.TestCase):
     def test_the_reference_lists_load(self):
-        parish, elsewhere, alias = rpc.load()
-        names = {n for names in parish.all.values() for n in names}
-        self.assertGreaterEqual(len(names), 100)       # Drumhome lists 106 townlands
-        self.assertTrue(elsewhere)
-        self.assertIn(rpc.key("Mullinasole"), alias)
+        ctx = rpc.load()
+        self.assertEqual(len(ctx.parish_ids), 106)     # Drumhome civil parish in places.csv
+        self.assertTrue(ctx.elsewhere)
+        self.assertIn(rpc.key("Mullinasole"), ctx.alias)
 
     def test_every_drumhome_register_alias_points_to_a_parish_townland(self):
-        parish, _, _ = rpc.load()
-        names = {n for names in parish.all.values() for n in names}
+        ctx = rpc.load()
+        names = {n for names in ctx.parish.all.values() for n in names}
         import csv
-        with (ROOT / "data/reference/register_place_aliases.csv").open(encoding="utf-8-sig", newline="") as h:
+        with (ROOT / "data/reference/place_aliases.csv").open(encoding="utf-8-sig", newline="") as h:
             for r in csv.DictReader(h):
-                self.assertIn(r["townland"], names, r["alias"])
+                if "Drumhome parish register" in r["basis"]:
+                    self.assertIn(r["townland"], names, r["alias"])
 
     def test_the_check_runs_over_both_raw_files(self):
         for kind in ("baptisms", "marriages"):

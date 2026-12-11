@@ -5,16 +5,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools import civil_observations as co
+from tools import civil_observations as co, place_match as pm
 from tools import civil_records as cr
 
 HELD = {'aghlem': [('14271', 'Aghlem')], 'straness': [('14300', 'Straness')], 'tully': [('1', 'Tully'), ('2', 'Tully')],
         'loughkip': [('14283', 'Loughkip')]}
-ALIASES = {'stranass': dict(alias='Stranass', logainm_id='14300', townland='Straness', status='proposed'),
-           'leghowney': dict(alias='Leghowney', logainm_id='14281', townland='Leghawny', status='verified')}
-FAMILIES = [dict(family_id='mccadden', label='McCadden', spellings=['McCadden', 'McAdden'], status='proposed'),
-            dict(family_id='gildea', label='Gildea', spellings=['Gildea', 'Kildea'], status='verified'),
-            dict(family_id='nope', label='Nope', spellings=['Nope', 'Pone'], status='rejected')]
+ALIASES = {'stranass': dict(alias='Stranass', logainm_id='14300', townland='Straness'),
+           'leghowney': dict(alias='Leghowney', logainm_id='14281', townland='Leghawny')}
+FAMILIES = [dict(family_id='mccadden', label='McCadden', spellings=['McCadden', 'McAdden']),
+            dict(family_id='gildea', label='Gildea', spellings=['Gildea', 'Kildea'], )]
 DEFAULTS = {'B-1': dict(batch_id='B-1', surname='McCadden', basis='the study heading')}
 
 
@@ -56,26 +55,22 @@ class NameTests(unittest.TestCase):
 
 class PlaceTests(unittest.TestCase):
     def test_places_resolve_without_guessing(self):
-        r = lambda t: co.resolve_place(t, HELD, ALIASES)
+        r = lambda t: pm.resolve(t, HELD, ALIASES)
         self.assertEqual(r('Aghlem'), ('14271', 'Aghlem', 'exact'))
         self.assertEqual(r('Lough Kip'), ('14283', 'Loughkip', 'exact'))
-        self.assertEqual(r('Stranass'), ('14300', 'Straness', 'alias_proposed'))
-        self.assertEqual(r('Leghowney'), ('14281', 'Leghawny', 'alias_verified'))
+        self.assertEqual(r('Stranass'), ('14300', 'Straness', 'alias'))
+        self.assertEqual(r('Leghowney'), ('14281', 'Leghawny', 'alias'))
         self.assertEqual(r('Tully'), ('', '', 'ambiguous'))
         self.assertEqual(r('Auchlin'), ('', '', 'unmatched'))
         self.assertEqual(r(''), ('', '', ''))
-
-    def test_a_rejected_alias_does_not_resolve(self):
-        rows = {'x': dict(alias='X', logainm_id='1', townland='T', status='rejected')}
-        self.assertEqual(co.resolve_place('X', {}, rows), ('', '', 'unmatched'))
 
 
 class FamilyTests(unittest.TestCase):
     def test_families_by_dictionary_status(self):
         f = lambda s: co.family_of(s, FAMILIES)
-        self.assertEqual(f('Kildea'), ('gildea', 'Gildea', 'verified'))
-        self.assertEqual(f('McAdden'), ('mccadden', 'McCadden', 'proposed'))
-        self.assertEqual(f('Mc Cadden'), ('mccadden', 'McCadden', 'proposed'))
+        self.assertEqual(f('Kildea'), ('gildea', 'Gildea', 'listed'))
+        self.assertEqual(f('McAdden'), ('mccadden', 'McCadden', 'listed'))
+        self.assertEqual(f('Mc Cadden'), ('mccadden', 'McCadden', 'listed'))
         self.assertEqual(f('Pone'), ('', '', 'none'))
         self.assertEqual(f('Smith'), ('', '', 'none'))
         self.assertEqual(f(''), ('', '', ''))
@@ -140,7 +135,7 @@ class ObservationTests(unittest.TestCase):
         self.assertEqual((obs['groom']['surname_as_recorded'], obs['groom']['surname_basis']), ('McCadden', 'study_heading'))
         self.assertEqual(obs['groom_father']['surname_as_recorded'], 'McCadden')
         self.assertEqual((obs['bride']['surname_as_recorded'], obs['bride']['surname_basis']), ('Gallagher', 'recorded'))
-        self.assertEqual((obs['groom']['townland'], obs['groom']['place_status']), ('Straness', 'alias_proposed'))
+        self.assertEqual((obs['groom']['townland'], obs['groom']['place_status']), ('Straness', 'alias'))
         self.assertEqual(obs['groom']['place_role'], 'residence')
         self.assertEqual(obs['bride']['place_as_written'], '')
         self.assertEqual(obs['groom_father']['place_as_written'], '')
@@ -179,7 +174,7 @@ class ObservationTests(unittest.TestCase):
         d = dict(b, row_id='CIV-B-prov-003', place_born='Aghlem')
         obs = self.build(births=[b, c, d])
         review = co.place_review(obs, ALIASES, HELD)
-        self.assertEqual([(r['place_as_written'], r['place_status']) for r in review], [('Stranass', 'alias_proposed')])
+        self.assertEqual([(r['place_as_written'], r['place_status']) for r in review], [('Stranass', 'alias')])
 
     def test_the_real_derived_files_are_current_and_the_reference_is_valid(self):
         self.assertEqual(co.check_reference(), [])

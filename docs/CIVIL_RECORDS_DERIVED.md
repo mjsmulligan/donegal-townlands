@@ -24,27 +24,27 @@ The source files are append only and keep every value as written. Everything bel
 |---|---|
 | `obs_id` | `civil:<row_id>:<role>`. Deterministic. A row renamed from a provisional ID to its entry number gets a new `obs_id` and keeps the old one in `previous_obs_id`, so a link made to it can follow. |
 | `name_as_written`, `forename`, `surname_as_recorded` | As the source gives them. `surname_basis` says where the surname came from: `recorded`, `child` (a father given by forename in a birth whose child carries the surname) or `study_heading` (a party given by forename under a study column headed McCadden, see `data/reference/civil_batch_surnames.csv`). |
-| `family_id`, `family_label`, `family_status` | The surname looked up in `data/reference/surname_variants.csv`. `verified` groups spellings on a page. `proposed` is a lead and changes nothing. `none` means no row. |
+| `family_id`, `family_label`, `family_status` | The surname looked up in `data/reference/surname_variants.csv`. `listed` means a dictionary row holds the spelling and groups it on a page. `none` means no row. |
 | `event_date_as_written`, `event_date_iso`, `date_precision` | The date as written and as ISO (`day`, `month`, `year`). A date that is not clear is left empty, not guessed. |
 | `place_as_written`, `place_role` | The place and what it is: `born`, `died` or `residence`. |
-| `logainm_id`, `townland`, `place_status` | `exact` (the spelling is a townland's name), `alias_verified` or `alias_proposed` (through `data/reference/civil_place_aliases.csv`), `unmatched`, `ambiguous`. Nothing is guessed. `data/processed/civil_records/place_review.csv` lists every spelling that is not exact, for the user. |
+| `logainm_id`, `townland`, `place_status` | `exact` (the spelling is a townland's name), `alias` (through `data/reference/place_aliases.csv`), `unmatched`, `ambiguous`. Nothing is guessed. `data/processed/civil_records/place_review.csv` lists every spelling that is not exact, for the user. |
 
-Each observation also carries `source_comment`, the source row's `comment` unchanged, so a research explanation stays traceable. `surname_review.csv` lists every surname as recorded that no verified dictionary row holds.
+Each observation also carries `source_comment`, the source row's `comment` unchanged, so a research explanation stays traceable. `surname_review.csv` lists every surname as recorded that no dictionary row holds.
 
 ## 3. Place spellings
 
-`data/reference/civil_place_aliases.csv` holds one row for each spelling that is not a townland's own name. A row is `proposed`, `verified` or `rejected`. Only the user verifies a row. Six rows are held (Stranass, Leghowney, Clarlougheske, Drumadowney, Aughlin, Auchlin), all `verified` by the user on 2026-11-29, who verified every variant in the McCadden study.
+`data/reference/place_aliases.csv` holds one row for each spelling that is not a townland's own name, shared by every source and read through `tools/place_match.py`, which can narrow the candidates to a source's own context (a census DED, a register's civil parish). A row is added only after it has been discussed with the user and agreed, so every row applies.
 
 ## 4. The townland story
 
 `tools/civil_story.py` makes one event for each birth, marriage or death that places a named person in a townland, and `tools/build_story.py` tells them in the thread of the family of that surname, in the same plain voice as the rest of the story. Rules:
 
-- A family is a surname as recorded, grouped only through verified dictionary rows. A surname seen only in the civil records gets its own thread (section 4.1).
+- A family is a surname as recorded, grouped only through dictionary rows. A surname seen only in the civil records gets its own thread (section 4.1).
 - Every family thread takes its civil events, whether it is told by the records alone or carries a caption the user wrote (2026-11-30). A civil beat sits beside the family's own beats and is never written into the user's caption.
 - The townland intro and the families intro widen their years to the civil years, and each family's header slide names what the civil registers add (`widen_span`, `civil_sentence` in `tools/build_story.py`).
 - A birth is the child's, a death the person who died, a marriage each party whose residence is the townland.
 - Children of the same parents are one beat, told as a family. Other events of one kind in one year make one beat.
-- Certainty is a matter of research, not provenance (decision D5 of `docs/TOWNLAND_STORY_SPEC.md`). A beat is **stated** when the place is a townland's own name or a verified alias and no research question is open on it; a marriage's place is held as the residence of the party it is recorded for. It is **possible**, and says "possibly" once, only for a specific unresolved question: a proposed spelling, or an open row of `data/reference/civil_research_questions.csv`. Certainty is never mixed in one beat.
+- Certainty is a matter of research, not provenance (decision D5 of `docs/TOWNLAND_STORY_SPEC.md`). A beat is **stated** when the place is a townland's own name or a listed alias and no research question is open on it; a marriage's place is held as the residence of the party it is recorded for. It is **possible**, and says "possibly" once, only for a specific unresolved question: an open row of `data/reference/civil_research_questions.csv`. Certainty is never mixed in one beat.
 - An age of 0 is not told. A marriage party's father is not named.
 - No age limit is applied to civil records: the public sources they come from have already applied their own privacy checks (2026-12-04).
 
@@ -56,7 +56,7 @@ Current behaviour, following the decisions of 2026-11-29 and 2026-11-30 and buil
 
 | Case | Result |
 |---|---|
-| the surname (or a verified variant) has a thread | the event joins it |
+| the surname (or a listed variant) has a thread | the event joins it |
 | the townland has threads but none for the surname | a thread is made for that surname, holding its civil events. No person is matched and no relationship is made |
 | the townland has no family thread at all | threads are made from the civil surnames in the same way (2026-12-04). They are played only where the case has enough events for a story |
 | the case has no story, or the place or surname is missing or the place unresolved | the observation is kept and not told |

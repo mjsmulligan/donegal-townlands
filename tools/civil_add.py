@@ -285,10 +285,10 @@ def review_places(plan, tmp, today=None):
     obs = [o for o in co.observations(directory=tmp) if o['row_id'] in wanted]
     places = {}
     for o in obs:
-        if o['place_as_written'] and o['place_status'] in ('unmatched', 'ambiguous', 'alias_proposed'):
+        if o['place_as_written'] and o['place_status'] in ('unmatched', 'ambiguous'):
             places.setdefault(o['place_as_written'], (o['place_status'], []))[1].append(o['row_id'])
     surnames = sorted({f"{o['surname_as_recorded']} ({o['family_status']})" for o in obs
-                       if o['surname_as_recorded'] and o['family_status'] != 'verified'})
+                       if o['surname_as_recorded'] and o['family_status'] != 'listed'})
     return places, surnames
 
 
@@ -347,7 +347,7 @@ def show(plan, places=(), surnames=()):
         for place, (status, rows) in sorted(places.items()):
             out.append(f'For review, does not block: place {place!r} ({status}, {", ".join(rows)})')
         if surnames:
-            out.append('For review, does not block: surnames not in a verified dictionary row: ' + ', '.join(surnames))
+            out.append('For review, does not block: surnames not in a dictionary row: ' + ', '.join(surnames))
     return '\n'.join(out)
 
 

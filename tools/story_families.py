@@ -1,6 +1,6 @@
 """Families for the townland story (docs/TOWNLAND_STORY_SPEC.md, section 10).
 
-For the story a family is a surname (DECISIONS.md, 2026-11-25). Spellings group only through verified rows of
+For the story a family is a surname (DECISIONS.md, 2026-11-25). Spellings group only through rows of
 data/reference/surname_variants.csv, as everywhere else in the project. This module reads the records a case
 holds and gives the story four things:
 
@@ -37,15 +37,14 @@ def _head(row):
 
 
 class Labels:
-    """Spelling to family label. A verified row gives its label; otherwise the spelling as recorded, in the
+    """Spelling to family label. A dictionary row gives its label; otherwise the spelling as recorded, in the
     mixed case a source gave it (Griffith's index is in capitals, so the case comes from another source)."""
 
     def __init__(self, mixed_case_spellings):
         self.verified = {}
         for r in vr.load():
-            if r['status'] == 'verified':
-                for s in r['spellings']:
-                    self.verified[vr.key(s)] = r['label']
+            for s in r['spellings']:
+                self.verified[vr.key(s)] = r['label']
         self.shown = {}
         for s in mixed_case_spellings:
             if s and s != s.upper():
@@ -56,7 +55,7 @@ class Labels:
         return self.verified.get(k) or self.shown.get(k) or re.sub(r'\bMc([a-z])', lambda m: 'Mc' + m.group(1).upper(), str(spelling).strip().title())
 
     def spellings_of(self, label):
-        """Every spelling a label stands for: the verified row's list, or the label itself. A label like
+        """Every spelling a label stands for: the dictionary row's list, or the label itself. A label like
         'Gethins (McGettigan)' stands for each name in it."""
         out = set()
         for token in re.split(r'[()]', label):
@@ -66,7 +65,7 @@ class Labels:
             k = vr.key(token)
             out.add(k)
             for r in vr.load():
-                if r['status'] == 'verified' and k in {vr.key(s) for s in r['spellings']}:
+                if k in {vr.key(s) for s in r['spellings']}:
                     out |= {vr.key(s) for s in r['spellings']}
         return out
 
@@ -281,8 +280,8 @@ def threads(base, name):
 
 
 def auto_threads(name, census, estate, grif, labels):
-    """A thread for each family name in the records, in name order. The name is the label of a verified
-    variants row or the spelling as recorded, so spellings group only where the user has verified them. A
+    """A thread for each family name in the records, in name order. The name is the label of a
+    variants row or the spelling as recorded, so spellings group only where the user has agreed them. A
     thread built here has no authored family caption: it is told by the records alone (`auto`)."""
     found = {}
     for r in estate:
@@ -338,6 +337,7 @@ MARRIAGES = bt.NORMALISED.parent / 'tawnawilly_marriages_normalised.csv'
 
 
 def register_event(name, today, display=None):
+    place_id = bt.case_logainm_id(build.ROOT / 'townlands' / name)
     """The parish register as one milestone: how many baptisms and marriages it holds for the townland.
     Counts the same rows the baptism events are made from (place stated or doubtful, reading agreed, 100 years
     old), but also the one with only a month, which cannot be placed on an exact day as a baptism event. A marriage entry has no
@@ -347,7 +347,7 @@ def register_event(name, today, display=None):
     raw = {r['row_id']: r for r in bt.read_rows(bt.REGISTER)} if bt.REGISTER.is_file() else {}
     years = []
     for n in bt.read_rows(bt.NORMALISED):
-        if (n.get('townland') or '').strip().casefold() != name.casefold():
+        if not bt.at_townland(n, display or name, place_id):
             continue
         if (n.get('townland_status') or '').strip() not in bt.PLACE_STATED + bt.PLACE_DOUBTFUL:
             continue

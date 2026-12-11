@@ -47,13 +47,13 @@ def observed():
 def main(argv):
     seen, rows = observed(), vr.load()
     if '--unassigned' in argv:
-        known = {vr.key(s) for r in rows if r['status'] != 'rejected' for s in r['spellings']}
+        known = {vr.key(s) for r in rows for s in r['spellings']}
         for k, e in sorted(seen.items(), key=lambda kv: -sum(kv[1]['where'].values())):
             if k not in known:
                 print('%4d  %s' % (sum(e['where'].values()), e['forms'].most_common(1)[0][0]))
         return 0
     for r in rows:
-        print('%s  [%s]  label %s' % (r['family_id'], r['status'], r['label']))
+        print('%s  label %s' % (r['family_id'], r['label']))
         for s in r['spellings']:
             e = seen.get(vr.key(s))
             where = ', '.join('%s x%d' % kv for kv in sorted(e['where'].items())) if e else 'not in the records held'
