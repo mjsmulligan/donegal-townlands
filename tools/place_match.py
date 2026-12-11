@@ -119,7 +119,8 @@ def check(path=ALIASES, places=PLACES):
     if header != FIELDS:
         return [f'place_aliases.csv header is {header}, expected {FIELDS}']
     held = townlands(places)
-    ids = {r['logainm_id'] for r in read_csv(places)}
+    names = {r['logainm_id']: r['name_en'] for r in read_csv(places) if r.get('place_type') == 'townland'}
+    kinds = {r['logainm_id']: r.get('place_type') for r in read_csv(places)}
     errors, seen = [], set()
     for i, r in enumerate(read_csv(path), 2):
         where = f'place_aliases.csv line {i} ({r.get("alias")})'
@@ -127,8 +128,13 @@ def check(path=ALIASES, places=PLACES):
         if k in seen:
             errors.append(where + ': alias repeats')
         seen.add(k)
-        if r['logainm_id'] not in ids:
-            errors.append(where + ': logainm_id is not in places.csv')
+        lid = r['logainm_id']
+        if lid not in kinds:
+            errors.append(where + f': logainm_id {lid} is not in places.csv')
+        elif lid not in names:
+            errors.append(where + f': logainm_id {lid} is a {kinds[lid] or "place"}, not a townland')
+        elif (r.get('townland') or '') != names[lid]:
+            errors.append(where + f': townland is "{r.get("townland")}" but logainm_id {lid} is "{names[lid]}"')
         if k in held:
             errors.append(where + ': the alias is already the exact name of a townland')
         for field in ('authority', 'basis'):

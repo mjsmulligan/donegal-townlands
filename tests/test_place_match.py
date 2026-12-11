@@ -49,6 +49,31 @@ class Check(unittest.TestCase):
         for words in ('not in places.csv', 'already the exact name', 'needs authority', 'needs basis', 'repeats'):
             self.assertIn(words, messages)
 
+    def check_rows(self, rows):
+        with tempfile.TemporaryDirectory() as tmp:
+            places = Path(tmp) / 'places.csv'
+            places.write_text('place_type,name_en,logainm_id\ntownland,Straness,14300\nded,Clogher,900\n', encoding='utf-8')
+            path = Path(tmp) / 'a.csv'
+            with path.open('w', encoding='utf-8', newline='') as h:
+                w = csv.DictWriter(h, pm.FIELDS, restval='')
+                w.writeheader()
+                for r in rows:
+                    w.writerow(dict(authority='user', basis='x', **r))
+            return pm.check(path, places)
+
+    def test_an_id_that_is_not_a_townland_is_reported(self):
+        msgs = self.check_rows([{'alias': 'Clog', 'logainm_id': '900', 'townland': 'Clogher'}])
+        self.assertEqual(len(msgs), 1)
+        self.assertIn('is a ded, not a townland', msgs[0])
+
+    def test_a_townland_name_that_does_not_match_the_id_is_reported(self):
+        msgs = self.check_rows([{'alias': 'Stranass', 'logainm_id': '14300', 'townland': 'Aghlem'}])
+        self.assertEqual(len(msgs), 1)
+        self.assertIn('townland is "Aghlem" but logainm_id 14300 is "Straness"', msgs[0])
+
+    def test_a_correct_row_passes(self):
+        self.assertEqual(self.check_rows([{'alias': 'Stranass', 'logainm_id': '14300', 'townland': 'Straness'}]), [])
+
 
 class OneAliasThroughEverySource(unittest.TestCase):
     """The agreed spelling Stranass is Straness (Logainm 14300). Every source resolves it to that one ID."""
@@ -86,10 +111,28 @@ class OneAliasThroughEverySource(unittest.TestCase):
         self.assertEqual(bn.Rules([]).townland('Stranass', []), ('Straness', 'verified', self.ID))
 
     def test_register_place_check_and_surname_check(self):
-        status, name, _ = rpc.classify('Stranass', rpc.load())
+        status, name, _ = rpc.classify('Stranass', rpc.load())    # Straness is in Drumhome parish
         self.assertEqual((status, name), ('verified_alias', 'Straness'))
         index = rsc.place_index(pm.REGISTER_PARISH['tawnawilly'])
         self.assertEqual(rsc.resolve_place('Stranass', index), [self.ID])
+
+
+class AliasesAreScopedToTheParish(unittest.TestCase):
+    def test_an_alias_for_another_parish_is_not_a_verified_alias_here(self):
+        ctx = rpc.load()                                   # Drumhome, civil parish 785
+        for alias, target in (('Ardatole', 'Ardatowel'),):
+            row = ctx.alias_rows[pm.key(alias)]
+            self.assertNotIn(row['logainm_id'], ctx.parish_ids)
+            status, _, _ = rpc.classify(alias, ctx)
+            self.assertNotEqual(status, 'verified_alias', alias)
+            self.assertNotIn(pm.key(alias), ctx.alias)
+            self.assertEqual(row['townland'], target)
+
+    def test_the_same_alias_is_verified_where_the_parish_holds_the_townland(self):
+        parish = pm.townland_ids(civil_parish_id='784')    # Donegal parish: Ardatowel is its townland
+        if '14235' in parish:
+            ctx = rpc.load(parish_id='784')
+            self.assertEqual(rpc.classify('Ardatole', ctx)[0:2], ('verified_alias', 'Ardatowel'))
 
 
 class SharedNamesAreSettledByContext(unittest.TestCase):

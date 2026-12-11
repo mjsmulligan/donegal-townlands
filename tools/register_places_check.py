@@ -77,9 +77,11 @@ def load(path=PLACES, alias_path=place_match.ALIASES, parish_id=PARISH_ID):
         if r["logainm_id"] in parish_ids:
             for part in re.split(r" or |, ", r["name_en"]):
                 parish.add(part, r["name_en"])
+    # Only an alias whose townland is in the parish is a verified alias here; the others are another parish's.
     alias_rows = place_match.aliases(alias_path)
     for r in alias_rows.values():
-        alias.add(r["alias"], r["townland"])
+        if r["logainm_id"] in parish_ids:
+            alias.add(r["alias"], r["townland"])
     return Context(parish, elsewhere, alias, place_match.townlands(path), alias_rows, parish_ids)
 
 
@@ -104,7 +106,7 @@ def classify(raw, ctx):
     _, name, how = place_match.resolve(raw.replace("[?]", ""), ctx.held, {}, scope=ctx.parish_ids)
     if how == "exact":
         return "in_parish", name, "1.00"
-    _, name, how = place_match.resolve(raw.replace("[?]", ""), {}, ctx.alias_rows)
+    _, name, how = place_match.resolve(raw.replace("[?]", ""), {}, ctx.alias_rows, scope=ctx.parish_ids)
     if how == "alias":
         return "verified_alias", name, "1.00"
     # This check's own review tiers: a part of a double name (Laghy Barr), then suffixes dropped, then near names.
