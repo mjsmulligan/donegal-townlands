@@ -9,14 +9,13 @@ Who the event is about:
   marriage   each party whose residence is this townland, in that party's family
 
 How sure the place is (D5). Provenance (study note, site, image) plays no part:
-  stated     the place is a townland's own name or a verified alias, and no research question is open on it. The
+  stated     the place is a townland's own name or an agreed alias, and no research question is open on it. The
              beat is told plainly. A marriage's place is held as the residence of the party it is recorded for.
-  possible   a specific question is unresolved: the place matches only through a proposed alias (an unverified
-             spelling), or an open row of data/reference/civil_research_questions.csv names the record. The beat says
+  possible   an open row of data/reference/civil_research_questions.csv names the record. The beat says
              "possibly", once. A source comment that explains an interpretation does not by itself cause this.
 
 Nothing here is linked across records: each event stands on its own, as a stage 1 source does. A family is a surname
-as recorded, grouped only through verified rows of the dictionary; a proposed row changes nothing here. The event's
+as recorded, grouped only through rows of the dictionary. The event's
 `family_key` is the surname as recorded, in the dictionary's key form, and the story matches it to a thread.
 
 No age limit is applied: civil records come from public sources that have already applied their own privacy checks.
@@ -43,7 +42,7 @@ SOURCE_LABEL = {
     'image_read': 'Civil registration of births, marriages and deaths, from the register image',
     'image_checked': 'Civil registration of births, marriages and deaths, from the register image',
 }
-PLACE_STATUS_STATED = ('exact', 'alias_verified')
+PLACE_STATUS_STATED = ('exact', 'alias')
 NONE_WORDS = ('', 'n/a', 'na', 'none')
 
 
@@ -226,14 +225,11 @@ def events_for(name, today=None, observations=None, questions=None):
                          if precise else f'{subject} married in {date["label"]}.']
             if question:
                 basis = 'civil_place_question'
-            elif civil['doubt']:
-                basis = 'civil_place_alias_proposed'
             else:
                 basis = 'civil_residence' if kind == 'marriage' else 'civil_place'
             label = {'civil_place': 'The place is given in the record.',
                      'civil_residence': "The place is held as this party's residence.",
-                     'civil_place_question': 'Open research question: ' + (question or ''),
-                     'civil_place_alias_proposed': 'The place is spelt differently from the townland, and the spelling is not yet verified.'}[basis]
+                     'civil_place_question': 'Open research question: ' + (question or '')}[basis]
             out.append({
                 'id': f'{name.lower()}:civil:{row_id}:{role}', 'type': 'civil', 'milestone': False,
                 'date': date, 'sort': sort, 'approximate_sort': not precise,

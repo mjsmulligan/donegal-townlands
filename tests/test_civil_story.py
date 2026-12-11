@@ -58,13 +58,8 @@ class EventTests(unittest.TestCase):
         self.assertFalse(e['civil']['doubt'])
         self.assertEqual(e['civil']['family_key'], 'mccadden')
 
-    def test_a_proposed_place_spelling_makes_the_event_doubtful(self):
-        ev = events(birth(1, 'Mary McCadden', '1879-09-20', place_status='alias_proposed'))
-        self.assertTrue(ev[0]['civil']['doubt'])
-        self.assertEqual(ev[0]['association']['basis'], 'civil_place_alias_proposed')
-
-    def test_a_verified_alias_is_not_doubtful(self):
-        ev = events(birth(1, 'Mary McCadden', '1879-09-20', place_status='alias_verified'))
+    def test_a_listed_alias_is_not_doubtful(self):
+        ev = events(birth(1, 'Mary McCadden', '1879-09-20', place_status='alias'))
         self.assertFalse(ev[0]['civil']['doubt'])
 
     def test_a_marriage_residence_is_stated_whatever_the_provenance(self):
@@ -144,9 +139,9 @@ class BeatTests(unittest.TestCase):
         self.assertEqual(len(out[0]['evidence']['events']), 2)
 
     def test_a_doubtful_place_says_possibly_once_in_each_beat_and_the_beat_is_possible(self):
-        rows = (birth(1, 'Mary McCadden', '1879-09-20', place_status='alias_proposed')
-                + birth(2, 'Joseph McCadden', '1890-02-07', place_status='alias_proposed'))
-        out = self.beats(rows)
+        rows = birth(1, 'Mary McCadden', '1879-09-20') + birth(2, 'Joseph McCadden', '1890-02-07')
+        q = {('CIV-B-prov-001', ''): 'Which place is meant?', ('CIV-B-prov-002', ''): 'Which place is meant?'}
+        out = self.beats(rows, questions=q)
         self.assertEqual(len(out), 2)
         for b in out:
             self.assertEqual(b['evidence']['certainty'], 'possible')
@@ -164,8 +159,8 @@ class BeatTests(unittest.TestCase):
         self.assertEqual(out[0]['caption'], 'John McCadden married Mary Logue on 30 December 1909. John was possibly living in Aghlem.')
 
     def test_certainty_is_never_mixed_in_one_beat(self):
-        rows = (birth(1, 'Mary McCadden', '1879-09-20') + birth(2, 'Joseph McCadden', '1890-02-07', place_status='alias_proposed'))
-        out = self.beats(rows)
+        rows = birth(1, 'Mary McCadden', '1879-09-20') + birth(2, 'Joseph McCadden', '1890-02-07')
+        out = self.beats(rows, questions={('CIV-B-prov-002', ''): 'Which place is meant?'})
         self.assertEqual(sorted(b['evidence']['certainty'] for b in out), ['possible', 'stated'])
 
     def test_deaths_of_one_year_are_a_beat_each(self):

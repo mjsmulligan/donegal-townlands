@@ -613,7 +613,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--townland")
-    g.add_argument("--family", help="a surname; its verified spellings are included")
+    g.add_argument("--family", help="a surname; its listed spellings are included")
     g.add_argument("--ded")
     ap.add_argument("--census-dir", type=Path, default=cl.CENSUS_DIR)
     ap.add_argument("--out", type=Path, default=OUT_DIR)

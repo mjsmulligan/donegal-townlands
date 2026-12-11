@@ -40,7 +40,7 @@
      "media": [],
      "evidence": {
       "events": [
-       "straness:census:1901",
+       "straness:baptism:TAW-B-p012-r148",
        "straness:census:1926",
        "straness:civil:CIV-B-prov-048:child",
        "straness:civil:CIV-D-prov-039:deceased"
@@ -90,6 +90,49 @@
       "certainty": "stated"
      },
      "duration_ms": 8000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "straness:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "straness:beat:register:tawnawilly",
+     "kind": "register",
+     "chapter": "straness:ch:register",
+     "time": {
+      "label": "1874",
+      "iso": "1874",
+      "sort": "1874-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:register:tawnawilly"
+     },
+     "caption": "The parish register of Tawnawilly records one baptism at Straness in 1874. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [
+      "shared/tawnawilly-register-cover.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "straness:register:tawnawilly"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10200,
      "audio": null
     }
    ]
@@ -610,6 +653,45 @@
       ],
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
+     "thread": {
+      "id": "straness:family:02",
+      "label": "McCadden"
+     }
+    },
+    {
+     "id": "straness:beat:baptism:1874-09-06-TAW-B-p012-r148",
+     "kind": "baptism",
+     "chapter": "straness:ch:family-02",
+     "time": {
+      "label": "6 September 1874",
+      "iso": "1874-09-06",
+      "sort": "1874-09-06",
+      "approximate": false
+     },
+     "place": {
+      "townland": "straness",
+      "name": "Straness",
+      "logainm_id": "14300",
+      "lat": 54.66389,
+      "lon": -7.979409,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "straness:baptism:TAW-B-p012-r148"
+     },
+     "caption": "Joseph McCadden was baptised on 6 September 1874. Denis McCadden and Rose Quinn were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "straness:baptism:TAW-B-p012-r148"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
      "thread": {
       "id": "straness:family:02",
       "label": "McCadden"

@@ -21,8 +21,9 @@ Each DED is handled on its own, against the townlands of that DED only. A DED wh
 census files are present but whose townlands are not in the place layer yet (WP3) is
 skipped with a notice and attached to nothing. Its review rows, if any, are kept.
 
-Matching rule. A census townland string is attached to a Logainm townland only
-when the two names are identical apart from case, accents and spacing. Every
+Matching rule. A census townland string is attached to a Logainm townland when
+the two names are identical apart from case, accents and spacing, or when the
+spelling is in data/reference/place_aliases.csv (tools/place_match.py). Every
 such match is recorded as PROPOSED, never as confirmed. Any other spelling
 (Collinboy, Druminin, Finny Cahill and so on) is attached to nothing. It is
 listed in the review CSV for the user to decide. To accept a spelling, set its
@@ -57,6 +58,7 @@ import unicodedata
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import census_ded_names  # noqa: E402
+import place_match  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACES_CSV = ROOT / "data" / "processed" / "places" / "places.csv"
@@ -254,8 +256,9 @@ def register_ded_ids(ded, places_all):
     return shared if shared and all(i in known for i in shared) else []
 
 
-def attach_ded(ded, files, places_all, index, review_old):
+def attach_ded(ded, files, places_all, index, review_old, alias_rows=None):
     """Attach one DED. Returns (review_rows, counts)."""
+    alias_rows = place_match.aliases() if alias_rows is None else alias_rows
     ded_ids = register_ded_ids(ded, places_all)
     if not ded_ids:
         print(f"SKIPPED {ded} DED: expected exactly one DED of that name in places.csv, "
@@ -314,6 +317,9 @@ def attach_ded(ded, files, places_all, index, review_old):
                 target, method, status = old["accepted_logainm_id"], "reviewed_variant", "accepted"
             elif old and old["status"] in HUMAN_STATUSES:
                 status = old["status"]
+            elif alias_rows.get(place_match.key(spelling), {}).get("logainm_id") in by_id:
+                target = alias_rows[place_match.key(spelling)]["logainm_id"]
+                method, status = "reference_alias", "alias"
 
             if target:
                 slot = matches.setdefault(target, {}).setdefault(
@@ -386,7 +392,7 @@ def attach_ded(ded, files, places_all, index, review_old):
         write_json(census_path, rows, compact=True)
         methods = {sp["method"] for y in years.values() for sp in y["spellings"]}
         exact = "exact_name" in methods
-        reviewed = bool(methods & {"reviewed_variant", "case_spelling"})
+        reviewed = bool(methods & {"reviewed_variant", "case_spelling", "reference_alias"})
         write_json(match_path, {
             "_generated_by": GENERATED_MARKER,
             "status": "proposed" if exact else "reviewed",

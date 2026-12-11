@@ -137,9 +137,10 @@ class RealFileTests(unittest.TestCase):
         parish, _, _ = rpc.load()
         names = {n for names in parish.all.values() for n in names}
         import csv
-        with (ROOT / "data/reference/register_place_aliases.csv").open(encoding="utf-8-sig", newline="") as h:
+        with (ROOT / "data/reference/place_aliases.csv").open(encoding="utf-8-sig", newline="") as h:
             for r in csv.DictReader(h):
-                self.assertIn(r["townland"], names, r["alias"])
+                if "Drumhome parish register" in r["basis"]:
+                    self.assertIn(r["townland"], names, r["alias"])
 
     def test_the_check_runs_over_both_raw_files(self):
         for kind in ("baptisms", "marriages"):

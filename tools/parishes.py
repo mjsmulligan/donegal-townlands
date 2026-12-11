@@ -44,7 +44,7 @@ def load(entries):
     by_id = {p['logainm_id']: p for p in places}
     slug_of = {r['logainm_id']: r['case_path'].split('/')[-1] for r in rows(PLACES / 'townland_cases.csv')}
     ref = {r['civil_parish_id']: r for r in rows(ROOT / 'data' / 'reference' / 'civil_parishes.csv')}
-    read = collections.Counter(r['townland'] for r in rows(BAPTISMS) if r['townland_status'] in ('verified', 'dictionary'))
+    read = collections.Counter(r['logainm_id'] for r in rows(BAPTISMS) if r['townland_status'] in ('verified', 'dictionary'))
     outlines = {e['slug']: e['outline'] for e in entries if e.get('outline')}
     shown = {e['slug'] for e in entries}
     townlands, civil, catholic = {}, collections.defaultdict(list), collections.defaultdict(list)
@@ -54,7 +54,7 @@ def load(entries):
             continue
         parish = ref.get(p['civil_parish_id'])
         ded = by_id.get(p['ded_id'])
-        evidence = read[p['name_en']]
+        evidence = read[lid]
         civil_name = parish['name_en'] if parish else ''
         church = CATHOLIC_OF.get(civil_name, '')
         townlands[slug] = {'civil': civil_name, 'ded': ded['name_en'] if ded else '',

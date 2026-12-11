@@ -7,19 +7,19 @@ a reading more plausible, absence does not disprove it, and neither decides what
 
 Each surname is put in one tier, the strongest that applies:
 
-  townland   the surname (or a verified variant) is held for the townland the entry gives for that
+  townland   the surname (or a listed variant) is held for the townland the entry gives for that
              person, in a census return (1901, 1911, 1926) or the Griffith's index
   area       held in a DED that covers the register's civil parish, but not for that townland
   elsewhere  held only in DEDs outside the register's parish
   not_found  not held anywhere: the review queue
 
 A surname counts as matched only when the spelling is the same once case and punctuation are set aside,
-or when a verified row of `data/reference/surname_variants.csv` links the two spellings. Proposed
-variants and similar spellings are listed for review in `near_forms` but never make a match.
+or when a row of `data/reference/surname_variants.csv` links the two spellings. Similar spellings are
+listed for review in `near_forms` but never make a match.
 
 A person has a townland only where the entry ties one to them: the residence for the child and parents
 of a baptism, R for the couple, PR for the parents and WR for the witnesses of a marriage. Sponsors
-have none. A residence counts only where it matches a place-table townland by name or a verified alias.
+have none. A residence counts only where it matches a place-table townland by name or a listed alias.
 The `coverage` column says when the townland's DED, or part of the parish area, has no census held, so
 a weak tier there can mean missing data rather than a doubtful reading.
 
@@ -38,7 +38,7 @@ from register_places_check import full as place_full, key as place_key  # noqa: 
 NLI = ROOT / "data/source/nli_parish"
 PLACES = ROOT / "data/processed/places/places.csv"
 GRIFFITHS = ROOT / "data/source/griffiths"
-ALIASES = [ROOT / "data/reference/register_place_aliases.csv", ROOT / "data/reference/civil_place_aliases.csv"]
+ALIASES = [ROOT / "data/reference/place_aliases.csv"]
 OUT = ROOT / "data/processed/register_surname_check.csv"
 
 # The register's civil parish (Logainm id) and whether a baptism names the child with a surname.
@@ -182,11 +182,9 @@ class Evidence:
 
 
 def variant_keys(rows):
-    """key -> set of keys linked to it by verified rows of the surname dictionary (itself included)."""
+    """key -> set of keys linked to it by rows of the surname dictionary (itself included)."""
     out = collections.defaultdict(set)
     for r in rows:
-        if r["status"] != "verified":
-            continue
         ks = {skey(s) for s in r["spellings"]}
         for k in ks:
             out[k] |= ks
@@ -214,7 +212,7 @@ def place_index(civil_parish):
         if path.is_file():
             for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
                 tid = r.get("logainm_id") or by_name.get(r.get("townland", ""))
-                if r.get("status") == "verified" and tid:
+                if tid:
                     inside[place_full(r["alias"])].append(tid)
     return inside, outside
 
@@ -282,9 +280,7 @@ def check(register, ev, variants, verbose_forms=True):
                 if tier != "townland":
                     pool = {skey(f): f for f in area_forms}
                     hits = difflib.get_close_matches(k, [p for p in pool if p != k], n=3, cutoff=0.75)
-                    lead = [f"{s} (proposed variant)" for fam in variants_reference.lookup(surname)
-                            if fam["status"] == "proposed" for s in fam["spellings"] if skey(s) != k]
-                    near = "; ".join(lead + [pool[h] for h in hits])
+                    near = "; ".join(pool[h] for h in hits)
                 yield {
                     "register": register, "row_id": r["row_id"], "record_type": r["record_type"], "role": role,
                     "name_as_read": name, "surname": surname, "doubtful": "yes" if doubtful else "",

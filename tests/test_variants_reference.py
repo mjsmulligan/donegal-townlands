@@ -14,8 +14,8 @@ from tools import variants_reference as vr
 
 
 def row(**kw):
-    r = dict(family_id="a-b", label="Ab", spellings="Ab|Ba", status="proposed", authority="", basis="",
-             observed_in="", added="2026-11-05", notes="")
+    r = dict(family_id="a-b", label="Ab", spellings="Ab|Ba", authority="user", basis="x",
+             observed_in="y", added="2026-11-05", notes="")
     r.update(kw)
     return r
 
@@ -33,8 +33,7 @@ class ReferenceTests(unittest.TestCase):
             w.writerows(rows)
 
     def test_a_good_file_has_no_problems_and_an_absent_file_is_empty(self):
-        self.write([row(), row(family_id="c-d", label="Cd", spellings="Cd|Dc", status="verified", authority="user",
-                              basis="x", observed_in="y")])
+        self.write([row(), row(family_id="c-d", label="Cd", spellings="Cd|Dc")])
         self.assertEqual(vr.check(self.path), [])
         self.assertEqual(vr.check(self.path.with_name("none.csv")), [])
         self.assertEqual(vr.load(self.path.with_name("none.csv")), [])
@@ -46,12 +45,11 @@ class ReferenceTests(unittest.TestCase):
     def test_each_rule_is_enforced(self):
         cases = {
             "slug": row(family_id="Bad Id"),
-            "status": row(status="maybe"),
             "two different spellings": row(spellings="Ab|ab"),
             "label": row(label="Zz"),
-            "needs authority": row(status="verified", basis="x", observed_in="y"),
-            "needs basis": row(status="verified", authority="user", observed_in="y"),
-            "needs observed_in": row(status="verified", authority="user", basis="x"),
+            "needs authority": row(authority=""),
+            "needs basis": row(basis=""),
+            "needs observed_in": row(observed_in=""),
         }
         for words, bad in cases.items():
             self.write([bad])
@@ -62,45 +60,28 @@ class ReferenceTests(unittest.TestCase):
         self.write([row(), row()])
         self.assertTrue(any("repeats" in m for m in vr.check(self.path)))
 
-    def test_lookup_ignores_case_and_punctuation_and_skips_rejected(self):
-        self.write([row(), row(family_id="c-d", label="Cd", spellings="Cd|Mc Ab", status="rejected")])
+    def test_lookup_ignores_case_and_punctuation(self):
+        self.write([row(), row(family_id="c-d", label="Cd", spellings="Cd|Mc Ab")])
         rows = vr.load(self.path)
         self.assertEqual([r["family_id"] for r in vr.lookup("AB", rows)], ["a-b"])
-        self.assertEqual(vr.lookup("mcab", rows), [])
+        self.assertEqual([r["family_id"] for r in vr.lookup("mcab", rows)], ["c-d"])
         self.assertEqual(vr.lookup("unknown", rows), [])
 
-    def test_overlap_with_a_verified_row_fails_and_between_proposed_rows_only_warns(self):
-        ver = dict(status="verified", authority="user", basis="x", observed_in="y")
+    def test_a_spelling_in_two_families_fails(self):
         self.write([row(), row(family_id="c-d", label="Cd", spellings="Cd|Ba")])
-        self.assertEqual(vr.check(self.path), [])
-        self.assertEqual(len(vr.warnings(self.path)), 1)
-        self.write([row(**ver), row(family_id="c-d", label="Cd", spellings="Cd|Ba")])
         self.assertTrue(any("more than one family" in m for m in vr.check(self.path)))
-        self.assertEqual(vr.warnings(self.path), [])
 
-    def test_a_page_gets_only_verified_families_with_a_spelling_it_holds(self):
-        ver = dict(status="verified", authority="user", basis="x", observed_in="y")
-        self.write([row(**ver), row(family_id="c-d", label="Cd", spellings="Cd|Dc"),
-                    row(family_id="e-f", label="Ef", spellings="Ef|Fe", **ver)])
+    def test_a_page_gets_only_families_with_a_spelling_it_holds(self):
+        self.write([row(), row(family_id="e-f", label="Ef", spellings="Ef|Fe")])
         rows = vr.load(self.path)
         self.assertEqual(vr.page_families(["AB"], rows), [{"label": "Ab", "recorded_as": ["Ab", "Ba"]}])
-        self.assertEqual(vr.page_families(["Dc"], rows), [])
         self.assertEqual(vr.page_families(["Zz"], rows), [])
 
-    def test_the_real_reference_is_valid_and_only_the_known_rows_are_unverified(self):
+    def test_the_real_reference_is_valid(self):
         self.assertEqual(vr.check(), [])
-        self.assertEqual(vr.warnings(), [])
-        verified = [r["family_id"] for r in vr.load() if r["status"] == "verified"]
-        # An assistant adds rows only as proposed (CLAUDE.md). McCadden was proposed on 2026-11-28 with the first
-        # civil record and verified by the user on 2026-11-29. The 55 families proposed on 2026-12-09 from the
-        # register surname screening were verified by the user the same day (kerins merged into kearns,
-        # heraghty into harraghy-hanaghey and mullen-mullin into mcmullin-mcmullen at the user's direction).
-        # A new proposed row goes in this list.
-        proposed = [r["family_id"] for r in vr.load() if r["status"] == "proposed"]
-        self.assertEqual(proposed, [])
-        self.assertEqual(len(verified) + len(proposed), len(vr.load()))
-        self.assertEqual(len(verified), 74)
+        self.assertEqual(len(vr.load()), 75)
         self.assertEqual([r["family_id"] for r in vr.lookup("McKenna")], ["mcanaw"])
+        self.assertEqual([r["family_id"] for r in vr.lookup("Gilday")], ["gildea-guildea"])
 
 
 if __name__ == "__main__":

@@ -95,11 +95,24 @@ def read_rows(path):
         return list(csv.DictReader(h))
 
 
+def at_townland(row, name, logainm_id=''):
+    """True when a normalised register row belongs to this townland: by Logainm ID, so two townlands of one
+    name are never both given it. A row or a case without IDs falls back to the name."""
+    if logainm_id and 'logainm_id' in row:
+        return row['logainm_id'] == str(logainm_id)
+    return (row.get('townland') or '').strip().casefold() == name.casefold()
+
+
+def case_logainm_id(base):
+    path = base / 'place.json'
+    return str(json.loads(path.read_text(encoding='utf-8')).get('logainm_id', '')) if path.is_file() else ''
+
+
 def join_name(first, last):
     return ' '.join(x for x in ((first or '').strip(), (last or '').strip()) if x)
 
 
-def baptism_events(name, today, register=None, normalised=None):
+def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
     """Return (events, skipped). Baptisms are read from the normalised register (DECISIONS.md,
     2026-11-21): the place, date, names and sponsors are the normalised spellings, and a baptism is
     attached to a townland only when its normalised place is that townland. The raw file is joined by
@@ -115,7 +128,7 @@ def baptism_events(name, today, register=None, normalised=None):
         return events, skipped
     raw = {r['row_id']: r for r in read_rows(raw_path)} if raw_path.is_file() else {}
     for n in read_rows(nor_path):
-        if (n.get('townland') or '').strip().casefold() != name.casefold():
+        if not at_townland(n, name, logainm_id):
             continue
         status = (n.get('townland_status') or '').strip()
         if status not in PLACE_STATED + PLACE_DOUBTFUL:
@@ -430,7 +443,7 @@ def events_for(name, today=None):
     events += estate_events(base, display)
     events += family_events(base, display)
     events += census_events(base, display, spell)
-    bap, skipped = baptism_events(display, today)
+    bap, skipped = baptism_events(display, today, logainm_id=case_logainm_id(base))
     events += bap
     events.sort(key=lambda e: (e['sort'], TYPE_ORDER.get(e['type'], 9), e['id']))
     return {'events': events, 'skipped': skipped, 'town': town}

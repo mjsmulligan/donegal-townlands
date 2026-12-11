@@ -41,9 +41,11 @@ class Helpers(unittest.TestCase):
         used = []
         self.assertEqual(bn.full_name(rules, "Patt. Trower", used, "sponsor1"), "Patrick Travers")
         self.assertEqual(len(used), 2)
-        self.assertEqual(rules.townland("Town", []), ("Donegal Town", "verified"))
-        self.assertEqual(rules.townland("Nowhere", []), ("Nowhere", "unmapped"))
-        self.assertEqual(rules.townland("", []), ("", ""))
+        self.assertEqual(rules.townland("Town", []), ("Donegal Town", "verified", ""))
+        self.assertEqual(rules.townland("Nowhere", []), ("Nowhere", "unmapped", ""))
+        self.assertEqual(rules.townland("", []), ("", "", ""))
+        # a spelling no rule holds goes to the shared place matcher, and one nobody knows is kept as written
+        self.assertEqual(rules.townland("Stranass", []), ("Straness", "verified", "14300"))
 
 
 class Outputs(unittest.TestCase):

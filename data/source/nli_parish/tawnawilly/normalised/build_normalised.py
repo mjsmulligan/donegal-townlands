@@ -23,9 +23,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE.parent / "raw"
+sys.path.insert(0, str(HERE.parents[4] / "tools"))
+import place_match  # noqa: E402
+
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 BAPTISM_COLS = ["row_id", "page", "record_no", "date_iso", "child_forename", "father_forename",
-                "father_surname", "mother_forename", "mother_surname", "townland", "townland_status",
+                "father_surname", "mother_forename", "mother_surname", "townland", "townland_status", "townland_as_written", "logainm_id",
                 "sponsor1", "sponsor2", "sponsor3", "sponsor4", "priest", "raw_status", "confidence",
                 "rules_applied"]
 MARRIAGE_COLS = ["row_id", "page", "record_no", "date_iso", "groom_forename", "groom_surname",
@@ -78,6 +81,7 @@ def parse_date(text: str) -> str:
 
 class Rules:
     def __init__(self, rows: list[dict]):
+        self.held, self.aliases = place_match.townlands(), place_match.aliases()
         self.maps: dict[str, dict[str, dict]] = {"forename": {}, "surname": {}, "townland": {}}
         for r in rows:
             self.maps[r["kind"]][r["as_written"]] = r
@@ -101,13 +105,23 @@ class Rules:
             used.append(f"{field}: {text} > {new}")
         return new
 
-    def townland(self, text: str, used: list[str]) -> tuple[str, str]:
+    def townland(self, text: str, used: list[str]) -> tuple[str, str, str]:
+        """(townland, status, logainm_id). A judgement in rules.csv comes first, then the shared place matcher.
+        A written place that neither knows is kept as written, never blanked."""
+        if not text:
+            return "", "", ""
         row = self.maps["townland"].get(text)
-        if row is None:
-            return text, ("" if not text else "unmapped")
-        if row["normalised"] != text:
-            used.append(f"townland: {text} > {row['normalised']}")
-        return row["normalised"], row["status"]
+        lid, name, how = place_match.resolve(row["normalised"] if row and row["normalised"] else text,
+                                             self.held, self.aliases)
+        if row and row["normalised"]:
+            new, status = row["normalised"], row["status"]
+        elif lid:
+            new, status = name, "dictionary" if how == "exact" else "verified"
+        else:
+            new, status = text, row["status"] if row else "unmapped"
+        if new != text:
+            used.append(f"townland: {text} > {new}")
+        return new, status, lid
 
 
 def full_name(rules: Rules, text: str, used: list[str], field: str) -> str:
@@ -129,7 +143,7 @@ def build_baptism(raw: dict, rules: Rules) -> tuple[dict, dict]:
     used: list[str] = []
     ff, fs = split_name(father)
     mf, ms = split_name(mother)
-    townland, tstatus = rules.townland(town.strip(), used)
+    townland, tstatus, place_id = rules.townland(town.strip(), used)
     out = {
         "row_id": raw["row_id"], "page": raw["page"], "record_no": raw["record_no"],
         "date_iso": parse_date(date),
@@ -139,6 +153,7 @@ def build_baptism(raw: dict, rules: Rules) -> tuple[dict, dict]:
         "mother_forename": rules.forename(mf, used, "mother_forename"),
         "mother_surname": rules.surname(ms, used, "mother_surname"),
         "townland": townland, "townland_status": tstatus,
+        "townland_as_written": town.strip(), "logainm_id": place_id,
         "priest": priest, "raw_status": raw["status"], "confidence": "",
     }
     for i in range(4):
