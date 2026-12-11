@@ -1,4 +1,4 @@
-"""Check residences in a Drumhome register raw file against the parish townland list.
+"""Check residences in a Drumhome register raw file against the parish's townlands in the place layer.
 
 Read-only on the raw file. Writes a review CSV of every residence as read, with a match status and
 candidates. It never edits a reading: a doubtful or unmatched residence stays as the clerk wrote it.
@@ -7,17 +7,22 @@ Statuses: in_parish (one parish townland), parish_ambiguous (the name fits more 
 once a suffix such as Upper, Barr or Glebe is set aside, for example Ardeelan; every candidate is listed),
 verified_alias, near_parish, known_elsewhere, near_elsewhere, not_read, unmatched.
 A name written in full (Mullanasole, Mullanasole Barr) is matched to that townland before suffixes are dropped.
+The parish is civil parish 785 in data/processed/places/places.csv. Whole names and agreed aliases are resolved by the
+shared matcher (tools/place_match.py) with the parish as the scope; the review statuses (suffixes dropped, near, known
+elsewhere) are this check's own.
 
     python tools/register_places_check.py baptisms|marriages [--out FILE]
 """
 import argparse, csv, difflib, re, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import place_match  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/source/nli_parish/drumhome/raw"
-PARISH = ROOT / "data/reference/drumhome_parish_townlands.csv"
-PLACES = ROOT / "data/processed/places/places.csv"
-ALIASES = [ROOT / "data/reference/place_aliases.csv"]
+PLACES = place_match.PLACES
+PARISH_ID = place_match.REGISTER_PARISH["drumhome"]
 SUFFIX = re.compile(r"\b(mountain|mountains|uplands|toplands|tops|upper|lower|east|west|barr|glebe|irish|scotch)\b")
 
 
@@ -55,17 +60,27 @@ class Names(dict):
         return len(self.all.get(k, []))
 
 
-def load():
+class Context:
+    """What a check needs: the review tables, and the shared matcher's inputs for the parish."""
+    def __init__(self, parish, elsewhere, alias, held=None, alias_rows=None, parish_ids=None):
+        self.parish, self.elsewhere, self.alias = parish, elsewhere, alias
+        self.held, self.alias_rows, self.parish_ids = held or {}, alias_rows or {}, parish_ids
+
+
+def load(path=PLACES, alias_path=place_match.ALIASES, parish_id=PARISH_ID):
     parish, elsewhere, alias = Names(), Names(), Names()
-    for r in csv.DictReader(open(PARISH, encoding="utf-8-sig", newline="")):
-        for part in re.split(r" or |, ", r["name_en"]):
-            parish.add(part, r["name_en"])
-    for r in csv.DictReader(open(PLACES, encoding="utf-8-sig", newline="")):
+    parish_ids = place_match.townland_ids(path, civil_parish_id=parish_id)
+    for r in place_match.read_csv(path):
+        if r["place_type"] != "townland":
+            continue
         elsewhere.add(r["name_en"], r["name_en"])
-    for path in ALIASES:
-        for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
-            alias.add(r["alias"], r["townland"])
-    return parish, elsewhere, alias
+        if r["logainm_id"] in parish_ids:
+            for part in re.split(r" or |, ", r["name_en"]):
+                parish.add(part, r["name_en"])
+    alias_rows = place_match.aliases(alias_path)
+    for r in alias_rows.values():
+        alias.add(r["alias"], r["townland"])
+    return Context(parish, elsewhere, alias, place_match.townlands(path), alias_rows, parish_ids)
 
 
 def fields(kind, reading):
@@ -80,15 +95,22 @@ def fields(kind, reading):
         yield "residence", parts[5]
 
 
-def classify(raw, parish, elsewhere, alias):
+def classify(raw, ctx):
+    parish, elsewhere, alias = ctx.parish, ctx.elsewhere, ctx.alias
     k = key(raw)
     if not k or "illegible" in raw or "blank" in raw or "not read" in raw:
         return "not_read", "", ""
+    # The shared matcher: a whole townland name in the parish, then an agreed alias.
+    _, name, how = place_match.resolve(raw.replace("[?]", ""), ctx.held, {}, scope=ctx.parish_ids)
+    if how == "exact":
+        return "in_parish", name, "1.00"
+    _, name, how = place_match.resolve(raw.replace("[?]", ""), {}, ctx.alias_rows)
+    if how == "alias":
+        return "verified_alias", name, "1.00"
+    # This check's own review tiers: a part of a double name (Laghy Barr), then suffixes dropped, then near names.
     exact = full(raw)
-    if exact in getattr(parish, "exact", {}):
+    if exact in parish.exact:
         return "in_parish", parish.exact[exact], "1.00"
-    if exact in getattr(alias, "exact", {}):
-        return "verified_alias", alias.exact[exact], "1.00"
     if k in parish:
         # Matches only once a suffix is dropped: one townland is a match, several are for review.
         n = parish.count(k) if isinstance(parish, Names) else 1
@@ -111,13 +133,13 @@ def main():
     ap.add_argument("kind", choices=["baptisms", "marriages"])
     ap.add_argument("--out")
     a = ap.parse_args()
-    parish, elsewhere, alias = load()
+    ctx = load()
     rows = list(csv.DictReader(open(RAW / f"drumhome_{a.kind}_raw.csv", encoding="utf-8-sig", newline="")))
     out = csv.writer(open(a.out, "w", encoding="utf-8", newline="")) if a.out else csv.writer(sys.stdout)
     out.writerow(["row_id", "field", "as_read", "doubtful", "status", "candidates", "similarity"])
     for r in rows:
         for f, v in fields(a.kind, r["reading_1"]):
-            st, cand, sim = classify(v, parish, elsewhere, alias)
+            st, cand, sim = classify(v, ctx)
             out.writerow([r["row_id"], f, v, "yes" if "[?]" in v else "", st, cand, sim])
 
 

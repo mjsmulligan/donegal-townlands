@@ -8,6 +8,10 @@ Usage (from the repo root):
 Inputs:  ../raw/*.csv, rules.csv, overrides.csv
 Outputs: tawnawilly_baptisms_normalised.csv, tawnawilly_marriages_normalised.csv
 
+Surnames are kept as transcribed. Which surnames are one family is the shared dictionary's decision
+(data/reference/surname_variants.csv), applied where the register is read, so rules.csv holds no surname rows.
+Places are resolved by tools/place_match.py with the register's civil parish settling shared names.
+
 Deterministic: the same inputs always give the same output. Never edit the
 outputs by hand; change the raw files, rules.csv or overrides.csv and rebuild.
 --check rebuilds in memory and fails if the committed outputs differ.
@@ -82,7 +86,8 @@ def parse_date(text: str) -> str:
 class Rules:
     def __init__(self, rows: list[dict]):
         self.held, self.aliases = place_match.townlands(), place_match.aliases()
-        self.maps: dict[str, dict[str, dict]] = {"forename": {}, "surname": {}, "townland": {}}
+        self.maps: dict[str, dict[str, dict]] = {"forename": {}, "townland": {}}
+        self.parish = place_match.townland_ids(civil_parish_id=place_match.REGISTER_PARISH["tawnawilly"])
         for r in rows:
             self.maps[r["kind"]][r["as_written"]] = r
 
@@ -98,13 +103,6 @@ class Rules:
             used.append(f"{field}: {text} > {new}")
         return new
 
-    def surname(self, text: str, used: list[str], field: str) -> str:
-        row = self.maps["surname"].get(text)
-        new = row["normalised"] if row else text
-        if new != text:
-            used.append(f"{field}: {text} > {new}")
-        return new
-
     def townland(self, text: str, used: list[str]) -> tuple[str, str, str]:
         """(townland, status, logainm_id). A judgement in rules.csv comes first, then the shared place matcher.
         A written place that neither knows is kept as written, never blanked."""
@@ -112,7 +110,7 @@ class Rules:
             return "", "", ""
         row = self.maps["townland"].get(text)
         lid, name, how = place_match.resolve(row["normalised"] if row and row["normalised"] else text,
-                                             self.held, self.aliases)
+                                             self.held, self.aliases, prefer=self.parish)
         if row and row["normalised"]:
             new, status = row["normalised"], row["status"]
         elif lid:
@@ -127,7 +125,7 @@ class Rules:
 def full_name(rules: Rules, text: str, used: list[str], field: str) -> str:
     fore, sur = split_name(text)
     fore = rules.forename(fore, used, field)
-    sur = rules.surname(sur, used, field)
+    sur = sur
     return " ".join(x for x in (fore, sur) if x)
 
 
@@ -149,9 +147,9 @@ def build_baptism(raw: dict, rules: Rules) -> tuple[dict, dict]:
         "date_iso": parse_date(date),
         "child_forename": rules.forename(child, used, "child_forename"),
         "father_forename": rules.forename(ff, used, "father_forename"),
-        "father_surname": rules.surname(fs, used, "father_surname"),
+        "father_surname": fs,
         "mother_forename": rules.forename(mf, used, "mother_forename"),
-        "mother_surname": rules.surname(ms, used, "mother_surname"),
+        "mother_surname": ms,
         "townland": townland, "townland_status": tstatus,
         "townland_as_written": town.strip(), "logainm_id": place_id,
         "priest": priest, "raw_status": raw["status"], "confidence": "",
@@ -176,9 +174,9 @@ def build_marriage(raw: dict, rules: Rules) -> tuple[dict, dict]:
         "row_id": raw["row_id"], "page": raw["page"], "record_no": raw["record_no"],
         "date_iso": parse_date(date),
         "groom_forename": rules.forename(gf, used, "groom_forename"),
-        "groom_surname": rules.surname(gs, used, "groom_surname"),
+        "groom_surname": gs,
         "bride_forename": rules.forename(bf, used, "bride_forename"),
-        "bride_surname": rules.surname(bs, used, "bride_surname"),
+        "bride_surname": bs,
         "priest": priest, "raw_status": raw["status"], "confidence": "",
     }
     for i in range(2):

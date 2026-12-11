@@ -21,14 +21,22 @@ Each DED is handled on its own, against the townlands of that DED only. A DED wh
 census files are present but whose townlands are not in the place layer yet (WP3) is
 skipped with a notice and attached to nothing. Its review rows, if any, are kept.
 
-Matching rule. A census townland string is attached to a Logainm townland when
-the two names are identical apart from case, accents and spacing, or when the
-spelling is in data/reference/place_aliases.csv (tools/place_match.py). Every
-such match is recorded as PROPOSED, never as confirmed. Any other spelling
-(Collinboy, Druminin, Finny Cahill and so on) is attached to nothing. It is
-listed in the review CSV for the user to decide. To accept a spelling, set its
-status to accepted and fill accepted_logainm_id, then run this script again.
-Decisions made in the review CSV are never overwritten.
+Matching rule. The shared place matcher (tools/place_match.py) resolves each census
+townland string with the DED's own townlands as the only candidates. Names are
+compared ignoring case, accents and extra whitespace (a stricter key than the register and civil sources use, so
+the matches the user reviewed do not change). In this order a string
+is attached when it is:
+  1. the name of one townland of the DED (method exact_name; matched by name only,
+     so it is listed as "proposed" in census_match.json, never as confirmed);
+  2. a spelling accepted in the case's townland.json, or accepted by the user in
+     the review CSV;
+  3. a spelling agreed in data/reference/place_aliases.csv for a townland of the
+     DED (method reference_alias, status "alias").
+A name shared by two townlands of the DED is left "ambiguous". Any other spelling
+(Collinboy, Druminin, Finny Cahill and so on) is attached to nothing and listed in
+the review CSV for the user to decide. To accept a spelling, set its status to
+accepted and fill accepted_logainm_id, then run this script again. Decisions made
+in the review CSV are never overwritten, and a rejected row beats an alias.
 
 Every case is handled the same way, including the two original studies
 (Clogher and Cullionboy). Researcher corrections in records/corrections.json
@@ -276,9 +284,9 @@ def attach_ded(ded, files, places_all, index, review_old, alias_rows=None):
         fail("No case for: " + ", ".join(missing)
              + ". Run python tools/create_townland_cases.py first.")
 
-    by_name = {}
-    for p in places:
-        by_name.setdefault(normalise_name(p["name_en"]), []).append(p)
+    # Census matching compares case, accents and whitespace only, as the user's reviewed decisions were made under.
+    held, scope = place_match.townlands(keyer=normalise_name, rows=places), set(by_id)
+    alias_by_name = {normalise_name(r["alias"]): r for r in alias_rows.values()}
 
     accepted_case = accepted_in_case(places, index)
 
@@ -306,9 +314,10 @@ def attach_ded(ded, files, places_all, index, review_old, alias_rows=None):
             old = review_old.get((ded, str(year), spelling))
             target, method, status = None, None, "unreviewed"
 
-            if key in by_name and len(by_name[key]) == 1:
-                target, method = by_name[key][0]["logainm_id"], "exact_name"
-            elif key in by_name:
+            shared_id, _name, shared = place_match.resolve(spelling, held, alias_by_name, scope=scope, keyer=normalise_name)
+            if shared == "exact":
+                target, method = shared_id, "exact_name"
+            elif shared == "ambiguous":
                 status = "ambiguous"
             elif (str(year), key) in accepted_case:
                 target, method = accepted_case[(str(year), key)], "case_spelling"
@@ -317,9 +326,8 @@ def attach_ded(ded, files, places_all, index, review_old, alias_rows=None):
                 target, method, status = old["accepted_logainm_id"], "reviewed_variant", "accepted"
             elif old and old["status"] in HUMAN_STATUSES:
                 status = old["status"]
-            elif alias_rows.get(place_match.key(spelling), {}).get("logainm_id") in by_id:
-                target = alias_rows[place_match.key(spelling)]["logainm_id"]
-                method, status = "reference_alias", "alias"
+            elif shared == "alias":
+                target, method, status = shared_id, "reference_alias", "alias"
 
             if target:
                 slot = matches.setdefault(target, {}).setdefault(

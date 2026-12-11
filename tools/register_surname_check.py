@@ -32,20 +32,20 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import attach_census  # noqa: E402
+import place_match as pm  # noqa: E402
 import variants_reference  # noqa: E402
 from register_places_check import full as place_full, key as place_key  # noqa: E402
 
 NLI = ROOT / "data/source/nli_parish"
 PLACES = ROOT / "data/processed/places/places.csv"
 GRIFFITHS = ROOT / "data/source/griffiths"
-ALIASES = [ROOT / "data/reference/place_aliases.csv"]
 OUT = ROOT / "data/processed/register_surname_check.csv"
 
 # The register's civil parish (Logainm id) and whether a baptism names the child with a surname.
 # Tawnawilly gives the child's forename only. Add a register here when its raw files are committed.
 REGISTERS = {
-    "drumhome": {"civil_parish": "785", "child_surname": True},
-    "tawnawilly": {"civil_parish": "784", "child_surname": False},
+    "drumhome": {"civil_parish": pm.REGISTER_PARISH["drumhome"], "child_surname": True},
+    "tawnawilly": {"civil_parish": pm.REGISTER_PARISH["tawnawilly"], "child_surname": False},
 }
 TIERS = ("townland", "area", "elsewhere", "not_found")
 PREFIXES = {"mc", "mac", "o", "o'"}
@@ -200,26 +200,27 @@ def find(k, variants, table):
 
 
 def place_index(civil_parish):
-    """Residence key -> logainm ids, preferring townlands in the register's parish, then verified aliases."""
+    """The shared matcher's inputs for a register's parish, and this check's looser tables (suffixes dropped) for the
+    residences the matcher does not settle."""
     places = list(csv.DictReader(open(PLACES, encoding="utf-8-sig", newline="")))
-    by_name = {r["name_en"]: r["logainm_id"] for r in places if r["place_type"] == "townland"}
     inside, outside = collections.defaultdict(list), collections.defaultdict(list)
     for r in places:
         if r["place_type"] == "townland":
             for k in {place_full(r["name_en"]), place_key(r["name_en"])}:
                 (inside if r["civil_parish_id"] == civil_parish else outside)[k].append(r["logainm_id"])
-    for path in ALIASES:
-        if path.is_file():
-            for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
-                tid = r.get("logainm_id") or by_name.get(r.get("townland", ""))
-                if tid:
-                    inside[place_full(r["alias"])].append(tid)
-    return inside, outside
+    shared = (pm.townlands(), pm.aliases(), pm.townland_ids(civil_parish_id=civil_parish))
+    return shared, inside, outside
 
 
-def resolve_place(text, inside, outside):
+def resolve_place(text, index):
+    """Logainm IDs for a residence. The shared matcher goes first, with the register's parish settling a name shared
+    by two townlands; a residence it cannot place is tried against the looser tables."""
     if not text or not place_key(text):
         return []
+    (held, alias_rows, parish_ids), inside, outside = index
+    lid, _, how = pm.resolve(text, held, alias_rows, prefer=parish_ids)
+    if lid:
+        return [lid]
     for table in (inside, outside):
         for k in (place_full(text), place_key(text)):
             if table.get(k):
@@ -239,7 +240,7 @@ def check(register, ev, variants, verbose_forms=True):
     area_forms = collections.Counter()
     for d in area_held:
         area_forms.update(ev.forms[d])
-    inside, outside = place_index(cfg["civil_parish"])
+    index = place_index(cfg["civil_parish"])
     for path in sorted((NLI / register / "raw").glob("*_raw.csv")):
         for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
             reading = r.get("resolved_reading") or r.get("reading_1") or ""
@@ -248,7 +249,7 @@ def check(register, ev, variants, verbose_forms=True):
                 if not surname:
                     continue
                 k = skey(surname)
-                tids = resolve_place(residence, inside, outside)
+                tids = resolve_place(residence, index)
                 t_key, t_ev = None, set()
                 for tid in tids:
                     t_key, t_ev = find(k, variants, ev.townland.get(tid, {}))

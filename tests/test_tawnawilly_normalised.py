@@ -35,12 +35,11 @@ class Helpers(unittest.TestCase):
     def test_rules(self):
         rules = bn.Rules([
             {"kind": "forename", "as_written": "Patt.", "normalised": "Patrick", "status": "", "basis": ""},
-            {"kind": "surname", "as_written": "Trower", "normalised": "Travers", "status": "", "basis": ""},
             {"kind": "townland", "as_written": "Town", "normalised": "Donegal Town", "status": "verified", "basis": ""},
         ])
         used = []
-        self.assertEqual(bn.full_name(rules, "Patt. Trower", used, "sponsor1"), "Patrick Travers")
-        self.assertEqual(len(used), 2)
+        self.assertEqual(bn.full_name(rules, "Patt. Trower", used, "sponsor1"), "Patrick Trower")
+        self.assertEqual(len(used), 1)               # the surname stays as transcribed
         self.assertEqual(rules.townland("Town", []), ("Donegal Town", "verified", ""))
         self.assertEqual(rules.townland("Nowhere", []), ("Nowhere", "unmapped", ""))
         self.assertEqual(rules.townland("", []), ("", "", ""))

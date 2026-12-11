@@ -33,7 +33,7 @@ Each observation also carries `source_comment`, the source row's `comment` uncha
 
 ## 3. Place spellings
 
-`data/reference/place_aliases.csv` holds one row for each spelling that is not a townland's own name, shared by every source and read through `tools/place_match.py`. A row is added only after it has been discussed with the user and agreed, so every row applies.
+`data/reference/place_aliases.csv` holds one row for each spelling that is not a townland's own name, shared by every source and read through `tools/place_match.py`, which can narrow the candidates to a source's own context (a census DED, a register's civil parish). A row is added only after it has been discussed with the user and agreed, so every row applies.
 
 ## 4. The townland story
 
