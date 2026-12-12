@@ -12,7 +12,10 @@ This stage only reads the reading string into columns and puts each written plac
 (tools/place_match.py, civil parish 785 settling shared names). It changes no name: Latin forenames and surnames stay as
 the clerk wrote them, because no given name variant or surname grouping has been agreed for this register yet. A residence
 that the matcher does not know stays as written with no Logainm ID, and a mark of doubt ([?]) is taken out of the value
-and the field named in `doubtful_fields`, so nothing is blanked or lost. A resolved row is read from its
+and the field named in `doubtful_fields`, so nothing is blanked or lost. An annotation inside a value ([torn],
+[illegible], [blank], [not read] or [struck: text]) is also taken out of every field and kept in `annotations` as
+`field:kind`, or `field:struck=text` (so "Hugo [illegible] P.P." gives the priest "Hugo P.P." and `priest:illegible`).
+Other bracketed notes (a blot, faint writing, a later note) stay in the free-text remark and impediment as written. A resolved row is read from its
 `resolved_reading`, any other from `reading_1`.
 
 The marriage parents (Par:), their residences (PR:) and the banns note (Banns:) are not read into columns: those markers
@@ -50,27 +53,33 @@ taw = _load("tawnawilly_build_normalised", ROOT / "data/source/nli_parish/tawnaw
 BAPTISM_COLS = ["row_id", "page", "record_no", "date_iso", "birth_date_iso", "child_forename", "child_surname",
                 "father_forename", "father_surname", "mother_forename", "mother_surname", "residence_as_written",
                 "townland", "townland_status", "logainm_id", "sponsor1", "sponsor2", "sponsor3", "sponsor4",
-                "baptiser", "remark", "raw_status", "doubtful_fields"]
+                "baptiser", "remark", "raw_status", "doubtful_fields", "annotations"]
 MARRIAGE_COLS = ["row_id", "page", "record_no", "date_iso", "groom_forename", "groom_surname", "bride_forename",
                  "bride_surname", "groom_residence_as_written", "groom_townland", "groom_logainm_id",
                  "bride_residence_as_written", "bride_townland", "bride_logainm_id", "impediment", "witness1",
-                 "witness2", "witness3", "priest", "remark", "raw_status", "doubtful_fields"]
+                 "witness2", "witness3", "priest", "remark", "raw_status", "doubtful_fields", "annotations"]
 PARISH = place_match.townland_ids(civil_parish_id=place_match.REGISTER_PARISH["drumhome"])
 HELD, ALIASES = place_match.townlands(), place_match.aliases()
-SKIP = {"[illegible]", "[blank]", "[not read]", "[torn]"}
+# An annotation the transcriber put inside a value: [torn], [illegible], [blank], [not read] or [struck: text].
+ANNOTATION = re.compile(r"\[(torn|illegible|blank|not read)\]|\[struck:\s*([^\]]*)\]")
 
 
 class Row:
-    """The fields of one row, with the marks of doubt taken out and remembered."""
+    """The fields of one row, with the marks of doubt and the annotations taken out of the values and remembered."""
     def __init__(self):
         self.doubt = []
+        self.notes = []
 
     def text(self, field: str, value: str) -> str:
         value = value.strip()
         if "[?]" in value:
             self.doubt.append(field)
             value = value.replace("[?]", "").strip()
-        return "" if value in SKIP else value
+
+        def note(m):
+            self.notes.append(f"{field}:struck={m.group(2).strip()}" if m.group(2) is not None else f"{field}:{m.group(1)}")
+            return " "
+        return " ".join(ANNOTATION.sub(note, value).split())
 
     def date(self, field: str, value: str) -> str:
         value = self.text(field, value)
@@ -100,13 +109,17 @@ def parts(text: str) -> tuple[list[str], dict[str, str]]:
 
 
 def people(row: Row, field: str, text: str) -> tuple[str, str]:
+    """(forename, surname). One word left once an annotation is taken out is a surname if the annotation came first
+    ([torn] Trower), otherwise a forename (Brigida [struck: Torrens], Michael [blank])."""
+    surname_only = bool(ANNOTATION.match(text.strip().replace("[?]", "")))
     fore, sur = taw.split_name(row.text(field, text))
-    return fore, sur
+    return ("", fore) if surname_only and fore and not sur else (fore, sur)
 
 
 def place(row: Row, field: str, text: str) -> tuple[str, str, str, str]:
-    """(as written, townland, status, logainm_id). A place the matcher does not know keeps its written form."""
-    written = row.text(field, text)
+    """(as written, townland, status, logainm_id). A place the matcher does not know keeps its written form.
+    `text` is read first by the caller when it came out of a list, so only a single residence is cleaned here."""
+    written = text if field is None else row.text(field, text)
     if not written:
         return "", "", "", ""
     lid, name, how = place_match.resolve(written, HELD, ALIASES, prefer=PARISH)
@@ -115,11 +128,12 @@ def place(row: Row, field: str, text: str) -> tuple[str, str, str, str]:
     return written, "", how, ""
 
 
-def listed(row: Row, field: str, text: str, limit: int) -> list[str]:
-    items = [row.text(field, x) for x in text.split(";")] if text.strip() else []
-    if len(items) > limit:
-        raise ValueError(f"{field}: {len(items)} values, the file holds {limit}: {text!r}")
-    return items + [""] * (limit - len(items))
+def listed(row: Row, fields: list[str], text: str) -> list[str]:
+    """The values of a ';' list, one per field name given, so doubt and annotations name the place in the list."""
+    values = text.split(";") if text.strip() else []
+    if len(values) > len(fields):
+        raise ValueError(f"{fields[0]}: {len(values)} values, the file holds {len(fields)}: {text!r}")
+    return [row.text(f, v) for f, v in zip(fields, values)] + [""] * (len(fields) - len(values))
 
 
 def build_baptism(raw: dict) -> dict:
@@ -129,7 +143,7 @@ def build_baptism(raw: dict) -> dict:
     child = people(row, "child", name)
     father, mother = people(row, "father", tag.get("F", "")), people(row, "mother", tag.get("M", ""))
     where, townland, status, lid = place(row, "residence", residence)
-    s = listed(row, "sponsors", tag.get("S", ""), 4)
+    s = listed(row, ["sponsor1", "sponsor2", "sponsor3", "sponsor4"], tag.get("S", ""))
     return {"row_id": raw["row_id"], "page": raw["page"], "record_no": raw["record_no"],
             "date_iso": row.date("date", date), "birth_date_iso": row.date("birth_date", tag.get("B", "")),
             "child_forename": child[0], "child_surname": child[1],
@@ -138,7 +152,7 @@ def build_baptism(raw: dict) -> dict:
             "residence_as_written": where, "townland": townland, "townland_status": status, "logainm_id": lid,
             "sponsor1": s[0], "sponsor2": s[1], "sponsor3": s[2], "sponsor4": s[3],
             "baptiser": row.text("baptiser", baptiser), "remark": row.text("remark", tag.get("Rem", "")),
-            "raw_status": raw["status"], "doubtful_fields": ";".join(dict.fromkeys(row.doubt))}
+            "raw_status": raw["status"], "doubtful_fields": ";".join(dict.fromkeys(row.doubt)), "annotations": ";".join(row.notes)}
 
 
 def build_marriage(raw: dict) -> dict:
@@ -147,9 +161,9 @@ def build_marriage(raw: dict) -> dict:
     date, pair, priest = (plain + [""] * 3)[:3]
     groom, _x, bride = pair.partition(" x ")
     g, b = people(row, "groom", groom), people(row, "bride", bride)
-    res = listed(row, "residences", tag.get("R", ""), 2)
-    gp, bp = place(row, "groom_residence", res[0]), place(row, "bride_residence", res[1])
-    w = listed(row, "witnesses", tag.get("W", ""), 3)
+    res = listed(row, ["groom_residence", "bride_residence"], tag.get("R", ""))
+    gp, bp = place(row, None, res[0]), place(row, None, res[1])
+    w = listed(row, ["witness1", "witness2", "witness3"], tag.get("W", ""))
     return {"row_id": raw["row_id"], "page": raw["page"], "record_no": raw["record_no"],
             "date_iso": row.date("date", date),
             "groom_forename": g[0], "groom_surname": g[1], "bride_forename": b[0], "bride_surname": b[1],
@@ -158,7 +172,7 @@ def build_marriage(raw: dict) -> dict:
             "impediment": row.text("impediment", tag.get("Imp", "")),
             "witness1": w[0], "witness2": w[1], "witness3": w[2],
             "priest": row.text("priest", priest), "remark": row.text("remark", tag.get("Rem", "")),
-            "raw_status": raw["status"], "doubtful_fields": ";".join(dict.fromkeys(row.doubt))}
+            "raw_status": raw["status"], "doubtful_fields": ";".join(dict.fromkeys(row.doubt)), "annotations": ";".join(row.notes)}
 
 
 def build(raw_dir: Path = RAW) -> dict[str, str]:
