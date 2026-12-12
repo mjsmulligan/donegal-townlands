@@ -23,7 +23,6 @@ Donegal Townlands is a townland-centred study of local history and family life i
 ## Authoritative guidance
 
 - `RESEARCH_PRINCIPLES.md`: research and evidence.
-- `SHARED_ASSISTANT_PROTOCOL.md`: collaboration.
 - `../DECISIONS.md`: project decisions and history.
 - `DATA_ARCHITECTURE.md`, `GAZETTEER_SPEC.md`: data and place-register design.
 - `TOWNLAND_STORY_SPEC.md`, `STORY_SPEC.md`: story structure and presentation.
