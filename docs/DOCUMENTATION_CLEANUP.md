@@ -135,4 +135,4 @@ At the start of a new session, read this file, check the branch/repository state
 
 **Completed:** WP0. Created the control document, inventoried assistant and specialist documentation, audited duplication and conflicts, and agreed the hierarchy.
 
-**Next action:** Review and approve `docs/ASSISTANT_GUIDE.md`. Then retire `AGENTS.md` and `CLAUDE.md` and proceed to WP2.
+**Next action:** Complete WP1. 
