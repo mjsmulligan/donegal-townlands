@@ -59,8 +59,8 @@ The assistant guide is a routing page, not a second manual. Other documents shou
 
 **Purpose:** Provide one concise, tool-neutral entry point.
 
-- Create `docs/ASSISTANT_GUIDE.md`.
-- Retire `AGENTS.md` and `CLAUDE.md`; do not retain one as a pointer to the other.
+- [x] Create `docs/ASSISTANT_GUIDE.md`.
+- [x] Retire `AGENTS.md` and `CLAUDE.md`; do not retain one as a pointer to the other.
 - Direct assistants to the guide and task-relevant documents through explicit task prompts.
 - Keep only project context, essential expectations and document pointers in the guide.
 
