@@ -17,7 +17,7 @@ The source is acquired by District Electoral Division (DED). The project identif
 
 The authoritative acquisition procedure is the GitHub Actions workflow:
 
-".github/workflows/census-refresh.yml" — Refresh census from NAI
+".github/workflows/census-refresh.yml" - Refresh census from NAI
 
 It is a manual workflow. It requires no API key or repository secret.
 
