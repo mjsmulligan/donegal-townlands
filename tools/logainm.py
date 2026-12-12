@@ -14,7 +14,7 @@ Commands:
 The API key is read from the LOGAINM_API_KEY environment variable and is never
 written to disk. Raw responses are saved byte for byte under
 data/source/logainm/<date>/raw/ (ignored by git until the licence question in
-docs/GAZETTEER_SPEC.md section 7 is settled). The snapshot manifest, which holds
+docs/GAZETTEER_SPEC.md is settled). The snapshot manifest, which holds
 a SHA-256 for every raw file, is committed. The place table is derived only from
 the raw files, so it can be regenerated at any time.
 

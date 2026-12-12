@@ -2,8 +2,8 @@
 
 Status: Draft 1, open for review. Presentation sections corrected for the Story player on 2026-12-03.
 Date: 2026-11-03
-Parent documents: `CLAUDE.md`, `docs/REQUIREMENTS.md` (PRV-01), `docs/DATA_ARCHITECTURE.md`
-Companion: `docs/WORK_PACKAGES.md` (separate numbering; media packages here are MP1 to MP8)
+Parent documents: `CLAUDE.md`, `docs/ASSISTANT_GUIDE.md` (100/75/50 rule), `docs/DATA_ARCHITECTURE.md`
+Media packages here are numbered MP1 to MP8.
 
 Priority: **M** must, **S** should, **L** later.
 Size: **S** under a day of assistant work, **M** one to three days, **L** more.

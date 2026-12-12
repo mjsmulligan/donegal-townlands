@@ -53,7 +53,7 @@ The assistant guide is a routing page, not a second manual. Specialist documents
 
 4. Work packages
 
-WP0 — Inventory and audit
+WP0: Inventory and audit
 
 Purpose: Understand the documentation and agree its structure.
 
@@ -63,7 +63,7 @@ Purpose: Understand the documentation and agree its structure.
 
 Status: Complete.
 
-WP1 — Consolidate assistant guidance
+WP1: Consolidate assistant guidance
 
 Purpose: Provide one concise, tool-neutral entry point.
 
@@ -73,7 +73,7 @@ Purpose: Provide one concise, tool-neutral entry point.
 
 Status: Complete.
 
-WP2 — Retire the shared assistant protocol
+WP2: Retire the shared assistant protocol
 
 Review of "docs/SHARED_ASSISTANT_PROTOCOL.md" concluded that a separate shared protocol was unnecessary. Practical collaboration expectations are covered by the assistant guide and normal task instructions.
 
@@ -81,7 +81,7 @@ Review of "docs/SHARED_ASSISTANT_PROTOCOL.md" concluded that a separate shared p
 
 Status: Complete.
 
-WP3 — Research principles and editorial guidance
+WP3: Research principles and editorial guidance
 
 Purpose: Align research and presentation guidance with the agreed project goals and architecture.
 
@@ -106,7 +106,7 @@ The project scope review has established the direction through "RESEARCH_GOALS.m
 
 Status: In progress.
 
-WP4 — Architecture and specialist specifications
+WP4: Architecture and specialist specifications
 
 Purpose: Align specialist specifications with the replacement architecture and actual implementation.
 
@@ -122,7 +122,7 @@ It describes:
 
 The remaining work is to audit specialist specifications against this architecture and current implementation.
 
-Initial audit findings — 12 December 2026
+Initial audit findings: 12 December 2026
 
 Data architecture
 
@@ -187,7 +187,7 @@ Deliverable: An agreed set of specialist documentation changes, with obsolete sp
 
 Status: In progress.
 
-WP5 — Decisions and consistency
+WP5: Decisions and consistency
 
 Purpose: Ensure that the final documentation describes one coherent project.
 
@@ -211,7 +211,7 @@ Do not introduce a second project-specific privacy regime or duplicate those sta
 
 Assistant entry points
 
-The user works through ordinary ChatGPT and Claude mobile/web interfaces, not coding-agent environments. A single tool-neutral assistant guide replaces the former "AGENTS.md" and "CLAUDE.md" entry points.
+The user works through ordinary ChatGPT and Claude mobile/web interfaces. A single tool-neutral assistant guide replaces the former "AGENTS.md" and "CLAUDE.md" entry points.
 
 Research and presentation
 
@@ -238,7 +238,7 @@ For each package:
 
 An existing document does not need rewriting if it remains accurate and useful.
 
-The user makes repository changes and retains final authority over acceptance and merging. Do not assume ChatGPT can push changes.
+An assistant with repository access commits to the working branch; otherwise the user makes the changes. The user retains final authority over acceptance and merging.
 
 At the start of a new session, read this file, check the branch and repository state, then read only documents relevant to the next task.
 
@@ -247,11 +247,25 @@ At the end, update status, decisions, files reviewed or changed, unresolved ques
 7. Progress
 
 Package| Status
-WP0 — Inventory and audit| Complete
-WP1 — Assistant guide| Complete
-WP2 — Shared assistant protocol| Complete
-WP3 — Research/editorial principles| In progress
-WP4 — Architecture/specifications| In progress
-WP5 — Decisions/final consistency| Not started
+WP0: Inventory and audit| Complete
+WP1: Assistant guide| Complete
+WP2: Shared assistant protocol| Complete
+WP3: Research/editorial principles| In progress
+WP4: Architecture/specifications| In progress
+WP5: Decisions/final consistency| Not started
 
-Next action: Continue WP4 with a section-by-section review of "GAZETTEER_SPEC.md", then proceed to the Story and census/GEDCOM specifications.
+Done on 12 December 2026 (WP4):
+
+- Replaced "GAZETTEER_SPEC.md" with a description of the current place layer.
+- Retired "REQUIREMENTS.md", "WORK_PACKAGES.md" and "IDENTIFIERS.md". Standing rules moved to "ASSISTANT_GUIDE.md".
+
+Implementation issues (outside this cleanup):
+
+- The identifier registry code ("tools/identifiers.py", "data/research/identifier_registry.csv", its test and validator check) is unused: the registry is empty.
+- The full Logainm licence wording is on the map index; check the story pages and "README.md" carry it too.
+
+Open for later packages:
+
+- References to the retired "CLAUDE.md" remain in specialist specifications and data schema files (WP5).
+
+Next action: Continue WP4 with the Story specifications ("TOWNLAND_STORY_SPEC.md", "STORY_SPEC.md", "TOWNLAND_STORY_ROLLOUT_SPEC.md"), then the census/GEDCOM specifications.

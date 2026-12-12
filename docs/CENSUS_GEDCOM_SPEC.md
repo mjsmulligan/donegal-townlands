@@ -88,8 +88,6 @@ The only independent check is the user's tree. It is small: of the 56 tree peopl
 
 ## 10. Proposed work packages
 
-Not yet added to `docs/WORK_PACKAGES.md`.
-
 - **WP18** given-name reference and the matcher, with the review report.
 - **WP19** `accept` command and `census_links.csv`, with validator checks.
 - **WP20** census GEDCOM writer, with tree anchoring and conflict report.
