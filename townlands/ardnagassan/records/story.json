@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ardnagassan",
  "span": {
-  "from": "1901",
+  "from": "1874",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1874-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,61 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ardnagassan, in Irish Ard na gCasán, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Ardnagassan and its nine families, from 1901 to 1926.",
+     "caption": "Ardnagassan, in Irish Ard na gCasán, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Ardnagassan and its ten families, from 1874 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardnagassan:census:1901",
+       "ardnagassan:baptism:TAW-B-p010-r101",
        "ardnagassan:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 12400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ardnagassan:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "ardnagassan:beat:register:tawnawilly",
+     "kind": "register",
+     "chapter": "ardnagassan:ch:register",
+     "time": {
+      "label": "1874",
+      "iso": "1874",
+      "sort": "1874-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardnagassan",
+      "name": "Ardnagassan",
+      "logainm_id": "14272",
+      "lat": 54.651482,
+      "lon": -8.041187,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardnagassan:register:tawnawilly"
+     },
+     "caption": "The parish register of Tawnawilly records one baptism at Ardnagassan in 1874. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [
+      "shared/tawnawilly-register-cover.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardnagassan:register:tawnawilly"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10200,
      "audio": null
     }
    ]
@@ -1337,6 +1380,90 @@
      "thread": {
       "id": "ardnagassan:family:09",
       "label": "Wray"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardnagassan:ch:family-10",
+   "title": "The Kearney family",
+   "beats": [
+    {
+     "id": "ardnagassan:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "ardnagassan:ch:family-10",
+     "time": {
+      "label": "The Kearney family",
+      "iso": "1874",
+      "sort": "1874-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardnagassan",
+      "name": "Ardnagassan",
+      "logainm_id": "14272",
+      "lat": 54.651482,
+      "lon": -8.041187,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardnagassan:familypresence:10"
+     },
+     "caption": "The Kearney family appear in the records in 1874.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardnagassan:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ardnagassan:family:10",
+      "label": "Kearney"
+     }
+    },
+    {
+     "id": "ardnagassan:beat:baptism:1874-01-25-TAW-B-p010-r101",
+     "kind": "baptism",
+     "chapter": "ardnagassan:ch:family-10",
+     "time": {
+      "label": "25 January 1874",
+      "iso": "1874-01-25",
+      "sort": "1874-01-25",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ardnagassan",
+      "name": "Ardnagassan",
+      "logainm_id": "14272",
+      "lat": 54.651482,
+      "lon": -8.041187,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardnagassan:baptism:TAW-B-p010-r101"
+     },
+     "caption": "Patrick Kearney was baptised on 25 January 1874. James Kearney and Annie Kelly were the parents. The place reads as Ardnagassan or Ardagubo. The sponsor's first name reads as Margt. or Hugh. The family was possibly from Ardnagassan.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardnagassan:baptism:TAW-B-p010-r101"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 14000,
+     "audio": null,
+     "thread": {
+      "id": "ardnagassan:family:10",
+      "label": "Kearney"
      }
     }
    ]

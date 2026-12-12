@@ -300,6 +300,29 @@ def valuation_beat(ev, place, media=(), names=()):
     return b
 
 
+def reads_as(point):
+    """One open detail of a disputed entry, as a sentence: 'The day reads as 13 or 15.'"""
+    end = '' if point['b'].endswith('.') else '.'       # an abbreviation such as Laur. already ends the sentence
+    return f"The {point['what']} reads as {point['a']} or {point['b']}{end}"
+
+
+def uncertain_sentences(e, subject=''):
+    """What a disputed entry leaves open, named (DECISIONS.md, 2026-12-12). At most three details are named; the
+    rest are in the records behind the beat. With a subject ('For Patrick, ') the first sentence is led by it."""
+    points = e.get('uncertain') or []
+    parts = [reads_as(p) for p in points[:3]]
+    if len(points) > 3:
+        parts.append('Other details are also read differently.')
+    if subject and parts:
+        parts[0] = subject + parts[0][0].lower() + parts[0][1:]
+    return ' '.join(parts)
+
+
+def baptised_when(date):
+    """'on 13 October 1873', or 'in August 1875' where the register gives only the month."""
+    return ('in ' if date.get('kind') == 'month' else 'on ') + date['label']
+
+
 def baptism_beats(events, place, media=()):
     out = []
     by_year = {}
@@ -318,9 +341,11 @@ def baptism_beats(events, place, media=()):
             father = next((p['name'] for p in e['people'] if p['role'] == 'father'), '')
             mother = next((p['name'] for p in e['people'] if p['role'] == 'mother'), '')
             parents = ' and '.join(x for x in (father, mother) if x)
-            cap = f"{child} was baptised on {e['date']['label']}."
+            cap = f"{child} was baptised {baptised_when(e['date'])}."
             if parents:
                 cap += f" {parents} were the parents." if father and mother else f" {parents} was the parent."
+            if e.get('uncertain'):
+                cap += ' ' + uncertain_sentences(e)
             if doubtful:
                 cap += f' The family was possibly from {town}.'
             out.append(beat('baptism', e['sort'] + '-' + e['id'].split(':')[-1], chapter, e, cap, place, media=media,
@@ -330,13 +355,17 @@ def baptism_beats(events, place, media=()):
             bits = []
             for e in shown:
                 child = e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
-                day = e['date']['label'].rsplit(' ', 1)[0]
-                bits.append(f'{child} on {day}')
+                day = e['date']['label'].rsplit(' ', 1)[0]      # the year is named once, in the sentence
+                bits.append(f"{child} {'in' if e['date'].get('kind') == 'month' else 'on'} {day}")
             more = len(group) - len(shown)
             listed = ', '.join(bits[:-1]) + ' and ' + bits[-1] if len(bits) > 1 else bits[0]
             if more:
                 listed += f', and {num(more)} more'
             cap = f'{capital(num(len(group)))} children were baptised in {year}: {listed}.'
+            for e in group:
+                if e.get('uncertain'):
+                    who = e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
+                    cap += ' ' + uncertain_sentences(e, f"For {who.split()[0]}, ")
             if doubtful:
                 names = [e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
                          for e in doubtful]
@@ -675,6 +704,7 @@ def evidence_numbers(b, by_id):
         ev = by_id.get(eid)
         if ev:
             texts += [ev['title'], ev['text'], ev['date']['label'], ev['date']['iso']]
+            texts += [p[k] for p in ev.get('uncertain') or () for k in ('a', 'b')]      # the readings a disputed entry names
     for t in texts:
         allowed |= numbers_in(t)
     n = len(b['evidence']['events'])
@@ -970,6 +1000,11 @@ def page_sources(doc, events):
         src = ev.get('source') or {}
         return {'label': src.get('label', ''), 'url': src.get('url', '')} if src.get('label') else None
 
+    def readings(ev):
+        """A disputed entry shows both readings as the readers wrote them, in the records behind the beat."""
+        return [{'label': f'{name} reading: {text}', 'url': ''}
+                for name, text in zip(('First', 'Second'), ev.get('readings') or ()) if text]
+
     out = {}
     for c in doc['chapters']:
         for b in c['beats']:
@@ -987,10 +1022,10 @@ def page_sources(doc, events):
                     pool = [ev]
                 seen, rows = set(), []
                 for e in pool:
-                    row = one(e)
-                    if row and row['label'] not in seen:
-                        seen.add(row['label'])
-                        rows.append(row)
+                    for row in [one(e)] + readings(e):
+                        if row and row['label'] not in seen:
+                            seen.add(row['label'])
+                            rows.append(row)
                 out[eid] = rows
     return out
 

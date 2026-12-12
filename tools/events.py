@@ -90,6 +90,18 @@ def place_doubtful(row, parsed):
     return bool(re.search(r'place\s+(blotted|illegible|unclear|doubtful)', note, re.I) or '[?]' in parsed['place'])
 
 
+PUBLISHED_READINGS = ('agreed', 'resolved', 'disputed')
+
+
+def open_points(n):
+    """The details a disputed entry leaves open, from the normalised row's `open_points` column, as
+    [{'what', 'a', 'b'}]: a is the reading the row uses, b the other. Empty for a settled entry."""
+    try:
+        return json.loads(n.get('open_points') or '[]')
+    except ValueError:
+        return []
+
+
 def read_rows(path):
     with pathlib.Path(path).open(encoding='utf-8-sig', newline='') as h:
         return list(csv.DictReader(h))
@@ -118,8 +130,9 @@ def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
     attached to a townland only when its normalised place is that townland. The raw file is joined by
     row_id for the page image, the reading status and the clerk's place notes, and its string stays
     on the event as `recorded`. A place that is verified or from the dictionary is stated; a probable
-    place is kept and marked doubtful, so it is told with 'possibly'. Ambiguous, unresolved and
-    unmapped places are never attributed. skipped lists rows that name the townland but are not
+    place is kept and marked doubtful, so it is told with 'possibly'. A disputed entry is published with what its readings leave open named on the event (`uncertain`) and both
+    readings kept (`readings`); one whose place is open is told with 'possibly'. A baptism with only a month is told
+    by the month. Ambiguous, unresolved and unmapped places are never attributed. skipped lists rows that name the townland but are not
     published, with the reason, so nothing disappears silently."""
     raw_path = pathlib.Path(register) if register else REGISTER
     nor_path = pathlib.Path(normalised) if normalised else NORMALISED
@@ -134,20 +147,27 @@ def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
         if status not in PLACE_STATED + PLACE_DOUBTFUL:
             continue
         row = raw.get(n['row_id'], {})
-        if (n.get('raw_status') or row.get('status')) not in ('agreed', 'resolved'):
-            skipped.append((n['row_id'], 'reading ' + (n.get('raw_status') or 'unset') + ', not published'))
+        reading = n.get('raw_status') or row.get('status')
+        if reading not in PUBLISHED_READINGS:
+            skipped.append((n['row_id'], 'reading ' + (reading or 'unset') + ', not published'))
             continue
         iso = (n.get('date_iso') or '').strip()
         try:
             day = datetime.date.fromisoformat(iso)
+            date = {'kind': 'exact', 'label': long_date(day), 'iso': day.isoformat()}
         except ValueError:
-            skipped.append((n['row_id'], 'no exact date, not placed'))
-            continue
+            # a register that gives only the month is told by the month (DECISIONS.md, 2026-12-12)
+            if not re.fullmatch(r'\d{4}-\d{2}', iso):
+                skipped.append((n['row_id'], 'no date, not placed'))
+                continue
+            day = datetime.date(int(iso[:4]), int(iso[5:7]), 1)
+            date = {'kind': 'month', 'label': f'{MONTH_NAMES[day.month - 1]} {day.year}', 'iso': iso}
         if today.year - day.year < BAPTISM_MIN_AGE:
             skipped.append((n['row_id'], 'under 100 years old, not published'))
             continue
         raw_parsed = parse_baptism(row.get('resolved_reading') or '') or {'place': ''}
-        doubt = status in PLACE_DOUBTFUL or place_doubtful(row, raw_parsed)
+        points = open_points(n)
+        doubt = status in PLACE_DOUBTFUL or place_doubtful(row, raw_parsed) or any(p['what'] == 'place' for p in points)
         parsed = {'child': (n.get('child_forename') or '').strip(),
                   'father': join_name(n.get('father_forename'), n.get('father_surname')),
                   'mother': join_name(n.get('mother_forename'), n.get('mother_surname')),
@@ -175,7 +195,7 @@ def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
         events.append({
             'id': f'{name.lower()}:baptism:{n["row_id"]}',
             'type': 'baptism',
-            'date': {'kind': 'exact', 'label': long_date(day), 'iso': day.isoformat()},
+            'date': date,
             'sort': day.isoformat(),
             'title': baptism_title(parsed),
             'text': ' '.join(bits),
@@ -186,6 +206,9 @@ def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
                        'url': row.get('image_url', ''), 'reference': n['row_id']},
             'recorded': row.get('resolved_reading', ''),
         })
+        if reading == 'disputed':
+            events[-1]['uncertain'] = points
+            events[-1]['readings'] = [row.get('reading_1', ''), row.get('reading_2', '')]
     return events, skipped
 
 

@@ -339,8 +339,8 @@ MARRIAGES = bt.NORMALISED.parent / 'tawnawilly_marriages_normalised.csv'
 def register_event(name, today, display=None):
     place_id = bt.case_logainm_id(build.ROOT / 'townlands' / name)
     """The parish register as one milestone: how many baptisms and marriages it holds for the townland.
-    Counts the same rows the baptism events are made from (place stated or doubtful, reading agreed, 100 years
-    old), but also the one with only a month, which cannot be placed on an exact day as a baptism event. A marriage entry has no
+    Counts the same rows the baptism events are made from (place stated or doubtful, reading agreed, resolved or
+    disputed, a day or only a month, 100 years old). A marriage entry has no
     townland column, so marriages are counted only if the file gains one; until then none can be placed."""
     if not bt.NORMALISED.is_file():
         return None
@@ -351,7 +351,7 @@ def register_event(name, today, display=None):
             continue
         if (n.get('townland_status') or '').strip() not in bt.PLACE_STATED + bt.PLACE_DOUBTFUL:
             continue
-        if (n.get('raw_status') or raw.get(n['row_id'], {}).get('status')) not in ('agreed', 'resolved'):
+        if (n.get('raw_status') or raw.get(n['row_id'], {}).get('status')) not in bt.PUBLISHED_READINGS:
             continue
         y = (n.get('date_iso') or '')[:4]
         if y.isdigit() and today.year - int(y) >= bt.BAPTISM_MIN_AGE:
