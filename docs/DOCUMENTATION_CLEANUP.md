@@ -130,8 +130,8 @@ At the start of a new session, read this file, check the branch/repository state
 | Package | Status |
 |---|---|
 | WP0 — Inventory and audit | Complete |
-| WP1 — Assistant guide | Draft prepared; awaiting review |
-| WP2 — Shared assistant protocol | Not started |
+| WP1 — Assistant guide | in progress |
+| WP2 — Shared assistant protocol | Complete |
 | WP3 — Research/editorial principles | Not started |
 | WP4 — Architecture/specifications | Not started |
 | WP5 — Decisions/final consistency | Not started |
