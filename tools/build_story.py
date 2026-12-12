@@ -9,7 +9,7 @@ The file is generated and never edited by hand.
 
 A beat is one moment in the story: a kind, a time, a place and camera level, a card to open, a
 caption, the evidence behind it and how certain it is. Captions are rule based and deterministic:
-the same records give the same file. They follow docs/STORY_SPEC.md (third person, plain words,
+the same records give the same file. They follow docs/TOWNLAND_STORY_SPEC.md (third person, plain words,
 evidence only) with one softening agreed 2026-11-20: a link that is possible but not certain may
 carry the single word "possibly". The generator checks every beat before writing and stops if one
 fails, naming the beat.
@@ -71,7 +71,7 @@ def pick(beat_id, count):
 
 
 def num(n):
-    """Words up to twenty and figures above (STORY_SPEC, Names, dates and numbers)."""
+    """Words up to twenty and figures above (docs/TOWNLAND_STORY_SPEC.md, Captions)."""
     return ONES[n] if 0 <= n <= 20 else str(n)
 
 
@@ -380,7 +380,7 @@ def civil_beats(thread, place):
     """One family's births, marriages and deaths in the townland, told in the family's own thread (WP24). Each event
     is a beat at its own date. Only children born on one day to the same parents are one beat. An event with a
     specific unresolved question about its place (an unverified spelling, or an open research question) is told with
-    "possibly", once in the beat (D5). The level of certainty is never mixed within a beat."""
+    "possibly", once in the beat. The level of certainty is never mixed within a beat."""
     town, slug, n = place['name'], place['townland'], thread['id'].rsplit(':', 1)[1]
     cert_word = lambda doubt: 'possible' if doubt else 'stated'
     groups = {}
@@ -720,7 +720,7 @@ def hedge_in(caption, phrase):
 
 
 def check_beat(b, by_id, known_ids, extra=frozenset()):
-    """Return a list of problems for one beat. Empty means it passes DOC-02, 05, 06, 06a, 07 and 08."""
+    """Return a list of problems for one beat. Empty means it passes."""
     problems = []
     for f in REQUIRED:
         if b.get(f) in (None, '', {}):
@@ -760,7 +760,7 @@ def check_beat(b, by_id, known_ids, extra=frozenset()):
 
 
 def privacy_refusals(events, today):
-    """DOC-09: a baptism must be 100 or more years old. Census returns to 1926 are exempt (CLAUDE.md)."""
+    """A baptism must be 100 or more years old. Census returns to 1926 are exempt (docs/ASSISTANT_GUIDE.md)."""
     keep, refused = [], []
     for ev in events:
         if ev['type'] == 'baptism' and today.year - year_of(ev) < BAPTISM_MIN_AGE:
@@ -1034,7 +1034,7 @@ explore_block = sd.explore_block
 
 
 def _payload(doc, found, outline=None, events=None):
-    """The data for one story. Pure: the same inputs give the same bytes (RO-03). `outline` is the
+    """The data for one story. Pure: the same inputs give the same bytes. `outline` is the
     townland's boundary geometry (WGS84), drawn on the map and used to frame it; with none the page frames the
     place point at zoom 16 as before. It goes into the page only, never into story.json. `events` are the
     case's events, from which the footnote sources are named (page only, also never in story.json)."""
@@ -1070,7 +1070,7 @@ def _payload(doc, found, outline=None, events=None):
 def render_page(doc, found, outline=None, events=None):
     """A self-contained story page: the player with the story inlined. Used by tests and for previewing one
     story from a folder. The published site uses write_page instead (one shared player, one data file per
-    townland). Pure: the same inputs give the same bytes (RO-03)."""
+    townland). Pure: the same inputs give the same bytes."""
     data = render_data(doc, found, outline, events)
     html = (ROOT / 'engine' / 'story.html').read_text(encoding='utf-8')
     return html.replace('<!--STORY_DATA-->', '<script>window.STORY_DATA=' + data + ';</script>')
@@ -1237,8 +1237,8 @@ def collect(name, today):
 
 
 def build_story(name, today=None, only_story=False, written=None):
-    """Build one case. Never raises (RO-01): a failure is printed and returns 1. With `only_story` a case
-    that has no story writes nothing (RO-05). `written` is an optional list that receives the paths written."""
+    """Build one case. Never raises: a failure is printed and returns 1. With `only_story` a case
+    that has no story writes nothing. `written` is an optional list that receives the paths written."""
     try:
         return _build(name, today or datetime.date.today(), only_story, written if written is not None else [])
     except Exception as e:
@@ -1277,7 +1277,7 @@ def _build(name, today, only_story, written):
         print('  ' + doc['note'])
     place = inputs['args'][2]
     if _num(place.get('latitude')) is None or _num(place.get('longitude')) is None:
-        print('  no usable coordinates, so no page was built.')      # RO-01
+        print('  no usable coordinates, so no page was built.')
     else:
         written.append(str(write_page(name, doc, found, feed['events'] + source_events(name, today, feed['events']) + [e for t in (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', []) for e in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + [r for r in [(inputs['args'][10] if len(inputs['args']) > 10 else {}).get('register'), (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('civil_summary')] if r]).relative_to(ROOT)))
     for row_id, why in refused + [(r, w) for r, w in feed['skipped']]:
@@ -1292,7 +1292,7 @@ def _build(name, today, only_story, written):
     return 0
 
 
-# ---------------------------------------------------------------- committed files (RO-04)
+# ---------------------------------------------------------------- committed files
 
 TOP_KEYS = ('schema', 'townland', 'slug', 'generated_by', 'title', 'span', 'chapters')
 
@@ -1300,7 +1300,7 @@ TOP_KEYS = ('schema', 'townland', 'slug', 'generated_by', 'title', 'span', 'chap
 def check_document(doc, events, families=0):
     """Problems with one committed story.json, given the case's current events. Empty means it
     passes: schema, unique ids, beats in time order, evidence ids that exist, no dashes, no source talk,
-    hedges or loose numbers, "possibly" only on possible beats, and the thin case rule (RO-02)."""
+    hedges or loose numbers, "possibly" only on possible beats, and the thin case rule."""
     problems = []
     if not isinstance(doc, dict):
         return ['not a JSON object']
@@ -1337,7 +1337,7 @@ def check_document(doc, events, families=0):
 
 
 def check_repo(today=None):
-    """RO-04, called by tools/validate.py: check every committed story.json."""
+    """Called by tools/validate.py: check every committed story.json."""
     today = today or datetime.date.today()
     problems = []
     for path in sorted((ROOT / 'townlands').glob('*/records/story.json')):
@@ -1374,7 +1374,7 @@ def main(argv):
         got = []
         codes.append(build_story(n, today, only_story=True, written=got))
         files[n] = got
-    dr.report(names, today, files)       # RO-06: one row per case, a summary, and the CSV
+    dr.report(names, today, files)       # one row per case, a summary, and the CSV
     return max(codes or [0])
 
 

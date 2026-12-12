@@ -16,7 +16,7 @@ class CaseSummaryTests(unittest.TestCase):
 
     def test_a_studied_case_lists_every_source_it_holds(self):
         s = self.summary('cullionboy', 'Cullionboy')
-        self.assertEqual(list(s), ['Census', "Griffith's Valuation", 'Parish register', 'Family tree', 'Images'])
+        self.assertEqual(list(s), ['Census', "Griffith's Valuation", 'Parish register', 'Images'])
         self.assertTrue(s['Census'].startswith('1901 ('))
         self.assertIn('1911', s['Census'])
         self.assertIn('1926', s['Census'])

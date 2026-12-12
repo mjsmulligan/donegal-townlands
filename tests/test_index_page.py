@@ -1,4 +1,4 @@
-"""The map index (RO-11 to RO-14): story links, no link without a story, no brown, credit."""
+"""The map index: story links, no link without a story, no brown, credit."""
 import json
 import unittest
 from tools import build

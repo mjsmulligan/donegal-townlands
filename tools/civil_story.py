@@ -1,4 +1,4 @@
-"""Civil events for the townland story (WP24, docs/TOWNLAND_STORY_SPEC.md, decision D5).
+"""Civil events for the townland story (WP24, docs/TOWNLAND_STORY_SPEC.md).
 
 Reads the derived observations (tools/civil_observations.py) and gives the story one event for each birth, marriage
 or death that places a named person at a townland. Not run on its own; it reads files and writes nothing.
@@ -8,7 +8,7 @@ Who the event is about:
   death      the person who died
   marriage   each party whose residence is this townland, in that party's family
 
-How sure the place is (D5). Provenance (study note, site, image) plays no part:
+How sure the place is. Provenance (study note, site, image) plays no part:
   stated     the place is a townland's own name or an agreed alias, and no research question is open on it. The
              beat is told plainly. A marriage's place is held as the residence of the party it is recorded for.
   possible   an open row of data/reference/civil_research_questions.csv names the record. The beat says
