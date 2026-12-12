@@ -13,3 +13,16 @@ Location: `data/source/nli_parish/drumhome/raw/`. The stage 1 and stage 2 design
 - Marriage readings also carry the parents (`Par:`), their residences (`PR:`) and the Latin banns note (`Banns:`), in the order `date | groom x bride | R: | Par: | PR: | Imp: | W: | WR: | priest | Banns: | Rem:`. These three markers are proposed and await the user's confirmation.
 - Extra markers: `[?]`, `[illegible]`, `[torn]`, `[struck: ...]`, `[blank]`, `[not read]`.
 - Rows read from native-size crops say so in the comment. Baptism pages 4 and 5 are read that way. Marriage images 4 to 10 are read that way too.
+
+## Normalised files (stage 2)
+
+`normalised/build_normalised.py` builds `drumhome_baptisms_normalised.csv` and `drumhome_marriages_normalised.csv` from the raw files (DECISIONS.md, 2026-12-12). Run it from the repo root; `--check` fails if the committed outputs differ. Never edit them by hand.
+
+- It reads each reading string into columns and puts every written place through the shared matcher (`tools/place_match.py`), with civil parish 785 settling shared names. A matched residence gets `logainm_id`, `townland` and `townland_status` (`exact` or `alias`); one the matcher does not know is kept as written with no ID and the status the matcher gave (`unmatched` or `ambiguous`). Nothing is blanked.
+- No name is changed. Latin forenames and surnames stay as the clerk wrote them, because no given name variant or surname grouping has been agreed for this register.
+- A mark of doubt (`[?]`) is taken out of the value and the field is named in `doubtful_fields`. An annotation inside a value, `[torn]`, `[illegible]`, `[blank]`, `[not read]` or `[struck: text]`, is taken out of every field (names, residences, sponsors, witnesses, priest, baptiser) and kept in `annotations` as `field:kind`, or `field:struck=text`, joined by `;`. Values in a `;` list are named by place (`sponsor2`, `groom_residence`). A whole value that is an annotation is empty. When one word is left in a name, it is the surname if the annotation came first (`[torn] Trower`) and the forename if it came after (`Brigida [struck: Torrens]`). Other bracketed notes (a blot, faint writing, a later note) stay as written in the free-text remark and impediment.
+- A `resolved` row is read from `resolved_reading`; every other row from `reading_1`. `raw_status` carries the raw status through.
+- Baptisms: `date_iso` is the baptism date, `birth_date_iso` the birth date, with child, father, mother, residence, up to four sponsors, the baptiser and any remark. Marriages: groom and bride, each residence, the impediment, up to three witnesses, the priest and any remark.
+- Not read into columns: the marriage parents (`Par:`), their residences (`PR:`), the witnesses' residences (`WR:`) and the banns note (`Banns:`). `Par:`, `PR:` and `Banns:` await the user's confirmation. The raw file keeps them.
+- Nothing from these files reaches a story page yet. Every row but one is `single_reader`, which is not published.
+
