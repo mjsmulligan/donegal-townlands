@@ -64,7 +64,7 @@ The assistant guide is a routing page, not a second manual. Other documents shou
 - Direct assistants to the guide and task-relevant documents through explicit task prompts.
 - Keep only project context, essential expectations and document pointers in the guide.
 
-**Status:** Draft prepared for user review.
+**Status:** In progress.
 
 ### WP2 — Simplify the shared assistant protocol
 
