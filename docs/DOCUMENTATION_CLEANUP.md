@@ -66,9 +66,12 @@ The assistant guide is a routing page, not a second manual. Other documents shou
 
 **Status:** In progress.
 
-### WP2 — Simplify the shared assistant protocol
+### WP2 — Retire the shared assistant protocol
 
 Review `docs/SHARED_ASSISTANT_PROTOCOL.md`. Retain practical collaboration, user authority, protection against overwriting work, and useful review/handover guidance. Remove requirements that do not match actual practice, including unnecessary parallel-agent coordination, repeated independent review or cross-repository synchronisation. Preserve identical copies across repositories unless otherwise agreed.
+
+After review agreed to retire the protocol. 
+- [x] Retire protocol
 
 ### WP3 — Research principles and editorial guidance
 
