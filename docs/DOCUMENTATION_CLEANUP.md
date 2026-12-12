@@ -221,6 +221,10 @@ Local knowledge and transcription
 
 Local knowledge is an important research resource. It can guide transcription, help resolve difficult readings and identify connections between people and places. It informs interpretation but does not override the source.
 
+Family grouping and GEDCOM
+
+Surname is the family grouping. The project does not depend on a GEDCOM; an acquisition protocol may be developed later.
+
 Incremental publication
 
 A townland history should be publishable using the best available research. Comprehensive source coverage, family reconstruction and resolved identities are not prerequisites.

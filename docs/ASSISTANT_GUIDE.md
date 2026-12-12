@@ -12,6 +12,7 @@ Donegal Townlands is a townland-centred study of local history and family life i
 ## Working expectations
 
 - Keep source, transcription, interpretation and conclusion distinct.
+- Group families by surname. Do not depend on a GEDCOM or family tree.
 - Preserve original material and provenance.
 - Present the best-supported understanding; explain material uncertainty without unnecessary qualification.
 - Keep claims about people and places grounded in evidence.
