@@ -64,7 +64,7 @@ The assistant guide is a routing page, not a second manual. Other documents shou
 - Direct assistants to the guide and task-relevant documents through explicit task prompts.
 - Keep only project context, essential expectations and document pointers in the guide.
 
-**Status:** In progress.
+**Status:** Complete
 
 ### WP2 — Retire the shared assistant protocol
 
@@ -89,15 +89,63 @@ This work is outside the original documentation cleanup and is postponed for sep
 
 ### WP4 — Architecture and specialist specifications
 
+WP4 — Architecture and specialist specifications
+
+Purpose: Audit the architecture and specialist specifications against current implementation and the project's present direction.
+
+WP4 initial findings — 2026-12-12
+
+The first review identified several areas requiring closer examination.
+
+Data architecture ("DATA_ARCHITECTURE.md")
+
+- The place-first, evidence-incremental principle remains consistent with the project's direction.
+- The architecture describes a substantial genealogical model, including people, families, a master GEDCOM, UUIDs and an identifier registry.
+- It also proposes a separate property model and an assertions store.
+- These structures need to be assessed against actual implementation and the minimum requirements of townland research.
+
+Gazetteer ("GAZETTEER_SPEC.md")
+
+- The place-first model appears sound.
+- Review whether the proposed structures and matching procedures are proportionate to the project's needs.
+
+Story specifications ("TOWNLAND_STORY_SPEC.md", "STORY_SPEC.md")
+
+- The current Story and exploration hub are established, but the specification retains extensive historical designs.
+- Family threads, surname groupings and family-oriented narrative assumptions need examination.
+- Historical design material should be distinguished clearly from current requirements.
+
+Census/GEDCOM ("CENSUS_GEDCOM_SPEC.md")
+
+- The specification describes a substantial person-matching and family-reconstruction process.
+- Its continuing value and its dependence on family-oriented storytelling need assessment.
+
+These are audit findings, not decisions to remove the relevant capabilities. Their wider implications are reserved for the project scope review.
+
+Next step: Continue with a section-by-section diagnostic review of "DATA_ARCHITECTURE.md", checking documented proposals against implementation and current research needs.
+
 Review:
-- `docs/DATA_ARCHITECTURE.md`
-- `docs/GAZETTEER_SPEC.md`
-- `docs/TOWNLAND_STORY_SPEC.md`
-- `docs/STORY_SPEC.md`
-- `docs/CENSUS_GEDCOM_SPEC.md`
+
+- "docs/DATA_ARCHITECTURE.md"
+- "docs/GAZETTEER_SPEC.md"
+- "docs/TOWNLAND_STORY_SPEC.md"
+- "docs/STORY_SPEC.md"
+- "docs/CENSUS_GEDCOM_SPEC.md"
 - Relevant source methods and publishing specifications.
 
-Identify unimplemented designs, superseded assumptions, unnecessary structures/statuses/processes, outdated architecture descriptions and genuine open decisions. Preserve useful evidence and provenance; challenge complexity that no longer serves a practical purpose. Check specifications against current implementation rather than assuming they describe working functionality.
+Identify:
+
+- Designs that are unimplemented, superseded or no longer needed.
+- Assumptions that depend on extensive family reconstruction or person-level identity matching.
+- Structures, identifiers, statuses and processes whose complexity may not be justified.
+- Differences between documented requirements and actual implementation.
+- Genuine open decisions and dependencies between specifications.
+
+Working boundary: The initial review is diagnostic. Do not remove capabilities, redesign data structures or rewrite specifications where the decision depends on the wider project scope review. Record those findings for that review instead.
+
+The review should distinguish essential capabilities, useful optional capabilities and potentially unnecessary complexity. Preserve useful source evidence, provenance and research history.
+
+Deliverable: A concise audit of findings and recommendations, with proposed document changes or retirement clearly identified. Material architectural changes remain subject to agreement on project scope.
 
 ### WP5 — Decisions and consistency
 
