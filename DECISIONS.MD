@@ -45,3 +45,11 @@ See "docs/DATA_ARCHITECTURE.md" and "docs/TOWNLAND_STORY_SPEC.md".
 - Presentation should make the history accessible while keeping the underlying evidence available for readers who want to examine it.
 
 See "docs/TOWNLAND_STORY_SPEC.md" and the relevant source specifications.
+
+6. Parish registers in townland stories
+
+- A parish register event is attached to a townland only where its own residence reads exactly that townland or a spelling the user has verified. Anything else is kept as recorded and attaches nothing.
+- A townland with at least one parish register event has a story, however short.
+- The Drumhome marriage register records the residence of each party and of their parents. A Drumhome marriage gets a townland beat, and joins the surname's family thread, where the couple's or their parents' residence reads the townland. Witnesses' residences do not attach it. The Tawnawilly marriages name no townland and have no beats.
+
+See "docs/TOWNLAND_STORY_SPEC.md" and "docs/methods/source-profiles/drumhome-register.md". Decided by the user, 2026-12-12.
