@@ -86,3 +86,41 @@ class Outputs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OpenPoints(unittest.TestCase):
+    """The details a disputed entry leaves open (DECISIONS.md, 2026-12-12)."""
+    rules = bn.Rules([{"kind": "forename", "as_written": "Patk.", "normalised": "Patrick", "status": "", "basis": ""},
+                      {"kind": "forename", "as_written": "Patt.", "normalised": "Patrick", "status": "", "basis": ""}])
+
+    def raw(self, one, two, note=""):
+        return {"status": "disputed", "reading_1": one, "reading_2": two, "resolution_note": note}
+
+    ONE = "13 Aug 1875 | Patrick | F: Francis Cassidy | M: Sarah Friel | Aughlim | S: Wm. Cassidy; Catherine Cassidy | J. W."
+
+    def test_a_different_day_is_named(self):
+        two = self.ONE.replace("13 Aug 1875", "Aug. 15th")
+        self.assertEqual(bn.open_points(self.raw(self.ONE, two), self.rules), [{"what": "day", "a": "13", "b": "15"}])
+
+    def test_abbreviations_and_ditto_marks_are_not_differences(self):
+        two = "13th | Patk. | F: Patt. Cassidy | M: Sarah Friel | Aughlim | S: Wm. Cassidy; Catherine Do. | J. W."
+        one = self.ONE.replace("F: Francis", "F: Patrick")
+        self.assertEqual(bn.open_points(self.raw(one, two), self.rules), [])
+
+    def test_a_person_s_open_note_is_used_as_written(self):
+        note = "Settled: sponsor 2. Open: child and father first name (Natl. or Anty.), date (13 Oct or 13 Sep)"
+        pts = bn.open_points(self.raw(self.ONE, self.ONE, note), self.rules)
+        self.assertEqual([(p["what"], p["a"], p["b"]) for p in pts],
+                         [("child and father first name", "Natl.", "Anty."), ("date", "13 Oct", "13 Sep")])
+
+    def test_a_different_surname_family_is_a_difference_and_a_dictionary_family_is_not(self):
+        self.assertTrue(bn._same_surname("Gildea", "Guildea"))
+        two = self.ONE.replace("Friel", "Frill")
+        self.assertEqual(bn.open_points(self.raw(self.ONE, two), self.rules), [])         # a spelling of one name
+        two = self.ONE.replace("Friel", "Doherty")
+        self.assertEqual(bn.open_points(self.raw(self.ONE, two), self.rules)[0]["what"], "mother's surname")
+
+    def test_only_a_disputed_entry_has_open_points(self):
+        r = self.raw(self.ONE, self.ONE.replace("13", "15"))
+        r["status"] = "agreed"
+        self.assertEqual(bn.open_points(r, self.rules), [])

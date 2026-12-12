@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumnagahan",
  "span": {
-  "from": "1901",
+  "from": "1875",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1875-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,61 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumnagahan, in Irish Droim na nGuthann, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumnagahan and its seven families, from 1901 to 1926.",
+     "caption": "Drumnagahan, in Irish Droim na nGuthann, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumnagahan and its seven families, from 1875 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumnagahan:census:1901",
+       "drumnagahan:baptism:TAW-B-p018-r228",
        "drumnagahan:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 12400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumnagahan:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "drumnagahan:beat:register:tawnawilly",
+     "kind": "register",
+     "chapter": "drumnagahan:ch:register",
+     "time": {
+      "label": "1875",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumnagahan",
+      "name": "Drumnagahan",
+      "logainm_id": "13970",
+      "lat": 54.674604,
+      "lon": -8.051281,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnagahan:register:tawnawilly"
+     },
+     "caption": "The parish register of Tawnawilly records one baptism at Drumnagahan in 1875. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [
+      "shared/tawnawilly-register-cover.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumnagahan:register:tawnawilly"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10200,
      "audio": null
     }
    ]
@@ -924,6 +967,149 @@
    ]
   },
   {
+   "id": "drumnagahan:ch:family-05",
+   "title": "The Murray family",
+   "beats": [
+    {
+     "id": "drumnagahan:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "drumnagahan:ch:family-05",
+     "time": {
+      "label": "The Murray family",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumnagahan",
+      "name": "Drumnagahan",
+      "logainm_id": "13970",
+      "lat": 54.674604,
+      "lon": -8.051281,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnagahan:familypresence:05"
+     },
+     "caption": "The Murray family appear in the records from 1875 to 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnagahan:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "drumnagahan:family:05",
+      "label": "Murray"
+     }
+    },
+    {
+     "id": "drumnagahan:beat:baptism:1875-06-23-TAW-B-p018-r228",
+     "kind": "baptism",
+     "chapter": "drumnagahan:ch:family-05",
+     "time": {
+      "label": "23 June 1875",
+      "iso": "1875-06-23",
+      "sort": "1875-06-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumnagahan",
+      "name": "Drumnagahan",
+      "logainm_id": "13970",
+      "lat": 54.674604,
+      "lon": -8.051281,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnagahan:baptism:TAW-B-p018-r228"
+     },
+     "caption": "Catherine Murray was baptised on 23 June 1875. William Murray and Mary A. Murray were the parents. The sponsor's first name reads as Agnes or Aeneas.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnagahan:baptism:TAW-B-p018-r228"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10400,
+     "audio": null,
+     "thread": {
+      "id": "drumnagahan:family:05",
+      "label": "Murray"
+     }
+    },
+    {
+     "id": "drumnagahan:beat:familycensus:05-1901",
+     "kind": "familycensus",
+     "chapter": "drumnagahan:ch:family-05",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumnagahan",
+      "name": "Drumnagahan",
+      "logainm_id": "13970",
+      "lat": 54.674604,
+      "lon": -8.051281,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnagahan:familycensus:05:1901"
+     },
+     "caption": "Drumnagahan had one Murray household in 1901, headed by Mary Anne.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnagahan:familycensus:05:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Drumnagahan",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Mary Anne Murray",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph Murray",
+        "rent": "19",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumnagahan:family:05",
+      "label": "Murray"
+     }
+    }
+   ]
+  },
+  {
    "id": "drumnagahan:ch:family-02",
    "title": "The Greer family",
    "beats": [
@@ -1082,110 +1268,6 @@
      "thread": {
       "id": "drumnagahan:family:02",
       "label": "Greer"
-     }
-    }
-   ]
-  },
-  {
-   "id": "drumnagahan:ch:family-05",
-   "title": "The Murray family",
-   "beats": [
-    {
-     "id": "drumnagahan:beat:familyhead:05",
-     "kind": "familyhead",
-     "chapter": "drumnagahan:ch:family-05",
-     "time": {
-      "label": "The Murray family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumnagahan",
-      "name": "Drumnagahan",
-      "logainm_id": "13970",
-      "lat": 54.674604,
-      "lon": -8.051281,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumnagahan:familypresence:05"
-     },
-     "caption": "The Murray family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumnagahan:familypresence:05"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "drumnagahan:family:05",
-      "label": "Murray"
-     }
-    },
-    {
-     "id": "drumnagahan:beat:familycensus:05-1901",
-     "kind": "familycensus",
-     "chapter": "drumnagahan:ch:family-05",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumnagahan",
-      "name": "Drumnagahan",
-      "logainm_id": "13970",
-      "lat": 54.674604,
-      "lon": -8.051281,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumnagahan:familycensus:05:1901"
-     },
-     "caption": "Drumnagahan had one Murray household in 1901, headed by Mary Anne.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumnagahan:familycensus:05:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Drumnagahan",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Mary Anne Murray",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Joseph Murray",
-        "rent": "19",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "drumnagahan:family:05",
-      "label": "Murray"
      }
     }
    ]

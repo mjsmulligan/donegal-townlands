@@ -28,7 +28,7 @@ def row(row_id, reading, status='agreed', comment='', rtype='baptism'):
 
 NCOLS = ['row_id', 'page', 'record_no', 'date_iso', 'child_forename', 'father_forename', 'father_surname',
          'mother_forename', 'mother_surname', 'townland', 'townland_status', 'sponsor1', 'sponsor2', 'sponsor3',
-         'sponsor4', 'priest', 'raw_status', 'confidence', 'rules_applied']
+         'sponsor4', 'priest', 'raw_status', 'confidence', 'open_points', 'rules_applied']
 
 
 def norm(r, townland=None, status='verified', **over):
@@ -87,11 +87,27 @@ class BaptismTests(unittest.TestCase):
         self.assertEqual([p['name'] for p in e['people']][:3], ['Joseph', 'Thomas Kelly', 'Margaret Carr'])
         self.assertEqual(skipped, [])
 
-    def test_disputed_reading_is_left_out_and_reported(self):
+    def test_a_disputed_reading_is_published_with_what_is_open_and_both_readings(self):
         r = row('D', GOOD, status='disputed')
-        events, skipped = events_from([r], [norm(row('D', GOOD), raw_status='disputed')])
+        r['reading_2'] = GOOD.replace('11 Jun', '15 Jun')
+        points = '[{"what": "day", "a": "11", "b": "15"}]'
+        events, skipped = events_from([r], [norm(row('D', GOOD), raw_status='disputed', open_points=points)])
+        self.assertEqual(skipped, [])
+        self.assertEqual(events[0]['uncertain'], [{'what': 'day', 'a': '11', 'b': '15'}])
+        self.assertEqual(events[0]['readings'], [GOOD, r['reading_2']])
+        self.assertEqual(events[0]['association']['basis'], 'page_place')
+
+    def test_a_disputed_place_is_told_as_doubtful(self):
+        r = row('D', GOOD, status='disputed')
+        points = '[{"what": "place", "a": "Cullionboy", "b": "Clogher"}]'
+        events, _ = events_from([r], [norm(row('D', GOOD), raw_status='disputed', open_points=points)])
+        self.assertEqual(events[0]['association']['basis'], 'page_place_doubtful')
+
+    def test_a_reading_with_one_reader_is_still_not_published(self):
+        events, skipped = events_from([row('S', GOOD, status='single_reader')],
+                                      [norm(row('S', GOOD), raw_status='single_reader')])
         self.assertEqual(events, [])
-        self.assertEqual(skipped[0][0], 'D')
+        self.assertEqual(skipped[0][0], 'S')
 
     def test_other_townland_is_not_collected(self):
         other = GOOD.replace('Cullionboy', 'Clogher')
@@ -141,10 +157,16 @@ class BaptismTests(unittest.TestCase):
         events, _ = events_from([row('A', GOOD)])
         self.assertEqual(events[0]['media'], [])
 
-    def test_inexact_date_is_not_placed(self):
+    def test_a_month_only_date_is_told_by_the_month(self):
         events, skipped = events_from([row('X', GOOD.replace('11 Jun 1875', 'Jun 1875'))])
+        self.assertEqual(skipped, [])
+        self.assertEqual(events[0]['date'], {'kind': 'month', 'label': 'June 1875', 'iso': '1875-06'})
+
+    def test_no_date_at_all_is_not_placed(self):
+        r = row('X', GOOD)
+        events, skipped = events_from([r], [norm(r, date_iso='')])
         self.assertEqual(events, [])
-        self.assertIn('no exact date', skipped[0][1])
+        self.assertIn('no date', skipped[0][1])
 
 class NormalisedBaptismTests(unittest.TestCase):
     """DECISIONS.md, 2026-11-21: baptisms are attached by the normalised place and shown with the
@@ -218,7 +240,7 @@ class RealCaseTests(unittest.TestCase):
         self.assertEqual(feed['town']['name'], 'Goladoo')
         self.assertNotIn('valuation', types)
         self.assertEqual(types.count('census'), 3)
-        self.assertEqual(types.count('baptism'), 7)
+        self.assertEqual(types.count('baptism'), 11)     
         for e in feed['events']:
             if e['type'] == 'baptism':
                 self.assertIn('Goladoo.', e['association']['label'])

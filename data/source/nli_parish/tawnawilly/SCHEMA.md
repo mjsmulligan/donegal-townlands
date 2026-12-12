@@ -84,7 +84,7 @@ Notes:
 
 Built by `normalised/build_normalised.py`. One row per raw row, same order, same `row_id`.
 
-Baptisms: `row_id, page, record_no, date_iso, child_forename, father_forename, father_surname, mother_forename, mother_surname, townland, townland_status, sponsor1..sponsor4, priest, raw_status, confidence, rules_applied`.
+Baptisms: `row_id, page, record_no, date_iso, child_forename, father_forename, father_surname, mother_forename, mother_surname, townland, townland_status, sponsor1..sponsor4, priest, raw_status, confidence, open_points, rules_applied`.
 
 Marriages: `row_id, page, record_no, date_iso, groom_forename, groom_surname, bride_forename, bride_surname, witness1, witness2, priest, raw_status, confidence, rules_applied`.
 
@@ -94,6 +94,7 @@ Marriages: `row_id, page, record_no, date_iso, groom_forename, groom_surname, br
 | `townland_status` | From `rules.csv`: verified, dictionary, probable, possible, ambiguous, unresolved, unmapped, institution. Blank when no place is written |
 | `raw_status` | The raw row's status. A row that is not `agreed` or `resolved` is built from `reading_1` as a working value and is not settled |
 | `confidence` | certain, probable, possible. Blank when only rules were applied. Comes from `overrides.csv` (lowest on the row) |
+| `open_points` | Baptisms only, and only where `raw_status` is `disputed`. A JSON list of `{what, a, b}`, the details the two readings (or the adjudication note's `Open:` list) leave undecided, for example `[{"what":"day","a":"13","b":"15"}]`. Spelling variants, ditto marks and abbreviations are not points. Blank otherwise. The story names these on the page |
 | `rules_applied` | Every change made to the written form, e.g. `father_surname: Trower > Travers; override sponsor1: Patt. Mall > Patrick Moss` |
 
 The text used is `resolved_reading` where it exists, otherwise `reading_1`. Derived in stage 2 only: parsing into roles, date to ISO, forename expansion, surname variants, townland spelling. Priest is carried as written (empty if no signature). `comment` and the two reading columns stay in raw.

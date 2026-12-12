@@ -254,6 +254,65 @@ class BaptismTests(unittest.TestCase):
         self.assertTrue(bs[0]['caption'].startswith('Three children'))
 
 
+class DisputedBaptismTests(unittest.TestCase):
+    """DECISIONS.md, 2026-12-12: a baptism the readers disagree on, or dated by month only, is told, naming what is open."""
+
+    def disputed(self, points, iso='1875-08-13', **kw):
+        e = baptism('D', iso, 'Patrick Cassidy', 'Francis Cassidy', 'Sarah Friel', **kw)
+        e['uncertain'] = points
+        e['readings'] = ['13 Aug 1875 | Patrick', 'Aug. 15th | Patrick']
+        return e
+
+    def beat(self, *events):
+        doc, _ = build(FULL + list(events))
+        return next(x for x in beats_of(doc) if x['kind'] == 'baptism')
+
+    def test_the_open_detail_is_named_in_plain_words(self):
+        b = self.beat(self.disputed([{'what': 'day', 'a': '13', 'b': '15'}]))
+        self.assertEqual(b['caption'], 'Patrick Cassidy was baptised on 13 August 1875. Francis Cassidy and Sarah Friel '
+                                       'were the parents. The day reads as 13 or 15.')
+        self.assertEqual(b['evidence']['certainty'], 'stated')
+
+    def test_a_reading_that_ends_in_a_full_stop_does_not_double_it(self):
+        b = self.beat(self.disputed([{'what': "sponsor's first name", 'a': 'Louis', 'b': 'Laur.'}]))
+        self.assertTrue(b['caption'].endswith('reads as Louis or Laur.'))
+
+    def test_a_disputed_place_is_possible_and_says_possibly_once(self):
+        b = self.beat(self.disputed([{'what': 'place', 'a': 'Ardnagassan', 'b': 'Ardagubo'}], doubt=True))
+        self.assertEqual(b['evidence']['certainty'], 'possible')
+        self.assertIn('The place reads as Ardnagassan or Ardagubo.', b['caption'])
+        self.assertEqual(b['caption'].lower().count('possibly'), 1)
+
+    def test_no_more_than_three_details_are_named(self):
+        pts = [{'what': w, 'a': 'x', 'b': 'y'} for w in ('day', 'month', 'place', "father's surname")]
+        self.assertTrue(self.beat(self.disputed(pts, doubt=True))['caption'].endswith(
+            'Other details are also read differently. The family was possibly from Cullionboy.'))
+
+    def test_a_month_only_baptism_is_told_by_the_month(self):
+        e = baptism('M', '1875-08-01', 'Patrick Cassidy', 'Francis Cassidy', 'Sarah Friel')
+        e['date'] = {'kind': 'month', 'label': 'August 1875', 'iso': '1875-08'}
+        self.assertTrue(self.beat(e)['caption'].startswith('Patrick Cassidy was baptised in August 1875.'))
+
+    def test_several_in_a_year_name_each_open_detail_for_its_child(self):
+        a = self.disputed([{'what': 'day', 'a': '13', 'b': '15'}])
+        b = baptism('E', '1875-03-31', 'Edward Harraghy')
+        m = baptism('F', '1875-09-01', 'Mary Kelly')
+        m['date'] = {'kind': 'month', 'label': 'September 1875', 'iso': '1875-09'}
+        cap = self.beat(a, b, m)['caption']
+        self.assertIn('Patrick Cassidy on 13 August', cap)
+        self.assertIn('Mary Kelly in September', cap)
+        self.assertIn('For Patrick, the day reads as 13 or 15.', cap)
+
+    def test_the_records_behind_the_beat_hold_both_readings(self):
+        e = self.disputed([{'what': 'day', 'a': '13', 'b': '15'}])
+        e['source'] = {'label': 'Register', 'url': 'https://example.org/p', 'reference': 'D'}
+        doc, _ = build(FULL + [e])
+        b = next(x for x in beats_of(doc) if x['kind'] == 'baptism')
+        rows = bd.page_sources(doc, FULL + [e])[b['evidence']['events'][0]]
+        self.assertEqual([r['label'] for r in rows],
+                         ['Register', 'First reading: 13 Aug 1875 | Patrick', 'Second reading: Aug. 15th | Patrick'])
+
+
 class ThinCaseTests(unittest.TestCase):
     def test_no_events_builds_a_title_and_a_note(self):  # DOC-10
         doc, _ = build([])

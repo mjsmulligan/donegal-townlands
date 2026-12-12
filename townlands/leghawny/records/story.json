@@ -35,12 +35,12 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Leghawny, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Leghawny and its thirteen families, from 1874 to 1942.",
+     "caption": "Leghawny, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Leghawny and its fourteen families, from 1874 to 1942.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "leghawny:baptism:TAW-B-p012-r151",
+       "leghawny:baptism:TAW-B-p010-r113",
        "leghawny:census:1926",
        "leghawny:civil:CIV-D-prov-015:deceased"
       ],
@@ -78,7 +78,7 @@
       "stage": "map",
       "open_card": "leghawny:register:tawnawilly"
      },
-     "caption": "The parish register of Tawnawilly records three baptisms at Leghawny between 1874 and 1875. Its marriage entries give no townland, so none are placed here.",
+     "caption": "The parish register of Tawnawilly records four baptisms at Leghawny between 1874 and 1875. Its marriage entries give no townland, so none are placed here.",
      "people": [],
      "media": [
       "shared/tawnawilly-register-cover.jpg"
@@ -1997,6 +1997,90 @@
      "thread": {
       "id": "leghawny:family:11",
       "label": "Murphy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "leghawny:ch:family-14",
+   "title": "The Gildea family",
+   "beats": [
+    {
+     "id": "leghawny:beat:familyhead:14",
+     "kind": "familyhead",
+     "chapter": "leghawny:ch:family-14",
+     "time": {
+      "label": "The Gildea family",
+      "iso": "1874",
+      "sort": "1874-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:familypresence:14"
+     },
+     "caption": "The Gildea family appear in the records in 1874.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "leghawny:familypresence:14"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "leghawny:family:14",
+      "label": "Gildea"
+     }
+    },
+    {
+     "id": "leghawny:beat:baptism:1874-04-04-TAW-B-p010-r113",
+     "kind": "baptism",
+     "chapter": "leghawny:ch:family-14",
+     "time": {
+      "label": "4 April 1874",
+      "iso": "1874-04-04",
+      "sort": "1874-04-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:baptism:TAW-B-p010-r113"
+     },
+     "caption": "Patrick Gildea was baptised on 4 April 1874. John Gildea and Mary McGlynn were the parents. The place reads as Leghawny or Leglonny. The family was possibly from Leghawny.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "leghawny:baptism:TAW-B-p010-r113"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 11600,
+     "audio": null,
+     "thread": {
+      "id": "leghawny:family:14",
+      "label": "Gildea"
      }
     }
    ]
