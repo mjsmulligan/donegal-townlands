@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Build the normalised Drumhome files from the raw files (stage 2).
+
+Usage (from the repo root):
+    python data/source/nli_parish/drumhome/normalised/build_normalised.py
+    python data/source/nli_parish/drumhome/normalised/build_normalised.py --check
+
+Inputs:  ../raw/drumhome_baptisms_raw.csv, ../raw/drumhome_marriages_raw.csv
+Outputs: drumhome_baptisms_normalised.csv, drumhome_marriages_normalised.csv
+
+This stage only reads the reading string into columns and puts each written place through the shared matcher
+(tools/place_match.py, civil parish 785 settling shared names). It changes no name: Latin forenames and surnames stay as
+the clerk wrote them, because no given name variant or surname grouping has been agreed for this register yet. A residence
+that the matcher does not know stays as written with no Logainm ID, and a mark of doubt ([?]) is taken out of the value
+and the field named in `doubtful_fields`, so nothing is blanked or lost. A resolved row is read from its
+`resolved_reading`, any other from `reading_1`.
+
+The marriage parents (Par:), their residences (PR:) and the banns note (Banns:) are not read into columns: those markers
+await the user's confirmation (SCHEMA.md). The raw file keeps them.
+
+Deterministic. Never edit the outputs by hand; change the raw files and rebuild. --check rebuilds in memory and fails
+if the committed outputs differ.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RAW = HERE.parent / "raw"
+ROOT = HERE.parents[4]
+sys.path.insert(0, str(ROOT / "tools"))
+import importlib.util  # noqa: E402
+import place_match  # noqa: E402
+
+
+def _load(name: str, path: Path):
+    """Load a module by path under its own name, so the two registers' builders (both build_normalised.py) never clash."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+# The Tawnawilly builder's date, name and file helpers are shared.
+taw = _load("tawnawilly_build_normalised", ROOT / "data/source/nli_parish/tawnawilly/normalised/build_normalised.py")
+
+BAPTISM_COLS = ["row_id", "page", "record_no", "date_iso", "birth_date_iso", "child_forename", "child_surname",
+                "father_forename", "father_surname", "mother_forename", "mother_surname", "residence_as_written",
+                "townland", "townland_status", "logainm_id", "sponsor1", "sponsor2", "sponsor3", "sponsor4",
+                "baptiser", "remark", "raw_status", "doubtful_fields"]
+MARRIAGE_COLS = ["row_id", "page", "record_no", "date_iso", "groom_forename", "groom_surname", "bride_forename",
+                 "bride_surname", "groom_residence_as_written", "groom_townland", "groom_logainm_id",
+                 "bride_residence_as_written", "bride_townland", "bride_logainm_id", "impediment", "witness1",
+                 "witness2", "witness3", "priest", "remark", "raw_status", "doubtful_fields"]
+PARISH = place_match.townland_ids(civil_parish_id=place_match.REGISTER_PARISH["drumhome"])
+HELD, ALIASES = place_match.townlands(), place_match.aliases()
+SKIP = {"[illegible]", "[blank]", "[not read]", "[torn]"}
+
+
+class Row:
+    """The fields of one row, with the marks of doubt taken out and remembered."""
+    def __init__(self):
+        self.doubt = []
+
+    def text(self, field: str, value: str) -> str:
+        value = value.strip()
+        if "[?]" in value:
+            self.doubt.append(field)
+            value = value.replace("[?]", "").strip()
+        return "" if value in SKIP else value
+
+    def date(self, field: str, value: str) -> str:
+        value = self.text(field, value)
+        try:
+            return taw.parse_date(value)
+        except ValueError:
+            if value:
+                self.doubt.append(field)
+            return ""
+
+
+def reading(raw: dict) -> str:
+    return (raw["resolved_reading"] if raw["status"] == "resolved" and raw["resolved_reading"].strip()
+            else raw["reading_1"])
+
+
+def parts(text: str) -> tuple[list[str], dict[str, str]]:
+    """The untagged parts in order, and the tagged ones by tag (B, F, M, S, R, Imp, W, WR, Par, PR, Banns, Rem)."""
+    plain, tagged = [], {}
+    for p in (x.strip() for x in text.split(" | ")):
+        m = re.match(r"(B|F|M|S|R|Imp|W|WR|Par|PR|Rem|Banns):\s*(.*)$", p, re.S)
+        if m:
+            tagged[m.group(1)] = m.group(2)
+        else:
+            plain.append(p)
+    return plain, tagged
+
+
+def people(row: Row, field: str, text: str) -> tuple[str, str]:
+    fore, sur = taw.split_name(row.text(field, text))
+    return fore, sur
+
+
+def place(row: Row, field: str, text: str) -> tuple[str, str, str, str]:
+    """(as written, townland, status, logainm_id). A place the matcher does not know keeps its written form."""
+    written = row.text(field, text)
+    if not written:
+        return "", "", "", ""
+    lid, name, how = place_match.resolve(written, HELD, ALIASES, prefer=PARISH)
+    if lid:
+        return written, name, "exact" if how == "exact" else "alias", lid
+    return written, "", how, ""
+
+
+def listed(row: Row, field: str, text: str, limit: int) -> list[str]:
+    items = [row.text(field, x) for x in text.split(";")] if text.strip() else []
+    if len(items) > limit:
+        raise ValueError(f"{field}: {len(items)} values, the file holds {limit}: {text!r}")
+    return items + [""] * (limit - len(items))
+
+
+def build_baptism(raw: dict) -> dict:
+    row = Row()
+    plain, tag = parts(reading(raw))
+    date, name, residence, baptiser = (plain + [""] * 4)[:4]
+    child = people(row, "child", name)
+    father, mother = people(row, "father", tag.get("F", "")), people(row, "mother", tag.get("M", ""))
+    where, townland, status, lid = place(row, "residence", residence)
+    s = listed(row, "sponsors", tag.get("S", ""), 4)
+    return {"row_id": raw["row_id"], "page": raw["page"], "record_no": raw["record_no"],
+            "date_iso": row.date("date", date), "birth_date_iso": row.date("birth_date", tag.get("B", "")),
+            "child_forename": child[0], "child_surname": child[1],
+            "father_forename": father[0], "father_surname": father[1],
+            "mother_forename": mother[0], "mother_surname": mother[1],
+            "residence_as_written": where, "townland": townland, "townland_status": status, "logainm_id": lid,
+            "sponsor1": s[0], "sponsor2": s[1], "sponsor3": s[2], "sponsor4": s[3],
+            "baptiser": row.text("baptiser", baptiser), "remark": row.text("remark", tag.get("Rem", "")),
+            "raw_status": raw["status"], "doubtful_fields": ";".join(dict.fromkeys(row.doubt))}
+
+
+def build_marriage(raw: dict) -> dict:
+    row = Row()
+    plain, tag = parts(reading(raw))
+    date, pair, priest = (plain + [""] * 3)[:3]
+    groom, _x, bride = pair.partition(" x ")
+    g, b = people(row, "groom", groom), people(row, "bride", bride)
+    res = listed(row, "residences", tag.get("R", ""), 2)
+    gp, bp = place(row, "groom_residence", res[0]), place(row, "bride_residence", res[1])
+    w = listed(row, "witnesses", tag.get("W", ""), 3)
+    return {"row_id": raw["row_id"], "page": raw["page"], "record_no": raw["record_no"],
+            "date_iso": row.date("date", date),
+            "groom_forename": g[0], "groom_surname": g[1], "bride_forename": b[0], "bride_surname": b[1],
+            "groom_residence_as_written": gp[0], "groom_townland": gp[1], "groom_logainm_id": gp[3],
+            "bride_residence_as_written": bp[0], "bride_townland": bp[1], "bride_logainm_id": bp[3],
+            "impediment": row.text("impediment", tag.get("Imp", "")),
+            "witness1": w[0], "witness2": w[1], "witness3": w[2],
+            "priest": row.text("priest", priest), "remark": row.text("remark", tag.get("Rem", "")),
+            "raw_status": raw["status"], "doubtful_fields": ";".join(dict.fromkeys(row.doubt))}
+
+
+def build(raw_dir: Path = RAW) -> dict[str, str]:
+    b = [build_baptism(r) for r in taw.read_csv(raw_dir / "drumhome_baptisms_raw.csv")]
+    m = [build_marriage(r) for r in taw.read_csv(raw_dir / "drumhome_marriages_raw.csv")]
+    return {"drumhome_baptisms_normalised.csv": taw.render_csv(BAPTISM_COLS, b),
+            "drumhome_marriages_normalised.csv": taw.render_csv(MARRIAGE_COLS, m)}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true", help="fail if the committed outputs differ from a rebuild")
+    args = ap.parse_args(argv)
+    outputs = build()
+    if args.check:
+        stale = [n for n, text in outputs.items()
+                 if not (HERE / n).is_file() or (HERE / n).read_text(encoding="utf-8") != text]
+        if stale:
+            print("stale, rebuild: " + ", ".join(stale))
+            return 1
+        print("drumhome normalised: up to date")
+        return 0
+    for name, text in outputs.items():
+        (HERE / name).write_text(text, encoding="utf-8", newline="")
+        print(f"wrote {name}: {text.count(chr(10)) - 1} rows")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
