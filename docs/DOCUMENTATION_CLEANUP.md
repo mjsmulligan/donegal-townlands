@@ -89,7 +89,6 @@ Review:
 
 - "docs/RESEARCH_PRINCIPLES.md"
 - "docs/TOWNLAND_STORY_SPEC.md"
-- "docs/STORY_SPEC.md"
 - Relevant source methods and editorial guidance.
 
 Check that the documents:
@@ -158,7 +157,6 @@ Review:
 
 - "docs/GAZETTEER_SPEC.md"
 - "docs/TOWNLAND_STORY_SPEC.md"
-- "docs/STORY_SPEC.md"
 - "docs/CENSUS_LINKS.md"
 - "docs/RESEARCH_PRINCIPLES.md"
 - Relevant source methods and publishing specifications.
@@ -275,4 +273,6 @@ Open for later packages:
 - Removed the GEDCOM dependency: tree data, GEDCOM and fact-check tools, their tests and workflow, and the family tree line on map cards. "CENSUS_GEDCOM_SPEC.md" and its workflow note are replaced by "CENSUS_LINKS.md".
 - Census matching no longer has an independent accuracy test (it used the tree). Authored family stories have no automated fact check.
 
-Next action: Continue WP4 with the Story specifications ("TOWNLAND_STORY_SPEC.md", "STORY_SPEC.md", "TOWNLAND_STORY_ROLLOUT_SPEC.md"). "STORY_SPEC.md" still needs its family-centred review.
+- Retired "STORY_SPEC.md" (family stories). Its voice rules still in use are in "TOWNLAND_STORY_SPEC.md" section 4.4.
+
+Next action: Continue WP4 with "TOWNLAND_STORY_SPEC.md" and "TOWNLAND_STORY_ROLLOUT_SPEC.md".

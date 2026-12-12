@@ -2,7 +2,7 @@
 
 Status: section 0 is current and authoritative (2026-12-03). Sections 1 onward began as Draft 1 and keep their design history.
 Date: 2026-11-20
-Parent documents: `CLAUDE.md`, `docs/RESEARCH_PRINCIPLES.md`, `docs/STORY_SPEC.md`, `docs/MEDIA_SPEC.md`, `docs/DATA_ARCHITECTURE.md`
+Parent documents: `docs/ASSISTANT_GUIDE.md`, `docs/RESEARCH_PRINCIPLES.md`, `docs/MEDIA_SPEC.md`, `docs/DATA_ARCHITECTURE.md`
 Concept paper: Claude Doc "Townland Story: Design Concept" (2026-11-20)
 
 Priority: **M** must, **S** should, **L** later.
@@ -54,7 +54,7 @@ In scope:
 - A **beat** format: one small record per moment in the story, generated from data the repo already holds.
 - A generator that writes a townland's beats from its records, with no hand authoring.
 - A player with two modes, Play and Explore, sharing one clock, one stage and one script.
-- Captions as the first form of narration, written in the story voice of `docs/STORY_SPEC.md`.
+- Captions as the first form of narration, written in the story voice (4.4).
 - A "follow this family" thread inside a townland chapter.
 - Phone first, with a desktop layout of the same stage.
 - A Cullionboy pilot, then a rollout to every case.
@@ -74,8 +74,8 @@ Out of scope for the first release:
 | D2 | Beats are generated automatically from records so the feature scales over 100+ townlands. No beat needs hand authoring. Hand additions, mainly media, may be allowed later as an optional layer on top. | Agreed 2026-11-20 |
 | D3 | Phones are the main audience, desktop is also supported. One player and one script, drawn in two layouts of the same stage, not two templates. Provisional until Cullionboy is tried on a phone. | Agreed in principle 2026-11-20, to confirm after DP5 |
 | D4 | Play and Explore are two modes of one player built from the same pages. Pause or any tap moves to Explore. Resume returns to the beat that was playing. From 2026-11-25 the pause pill reads Paused and a real Explore button opens the explore hub (section 10). | Proposed |
-| D5 | Captions follow `docs/STORY_SPEC.md` (third person, past tense, plain words, evidence only, silence over guessing) with one softening. Where a link between records is possible but not certain, the caption may say "possibly", once, at the point of the link. Nothing else is hedged. "Probably", "seems", "it is tempting to think" and similar stay out. | Agreed 2026-11-20 for the story. See note below. |
-| D6 | The generator never invents a story for a gap in the record. Absence from a return is not told as a departure (STORY_SPEC, "Absence and departure"). | Proposed |
+| D5 | Captions follow the voice rules in 4.4 (third person, past tense, plain words, evidence only, silence over guessing) with one softening. Where a link between records is possible but not certain, the caption may say "possibly", once, at the point of the link. Nothing else is hedged. "Probably", "seems", "it is tempting to think" and similar stay out. | Agreed 2026-11-20 for the story. See note below. |
+| D6 | The generator never invents a story for a gap in the record. Absence from a return is not told as a departure (4.4). | Proposed |
 | D7 | Sound is off by default. Captions are always available. Audio is never the only carrier of any fact. | Proposed |
 | D8 | Work is on branch `feature/story` and reviewed before merging to main. | Proposed |
 | D9 | The story replaces the townland walk as the main page of every townland. The walk's plates, painted scenes, Griffith's, census and Photos content stay reachable inside the story in Explore mode. The walk is retired only at a cutover that the user approves, after parity is shown (DP9). Nothing is deleted without being asked (`CLAUDE.md`). | Agreed 2026-11-20 |
@@ -89,7 +89,6 @@ Note on D5. The standing story rule allows no hedges on the page. The user agree
 
 For civil records, provenance is never a reason for "possibly": only a specific unresolved question is (`docs/CIVIL_RECORDS_DERIVED.md`, section 4).
 
-This applies to the story only. `docs/STORY_SPEC.md` and the family stories are unchanged until the user says otherwise (O5).
 
 ## 3. Data model
 
@@ -189,7 +188,7 @@ A chapter is a run of beats under one title. Chapters follow the evidence: the v
 | `census` | census events | How many people in how many households, by return, as recorded. |
 | `change` | Retired 2026-11-22 | The user dropped it: it told each census year a second time and was confusing. The schema and checker still accept the kind, but the generator writes none. A comparison between returns may return later as part of the census beat or the records panel. |
 | `baptism` | register baptism events | A single baptism, or a short run in one year, with the family names as recorded. 100 year rule applies. |
-| `photo` | media with an `event`, or a header image | A photograph at its date. The caption is the media caption. Never a person tag beyond the caption (STORY_SPEC, Photographs). |
+| `photo` | media with an `event`, or a header image | A photograph at its date. The caption is the media caption. Never a person tag beyond the caption (4.4). |
 | `family` | (Druminnin, 2026-11-24) authored caption from an accepted holdings crosswalk row, `data/research/associations/<slug>_family_beats.csv`; or authored family story that passes `check_story.py`, or accepted census links | A "follow this family" thread: one or two beats in the family's own words, told inside the story. |
 | `closing` | last return held | The latest evidence, ending on a plain fact. |
 
@@ -218,11 +217,24 @@ Marriages are not a beat kind in the first release because the register records 
 
 ### 4.4 Wording
 
+**Voice.** The teller is a local seanchaí: unhurried, warm, telling people who know nothing about records. These rules apply to every caption.
+
+- Third person, past tense, plain words. The teller never says "I" or "we" and never claims to be a relative.
+- People are the subject of sentences. Short sentences, one thing at a time, names repeated where that keeps people clear. Read it aloud.
+- Evidence only. Where the evidence is silent, say nothing. No speculation, leads or open questions. The exceptions are "possibly" for a possible link (D5) and naming an uncertain reading in plain words.
+- Warmth comes from facts the evidence holds, not from adjectives, feeling words, rhetorical questions or morals.
+- No source talk in captions ("the records show", "is recorded as", IDs, match language). The evidence sits in the records panel.
+- Full name at first mention, then first names. Spellings as recorded. Full dates for weddings, deaths and registrations, otherwise years. "About" for estimated ages and years.
+- Absence from a return is not a departure. Tell a departure, emigration or death only when a source states it.
+- A photograph caption says who is named, never who is where, and gives no date or age the media record lacks.
+- Give a cause of death only when recorded plainly and the death is over 50 years old.
+- Note a conflict between records in the townland `STATUS.md`. Never resolve it silently.
+
 - The caption generator is rule based and fully deterministic. Variety comes from a fixed set of sentence patterns per kind, chosen by a stable hash of the beat id, so a rebuild changes nothing.
-- Numbers up to twenty are written in words inside sentences and figures are kept for dates (STORY_SPEC, Names, dates and numbers). This covers people as well as households ("six people in two households", "93 people in eighteen households").
+- Numbers up to twenty are written in words inside sentences and figures are kept for dates. This covers people as well as households ("six people in two households", "93 people in eighteen households").
 - A closing beat that follows a later photograph says only that the story reaches that year. It does not repeat a census figure.
 - Names and spellings are as recorded. Townland names are as the source spells them.
-- A thin townland gets a short story, not padding (D2, and STORY_SPEC, Shape of a family story).
+- A thin townland gets a short story, not padding (D2).
 
 ### 4.4.1 Authored coverage of census years
 
@@ -280,7 +292,7 @@ The 100/75/50 rule applies to every beat built from information the project hold
 | DOC-03 | Output is deterministic. Rebuilding with no change gives identical files. | M | Two builds compare equal. |
 | DOC-04 | Beats are in `time.sort` order, chapters follow beats, and an empty chapter is not written. | M | Order and emptiness checks on three cases. |
 | DOC-05 | Every beat's `evidence.events` ids exist in the townland's event feed or in an accepted family link. | M | A beat citing a missing id fails. |
-| DOC-06 | Captions contain no em dash, no source talk ("the records show", "is recorded as"), and no hedge word from the STORY_SPEC "What stays out" list except "possibly". | M | A caption with each fails validation. |
+| DOC-06 | Captions contain no em dash, no source talk ("the records show", "is recorded as"), and no hedge word from speculative words ruled out in 4.4, except "possibly". | M | A caption with each fails validation. |
 | DOC-06a | "Possibly" appears only in a beat whose `certainty` is `possible`, at most once per caption. A `possible` beat without it, or a `stated` or `accepted` beat with it, fails. | M | Fixtures for each of the four cases. |
 | DOC-07 | Every name, number, place and date in a caption appears in the beat's evidence. | M | A number not in the source event fails. |
 | DOC-08 | Retired 2026-11-22 with the `change` beat. No beat may name a cause or a departure: census captions state counts only. | M | The generator writes no `change` beat, and census captions hold counts only. |
@@ -384,7 +396,7 @@ Order: DP1, DP2, DP3, then DP4 and DP5, then DP6, DP7, then DP9. DP8 any time af
 | O2 | Narration voice: synthetic, or recordings in the user's own voice for key chapters. | Captions only. |
 | O3 | Music: own recordings, public domain traditional airs, or licensed tracks. | No music. |
 | O4 | Whether the townland pages link to the family timelines now that the story is the shared home. This was held on 2026-11-19 until the big picture was settled. | Still held. Family thread only inside the story. |
-| O5 | Whether the softening in D5 ("possibly" for possible links) should also apply to the family stories in `docs/STORY_SPEC.md`. | Story only. STORY_SPEC unchanged. |
+| O5 | Closed 2026-12-12: the separate family story spec is retired. | |
 | O6 | Default playback speed and whether chapters have a short title card. | 1.0 and no title cards. |
 | O7 | Whether `story.html` is a new page per townland or a mode of the existing timeline page. | New page per townland, reusing timeline card code. |
 
@@ -425,7 +437,7 @@ The shape is honest and consistent: a page grows as records are added, and no pa
 
 1. **Each census year is told twice.** A census beat gives the people and households, and the change beat that follows gives the same figures again as a comparison ("Cullionboy had 72 people in sixteen households in 1911." then "By 1911 Cullionboy had 72 people, down from 93 in 1901."). In a case with only census data this is 60 percent of the page. Option: let the change beat carry the comparison only ("72 people, down from 93") and drop the repeated count, or fold the change into the census beat from 1911 on.
 2. **Equal counts read awkwardly.** "It had seven households, against seven." (Straness, twice, and Tawnalary). Option: when the count is unchanged, say "It had seven households again."
-3. **People are figures, households are words.** "6 people in two households" but "sixteen households". STORY_SPEC writes numbers in words inside sentences. Option: write people as words up to twenty as well, or write both as figures when a sentence holds two counts.
+3. **People are figures, households are words.** "6 people in two households" but "sixteen households". The voice rules then wrote numbers in words inside sentences. Option: write people as words up to twenty as well, or write both as figures when a sentence holds two counts.
 4. **The census beat opens three different ways** ("In 1901, 93 people...", "Cullionboy had 72 people...", "In 1926, 89 people..."). The variety is deliberate, to avoid a drumbeat, but a viewer who reads two in a row may not see the pattern as intended.
 5. **Thin pages end quickly.** Tawnalary runs 23 seconds. That is accurate for two returns, but the opening alone is nine seconds of satellite, so the opening may be longer than the story (see 9.4).
 6. **Baptism groups are by year, not by family.** Goladoo and Druminnin each get three groups of unrelated names. The viewer cannot tell which are from one family. This is what the family thread (DP6) is for.

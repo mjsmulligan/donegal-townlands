@@ -9,7 +9,7 @@ The file is generated and never edited by hand.
 
 A beat is one moment in the story: a kind, a time, a place and camera level, a card to open, a
 caption, the evidence behind it and how certain it is. Captions are rule based and deterministic:
-the same records give the same file. They follow docs/STORY_SPEC.md (third person, plain words,
+the same records give the same file. They follow docs/TOWNLAND_STORY_SPEC.md 4.4 (third person, plain words,
 evidence only) with one softening agreed 2026-11-20: a link that is possible but not certain may
 carry the single word "possibly". The generator checks every beat before writing and stops if one
 fails, naming the beat.
@@ -71,7 +71,7 @@ def pick(beat_id, count):
 
 
 def num(n):
-    """Words up to twenty and figures above (STORY_SPEC, Names, dates and numbers)."""
+    """Words up to twenty and figures above (docs/TOWNLAND_STORY_SPEC.md, 4.4)."""
     return ONES[n] if 0 <= n <= 20 else str(n)
 
 
