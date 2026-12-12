@@ -1,108 +1,130 @@
-Documentation cleanup
+Documentation Cleanup
 
 Project: Donegal Townlands
-Started: 12 December 2026
-Status: In progress
+Branch: "doc_cleanup"
+Purpose: Simplify and consolidate project documentation and agent instructions without changing the research data, publishing system or underlying project architecture.
 
-Purpose
+1. Objectives
 
-Review and simplify the project's agent instructions and supporting documentation.
+The aim is to make the project's documentation accurate, concise and useful.
 
-The aim is to remove duplication, contradictions, obsolete instructions and unnecessary procedural detail, while retaining the research principles, safeguards and decisions that still matter.
+In particular:
 
-The guiding question is:
+- Establish a clear hierarchy of project instructions and specialist documentation.
+- Remove duplication and contradictions.
+- Retire instructions that describe superseded approaches.
+- Separate enduring research principles from implementation details.
+- Reduce unnecessary procedural requirements.
+- Ensure agents can understand the current project without having to reconstruct its history.
+
+The guiding test for every instruction is:
 
 «Does an agent genuinely need to be told this, or is it simply describing how the project happened to work at some point?»
 
-This document tracks the cleanup itself. It is not a permanent addition to the project's agent instructions.
+2. Working principles
 
-Working principles
+1. Keep what is useful. Do not remove important research principles, safeguards or technical guidance simply to shorten documents.
+2. Prefer one authoritative source. Avoid repeating the same instruction across multiple files.
+3. Separate principles from implementation. General instructions should explain what matters; specialist specifications should explain how particular systems work.
+4. Reflect the current project. Historical decisions should not accidentally remain active instructions.
+5. Avoid unnecessary process. Do not introduce new approval stages, status systems, reviews or project-management procedures without a demonstrated need.
+6. Preserve user authority. Material research, editorial and architectural decisions remain subject to the project owner's approval.
+7. Make changes incrementally. Review and agree each package before moving to the next.
 
-- The repository is the authoritative record of project instructions and decisions.
-- Do not rely on conversation history or model memory to establish the current state of this work.
-- Preserve the distinction between current instructions, historical decisions and temporary cleanup progress.
-- Do not change research data, source records or the publishing engine as part of this exercise.
-- Do not remove historical decisions merely to shorten documentation.
-- Do not introduce new procedures unless they solve a demonstrated problem.
-- The project owner makes the decisions and gives final approval.
-- Work incrementally. Complete and review one package before moving to the next.
+3. Scope and boundaries
 
-Work packages
+This work covers project documentation, agent instructions and related specifications.
 
-WP0 - Documentation inventory and audit
+It does not include:
 
-Establish what documentation exists, its authority and whether it is still needed.
+- Changes to research data or source records.
+- Changes to the publishing engine or application code.
+- New research or transcription work.
+- Implementation work disguised as documentation cleanup.
+- Deleting historical decisions simply to make the documentation shorter.
+- Introducing GitHub Issues, recurring reviews or other project-management machinery.
 
-Tasks:
+If the documentation review identifies a genuine implementation problem, record it separately rather than attempting to fix it as part of this exercise.
 
-- Inventory agent instruction files and relevant specifications.
-- Identify duplication, contradictions and obsolete decisions.
-- Identify instructions that describe implementation details rather than enduring principles.
-- Identify dependencies and references between documents.
-- Propose a clear document hierarchy.
-- Establish which documents should be retained, consolidated, revised, relocated or retired.
+4. Work packages
 
-Deliverables:
+WP0 — Documentation inventory and audit
 
-- This cleanup control document.
-- An audit report with findings and recommendations.
-- A proposed document hierarchy.
+Purpose: Understand the existing documentation before changing it.
 
-Status: Not started. The control document is being established first.
+- [x] WP0.1 Create this cleanup control document.
+- [ ] WP0.2 Inventory agent instruction files and relevant specifications.
+- [ ] WP0.3 Identify duplication, contradictions, obsolete decisions, implementation details in general instructions and dependencies between documents.
+- [ ] WP0.4 Propose a clear document hierarchy.
 
-WP1 - Consolidate agent entry-point instructions
+Deliverable: An audit report and recommended document structure.
 
-Simplify "AGENTS.md" and "CLAUDE.md".
+WP1 — Consolidate agent entry-point instructions
 
-Tasks:
+Purpose: Establish one clear, authoritative set of project instructions.
 
-- Establish one authoritative set of project instructions.
-- Remove duplication and divergence.
-- Move specialist guidance into appropriate documents.
-- Retain essential research, privacy, licensing and repository safeguards.
-- Make it clear where agents should find authoritative guidance.
+Review and simplify:
 
-Deliverables:
+- "AGENTS.md"
+- "CLAUDE.md"
 
-- Revised "AGENTS.md".
-- Revised "CLAUDE.md".
+The revised instructions should:
 
-WP2 - Simplify shared assistant protocol
+- Establish the essential project context and working principles.
+- Retain important research, privacy, licensing and repository safeguards.
+- Direct agents to specialist documentation where necessary.
+- Remove duplicated material and unnecessary implementation detail.
+- Avoid conflicting instructions between agent entry points.
 
-Review "docs/SHARED_ASSISTANT_PROTOCOL.md".
+Deliverable: Revised "AGENTS.md" and "CLAUDE.md".
 
-Tasks:
+WP2 — Simplify the shared assistant protocol
 
-- Remove unnecessary procedural requirements.
-- Retain user authority and final approval.
-- Clarify the respective roles of ChatGPT and Claude.
-- Simplify handovers and independent review requirements.
-- Preserve the requirement for identical copies in Donegal Townlands and the Irish genealogy research repository unless explicitly changed.
+Purpose: Make collaboration between ChatGPT and Claude straightforward and proportionate.
 
-Deliverable:
+Review:
 
-- Revised shared assistant protocol.
+- "docs/SHARED_ASSISTANT_PROTOCOL.md"
 
-WP3 - Research principles and editorial guidance
+Consider:
 
-Review "docs/RESEARCH_PRINCIPLES.md" and story-related specifications.
+- Removing unnecessary procedural requirements.
+- Retaining user authority and final approval.
+- Clarifying the respective roles of ChatGPT and Claude.
+- Simplifying handovers and independent review requirements.
+- Making coordination and cross-repository synchronisation proportionate to the task.
 
-Tasks:
+Preserve identical shared protocol copies across the two repositories unless a different arrangement is explicitly agreed.
 
-- Separate fundamental research philosophy from presentation rules.
-- Resolve conflicts around uncertainty and disputed evidence.
-- Clarify the distinction between source transcription, interpretation and narrative.
-- Remove duplicated principles.
-- Ensure guidance reflects the current story presentation.
+Deliverable: A revised shared assistant protocol.
 
-Deliverables:
+WP3 — Research principles and editorial guidance
 
-- Revised research principles.
-- Necessary amendments to specialist editorial guidance.
+Purpose: Make the project's research philosophy clear and consistent with current practice.
 
-WP4 - Architecture and specialist specification audit
+Review:
 
-Review the architecture and specialist specifications, including:
+- "docs/RESEARCH_PRINCIPLES.md"
+- Story-related editorial and presentation specifications.
+
+Clarify the distinction between:
+
+- Original source material and transcription.
+- Recorded information and interpretation.
+- Evidence and research conclusions.
+- Research uncertainty and the presentation of a coherent account.
+
+Ensure guidance reflects the current townland-centred approach and story presentation.
+
+Material uncertainty should not be concealed, but neither should the documentation impose artificial doubt or unnecessary qualification.
+
+Deliverable: Concise research principles and any necessary specialist amendments.
+
+WP4 — Architecture and specialist specification audit
+
+Purpose: Check that technical documentation describes the system as it actually exists and supports the current research approach.
+
+Review:
 
 - "docs/DATA_ARCHITECTURE.md"
 - "docs/GAZETTEER_SPEC.md"
@@ -111,106 +133,108 @@ Review the architecture and specialist specifications, including:
 - "docs/CENSUS_GEDCOM_SPEC.md"
 - Source-specific methods and publishing specifications.
 
-Tasks:
+Identify:
 
-- Identify designs that were never implemented.
-- Identify decisions superseded by later changes.
-- Identify unnecessary data structures, statuses and intermediate processes.
-- Find specifications describing an older architecture.
-- Distinguish genuine outstanding design questions from obsolete material.
+- Designs that were never implemented.
+- Superseded assumptions and workflows.
+- Unnecessary data structures, statuses and intermediate processes.
+- Specifications describing an earlier architecture.
+- Genuine outstanding decisions that still need to be made.
 
-Deliverable:
+Distinguish useful technical safeguards from complexity that no longer serves a practical purpose.
 
-- Updated specifications or recommendations to retire them.
+Deliverable: Updated specifications or recommendations to retire them.
 
-WP5 - Decision register and final consistency review
+WP5 — Decision register and final consistency review
 
-Review "DECISIONS.md" and all resulting documents.
+Purpose: Ensure the final documentation presents a coherent account of the current project.
 
-Tasks:
+Review "DECISIONS.md" and the documents changed in earlier packages.
 
 - Distinguish current decisions from superseded decisions.
-- Preserve useful history without presenting it as current instruction.
+- Preserve useful historical context without treating it as current instruction.
 - Remove duplicated explanations.
-- Check that documents agree and their internal references resolve.
-- Check that important safeguards have been retained.
+- Check document references, links and file paths.
+- Confirm that important safeguards and research principles remain intact.
+- Check consistency across agent instructions, principles and specialist specifications.
 
-Deliverable:
+Deliverable: A cleaned decision register and final documentation audit.
 
-- Clean decision register and final documentation audit.
-
-Working method
-
-Each work package follows the same sequence:
-
-1. Agree the package scope before starting.
-2. ChatGPT examines the relevant repository material.
-3. ChatGPT prepares complete replacement files or precise amendments.
-4. The project owner adds the changes to the working branch.
-5. ChatGPT reviews the actual branch changes.
-6. Resolve any issues and close the package before proceeding.
-
-Do not assume that a draft prepared in a conversation has been added to the repository. Record its actual status.
-
-No GitHub Issues or additional project-management machinery are required.
-
-Continuity between sessions
-
-This file is the handover point for future conversations.
-
-At the start of a session
-
-1. Read this document first.
-2. Check the current repository state, branch and outstanding changes.
-3. Identify the current work package and its recorded status.
-4. Read the relevant source documents before proposing changes.
-5. Continue from the recorded next action. Do not rely on remembered conversation details.
-
-If the repository state cannot be checked, establish that limitation before proceeding.
-
-At the end of a session
-
-Update this document to record:
-
-- Work completed.
-- Decisions made or confirmed.
-- Files drafted, added to the branch and reviewed.
-- Outstanding questions or issues.
-- The next specific action.
-
-Keep the handover concise. Do not create a separate session report unless there is a specific reason.
-
-Where information belongs
+5. Where information belongs
 
 Information| Authoritative location
-Enduring project decisions| "DECISIONS.md"
-Permanent agent instructions| "AGENTS.md", "CLAUDE.md" and relevant specialist documents
-Research principles| "docs/RESEARCH_PRINCIPLES.md"
-Temporary cleanup progress| This document
-Historical or superseded decisions| Decision register, clearly identified as such
+Permanent project instructions| "AGENTS.md"
+Claude-specific entry-point guidance| "CLAUDE.md"
+Research philosophy and evidence principles| "docs/RESEARCH_PRINCIPLES.md"
+ChatGPT/Claude collaboration| "docs/SHARED_ASSISTANT_PROTOCOL.md"
+Project decisions and their history| "DECISIONS.md"
+Technical architecture| Relevant architecture specification
+Source-specific procedures| Relevant source method or specification
+Story and editorial presentation| Relevant story specification
+Documentation cleanup progress| This document
 
-This document must not become another source of permanent project instructions.
+Avoid copying substantial explanations into multiple documents. Where another document needs the information, use a reference to its authoritative location.
 
-Progress and handover
+6. Working method
 
-Current position
+Work through the packages in order.
 
-- [x] Work package plan agreed.
-- [x] Continuity requirements agreed.
-- [ ] WP0.1: Add this control document to the working branch.
-- [ ] WP0.2: Complete documentation inventory.
-- [ ] WP0.3: Complete documentation audit.
-- [ ] WP0.4: Agree document hierarchy.
+For each package:
+
+1. Inspect the existing files and relevant references.
+2. Identify the problems and proposed changes.
+3. Discuss material decisions before drafting replacements.
+4. Draft the revised content for review.
+5. Check that the changes preserve necessary principles and safeguards.
+6. Record the outcome and update this document.
+
+Do not assume that a document needs rewriting simply because it is old. Retain material that remains accurate and useful.
+
+The project owner will make the changes to the branch and retain final authority over acceptance and merging.
+
+7. Continuity and progress record
+
+This document is the single working record for the cleanup.
+
+At the beginning of each new session:
+
+1. Read this document first.
+2. Check the current branch and repository state.
+3. Read the relevant existing documentation before proposing changes.
+4. Resume from the recorded next action.
+
+At the end of each session, update:
+
+- Work package status.
+- Decisions made.
+- Files drafted, changed or reviewed.
+- Unresolved questions.
+- The next specific action.
+
+Do not create separate handover documents.
+
+8. Progress
+
+Package| Status
+WP0 — Inventory and audit| In progress
+WP1 — Agent instructions| Not started
+WP2 — Shared assistant protocol| Not started
+WP3 — Research and editorial principles| Not started
+WP4 — Architecture and specialist specifications| Not started
+WP5 — Decision register and final review| Not started
 
 Session log
 
-12 December 2026
+WP0.1 — Complete
 
-- Agreed a six-package documentation cleanup.
-- Agreed to work collaboratively with ChatGPT, without Claude implementing these changes.
-- Established that the repository must preserve continuity across conversations.
-- Prepared this control document as the first deliverable.
+Created the documentation cleanup control document on branch "doc_cleanup". The file is the agreed continuity mechanism for the work.
+
+Outstanding questions
+
+None currently recorded.
 
 Next action
 
-The project owner adds this file to the new working branch. ChatGPT then reviews the actual branch version and begins WP0 by inventorying the repository documentation.
+WP0.2 — Inventory the agent instruction files and relevant project specifications.
+
+Inspect the current repository documentation, identify the files and their roles, and record the inventory before proposing changes. Do not begin rewriting documents as part of this step.
