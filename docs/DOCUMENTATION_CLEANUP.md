@@ -77,6 +77,16 @@ After review agreed to retire the protocol.
 
 Review `docs/RESEARCH_PRINCIPLES.md` and story-related guidance. Clarify the boundaries between source material, transcription, interpretation and conclusion, and between research uncertainty and presentation. Present the best-supported understanding; make material uncertainty clear without concealing it, manufacturing doubt or turning open questions into speculative narrative.
 
+### Scope review identified by WP3
+
+Review of the research principles exposed a broader question about project scope. The project has evolved towards a simpler, townland-centred model in which surname-based research is a practical way to organise evidence, while reconstructing individual families and relationships is optional rather than a prerequisite.
+
+This has implications beyond documentation, potentially affecting the research workflow, data architecture and story presentation. It should be considered as a separate, deliberate scope review before further architectural changes are made.
+
+The scope review should establish the minimum research and publishing model the project needs, identify which genealogical capabilities remain useful, and distinguish essential functionality from optional enrichment and unnecessary complexity.
+
+This work is outside the original documentation cleanup and is postponed for separate consideration. WP3 remains open and should resume once the scope review has established the direction.
+
 ### WP4 — Architecture and specialist specifications
 
 Review:
@@ -132,6 +142,6 @@ At the start of a new session, read this file, check the branch/repository state
 | WP0 — Inventory and audit | Complete |
 | WP1 — Assistant guide | Complete |
 | WP2 — Shared assistant protocol | Complete |
-| WP3 — Research/editorial principles | Not started |
+| WP3 — Research/editorial principles | Postponed |
 | WP4 — Architecture/specifications | Not started |
 | WP5 — Decisions/final consistency | Not started |
