@@ -1,4 +1,4 @@
-"""Source-aware checks of the counts in story captions (docs/TOWNLAND_STORY_SPEC.md, section 4.5).
+"""Source-aware checks of the counts in story captions (docs/TOWNLAND_STORY_SPEC.md).
 
 tools/build_story.py already checks that every number in a caption occurs in its evidence. That does not show the
 number is used for the right thing. This module checks the quantity as well, only where the evidence is structured:

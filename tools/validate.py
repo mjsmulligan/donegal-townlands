@@ -7,7 +7,7 @@
 6. Media: townlands/<name>/media/media.csv rows and files (docs/MEDIA_SPEC.md). Warnings
    are printed but do not fail. No 100/75/50 test is applied to media (DECISIONS.md, 2026-11-03).
 7. Stories: every committed townlands/<name>/records/story.json is checked for schema, unique
-   ids, evidence ids, dashes, hedge words and numbers (docs/TOWNLAND_STORY_ROLLOUT_SPEC.md, RO-04).
+   ids, evidence ids, dashes, hedge words and numbers (docs/TOWNLAND_STORY_SPEC.md).
 8. Civil records: data/source/civil_records (tools/civil_records.py, WP24), and the derived
    data/processed/civil_records files against a fresh build (tools/civil_observations.py).
 Exit code 1 on any failure.

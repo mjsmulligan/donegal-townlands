@@ -48,7 +48,7 @@ Repository (it is public):
 - `RESEARCH_PRINCIPLES.md`: research and evidence.
 - `../DECISIONS.md`: project decisions and history.
 - `DATA_ARCHITECTURE.md`, `GAZETTEER_SPEC.md`: data architecture and place matching.
-- `TOWNLAND_STORY_SPEC.md`: story structure, voice and presentation.
+- `TOWNLAND_STORY_SPEC.md`: story, captions and map index.
 - Other specialist specifications and source methods: task-specific requirements.
 
 This guide is an entry point, not a duplicate manual. If relevant documents conflict or leave an important decision open, raise it with the user.

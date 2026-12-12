@@ -1,4 +1,4 @@
-"""The exploration hub of a townland story (docs/TOWNLAND_STORY_SPEC.md, section 0.1).
+"""The exploration hub of a townland story (docs/TOWNLAND_STORY_SPEC.md).
 
 Two things live here, both pure:
 

@@ -1,4 +1,4 @@
-"""Tests for tools/build_story.py (docs/TOWNLAND_STORY_SPEC.md, DOC-01 to DOC-11 and DOC-06a).
+"""Tests for tools/build_story.py (docs/TOWNLAND_STORY_SPEC.md).
 Run from the repo root:
 
     python -m pytest -q tests/test_build_story.py
@@ -104,7 +104,7 @@ FULL = [valuation(), census(1901, 93, 18), census(1911, 72, 16), census(1926, 79
 
 
 class GenerationTests(unittest.TestCase):
-    def test_required_fields_and_unique_ids(self):  # DOC-02
+    def test_required_fields_and_unique_ids(self):
         doc, _ = build(FULL)
         ids = [b['id'] for b in beats_of(doc)]
         self.assertEqual(len(ids), len(set(ids)))
@@ -112,19 +112,19 @@ class GenerationTests(unittest.TestCase):
             for f in bd.REQUIRED:
                 self.assertTrue(b[f] not in (None, '', {}), (b['id'], f))
 
-    def test_deterministic(self):  # DOC-03
+    def test_deterministic(self):
         a, _ = build(FULL)
         b, _ = build(list(reversed(FULL)))
         self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
 
-    def test_beats_in_time_order_and_no_empty_chapter(self):  # DOC-04
+    def test_beats_in_time_order_and_no_empty_chapter(self):
         doc, _ = build(FULL + [baptism('A', '1875-06-11', 'Joseph Kelly', 'Thomas Kelly', 'Margaret Carr')])
         sorts = [b['time']['sort'] for b in beats_of(doc)]
         self.assertEqual(sorts, sorted(sorts))
         for c in doc['chapters']:
             self.assertTrue(c['beats'])
 
-    def test_every_evidence_event_exists(self):  # DOC-05
+    def test_every_evidence_event_exists(self):
         doc, _ = build(FULL)
         known = {e['id'] for e in FULL}
         for b in beats_of(doc):
@@ -134,12 +134,12 @@ class GenerationTests(unittest.TestCase):
         bad['evidence'] = dict(bad['evidence'], events=['cullionboy:census:1999'])
         self.assertTrue(any('not found' in p for p in bd.check_beat(bad, {e['id']: e for e in FULL}, known)))
 
-    def test_missing_caption_is_named(self):  # DOC-02
+    def test_missing_caption_is_named(self):
         doc, _ = build(FULL)
         b = dict(beats_of(doc)[1], caption='')
         self.assertIn('missing caption', bd.check_beat(b, {e['id']: e for e in FULL}, {e['id'] for e in FULL}))
 
-    def test_the_same_pages_produce_one_file_only(self):  # DOC-01
+    def test_the_same_pages_produce_one_file_only(self):
         doc, refused = build(FULL)
         self.assertEqual(refused, [])
         self.assertEqual(doc['schema'], 1)
@@ -154,21 +154,21 @@ class CaptionTests(unittest.TestCase):
         by = {e['id']: e for e in FULL}
         return bd.check_beat(b, by, set(by))
 
-    def test_dash_characters_fail(self):  # DOC-06
+    def test_dash_characters_fail(self):
         self.assertTrue(any('dash' in p for p in self.check('In 1901 there were 93 people ' + chr(0x2014) + ' many.')))
 
-    def test_source_talk_and_hedges_fail(self):  # DOC-06
+    def test_source_talk_and_hedges_fail(self):
         self.assertTrue(any('source talk' in p for p in self.check('The records show 93 people in 1901.')))
         self.assertTrue(any('hedge' in p for p in self.check('In 1901 there were probably 93 people.')))
 
-    def test_possibly_only_where_possible(self):  # DOC-06a
+    def test_possibly_only_where_possible(self):
         self.assertTrue(any('not possible' in p for p in self.check('In 1901 there were possibly 93 people.')))
         self.assertTrue(any('must say' in p for p in self.check('In 1901 there were 93 people.', 'possible')))
         self.assertEqual(self.check('In 1901 there were possibly 93 people.', 'possible'), [])
         self.assertTrue(any('must say' in p for p in
                             self.check('Possibly possibly 93 people in 1901.', 'possible')))
 
-    def test_number_not_in_evidence_fails(self):  # DOC-07
+    def test_number_not_in_evidence_fails(self):
         self.assertTrue(any('not in the evidence' in p for p in self.check('In 1901 there were 94 people.')))
         self.assertTrue(any('not in the evidence' in p for p in self.check('In 1901 there were ninety-four people.')))
         self.assertEqual(self.check('In 1901 there were 93 people.'), [])
@@ -219,7 +219,7 @@ class NoChangeBeatTests(unittest.TestCase):
 
 
 class PrivacyTests(unittest.TestCase):
-    def test_recent_baptism_is_refused_and_listed(self):  # DOC-09
+    def test_recent_baptism_is_refused_and_listed(self):
         recent = baptism('R', '1930-01-02', 'Recent Child')
         doc, refused = build(FULL + [recent])
         self.assertEqual([r[0] for r in refused], [recent['id']])
@@ -232,7 +232,7 @@ class PrivacyTests(unittest.TestCase):
 
 
 class BaptismTests(unittest.TestCase):
-    def test_doubtful_place_says_possibly_once_and_is_possible(self):  # DOC-06a
+    def test_doubtful_place_says_possibly_once_and_is_possible(self):
         doc, _ = build(FULL + [baptism('B', '1875-06-11', 'Joseph Kelly', 'Thomas Kelly', 'Margaret Carr', doubt=True)])
         b = next(x for x in beats_of(doc) if x['kind'] == 'baptism')
         self.assertEqual(b['evidence']['certainty'], 'possible')
@@ -314,23 +314,23 @@ class DisputedBaptismTests(unittest.TestCase):
 
 
 class ThinCaseTests(unittest.TestCase):
-    def test_no_events_builds_a_title_and_a_note(self):  # DOC-10
+    def test_no_events_builds_a_title_and_a_note(self):
         doc, _ = build([])
         self.assertEqual([b['kind'] for b in beats_of(doc)], ['title'])
         self.assertIn('no story', doc['note'])
 
-    def test_one_event_builds_a_title_and_a_note(self):  # DOC-10
+    def test_one_event_builds_a_title_and_a_note(self):
         doc, _ = build([census(1901, 93, 18)])
         self.assertEqual([b['kind'] for b in beats_of(doc)], ['title'])
         self.assertIn('no story', doc['note'])
 
 
 class MediaTests(unittest.TestCase):
-    def test_without_media_there_are_no_photo_beats(self):  # DOC-11
+    def test_without_media_there_are_no_photo_beats(self):
         doc, _ = build(FULL)
         self.assertFalse([b for b in beats_of(doc) if b['kind'] == 'photo'])
 
-    def test_photo_on_an_event_adds_a_beat_and_time(self):  # DOC-11
+    def test_photo_on_an_event_adds_a_beat_and_time(self):
         row = {'file': 'kelly.jpg', 'caption': 'Bella, Rose & Mary Kate Kelly', 'alt': '', 'source': 'Personal photo'}
         plain, _ = build(FULL)
         withp, _ = build(FULL, by_event={'cullionboy:census:1911': [row]})
@@ -386,7 +386,7 @@ class TimingTests(unittest.TestCase):
 
 
 class HardeningTests(unittest.TestCase):
-    """docs/TOWNLAND_STORY_ROLLOUT_SPEC.md, RO-01 to RO-05."""
+    """docs/TOWNLAND_STORY_SPEC.md."""
 
     def inputs(self, events, place=PLACE):
         return {'found': {'rows': [], 'errors': []}, 'notes': [], 'feed': {'skipped': [], 'events': events},
@@ -400,13 +400,13 @@ class HardeningTests(unittest.TestCase):
             code = bd.build_story('cullionboy', TODAY, only_story=only_story, written=written)
             return code, written, page, (Path(tmp) / 'townlands' / 'cullionboy' / 'records' / 'story.json').is_file()
 
-    def test_a_failure_is_printed_and_never_raised(self):  # RO-01
+    def test_a_failure_is_printed_and_never_raised(self):
         def boom(n, t):
             raise KeyError('x')
         code, written, _, _ = self.run_build([], collect=boom)
         self.assertEqual((code, written), (1, []))
 
-    def test_no_coordinates_builds_the_data_but_no_page(self):  # RO-01
+    def test_no_coordinates_builds_the_data_but_no_page(self):
         code, written, page, wrote_json = self.run_build(FULL, place={'logainm_id': 1})
         self.assertEqual(code, 0)
         self.assertTrue(wrote_json)
@@ -418,19 +418,19 @@ class HardeningTests(unittest.TestCase):
         page.assert_called_once()
         self.assertEqual(len(written), 2)
 
-    def test_only_story_writes_nothing_for_a_thin_case(self):  # RO-05
+    def test_only_story_writes_nothing_for_a_thin_case(self):
         code, written, page, wrote_json = self.run_build([census(1901, 93, 18)], only_story=True)
         self.assertEqual((code, written, wrote_json), (0, [], False))
         page.assert_not_called()
 
-    def test_only_story_still_writes_a_case_with_a_story(self):  # RO-05
+    def test_only_story_still_writes_a_case_with_a_story(self):
         code, written, _, wrote_json = self.run_build(FULL, only_story=True)
         self.assertTrue(wrote_json)
 
-    def test_a_missing_case_is_reported_not_raised(self):  # RO-01
+    def test_a_missing_case_is_reported_not_raised(self):
         self.assertEqual(bd.build_story('no-such-townland', TODAY), 1)
 
-    def test_the_page_is_byte_identical_on_a_rebuild(self):  # RO-03
+    def test_the_page_is_byte_identical_on_a_rebuild(self):
         a, _ = build(FULL)
         b, _ = build(list(reversed(FULL)))
         self.assertEqual(bd.render_page(a, {'rows': []}), bd.render_page(b, {'rows': []}))
@@ -449,7 +449,7 @@ class HardeningTests(unittest.TestCase):
 
 
 class CheckDocumentTests(unittest.TestCase):
-    """RO-04: the checks that tools/validate.py applies to every committed story.json."""
+    """The checks that tools/validate.py applies to every committed story.json."""
 
     def good(self):
         doc, _ = build(FULL)
@@ -505,7 +505,7 @@ class CheckDocumentTests(unittest.TestCase):
         doc['chapters'].append({'id': 'x:ch:y', 'title': 'Y', 'beats': []})
         self.assertTrue(any('empty chapter' in p for p in self.problems(doc)))
 
-    def test_a_thin_case_is_title_and_note_only(self):  # RO-02
+    def test_a_thin_case_is_title_and_note_only(self):
         thin, _ = build([census(1901, 93, 18)])
         self.assertEqual(self.problems(thin, [census(1901, 93, 18)]), [])
         del thin['note']
@@ -515,7 +515,7 @@ class CheckDocumentTests(unittest.TestCase):
 
 
 class CensusShapeTests(unittest.TestCase):
-    """WP-R2: cases with few census years and cases with a very large population."""
+    """Cases with few census years and cases with a very large population."""
 
     def test_two_census_years_make_two_census_beats(self):
         doc, _ = build([census(1911, 72, 16), census(1926, 79, 15)])
@@ -557,7 +557,7 @@ class LargePopulationPlayerTests(unittest.TestCase):
 
 @unittest.skipIf(sync_playwright is None, 'Playwright is not installed')
 class PhoneRegressionTests(unittest.TestCase):
-    """Faults found by the sample page checks (docs/TOWNLAND_STORY_ROLLOUT_SPEC.md, RO-10)."""
+    """Faults found by the sample page checks (docs/TOWNLAND_STORY_SPEC.md)."""
 
     PNG = bytes.fromhex('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360f8cfc0000003010100c9fe92ef0000000049454e44ae426082')
 
@@ -736,7 +736,7 @@ class CensusFormPlayerTests(unittest.TestCase):
 
 @unittest.skipIf(sync_playwright is None, 'Playwright is not installed')
 class ThinPlayerTests(unittest.TestCase):
-    """RO-02: for a case with no story the player shows the title card and the note and nothing to play."""
+    """For a case with no story the player shows the title card and the note and nothing to play."""
 
     def page(self, doc):
         errors = []
@@ -965,7 +965,7 @@ class ExplorePlayerTests(unittest.TestCase):
 
 
 class FamilyThreadTests(unittest.TestCase):
-    """The per-family rewind (TOWNLAND_STORY_SPEC section 10.3)."""
+    """The per-family rewind (TOWNLAND_STORY_SPEC)."""
 
     def fam_event(self, n, year=1855):
         return {'id': f'cullionboy:family:{n:02d}', 'type': 'family', 'milestone': False,

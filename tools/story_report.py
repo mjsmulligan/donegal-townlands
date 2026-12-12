@@ -1,5 +1,5 @@
 """Survey every townland case and report how rich its data is and what story it would get
-(docs/TOWNLAND_STORY_ROLLOUT_SPEC.md, WP-R1 and RO-06).
+(docs/TOWNLAND_STORY_SPEC.md).
 
 Usage:
     python tools/story_report.py                 print the summary, write the CSV
@@ -98,7 +98,7 @@ def survey_case(name, today):
         row['duration_s'] = round(sum(b['duration_ms'] for b in beats) / 1000, 1)
         row['refused'] = '; '.join(f'{i}: {w}' for i, w in refused + list(feed['skipped']))
         row['note'] = doc.get('note', '')
-    except Exception as e:           # RO-01: a survey never stops on one case
+    except Exception as e:           # a survey never stops on one case
         row['tier'] = row['tier'] or 'error'
         row['note'] = f'error: {type(e).__name__}: {e}'
     return row
@@ -114,7 +114,7 @@ def bd_count(valuations):
 
 
 def flag_coordinates(rows):
-    """RO-08: flag points far from the other cases. Reports, never corrects."""
+    """Flag points far from the other cases. Reports, never corrects."""
     pts = [(float(r['lat']), float(r['lon'])) for r in rows if r['coords'] == 'ok']
     if not pts:
         return
@@ -163,7 +163,7 @@ def summary(rows):
 
 def report(names, today, files=None, csv_out=True):
     """Survey `names`, flag coordinates, optionally record the files a build wrote, write the CSV and print
-    the summary (RO-06). Returns the rows."""
+    the summary. Returns the rows."""
     rows = [survey_case(n, today) for n in names]
     for r in rows:
         r['files_written'] = '; '.join((files or {}).get(r['townland'], []))

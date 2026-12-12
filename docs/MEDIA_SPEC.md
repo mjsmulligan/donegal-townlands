@@ -108,7 +108,7 @@ Empty or absent: images are copied from the townland `media/` folder into `docs/
 
 ## 4. Presentation
 
-Images are shown by the one Story player (`docs/story.html?t=<townland>`, `docs/TOWNLAND_STORY_SPEC.md` section 0). `tools/build_story.py` places them:
+Images are shown by the one Story player (`docs/story.html?t=<townland>`, `docs/TOWNLAND_STORY_SPEC.md`). `tools/build_story.py` places them:
 
 | Rows | Where the story shows them |
 |---|---|

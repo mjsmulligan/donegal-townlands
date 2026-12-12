@@ -1,4 +1,4 @@
-"""Families for the townland story (docs/TOWNLAND_STORY_SPEC.md, section 10).
+"""Families for the townland story (docs/TOWNLAND_STORY_SPEC.md).
 
 For the story a family is a surname (DECISIONS.md, 2026-11-25). Spellings group only through rows of
 data/reference/surname_variants.csv, as everywhere else in the project. This module reads the records a case
@@ -11,7 +11,7 @@ holds and gives the story four things:
   the rule   longest presence first (first source to last), then the most sources, then the most census households
 
 Nothing here changes a source or a variant row. A family with no census household in a year gets no beat for
-that year: absence from a return is not told as a departure (TOWNLAND_STORY_SPEC D6)."""
+that year: absence from a return is not told as a departure (TOWNLAND_STORY_SPEC)."""
 import csv
 import json
 import re

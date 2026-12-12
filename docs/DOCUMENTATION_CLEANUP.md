@@ -275,4 +275,7 @@ Open for later packages:
 
 - Retired "STORY_SPEC.md" (family stories). Its voice rules still in use are in "TOWNLAND_STORY_SPEC.md" section 4.4.
 
-Next action: Continue WP4 with "TOWNLAND_STORY_SPEC.md" and "TOWNLAND_STORY_ROLLOUT_SPEC.md".
+- Rewrote "TOWNLAND_STORY_SPEC.md" as a short description of the current design and retired "TOWNLAND_STORY_ROLLOUT_SPEC.md".
+- Token efficiency: specs state current rules only; history stays in "DECISIONS.md" and git.
+
+Next action: audit the remaining specialist specifications ("MEDIA_SPEC.md", "CIVIL_RECORDS_DERIVED.md", "CIVIL_RECORDS_SESSION.md", "CENSUS_REFRESH.md", "GRIFFITH_VALUATION.md"), then WP3 and WP5.

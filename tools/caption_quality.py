@@ -1,4 +1,4 @@
-"""Readability warnings for story captions (docs/TOWNLAND_STORY_SPEC.md, section 4.4).
+"""Readability warnings for story captions (docs/TOWNLAND_STORY_SPEC.md).
 
 Editorial guidance only: a warning never fails a build and no caption is shortened or rewritten. The same
 thresholds apply to authored and generated captions. Preferred: one to three sentences and 15 to 35 words.

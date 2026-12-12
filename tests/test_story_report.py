@@ -1,4 +1,4 @@
-"""Tests for tools/story_report.py (docs/TOWNLAND_STORY_ROLLOUT_SPEC.md, WP-R1 and RO-06).
+"""Tests for tools/story_report.py (docs/TOWNLAND_STORY_SPEC.md).
 Run from the repo root:
 
     python -m pytest -q tests/test_story_report.py
@@ -44,7 +44,7 @@ class CoordinateTests(unittest.TestCase):
 
 
 class SurveyTests(unittest.TestCase):
-    def test_a_missing_case_is_reported_not_raised(self):  # RO-01
+    def test_a_missing_case_is_reported_not_raised(self):
         r = dr.survey_case('no-such-townland', TODAY)
         self.assertEqual(r['tier'], 'error')
         self.assertIn('not built', r['note'])

@@ -44,7 +44,7 @@ Each observation also carries `source_comment`, the source row's `comment` uncha
 - The townland intro and the families intro widen their years to the civil years, and each family's header slide names what the civil registers add (`widen_span`, `civil_sentence` in `tools/build_story.py`).
 - A birth is the child's, a death the person who died, a marriage each party whose residence is the townland.
 - Children of the same parents are one beat, told as a family. Other events of one kind in one year make one beat.
-- Certainty is a matter of research, not provenance (decision D5 of `docs/TOWNLAND_STORY_SPEC.md`). A beat is **stated** when the place is a townland's own name or a listed alias and no research question is open on it; a marriage's place is held as the residence of the party it is recorded for. It is **possible**, and says "possibly" once, only for a specific unresolved question: an open row of `data/reference/civil_research_questions.csv`. Certainty is never mixed in one beat.
+- Certainty is a matter of research, not provenance (`docs/TOWNLAND_STORY_SPEC.md`, Captions). A beat is **stated** when the place is a townland's own name or a listed alias and no research question is open on it; a marriage's place is held as the residence of the party it is recorded for. It is **possible**, and says "possibly" once, only for a specific unresolved question: an open row of `data/reference/civil_research_questions.csv`. Certainty is never mixed in one beat.
 - An age of 0 is not told. A marriage party's father is not named.
 - No age limit is applied to civil records: the public sources they come from have already applied their own privacy checks (2026-12-04).
 
