@@ -2,116 +2,79 @@
 
 **Project:** Donegal Townlands  
 **Branch:** `doc_cleanup`  
-**Purpose:** Simplify and consolidate project documentation and assistant guidance without changing research data, the publishing system or underlying project architecture.
+**Purpose:** Make project documentation accurate, concise and useful without changing research data, application code or project architecture.
 
-## 1. Objectives
+## Objectives and working rules
 
-Make the project's documentation accurate, concise and useful.
+- Give each instruction one authoritative home; link rather than repeat.
+- Keep general principles separate from specialist procedures and implementation detail.
+- Remove obsolete or contradictory active guidance while preserving useful decision history.
+- Avoid unnecessary process, status machinery and review gates.
+- Preserve the user's authority over material research, editorial and architectural decisions.
+- Optimise agent-facing documentation for both clarity and token efficiency: minimise duplicated context, use direct instructions and load specialist detail only when relevant. Do not compress so far that meaning or exceptions become ambiguous.
+- Work incrementally; agree material changes before replacing documents.
 
-- Establish a clear hierarchy of project instructions and specialist documentation.
-- Remove duplication and contradictions.
-- Retire instructions that describe superseded approaches.
-- Separate enduring research principles from implementation details.
-- Reduce unnecessary procedural requirements.
-- Help assistants understand the current project without reconstructing its history.
+**Test for each passage:** Does an assistant need this instruction here, or is it duplicated, historical, or better placed elsewhere?
 
-The guiding test for every instruction is:
+## Scope
 
-> Does an assistant genuinely need to be told this, or is it simply describing how the project happened to work at some point?
+Included: assistant guidance, collaboration protocol, research/editorial principles, decisions and specialist documentation.
 
-## 2. Working principles
+Excluded:
+- Research data, source records, new research or transcription.
+- Publishing engine, application code or architecture implementation.
+- Deleting useful history merely to shorten documents.
+- GitHub Issues, recurring reviews or other project-management machinery.
 
-1. **Keep what is useful.** Do not remove important research principles or technical guidance simply to shorten documents.
-2. **Prefer one authoritative source.** Avoid repeating the same instruction across multiple files.
-3. **Separate principles from implementation.** General guidance explains what matters; specialist specifications explain how particular systems work.
-4. **Reflect the current project.** Historical decisions should not remain active instructions by accident.
-5. **Avoid unnecessary process.** Do not introduce approval stages, status systems or reviews without a demonstrated need.
-6. **Preserve user authority.** Material research, editorial and architectural decisions remain subject to the project owner's approval.
-7. **Work incrementally.** Review and agree each package before moving to the next.
+Record genuine implementation problems separately.
 
-## 3. Scope and boundaries
+## Document hierarchy
 
-This work covers project documentation, assistant guidance and related specifications. It does not include:
+| Subject | Authoritative document |
+|---|---|
+| Assistant entry point | `docs/ASSISTANT_GUIDE.md` |
+| Research and evidence principles | `docs/RESEARCH_PRINCIPLES.md` |
+| Assistant collaboration | `docs/SHARED_ASSISTANT_PROTOCOL.md` |
+| Decisions and history | `DECISIONS.md` |
+| Architecture, data and places | Relevant architecture/specification documents |
+| Source procedures and transcription | Relevant source methods |
+| Story and editorial presentation | Relevant story specifications |
+| Cleanup continuity | This document |
 
-- Changes to research data or source records.
-- Changes to the publishing engine or application code.
-- New research or transcription work.
-- Implementation work disguised as documentation cleanup.
-- Deleting historical decisions simply to make documents shorter.
-- Introducing GitHub Issues, recurring reviews or other project-management machinery.
+The assistant guide is a routing page, not a second manual. Other documents should refer to the authoritative location rather than reproduce its content.
 
-Record genuine implementation problems separately rather than fixing them as part of this exercise.
+## Work packages
 
-## 4. Work packages
+### WP0 — Inventory and audit
 
-### WP0 — Documentation inventory and audit
+**Purpose:** Understand the documentation and agree its structure.
 
-**Purpose:** Understand the existing documentation and agree its structure before changing it.
+- [x] Inventory assistant instructions and relevant specifications.
+- [x] Identify duplication, contradictions, obsolete guidance, misplaced implementation detail and document dependencies.
+- [x] Agree the document hierarchy.
 
-- [x] WP0.1 Create this cleanup control document.
-- [x] WP0.2 Inventory assistant instruction files and relevant specifications.
-- [x] WP0.3 Identify duplication, contradictions, obsolete decisions, implementation detail in general instructions and document dependencies.
-- [ ] WP0.4 Agree the document hierarchy and record the audit recommendations.
-
-**Deliverable:** An audit and recommended document structure.
+**Outcome:** Complete. Audit findings are recorded below.
 
 ### WP1 — Consolidate assistant guidance
 
-**Purpose:** Establish one concise, tool-neutral guide for assistants.
+**Purpose:** Provide one concise, tool-neutral entry point.
 
-The user works with the ordinary ChatGPT and Claude mobile/web interfaces, not Claude Code, Codex or other repository-aware coding agents. The special `AGENTS.md` and `CLAUDE.md` entry points therefore do not provide the intended benefit.
+- Create `docs/ASSISTANT_GUIDE.md`.
+- Retire `AGENTS.md` and `CLAUDE.md`; do not retain one as a pointer to the other.
+- Direct assistants to the guide and task-relevant documents through explicit task prompts.
+- Keep only project context, essential expectations and document pointers in the guide.
 
-Agreed direction:
-
-- Create one tool-neutral guide at `docs/ASSISTANT_GUIDE.md`.
-- Retire `AGENTS.md` and `CLAUDE.md` rather than keeping one as a pointer to the other.
-- Use explicit task prompts to direct assistants to the guide and any relevant project documents.
-- Keep the guide concise: project context, essential working expectations and pointers to authoritative documents.
-- Move research principles, collaboration rules, source methods and technical detail to their proper documents.
-
-The guide must not become another place where specialist rules are duplicated.
-
-**Deliverable:** A concise `docs/ASSISTANT_GUIDE.md`; retire the two special entry-point files.
+**Status:** Draft prepared for user review.
 
 ### WP2 — Simplify the shared assistant protocol
 
-**Purpose:** Make collaboration between ChatGPT and Claude straightforward and proportionate.
-
-Review `docs/SHARED_ASSISTANT_PROTOCOL.md`.
-
-Consider removing unnecessary procedural requirements while retaining:
-- User authority and final approval.
-- Clear division of work where it is useful.
-- Protection against overwriting or silently changing another person's work.
-- Practical review and handover arrangements.
-
-The current protocol's requirements for parallel-agent coordination, repeated independent review and cross-repository synchronisation should be tested against how the project is actually worked on.
-
-Preserve identical copies across the two repositories unless a different arrangement is explicitly agreed.
-
-**Deliverable:** A simpler shared assistant protocol.
+Review `docs/SHARED_ASSISTANT_PROTOCOL.md`. Retain practical collaboration, user authority, protection against overwriting work, and useful review/handover guidance. Remove requirements that do not match actual practice, including unnecessary parallel-agent coordination, repeated independent review or cross-repository synchronisation. Preserve identical copies across repositories unless otherwise agreed.
 
 ### WP3 — Research principles and editorial guidance
 
-**Purpose:** Make the research philosophy clear and consistent with current practice.
+Review `docs/RESEARCH_PRINCIPLES.md` and story-related guidance. Clarify the boundaries between source material, transcription, interpretation and conclusion, and between research uncertainty and presentation. Present the best-supported understanding; make material uncertainty clear without concealing it, manufacturing doubt or turning open questions into speculative narrative.
 
-Review:
-- `docs/RESEARCH_PRINCIPLES.md`
-- Story-related editorial and presentation specifications.
-
-Clarify the distinction between:
-- Original source material and transcription.
-- Recorded information and interpretation.
-- Evidence and research conclusions.
-- Research uncertainty and the presentation of a coherent account.
-
-The current approach is to present the best-supported understanding of the evidence, making material uncertainty visible in plain language. Do not conceal uncertainty, manufacture doubt or turn unresolved research questions into speculative narrative.
-
-**Deliverable:** Concise research principles and any necessary specialist amendments.
-
-### WP4 — Architecture and specialist specification audit
-
-**Purpose:** Check that technical documentation describes the system as it exists and supports the current research approach.
+### WP4 — Architecture and specialist specifications
 
 Review:
 - `docs/DATA_ARCHITECTURE.md`
@@ -119,139 +82,57 @@ Review:
 - `docs/TOWNLAND_STORY_SPEC.md`
 - `docs/STORY_SPEC.md`
 - `docs/CENSUS_GEDCOM_SPEC.md`
-- Source-specific methods and publishing specifications.
+- Relevant source methods and publishing specifications.
 
-Identify:
-- Designs that were never implemented.
-- Superseded assumptions and workflows.
-- Unnecessary data structures, statuses and intermediate processes.
-- Specifications describing an earlier architecture.
-- Genuine outstanding decisions.
+Identify unimplemented designs, superseded assumptions, unnecessary structures/statuses/processes, outdated architecture descriptions and genuine open decisions. Preserve useful evidence and provenance; challenge complexity that no longer serves a practical purpose. Check specifications against current implementation rather than assuming they describe working functionality.
 
-The project's working model is a practical three-stage process: intelligent source acquisition; source processing that uses local knowledge and shared matching; and presentation of the best-supported understanding. Avoid status machinery or review gates that obstruct seeing and assessing the research.
+### WP5 — Decisions and consistency
 
-Distinguish useful evidence and provenance from complexity that no longer serves a practical purpose.
+Review `DECISIONS.md` and all revised documents. Distinguish current decisions from superseded history; remove duplicate explanations; check links and references; confirm that important principles and safeguards remain consistent.
 
-**Deliverable:** Updated specifications or recommendations to retire them.
+## Agreed project decisions
 
-### WP5 — Decision register and final consistency review
+### Source eligibility
 
-**Purpose:** Ensure the final documentation presents a coherent account of the current project.
-
-Review `DECISIONS.md` and documents changed in earlier packages.
-
-- Distinguish current decisions from superseded decisions.
-- Preserve useful history without treating it as current instruction.
-- Remove duplicated explanations.
-- Check document references, links and file paths.
-- Confirm important research principles and safeguards remain intact.
-- Check consistency across the guide, principles, protocol and specialist specifications.
-
-**Deliverable:** A cleaned decision register and final documentation audit.
-
-## 5. Agreed principles and decisions
-
-### Privacy and source eligibility
-
-The project uses source data that has already met standard genealogical privacy requirements, typically the 100/75/50-year convention.
-
-There is no need to add a second, project-specific privacy regime or duplicate those standards with extra screening procedures, validation gates or exclusion rules. Documentation should state the source-eligibility principle clearly and concisely, without creating additional privacy machinery.
+The project uses source data that has already met standard genealogical privacy requirements, typically the 100/75/50-year convention. Do not add a second project-specific privacy regime or duplicate those standards with extra screening procedures or validation gates. Check applicable licensing and redistribution conditions separately.
 
 ### Assistant entry points
 
-The project is used through ordinary ChatGPT and Claude mobile/web interfaces. Special entry-point files intended for coding-agent environments are not part of the working process. Replace them with one tool-neutral assistant guide and retire both `AGENTS.md` and `CLAUDE.md`.
+The user works through ordinary ChatGPT and Claude mobile/web interfaces, not coding-agent environments. Replace the special `AGENTS.md` and `CLAUDE.md` entry points with one tool-neutral guide and retire both files.
 
 ### Research and presentation
 
-Present the best-supported understanding of the evidence. Preserve the distinction between source, transcription, interpretation and conclusion, and express material uncertainty plainly. Avoid artificial certainty as well as unnecessary qualification and process.
+Present the best-supported understanding of the evidence. Keep source, transcription, interpretation and conclusion distinct. Explain material uncertainty plainly without artificial certainty or unnecessary qualification.
 
-## 6. Proposed document hierarchy
+## Audit findings
 
-This is the working recommendation for WP0.4, to be confirmed before WP1 begins.
+- `AGENTS.md` and `CLAUDE.md` substantially duplicate one another but have diverged; `CLAUDE.md` contains more recent and extensive material.
+- Coding-environment setup instructions do not match the user's mobile/web workflow.
+- Both entry points contain implementation detail better suited to specialist documents.
+- Important guidance is repeated across entry points and research, story and architecture documents.
+- Some story instructions are too absolute about uncertainty and conflict with current presentation practice.
+- Matching and workflow rules need checking against current decisions and implementation, not copying wholesale.
+- The privacy material was more elaborate than needed; the agreed source-eligibility principle is recorded above.
 
-| Information | Authoritative location |
-|---|---|
-| Concise, tool-neutral assistant context and pointers | `docs/ASSISTANT_GUIDE.md` |
-| Research philosophy and evidence principles | `docs/RESEARCH_PRINCIPLES.md` |
-| ChatGPT/Claude collaboration | `docs/SHARED_ASSISTANT_PROTOCOL.md` |
-| Current project decisions and decision history | `DECISIONS.md` |
-| Technical architecture | Relevant architecture specification |
-| Source-specific procedures and transcription methods | Relevant source method or specification |
-| Story and editorial presentation | Relevant story specification |
-| Cleanup progress and continuity | This document |
+## Working method and continuity
 
-Avoid copying substantial explanations into multiple documents. Other documents should refer to the authoritative location.
+For each package: inspect relevant files; identify issues; discuss material decisions; draft changes; check that necessary guidance remains; update this record. An existing document does not need rewriting if it remains accurate and useful.
 
-## 7. Working method
+The user makes repository changes and retains final authority over acceptance and merging. Do not assume ChatGPT can push changes.
 
-Work through the packages in order. For each package:
+At the start of a new session, read this file, check the branch/repository state, then read only the documents relevant to the next task. At the end, update status, decisions, files reviewed/changed, unresolved questions and the next action. This is the single continuity record; do not create separate handovers.
 
-1. Inspect the existing files and relevant references.
-2. Identify problems and proposed changes.
-3. Discuss material decisions before drafting replacements.
-4. Draft revised content for review.
-5. Check that necessary principles and safeguards are preserved.
-6. Record the outcome and update this document.
-
-An old document does not automatically need rewriting. Retain material that remains accurate and useful.
-
-The project owner makes the branch changes and retains final authority over acceptance and merging.
-
-## 8. Continuity and progress record
-
-This document is the single working record for the cleanup.
-
-At the beginning of each new session:
-
-1. Read this document first.
-2. Check the current branch and repository state.
-3. Read relevant existing documentation before proposing changes.
-4. Resume from the recorded next action.
-
-At the end of each session, update package status, decisions, files reviewed or changed, unresolved questions and the next specific action. Do not create separate handover documents.
-
-## 9. Progress
+## Progress
 
 | Package | Status |
 |---|---|
-| WP0 — Inventory and audit | In progress; WP0.1–0.3 complete |
-| WP1 — Assistant guide | Not started |
+| WP0 — Inventory and audit | Complete |
+| WP1 — Assistant guide | Draft prepared; awaiting review |
 | WP2 — Shared assistant protocol | Not started |
-| WP3 — Research and editorial principles | Not started |
-| WP4 — Architecture and specialist specifications | Not started |
-| WP5 — Decision register and final review | Not started |
+| WP3 — Research/editorial principles | Not started |
+| WP4 — Architecture/specifications | Not started |
+| WP5 — Decisions/final consistency | Not started |
 
-### Work completed
+**Completed:** WP0. Created the control document, inventoried assistant and specialist documentation, audited duplication and conflicts, and agreed the hierarchy.
 
-**WP0.1 — Complete**
-
-Created this cleanup control document on branch `doc_cleanup`.
-
-**WP0.2 — Complete**
-
-Inventoried the repository's assistant instruction files and relevant Markdown documentation. The only general assistant entry-point files are `AGENTS.md` and `CLAUDE.md`. The inventory also identified the principal research, architecture, story, source-method and operational documents for subsequent review.
-
-**WP0.3 — Complete**
-
-Compared the two entry-point files and audited their content against the existing documentation.
-
-Main findings:
-- The files substantially duplicate one another but have diverged; `CLAUDE.md` contains more recent and extensive material.
-- Repository setup instructions aimed at Claude coding environments do not match the user's actual mobile/web workflow.
-- Both files contain extensive implementation detail that belongs in specialist documentation, not general assistant instructions.
-- Important guidance is duplicated across the entry points and existing research, story and architecture documents.
-- Some story instructions are too absolute about uncertainty and conflict with the current approach to presenting disputed readings.
-- Some matching and workflow rules need to be checked against current implementation and decisions rather than copied wholesale into a new guide.
-- The privacy material is more elaborate than necessary. The agreed source-eligibility standard should be stated once; no additional project-specific privacy regime is required.
-
-The agreed direction is to retire both special entry-point files and create one concise, tool-neutral `docs/ASSISTANT_GUIDE.md`.
-
-### Outstanding questions
-
-No outstanding question currently blocks the proposed document hierarchy. Confirm the hierarchy in WP0.4 before drafting the new guide.
-
-### Next action
-
-**WP0.4 — Confirm the proposed document hierarchy and close the audit.**
-
-Once agreed, update the package status and begin WP1 by drafting `docs/ASSISTANT_GUIDE.md` from the audited material, not by mechanically merging the two existing entry-point files.
+**Next action:** Review and approve `docs/ASSISTANT_GUIDE.md`. Then retire `AGENTS.md` and `CLAUDE.md` and proceed to WP2.
