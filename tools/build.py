@@ -234,7 +234,7 @@ def write_index(entries):
 def case_summary(base, label, today=None):
     """What the project holds for one case, as (source, detail) pairs for the index card. Counts only, taken from
     the same files the pages are built from: the census returns, the Griffith's transcription or index, the
-    published baptisms (so the 100-year rule has already been applied), the family tree people and the images.
+    published baptisms (so the 100-year rule has already been applied) and the images.
     A case with only a Logainm place record returns an empty list."""
     out = []
     rec = base / 'records'
@@ -259,10 +259,6 @@ def case_summary(base, label, today=None):
     n = len(bt.baptism_events(label, today or datetime.date.today())[0])
     if n:
         out.append(('Parish register', '%d %s, Tawnawilly (NLI)' % (n, 'baptism' if n == 1 else 'baptisms')))
-    if (rec / 'people.json').is_file():
-        n = len(load(rec / 'people.json').get('people') or [])
-        if n:
-            out.append(('Family tree', '%d %s' % (n, 'person' if n == 1 else 'people')))
     media = base / 'media' / 'media.csv'
     if media.is_file():
         with media.open(encoding='utf-8-sig', newline='') as h:

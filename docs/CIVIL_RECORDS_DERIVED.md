@@ -63,13 +63,10 @@ Current behaviour, following the decisions of 2026-11-29 and 2026-11-30 and buil
 
 `cs.attach` on its own never makes a family.
 
+- Every civil beat opens the transcription panel with whatever its source rows hold, as written (births, marriages and deaths, all provenance values; 2026-12-04). A study note is headed as a research note, not as a register entry. No civil image is published (DECISIONS.md, 2026-11-30).
+
 ## 5. Not done
 
 - The births, marriages and deaths in the study that name another townland with no case, or a surname with no family, are in the observation file and not in any story.
-- Linking an observation to a census household, a baptism or a GEDCOM person (stage 3).
+- Linking an observation to a census household, or a baptism (stage 3).
 - Bulk loading of page copies from irishgenealogy.ie, and the other study tables (the census lists and the emigration list).
-
-## 6. The corrections list
-
-`data/research/civil_records/mccadden_gedcom_corrections.csv` compares the study's civil rows with the people in the tree files. It is a list for the user to action in the GEDCOM. Nothing in the repo reads the GEDCOM itself or changes it. Every item is `proposed` and names the civil rows it rests on. A difference is held open, not resolved.
-- Every civil beat opens the transcription panel with whatever its source rows hold, as written (births, marriages and deaths, all provenance values; 2026-12-04). A study note is headed as a research note, not as a register entry. No civil image is published (DECISIONS.md, 2026-11-30).

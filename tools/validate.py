@@ -3,14 +3,12 @@
 2. Living-people rule (100/75/50) for townland event records.
 3. Census files stay at 1926 or earlier.
 4. Preserved census source files match data/source/manifest.csv.
-5. GEDCOM to census decisions file is well formed (data/research/associations/tree_census_links.csv),
-   and every townlands/<name>/records/people.json obeys the 100/75/50 rule.
-6. Surname variant reference: data/reference/surname_variants.csv (DECISIONS.md, 2026-11-05).
-7. Media: townlands/<name>/media/media.csv rows and files (docs/MEDIA_SPEC.md). Warnings
+5. Surname variant reference: data/reference/surname_variants.csv (DECISIONS.md, 2026-11-05).
+6. Media: townlands/<name>/media/media.csv rows and files (docs/MEDIA_SPEC.md). Warnings
    are printed but do not fail. No 100/75/50 test is applied to media (DECISIONS.md, 2026-11-03).
-8. Stories: every committed townlands/<name>/records/story.json is checked for schema, unique
+7. Stories: every committed townlands/<name>/records/story.json is checked for schema, unique
    ids, evidence ids, dashes, hedge words and numbers (docs/TOWNLAND_STORY_ROLLOUT_SPEC.md, RO-04).
-9. Civil records: data/source/civil_records (tools/civil_records.py, WP24), and the derived
+8. Civil records: data/source/civil_records (tools/civil_records.py, WP24), and the derived
    data/processed/civil_records files against a fresh build (tools/civil_observations.py).
 Exit code 1 on any failure.
 """
@@ -25,8 +23,6 @@ import media
 import variants_reference
 import given_names_reference
 import census_links
-import tree_census_links
-import gedcom_people
 import build_story
 import civil_records
 import civil_observations
@@ -72,15 +68,9 @@ for path in (ROOT / 'data' / 'source' / 'census').glob('*.csv'):
 if verify_manifest() != 0:
     bad.append('source manifest verification failed')
 
-# GEDCOM to census decisions (WP16): format, reviewer and date. The person-ID guard
-# needs the private GEDCOM, so it runs with: python tools/tree_census_links.py check --gedcom FILE
-bad += tree_census_links.check_decisions()
 bad += variants_reference.check()
 bad += given_names_reference.check()
 bad += census_links.check_decisions()
-# Family tree research on the pages (WP17): 100/75/50 applied again to every people.json.
-bad += gedcom_people.check_repo()
-
 bad += build_story.check_repo()
 
 # Civil records (WP24): unique keys, known provenance and batch, columns as in SCHEMA.md, 100/75/50.

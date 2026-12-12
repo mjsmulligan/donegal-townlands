@@ -114,7 +114,7 @@ The story file is derived and regenerated on every run.
 | `townlands/<name>/place.json` | Name, Logainm id, latitude and longitude, DED, parish, barony |
 | The event feed (`tools/events.py`, built in memory) | Griffith's, estate, census and baptism events, each with date, source and attached media |
 | `townlands/<name>/records/census.json` | Household and person counts by return, for arrival and change beats |
-| `townlands/<name>/content.json` and `records/facts/<family>.json` | Authored family stories and their fact sheets. A family story is used only where `tools/check_story.py` passes. |
+| `townlands/<name>/content.json` | Authored family stories. |
 | `townlands/<name>/media/media.csv` | Header photographs and event-attached photographs |
 | `data/reference/surname_variants.csv` | Verified surname families only |
 
@@ -282,7 +282,7 @@ The 100/75/50 rule applies to every beat built from information the project hold
 | DOC-05 | Every beat's `evidence.events` ids exist in the townland's event feed or in an accepted family link. | M | A beat citing a missing id fails. |
 | DOC-06 | Captions contain no em dash, no source talk ("the records show", "is recorded as"), and no hedge word from the STORY_SPEC "What stays out" list except "possibly". | M | A caption with each fails validation. |
 | DOC-06a | "Possibly" appears only in a beat whose `certainty` is `possible`, at most once per caption. A `possible` beat without it, or a `stated` or `accepted` beat with it, fails. | M | Fixtures for each of the four cases. |
-| DOC-07 | Every name, number, place and date in a caption appears in the beat's evidence. A `family` beat also passes `tools/check_story.py`. | M | A number not in the source event fails. |
+| DOC-07 | Every name, number, place and date in a caption appears in the beat's evidence. | M | A number not in the source event fails. |
 | DOC-08 | Retired 2026-11-22 with the `change` beat. No beat may name a cause or a departure: census captions state counts only. | M | The generator writes no `change` beat, and census captions hold counts only. |
 | DOC-09 | The 100/75/50 rule is applied (section 4.5). A refused beat is listed in the build output. | M | A baptism under 100 years old is refused and listed. |
 | DOC-10 | A case with fewer than two events gets a title beat and a short note, not a story. It builds without error. | M | A Logainm only case builds. |
@@ -348,11 +348,11 @@ The 100/75/50 rule applies to every beat built from information the project hold
 - **Acceptance:** render tests pass. The user confirms or revises D3 after trying it on a phone.
 
 ### DP6 Family thread
-- **Goal:** one family followed across a townland chapter, drawing on authored stories that pass `check_story.py` and on accepted census links.
-- **Needs from the user:** the first family to follow (suggested: the Kellys in Cullionboy, since the fact sheet exists).
+- **Goal:** one family followed across a townland chapter, drawing on authored stories and accepted census links.
+- **Needs from the user:** the first family to follow (suggested: the Kellys in Cullionboy).
 - **Requirements:** DOC-07, DOC-08.
 - **Size:** M.
-- **Acceptance:** the Kellys thread reads as one story and passes `check_story.py`.
+- **Acceptance:** the Kellys thread reads as one story.
 
 ### DP7 Rollout
 - **Goal:** build a story for every case with enough records and update status notes.

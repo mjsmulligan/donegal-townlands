@@ -23,7 +23,7 @@ ROOT = bt.ROOT
 OUT = ROOT / 'data' / 'processed' / 'story_report.csv'
 KINDS = ('title', 'estate', 'valuation', 'familyhead', 'family', 'familycensus', 'householdindex', 'household', 'baptism', 'register', 'census', 'photo', 'closing')
 FIELDS = ['townland', 'name', 'tier', 'census_years', 'census_people_max', 'baptisms', 'baptisms_left_out',
-          'griffiths_occupiers', 'authored_content', 'media_files', 'people_json', 'lat', 'lon', 'coords',
+          'griffiths_occupiers', 'authored_content', 'media_files', 'lat', 'lon', 'coords',
           'events', 'has_story', 'beats'] + ['beats_' + k for k in KINDS] + ['duration_s', 'refused', 'files_written', 'note']
 # Donegal sits roughly inside this box. A point outside it is a data error, not a judgement call.
 DONEGAL_BOX = (54.4, 55.5, -8.9, -7.0)
@@ -77,7 +77,6 @@ def survey_case(name, today):
         row['baptisms_left_out'] = len(feed['skipped'])
         row['griffiths_occupiers'] = bd_count(vals)
         row['authored_content'] = (base / 'content.json').is_file()
-        row['people_json'] = (base / 'records' / 'people.json').is_file()
         census_file = base / 'records' / 'census.json'
         if census_file.is_file():
             data = json.loads(census_file.read_text(encoding='utf-8'))

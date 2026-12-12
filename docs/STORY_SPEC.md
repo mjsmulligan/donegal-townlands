@@ -8,7 +8,7 @@ A family story tells one family's years in a townland to a reader with no geneal
 
 ## Three rules
 
-1. **Evidence only.** Every name, date, age, place and relationship in the story is in the family's evidence (census, Griffith's, the tree). No speculation, no leads, no open questions on the page.
+1. **Evidence only.** Every name, date, age, place and relationship in the story is in the family's evidence (census, Griffith's and other sources). No speculation, no leads, no open questions on the page.
 2. **Warmth comes from the people, not from commentary.** Tell what happened to them, using the human details the evidence already holds. Do not add feeling.
 3. **Silence over guessing.** If the evidence does not say, the story does not say. It does not hedge around a gap and does not point at it.
 
@@ -18,7 +18,7 @@ A family story tells one family's years in a townland to a reader with no geneal
 - People are the subject of sentences: "Bella was head of the house", not "Bella is recorded as head".
 - Write for the ear. Short sentences, names repeated rather than pronouns where it keeps people clear, one thing at a time. Read it aloud before accepting it.
 - Short paragraphs of two to four sentences. One move per paragraph. Chronological order.
-- A reader who knows nothing about records should never need to learn what a census, a valuation or a GEDCOM is.
+- A reader who knows nothing about records should never need to learn what a census or a valuation is.
 - Each family leads with one or two sentences that give its span in the townland.
 
 ## Names, dates and numbers
@@ -57,7 +57,7 @@ The page does not carry them. They live in the records panel and in the townland
 ## Shape of a family story
 
 1. **Lead.** The family's span in the townland.
-2. **Beginnings.** The earliest evidence: a Griffith's holding, or the earliest person in the tree.
+2. **Beginnings.** The earliest evidence: a Griffith's holding, or the earliest record.
 3. **Marriage and household.** Who married whom, where, and who lived in the house.
 4. **Children.** Who they were, where born, how many lived.
 5. **Turning points.** Deaths, and departures only where the evidence shows them.
@@ -65,7 +65,7 @@ The page does not carry them. They live in the records panel and in the townland
 
 Length follows the evidence. More sources give a longer story, and a thin family gets a short one with no padding. The Kellys are close to the longest so far, and a few other families may match or pass them. There is no fixed cap.
 
-Reach follows the evidence too. A story goes as far past 1926 as the family's evidence takes it. The user checks privacy before anything is added to the source GEDCOM, so the story uses what the data holds. The 100/75/50 check in `tools/validate.py` stays as an automatic backstop, and the user overrides it in `privacy_overrides.csv` where he has judged otherwise.
+Reach follows the evidence too. A story goes as far past 1926 as the family's evidence takes it. The 100/75/50 check in `tools/validate.py` stays as an automatic backstop, and the user overrides it in `privacy_overrides.csv` where he has judged otherwise.
 
 ## Evidence tiers
 
@@ -90,7 +90,7 @@ The full approved passage is the Kellys plate in `townlands/cullionboy/content.j
 
 - Is every fact in the family's evidence, and every link accepted?
 - Does any sentence guess, hedge around a gap, or point at a lead?
-- Does any sentence talk about sources, records, matching or the tree?
+- Does any sentence talk about sources, records, or matching?
 - Is the warmth carried by a fact, not an adjective?
 - Has the user cleared everyone named, and does the validator pass?
 - Does it read aloud like a person talking, with no genealogy terms?
@@ -98,13 +98,13 @@ The full approved passage is the Kellys plate in `townlands/cullionboy/content.j
 
 ## Absence and departure
 
-Absence from a return is not told as a departure. A person who is not in a house in a later return is simply not mentioned there. A departure, emigration or death is told only when a source states it. When the user has the evidence he adds it to the source GEDCOM files, and the story then tells it.
+Absence from a return is not told as a departure. A person who is not in a house in a later return is simply not mentioned there. A departure, emigration or death is told only when a source states it. When the user has the evidence it is added as a source record, and the story then tells it.
 
 ## Photographs
 
 The story refers to a family's photographs where they add to it, in the same plain voice: "There is a photograph of Bella with her daughters Rose and Mary Kate." It states only what the caption and the datasets hold: who is named, never who is where, and no date or age unless the media record carries one. Photographs are shown beside the story on the family's Photos tab (`docs/MEDIA_SPEC.md`).
 
-Agreed with the user, 2026-11-07: do not build per-person tagging now. The caption names the people, and the `family` column places the photograph on the right plate. Fill `people_shown` only when it adds something the caption does not, such as which person is which, and only when the user supplies it. Add person-level links to the tree later if a photograph has to appear under more than one family or beside one person's paragraph.
+Agreed with the user, 2026-11-07: do not build per-person tagging now. The caption names the people, and the `family` column places the photograph on the right plate. Fill `people_shown` only when it adds something the caption does not, such as which person is which, and only when the user supplies it. Add person-level links later if a photograph has to appear under more than one family or beside one person's paragraph.
 
 ## Settled 2026-11-07
 
@@ -120,6 +120,3 @@ Agreed with the user, 2026-11-07: do not build per-person tagging now. The capti
 - Keep captions short enough to hear: one to three sentences and 15 to 35 words preferred. The build warns above 45 words and never shortens or fails for length (4.4.3).
 - A photograph is placed by date only when its date is an exact four figure year (4.4.4).
 
-## Fact sheet and automatic check
-
-Built 2026-11-09 (WP21). `python tools/family_facts.py <townland> <family>` writes the fact sheet and `python tools/check_story.py <townland> <family>` checks the story against it. The check covers names, places, dates, ages, numbers, relationships, privacy and causes of death. It does not check voice, sense or order, so the review checklist above still applies. Facts from links the user has not accepted are on the sheet marked `proposed` and cannot support a story.

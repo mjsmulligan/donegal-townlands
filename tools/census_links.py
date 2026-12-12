@@ -4,7 +4,7 @@
 A census row is an observation. This tool proposes that a row in one return and a row in
 the next are the same person, with a method and a confidence, so that the user can review the
 proposals. It decides nothing: every link is a proposal until the user accepts it (WP19), and
-no inference is drawn from absence. See docs/CENSUS_GEDCOM_SPEC.md.
+no inference is drawn from absence. See docs/CENSUS_LINKS.md.
 
 Usage:
     python tools/census_links.py propose [--census-dir DIR] [--ded NAME] [--townland NAME]
@@ -21,10 +21,6 @@ let an accepted row compete for another link.
 `calibrate` reports, from the reviewed decisions, how often each confidence band, flag and pair of
 returns was accepted, with a cautious lower bound, and how many more error-free decisions a band
 needs before bulk accepting could be considered (WP23). It changes nothing and recommends nothing.
-`check` runs the matcher against the links the user accepted between the tree and the census
-(data/research/associations/tree_census_links.csv) and reports how many it recovers and at what
-confidence, and whether any known link is replaced by a wrong one.
-
 Matching is within one DED. Surnames match only when identical or in one family in
 data/reference/surname_variants.csv. A given name variant counts when
 data/reference/given_name_variants.csv lists it. Thresholds are in
@@ -44,7 +40,6 @@ import re
 import sys
 from pathlib import Path
 
-import tree_census_links  # place_key only, as the base of townland_key
 import given_names_reference
 import variants_reference
 
@@ -53,7 +48,7 @@ CENSUS_DIR = ROOT / "data" / "source" / "census"
 OUT_DIR = ROOT / "data" / "processed" / "census_links"
 CONFIG = ROOT / "data" / "reference" / "census_link_config.json"
 GIVEN = ROOT / "data" / "reference" / "given_name_variants.csv"
-TREE = ROOT / "data" / "research" / "associations" / "tree_census_links.csv"
+
 DECISIONS = ROOT / "data" / "research" / "associations" / "census_links.csv"
 DECISION_FIELDS = ["from_obs", "to_obs", "status", "reviewer", "date", "confidence", "from_name", "to_name", "note"]
 STATUSES = {"accepted", "rejected"}
@@ -118,6 +113,15 @@ def _variant_map(path: Path = CONFIG) -> dict:
     return _VARIANTS[key]
 
 
+# Verified spellings of one townland base name. Further groups are in the config.
+PLACE_GROUPS = [
+    {"collinboy", "cullionboy"}, {"townagh", "tawnagh"},
+    {"mullinalamphry", "mullanalamphry", "mullinalamphery", "mullinalamphrey"},
+    {"druminin", "druminnin"}, {"clarlougheask", "clarlougheske"},
+    {"spearstown", "spierstown"},
+]
+
+
 def townland_key(name: str) -> str:
     """The key townlands are compared by. It comes from the original `townland` value, lower case and
     without punctuation. Verified spelling variants of the base name are treated as one (Keadew and
@@ -129,7 +133,7 @@ def townland_key(name: str) -> str:
     if len(parts) > 1 and parts[-1] in PLACE_SUFFIXES:
         suffix = parts[-1]
         k = " ".join(parts[:-1])
-    base = tree_census_links.place_key(k)
+    base = next((sorted(g)[0] for g in PLACE_GROUPS if k in g), k)
     base = _variant_map().get(base, base)
     return (base + " " + suffix).strip()
 
@@ -182,8 +186,7 @@ def _first_image(images) -> str:
 
 
 def load_census(directory: Path) -> list[dict]:
-    """Census rows for 1901, 1911 and 1926. Observation IDs follow DATA_ARCHITECTURE 5.2 and are
-    identical to the IDs used by tools/tree_census_links.py."""
+    """Census rows for 1901, 1911 and 1926. Observation IDs follow DATA_ARCHITECTURE 5.2 and are"""
     rows, seen = [], set()
     for f in sorted(Path(directory).glob("*.csv")):
         with open(f, encoding="utf-8-sig", newline="") as fh:
@@ -962,73 +965,12 @@ def run_calibrate(census_dir: Path, cfg: dict, records: Path = DECISIONS, out=sy
     return res
 
 
-# ------------------------------------------------------------------ check against the tree
-
-def tree_pairs(path: Path = TREE):
-    """Consecutive census pairs for each tree person with an accepted link, from the reviewed
-    decisions file. The private GEDCOM is not needed."""
-    by_person = collections.defaultdict(list)
-    with open(path, encoding="utf-8", newline="") as fh:
-        for r in csv.DictReader(fh):
-            if r["status"] == "accepted":
-                by_person[r["person_ptr"]].append((int(r["obs_id"].split(":")[0].replace("census", "")), r["obs_id"], r["person_name"]))
-    pairs = []
-    for ptr, items in sorted(by_person.items()):
-        items.sort()
-        for (y1, o1, name), (y2, o2, _) in zip(items, items[1:]):
-            pairs.append({"person": ptr, "name": name, "from": o1, "to": o2, "y1": y1, "y2": y2})
-    return pairs
-
-
-def run_check(census_dir: Path, cfg: dict, decisions: Path = TREE, names=None, out=sys.stdout) -> dict:
-    names = names or Names(given_names_reference.load(GIVEN), variants_reference.load())
-    rows = load_census(census_dir)
-    per_ded = collections.defaultdict(list)
-    for r in rows:
-        per_ded[r["ded"].lower()].append(r)
-    proposals = {}
-    for ded, rs in per_ded.items():
-        links, _ = propose_ded(rs, names, cfg)
-        for c in links:
-            proposals.setdefault(c["a"]["obs"], []).append(c)
-    pairs = tree_pairs(decisions)
-    result = collections.Counter()
-    lines = []
-    for p in pairs:
-        d1, d2 = p["from"].split(":")[1], p["to"].split(":")[1]
-        if d1 != d2:
-            result["across DEDs (out of scope)"] += 1
-            lines.append("  across DEDs   %s: %s to %s" % (p["name"], p["from"], p["to"]))
-            continue
-        mine = proposals.get(p["from"], [])
-        hit = next((c for c in mine if c["b"]["obs"] == p["to"]), None)
-        if hit:
-            label = "found, ambiguous" if hit.get("ambiguous_with") else "found, " + hit["confidence"]
-            result[label] += 1
-            lines.append("  %-18s %s (%d to %d)" % (label, p["name"], p["y1"], p["y2"]))
-        elif mine:
-            best = sorted(mine, key=lambda c: (RANK[c["confidence"]], -c["score"]))[0]
-            label = "other partner, " + ("ambiguous" if best.get("ambiguous_with") else best["confidence"])
-            result[label] += 1
-            lines.append("  %-18s %s (%d to %d): proposed %s" % (label, p["name"], p["y1"], p["y2"], best["b"]["obs"]))
-        else:
-            result["not found"] += 1
-            lines.append("  not found          %s (%d to %d)" % (p["name"], p["y1"], p["y2"]))
-    print("Tree pairs from accepted links: %d" % len(pairs), file=out)
-    for k, v in sorted(result.items()):
-        print("  %s: %d" % (k, v), file=out)
-    print("Detail:", file=out)
-    print("\n".join(lines), file=out)
-    return dict(result)
-
-
 # ------------------------------------------------------------------ command line
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p1 = sub.add_parser("propose", help="write review CSVs of proposed links")
-    p2 = sub.add_parser("check", help="compare the matcher with the links the user accepted in the tree")
     p3 = sub.add_parser("accept", help="record decisions copied from the review page")
     p3.add_argument("file", help="CSV of decisions, or - to read from standard input")
     p3.add_argument("--reviewer", default="")
@@ -1038,14 +980,13 @@ def main(argv=None) -> int:
     p3.add_argument("--records", type=Path, default=DECISIONS)
     p4 = sub.add_parser("calibrate", help="report accept and reject rates per band and flag from the reviewed decisions")
     p4.add_argument("--records", type=Path, default=DECISIONS)
-    for p in (p1, p2, p4):
+    for p in (p1, p4):
         p.add_argument("--census-dir", type=Path, default=CENSUS_DIR)
         p.add_argument("--config", type=Path, default=CONFIG)
     p1.add_argument("--out", type=Path, default=OUT_DIR)
     p1.add_argument("--ded")
     p1.add_argument("--townland", help="only links that involve this townland")
     p1.add_argument("--surname", help="only links whose names have this surname or a listed spelling of it")
-    p2.add_argument("--decisions", type=Path, default=TREE)
     args = ap.parse_args(argv)
     if args.cmd == "accept":
         text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
@@ -1060,10 +1001,7 @@ def main(argv=None) -> int:
                 print("  left out: %s: %d" % (k, v))
         print("Review files are in %s. Nothing is accepted by this tool." % args.out)
         return 0
-    if args.cmd == "calibrate":
-        run_calibrate(args.census_dir, cfg, args.records)
-        return 0
-    run_check(args.census_dir, cfg, args.decisions)
+    run_calibrate(args.census_dir, cfg, args.records)
     return 0
 
 
