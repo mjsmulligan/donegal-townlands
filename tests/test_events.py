@@ -254,3 +254,53 @@ class RealCaseTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DrumhomeRegisterTests(unittest.TestCase):
+    """The Drumhome register is read from its own files, with a single reader accepted and doubt named."""
+
+    COLS = ['row_id', 'page', 'record_no', 'date_iso', 'child_forename', 'father_forename', 'father_surname',
+            'mother_forename', 'mother_surname', 'residence_as_written', 'townland', 'townland_status',
+            'logainm_id', 'sponsor1', 'sponsor2', 'raw_status', 'doubtful_fields']
+
+    def run_case(self, **over):
+        row = {c: '' for c in self.COLS}
+        row.update(row_id='DRH-B-p004-r9', page='4', record_no='9', date_iso='1866-07-07', child_forename='Eleanora',
+                   father_forename='Jacobus', father_surname='Dougherty', mother_forename='Catharina',
+                   mother_surname='Cunningham', residence_as_written='Rossilly', townland='Rossilly',
+                   townland_status='alias', logainm_id='1', raw_status='single_reader')
+        row.update(over)
+        with tempfile.TemporaryDirectory() as d:
+            nor = Path(d) / 'n.csv'
+            with nor.open('w', newline='', encoding='utf-8') as h:
+                w = csv.DictWriter(h, self.COLS)
+                w.writeheader()
+                w.writerow(row)
+            cfg = dict(bt.REGISTERS['drumhome'], normalised=nor, raw=Path(d) / 'missing.csv')
+            return bt.register_baptisms('drumhome', cfg, 'Rossilly', TODAY, '1')
+
+    def test_a_single_reader_row_is_published(self):
+        events, skipped = self.run_case()
+        self.assertEqual((len(events), skipped), (1, []))
+        self.assertEqual(events[0]['register'], 'drumhome')
+        self.assertNotIn('unclear', events[0])
+        self.assertEqual(events[0]['association']['basis'], 'page_place')
+
+    def test_the_tawnawilly_register_still_holds_back_a_single_reader(self):
+        self.assertNotIn('single_reader', bt.REGISTERS['tawnawilly']['readings'])
+
+    def test_a_doubtful_date_and_mother_are_named(self):
+        events, _ = self.run_case(doubtful_fields='date;mother;sponsor1')
+        self.assertEqual(events[0]['unclear'], ['date', "mother's name"])      # a sponsor is not in the caption
+
+    def test_a_doubtful_residence_is_told_with_possibly(self):
+        events, _ = self.run_case(doubtful_fields='residence')
+        self.assertEqual(events[0]['association']['basis'], 'page_place_doubtful')
+
+    def test_an_unmatched_residence_attaches_nothing(self):
+        events, _ = self.run_case(townland='', townland_status='unmatched', logainm_id='')
+        self.assertEqual(events, [])
+
+    def test_a_row_under_100_years_old_is_withheld(self):
+        events, skipped = self.run_case(date_iso='1930-01-01')
+        self.assertEqual((events, skipped[0][1]), ([], 'under 100 years old, not published'))

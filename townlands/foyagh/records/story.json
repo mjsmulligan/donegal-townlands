@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Foyagh",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Foyagh. Here is the story of Foyagh and its seven families, from 1901 to 1926.",
+     "caption": "Foyagh. Here is the story of Foyagh and its seven families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "foyagh:census:1901",
+       "foyagh:baptism:DRH-B-p008-r69",
        "foyagh:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "foyagh:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "foyagh:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "foyagh:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "foyagh",
+      "name": "Foyagh",
+      "logainm_id": "13785",
+      "lat": 54.568564,
+      "lon": -8.169333,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "foyagh:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Foyagh in 1867. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "foyagh:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -856,6 +897,232 @@
    ]
   },
   {
+   "id": "foyagh:ch:family-06",
+   "title": "The McGarrigle family",
+   "beats": [
+    {
+     "id": "foyagh:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "foyagh:ch:family-06",
+     "time": {
+      "label": "The McGarrigle family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "foyagh",
+      "name": "Foyagh",
+      "logainm_id": "13785",
+      "lat": 54.568564,
+      "lon": -8.169333,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "foyagh:familypresence:06"
+     },
+     "caption": "The McGarrigle family appear in the records from 1867 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "foyagh:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "foyagh:family:06",
+      "label": "McGarrigle"
+     }
+    },
+    {
+     "id": "foyagh:beat:baptism:1867-06-02-DRH-B-p008-r69",
+     "kind": "baptism",
+     "chapter": "foyagh:ch:family-06",
+     "time": {
+      "label": "2 June 1867",
+      "iso": "1867-06-02",
+      "sort": "1867-06-02",
+      "approximate": false
+     },
+     "place": {
+      "townland": "foyagh",
+      "name": "Foyagh",
+      "logainm_id": "13785",
+      "lat": 54.568564,
+      "lon": -8.169333,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "foyagh:baptism:DRH-B-p008-r69"
+     },
+     "caption": "Daniel McGarrigle was baptised on 2 June 1867. Edwardus McGarrigle and Brigida McGuire were the parents. The family was possibly from Foyagh.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "foyagh:baptism:DRH-B-p008-r69"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 8800,
+     "audio": null,
+     "thread": {
+      "id": "foyagh:family:06",
+      "label": "McGarrigle"
+     }
+    },
+    {
+     "id": "foyagh:beat:familycensus:06-1901",
+     "kind": "familycensus",
+     "chapter": "foyagh:ch:family-06",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "foyagh",
+      "name": "Foyagh",
+      "logainm_id": "13785",
+      "lat": 54.568564,
+      "lon": -8.169333,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "foyagh:familycensus:06:1901"
+     },
+     "caption": "Foyagh had one McGarrigle household in 1901, headed by Bridget.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "foyagh:familycensus:06:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Foyagh",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Bridget McGarrigle",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Daniel McGarrigle",
+        "rent": "29",
+        "note": ""
+       },
+       {
+        "ref": "Daughter in Law",
+        "name": "Bridget McGarrigle",
+        "rent": "25",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "foyagh:family:06",
+      "label": "McGarrigle"
+     }
+    },
+    {
+     "id": "foyagh:beat:familycensus:06-1926",
+     "kind": "familycensus",
+     "chapter": "foyagh:ch:family-06",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "foyagh",
+      "name": "Foyagh",
+      "logainm_id": "13785",
+      "lat": 54.568564,
+      "lon": -8.169333,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "foyagh:familycensus:06:1926"
+     },
+     "caption": "Foyagh had one McGarrigle household in 1926, headed by Daniel.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "foyagh:familycensus:06:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Foyagh",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Daniel McGarrigle",
+        "rent": "61",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Annie McGarrigle",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Bridget McGarrigle",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Teresa McGarrigle",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Francis Carron",
+        "rent": "80",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "foyagh:family:06",
+      "label": "McGarrigle"
+     }
+    }
+   ]
+  },
+  {
    "id": "foyagh:ch:family-02",
    "title": "The Kelley family",
    "beats": [
@@ -1059,193 +1326,6 @@
      "thread": {
       "id": "foyagh:family:03",
       "label": "McCafferty"
-     }
-    }
-   ]
-  },
-  {
-   "id": "foyagh:ch:family-06",
-   "title": "The McGarrigle family",
-   "beats": [
-    {
-     "id": "foyagh:beat:familyhead:06",
-     "kind": "familyhead",
-     "chapter": "foyagh:ch:family-06",
-     "time": {
-      "label": "The McGarrigle family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "foyagh",
-      "name": "Foyagh",
-      "logainm_id": "13785",
-      "lat": 54.568564,
-      "lon": -8.169333,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "foyagh:familypresence:06"
-     },
-     "caption": "The McGarrigle family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "foyagh:familypresence:06"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "foyagh:family:06",
-      "label": "McGarrigle"
-     }
-    },
-    {
-     "id": "foyagh:beat:familycensus:06-1901",
-     "kind": "familycensus",
-     "chapter": "foyagh:ch:family-06",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "foyagh",
-      "name": "Foyagh",
-      "logainm_id": "13785",
-      "lat": 54.568564,
-      "lon": -8.169333,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "foyagh:familycensus:06:1901"
-     },
-     "caption": "Foyagh had one McGarrigle household in 1901, headed by Bridget.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "foyagh:familycensus:06:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Foyagh",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Bridget McGarrigle",
-        "rent": "70",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Daniel McGarrigle",
-        "rent": "29",
-        "note": ""
-       },
-       {
-        "ref": "Daughter in Law",
-        "name": "Bridget McGarrigle",
-        "rent": "25",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "foyagh:family:06",
-      "label": "McGarrigle"
-     }
-    },
-    {
-     "id": "foyagh:beat:familycensus:06-1926",
-     "kind": "familycensus",
-     "chapter": "foyagh:ch:family-06",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "foyagh",
-      "name": "Foyagh",
-      "logainm_id": "13785",
-      "lat": 54.568564,
-      "lon": -8.169333,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "foyagh:familycensus:06:1926"
-     },
-     "caption": "Foyagh had one McGarrigle household in 1926, headed by Daniel.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "foyagh:familycensus:06:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Foyagh",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Daniel McGarrigle",
-        "rent": "61",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Annie McGarrigle",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Bridget McGarrigle",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Teresa McGarrigle",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Francis Carron",
-        "rent": "80",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "foyagh:family:06",
-      "label": "McGarrigle"
      }
     }
    ]

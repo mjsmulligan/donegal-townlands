@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Rockhill",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Rockhill. Here is the story of Rockhill and its 22 families, from 1901 to 1926.",
+     "caption": "Rockhill. Here is the story of Rockhill and its 23 families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "rockhill:census:1901",
+       "rockhill:baptism:DRH-B-p006-r39",
        "rockhill:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "rockhill:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "rockhill:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "rockhill:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rockhill",
+      "name": "Rockhill",
+      "logainm_id": "13869",
+      "lat": 54.56395,
+      "lon": -8.088887,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rockhill:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records four baptisms at Rockhill in 1867. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rockhill:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -735,8 +776,8 @@
      "chapter": "rockhill:ch:family-11",
      "time": {
       "label": "The Langan family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1867",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -751,7 +792,7 @@
       "stage": "map",
       "open_card": "rockhill:familypresence:11"
      },
-     "caption": "The Langan family appear in the records from 1901 to 1926.",
+     "caption": "The Langan family appear in the records from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -762,6 +803,123 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "rockhill:family:11",
+      "label": "Langan"
+     }
+    },
+    {
+     "id": "rockhill:beat:baptism:1867-01-20-DRH-B-p006-r39",
+     "kind": "baptism",
+     "chapter": "rockhill:ch:family-11",
+     "time": {
+      "label": "20 January 1867",
+      "iso": "1867-01-20",
+      "sort": "1867-01-20",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rockhill",
+      "name": "Rockhill",
+      "logainm_id": "13869",
+      "lat": 54.56395,
+      "lon": -8.088887,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rockhill:baptism:DRH-B-p006-r39"
+     },
+     "caption": "Anna Langan was baptised on 20 January 1867. Jacobus Langan and Anna Tummony were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rockhill:baptism:DRH-B-p006-r39"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "rockhill:family:11",
+      "label": "Langan"
+     }
+    },
+    {
+     "id": "rockhill:beat:baptism:1867-02-22-DRH-B-p006-r48",
+     "kind": "baptism",
+     "chapter": "rockhill:ch:family-11",
+     "time": {
+      "label": "22 February 1867",
+      "iso": "1867-02-22",
+      "sort": "1867-02-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rockhill",
+      "name": "Rockhill",
+      "logainm_id": "13869",
+      "lat": 54.56395,
+      "lon": -8.088887,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rockhill:baptism:DRH-B-p006-r48"
+     },
+     "caption": "Edwardus Langan was baptised on 22 February 1867. Patricius Langan and Margarita Gallagher were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rockhill:baptism:DRH-B-p006-r48"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "rockhill:family:11",
+      "label": "Langan"
+     }
+    },
+    {
+     "id": "rockhill:beat:baptism:1867-05-17-DRH-B-p008-r66",
+     "kind": "baptism",
+     "chapter": "rockhill:ch:family-11",
+     "time": {
+      "label": "17 May 1867",
+      "iso": "1867-05-17",
+      "sort": "1867-05-17",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rockhill",
+      "name": "Rockhill",
+      "logainm_id": "13869",
+      "lat": 54.56395,
+      "lon": -8.088887,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rockhill:baptism:DRH-B-p008-r66"
+     },
+     "caption": "Hugo Langan was baptised on 17 May 1867. Thomas Langan and Maria Gorman were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rockhill:baptism:DRH-B-p008-r66"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "rockhill:family:11",
@@ -1792,6 +1950,90 @@
      "thread": {
       "id": "rockhill:family:22",
       "label": "Walsh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rockhill:ch:family-23",
+   "title": "The Deery family",
+   "beats": [
+    {
+     "id": "rockhill:beat:familyhead:23",
+     "kind": "familyhead",
+     "chapter": "rockhill:ch:family-23",
+     "time": {
+      "label": "The Deery family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rockhill",
+      "name": "Rockhill",
+      "logainm_id": "13869",
+      "lat": 54.56395,
+      "lon": -8.088887,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rockhill:familypresence:23"
+     },
+     "caption": "The Deery family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rockhill:familypresence:23"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "rockhill:family:23",
+      "label": "Deery"
+     }
+    },
+    {
+     "id": "rockhill:beat:baptism:1867-08-30-DRH-B-p009-r95",
+     "kind": "baptism",
+     "chapter": "rockhill:ch:family-23",
+     "time": {
+      "label": "30 August 1867",
+      "iso": "1867-08-30",
+      "sort": "1867-08-30",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rockhill",
+      "name": "Rockhill",
+      "logainm_id": "13869",
+      "lat": 54.56395,
+      "lon": -8.088887,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rockhill:baptism:DRH-B-p009-r95"
+     },
+     "caption": "Georgius Deery was baptised on 30 August 1867. Jacobus Deery and Catharina McCloskey were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rockhill:baptism:DRH-B-p009-r95"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "rockhill:family:23",
+      "label": "Deery"
      }
     }
    ]

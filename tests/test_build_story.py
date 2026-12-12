@@ -1494,3 +1494,17 @@ PLACE_BEAT = {'townland': 'x', 'name': 'X', 'logainm_id': 1, 'lat': 54.0, 'lon':
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RegisterStoryRuleTests(unittest.TestCase):
+    def test_one_register_event_is_enough_for_a_story(self):
+        self.assertTrue(bd.enough_for_story([{'type': 'baptism'}]))
+        self.assertTrue(bd.enough_for_story([{'type': 'marriage'}]))
+        self.assertFalse(bd.enough_for_story([{'type': 'census'}]))
+        self.assertTrue(bd.enough_for_story([{'type': 'census'}, {'type': 'valuation'}]))
+
+    def test_unclear_details_are_named_in_plain_words(self):
+        self.assertEqual(bd.unclear_sentence({'unclear': ['date']}), 'The page is unclear on the date.')
+        self.assertEqual(bd.unclear_sentence({'unclear': ['date', "mother's name"]}, 'For Eleanora, '),
+                         "For Eleanora, the page is unclear on the date and mother's name.")
+        self.assertEqual(bd.unclear_sentence({}), '')

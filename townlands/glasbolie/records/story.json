@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Glasbolie",
  "span": {
-  "from": "1901",
+  "from": "1866",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Glasbolie. Here is the story of Glasbolie and its 29 families, from 1901 to 1926.",
+     "caption": "Glasbolie. Here is the story of Glasbolie and its 30 families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "glasbolie:census:1901",
+       "glasbolie:baptism:DRH-B-p004-r16",
        "glasbolie:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "glasbolie:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "glasbolie:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "glasbolie:ch:register",
+     "time": {
+      "label": "1866",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "glasbolie",
+      "name": "Glasbolie",
+      "logainm_id": "13786",
+      "lat": 54.554677,
+      "lon": -8.153732,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "glasbolie:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Glasbolie in 1866. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "glasbolie:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -1698,6 +1739,90 @@
      "thread": {
       "id": "glasbolie:family:28",
       "label": "Walsh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "glasbolie:ch:family-30",
+   "title": "The Kennedy family",
+   "beats": [
+    {
+     "id": "glasbolie:beat:familyhead:30",
+     "kind": "familyhead",
+     "chapter": "glasbolie:ch:family-30",
+     "time": {
+      "label": "The Kennedy family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "glasbolie",
+      "name": "Glasbolie",
+      "logainm_id": "13786",
+      "lat": 54.554677,
+      "lon": -8.153732,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "glasbolie:familypresence:30"
+     },
+     "caption": "The Kennedy family appear in the records in 1866.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "glasbolie:familypresence:30"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "glasbolie:family:30",
+      "label": "Kennedy"
+     }
+    },
+    {
+     "id": "glasbolie:beat:baptism:1866-09-16-DRH-B-p004-r16",
+     "kind": "baptism",
+     "chapter": "glasbolie:ch:family-30",
+     "time": {
+      "label": "16 September 1866",
+      "iso": "1866-09-16",
+      "sort": "1866-09-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "glasbolie",
+      "name": "Glasbolie",
+      "logainm_id": "13786",
+      "lat": 54.554677,
+      "lon": -8.153732,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "glasbolie:baptism:DRH-B-p004-r16"
+     },
+     "caption": " Kennedy was baptised on 16 September 1866. Joannes Kennedy and Nancy McIntyre were the parents. The page is unclear on the mother's name. The family was possibly from Glasbolie.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "glasbolie:baptism:DRH-B-p004-r16"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 11600,
+     "audio": null,
+     "thread": {
+      "id": "glasbolie:family:30",
+      "label": "Kennedy"
      }
     }
    ]

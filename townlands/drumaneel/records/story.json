@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumaneel",
  "span": {
-  "from": "1901",
+  "from": "1866",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumaneel. Here is the story of Drumaneel and its eleven families, from 1901 to 1926.",
+     "caption": "Drumaneel. Here is the story of Drumaneel and its twelve families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumaneel:census:1901",
+       "drumaneel:baptism:DRH-B-p004-r10",
        "drumaneel:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumaneel:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "drumaneel:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "drumaneel:ch:register",
+     "time": {
+      "label": "1866",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumaneel",
+      "name": "Drumaneel",
+      "logainm_id": "13897",
+      "lat": 54.593197,
+      "lon": -8.108383,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumaneel:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Drumaneel in 1866. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumaneel:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -722,6 +763,90 @@
      "thread": {
       "id": "drumaneel:family:08",
       "label": "Harron"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumaneel:ch:family-12",
+   "title": "The Campbell family",
+   "beats": [
+    {
+     "id": "drumaneel:beat:familyhead:12",
+     "kind": "familyhead",
+     "chapter": "drumaneel:ch:family-12",
+     "time": {
+      "label": "The Campbell family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumaneel",
+      "name": "Drumaneel",
+      "logainm_id": "13897",
+      "lat": 54.593197,
+      "lon": -8.108383,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumaneel:familypresence:12"
+     },
+     "caption": "The Campbell family appear in the records in 1866.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumaneel:familypresence:12"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumaneel:family:12",
+      "label": "Campbell"
+     }
+    },
+    {
+     "id": "drumaneel:beat:baptism:1866-08-12-DRH-B-p004-r10",
+     "kind": "baptism",
+     "chapter": "drumaneel:ch:family-12",
+     "time": {
+      "label": "12 August 1866",
+      "iso": "1866-08-12",
+      "sort": "1866-08-12",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumaneel",
+      "name": "Drumaneel",
+      "logainm_id": "13897",
+      "lat": 54.593197,
+      "lon": -8.108383,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumaneel:baptism:DRH-B-p004-r10"
+     },
+     "caption": "Maria Campbell was baptised on 12 August 1866. Gulielmus Campbell and Joanna Cleary were the parents. The family was possibly from Drumaneel.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumaneel:baptism:DRH-B-p004-r10"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 8800,
+     "audio": null,
+     "thread": {
+      "id": "drumaneel:family:12",
+      "label": "Campbell"
      }
     }
    ]

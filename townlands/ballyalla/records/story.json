@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ballyalla",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballyalla. Here is the story of Ballyalla and its four families, from 1901 to 1926.",
+     "caption": "Ballyalla. Here is the story of Ballyalla and its four families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ballyalla:census:1901",
+       "ballyalla:baptism:DRH-B-p008-r67",
        "ballyalla:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballyalla:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "ballyalla:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "ballyalla:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Ballyalla in 1867. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -973,8 +1014,8 @@
      "chapter": "ballyalla:ch:family-03",
      "time": {
       "label": "The Hegarty family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1867",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -989,7 +1030,7 @@
       "stage": "map",
       "open_card": "ballyalla:familypresence:03"
      },
-     "caption": "The Hegarty family appear in the records from 1901 to 1926.",
+     "caption": "The Hegarty family appear in the records from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1000,6 +1041,45 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballyalla:family:03",
+      "label": "Hegarty"
+     }
+    },
+    {
+     "id": "ballyalla:beat:baptism:1867-05-25-DRH-B-p008-r67",
+     "kind": "baptism",
+     "chapter": "ballyalla:ch:family-03",
+     "time": {
+      "label": "25 May 1867",
+      "iso": "1867-05-25",
+      "sort": "1867-05-25",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:baptism:DRH-B-p008-r67"
+     },
+     "caption": "Maria Hegarty was baptised on 25 May 1867. Thomas Hegarty and Alicia Carron were the parents. The family was possibly from Ballyalla.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:baptism:DRH-B-p008-r67"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 8800,
      "audio": null,
      "thread": {
       "id": "ballyalla:family:03",

@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumhome",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1911"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumhome, in Irish Droim Thuama. Here is the story of Drumhome and its ten families, from 1901 to 1911.",
+     "caption": "Drumhome, in Irish Droim Thuama. Here is the story of Drumhome and its eleven families, from 1867 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumhome:census:1901",
+       "drumhome:baptism:DRH-B-p006-r38",
        "drumhome:census:1911"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumhome:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "drumhome:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "drumhome:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumhome",
+      "name": "Drumhome",
+      "logainm_id": "13782",
+      "lat": 54.578795,
+      "lon": -8.17426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumhome:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Drumhome in 1867. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumhome:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -996,6 +1037,90 @@
      "thread": {
       "id": "drumhome:family:10",
       "label": "Timoney"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumhome:ch:family-11",
+   "title": "The Tummony family",
+   "beats": [
+    {
+     "id": "drumhome:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "drumhome:ch:family-11",
+     "time": {
+      "label": "The Tummony family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumhome",
+      "name": "Drumhome",
+      "logainm_id": "13782",
+      "lat": 54.578795,
+      "lon": -8.17426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumhome:familypresence:11"
+     },
+     "caption": "The Tummony family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumhome:familypresence:11"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumhome:family:11",
+      "label": "Tummony"
+     }
+    },
+    {
+     "id": "drumhome:beat:baptism:1867-01-18-DRH-B-p006-r38",
+     "kind": "baptism",
+     "chapter": "drumhome:ch:family-11",
+     "time": {
+      "label": "18 January 1867",
+      "iso": "1867-01-18",
+      "sort": "1867-01-18",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumhome",
+      "name": "Drumhome",
+      "logainm_id": "13782",
+      "lat": 54.578795,
+      "lon": -8.17426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumhome:baptism:DRH-B-p006-r38"
+     },
+     "caption": "Gulielmus Tummony was baptised on 18 January 1867. Edwardus Tummony and Maria McShea were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumhome:baptism:DRH-B-p006-r38"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "drumhome:family:11",
+      "label": "Tummony"
      }
     }
    ]

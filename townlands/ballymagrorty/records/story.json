@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ballymagrorty",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballymagrorty, in Irish Baile Mhic Rabhartaigh. Here is the story of Ballymagrorty and its fourteen families, from 1901 to 1926.",
+     "caption": "Ballymagrorty, in Irish Baile Mhic Rabhartaigh. Here is the story of Ballymagrorty and its seventeen families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ballymagrorty:census:1901",
+       "ballymagrorty:baptism:DRH-B-p009-r80",
        "ballymagrorty:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "ballymagrorty:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records three baptisms at Ballymagrorty in 1867. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -1519,6 +1560,258 @@
      "thread": {
       "id": "ballymagrorty:family:11",
       "label": "McMullin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-15",
+   "title": "The McNulty family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-15",
+     "time": {
+      "label": "The McNulty family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:15"
+     },
+     "caption": "The McNulty family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:15"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:15",
+      "label": "McNulty"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:baptism:1867-07-14-DRH-B-p009-r80",
+     "kind": "baptism",
+     "chapter": "ballymagrorty:ch:family-15",
+     "time": {
+      "label": "14 July 1867",
+      "iso": "1867-07-14",
+      "sort": "1867-07-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:baptism:DRH-B-p009-r80"
+     },
+     "caption": "Margarita McNulty was baptised on 14 July 1867. Michael McNulty and Maria McCafferty were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:baptism:DRH-B-p009-r80"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:15",
+      "label": "McNulty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-16",
+   "title": "The Gorman family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-16",
+     "time": {
+      "label": "The Gorman family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:16"
+     },
+     "caption": "The Gorman family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:16"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:16",
+      "label": "Gorman"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:baptism:1867-07-21-DRH-B-p009-r82",
+     "kind": "baptism",
+     "chapter": "ballymagrorty:ch:family-16",
+     "time": {
+      "label": "21 July 1867",
+      "iso": "1867-07-21",
+      "sort": "1867-07-21",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:baptism:DRH-B-p009-r82"
+     },
+     "caption": "Hugo Gorman was baptised on 21 July 1867. Lucas Gorman and Margarita McCafferty were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:baptism:DRH-B-p009-r82"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:16",
+      "label": "Gorman"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-17",
+   "title": "The Moohan family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:17",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-17",
+     "time": {
+      "label": "The Moohan family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:17"
+     },
+     "caption": "The Moohan family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:17"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:17",
+      "label": "Moohan"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:baptism:1867-08-16-DRH-B-p009-r91",
+     "kind": "baptism",
+     "chapter": "ballymagrorty:ch:family-17",
+     "time": {
+      "label": "16 August 1867",
+      "iso": "1867-08-16",
+      "sort": "1867-08-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:baptism:DRH-B-p009-r91"
+     },
+     "caption": "Brigida Moohan was baptised on 16 August 1867. Patricius Moohan and Joanna Gallagher were the parents. The page is unclear on the child's name and father's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:baptism:DRH-B-p009-r91"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10800,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:17",
+      "label": "Moohan"
      }
     }
    ]

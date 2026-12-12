@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Inishfad",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Inishfad. Here is the story of Inishfad and its eight families, from 1901 to 1926.",
+     "caption": "Inishfad. Here is the story of Inishfad and its ten families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "inishfad:census:1901",
+       "inishfad:baptism:DRH-B-p007-r63",
        "inishfad:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "inishfad:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "inishfad:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "inishfad:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "inishfad",
+      "name": "Inishfad",
+      "logainm_id": "13788",
+      "lat": 54.581863,
+      "lon": -8.186382,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "inishfad:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records three baptisms at Inishfad in 1867. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "inishfad:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -753,8 +794,8 @@
      "chapter": "inishfad:ch:family-04",
      "time": {
       "label": "The Kelly family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1867",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -769,7 +810,7 @@
       "stage": "map",
       "open_card": "inishfad:familypresence:04"
      },
-     "caption": "The Kelly family appear in the records in 1901.",
+     "caption": "The Kelly family appear in the records from 1867 to 1901.",
      "people": [],
      "media": [],
      "evidence": {
@@ -779,7 +820,46 @@
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "inishfad:family:04",
+      "label": "Kelly"
+     }
+    },
+    {
+     "id": "inishfad:beat:baptism:1867-06-20-DRH-B-p008-r73",
+     "kind": "baptism",
+     "chapter": "inishfad:ch:family-04",
+     "time": {
+      "label": "20 June 1867",
+      "iso": "1867-06-20",
+      "sort": "1867-06-20",
+      "approximate": false
+     },
+     "place": {
+      "townland": "inishfad",
+      "name": "Inishfad",
+      "logainm_id": "13788",
+      "lat": 54.581863,
+      "lon": -8.186382,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "inishfad:baptism:DRH-B-p008-r73"
+     },
+     "caption": "Thomas Kelly was baptised on 20 June 1867. Thomas Kelly and Catharina Docherty were the parents. The page is unclear on the date and mother's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "inishfad:baptism:DRH-B-p008-r73"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10400,
      "audio": null,
      "thread": {
       "id": "inishfad:family:04",
@@ -849,6 +929,174 @@
      "thread": {
       "id": "inishfad:family:04",
       "label": "Kelly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "inishfad:ch:family-09",
+   "title": "The Boyle family",
+   "beats": [
+    {
+     "id": "inishfad:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "inishfad:ch:family-09",
+     "time": {
+      "label": "The Boyle family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "inishfad",
+      "name": "Inishfad",
+      "logainm_id": "13788",
+      "lat": 54.581863,
+      "lon": -8.186382,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "inishfad:familypresence:09"
+     },
+     "caption": "The Boyle family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "inishfad:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "inishfad:family:09",
+      "label": "Boyle"
+     }
+    },
+    {
+     "id": "inishfad:beat:baptism:1867-04-28-DRH-B-p007-r63",
+     "kind": "baptism",
+     "chapter": "inishfad:ch:family-09",
+     "time": {
+      "label": "28 April 1867",
+      "iso": "1867-04-28",
+      "sort": "1867-04-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "inishfad",
+      "name": "Inishfad",
+      "logainm_id": "13788",
+      "lat": 54.581863,
+      "lon": -8.186382,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "inishfad:baptism:DRH-B-p007-r63"
+     },
+     "caption": "Margarita Boyle was baptised on 28 April 1867. Jacobus Boyle and Maria Bonar were the parents. The page is unclear on the mother's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "inishfad:baptism:DRH-B-p007-r63"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "inishfad:family:09",
+      "label": "Boyle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "inishfad:ch:family-10",
+   "title": "The Gilesky family",
+   "beats": [
+    {
+     "id": "inishfad:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "inishfad:ch:family-10",
+     "time": {
+      "label": "The Gilesky family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "inishfad",
+      "name": "Inishfad",
+      "logainm_id": "13788",
+      "lat": 54.581863,
+      "lon": -8.186382,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "inishfad:familypresence:10"
+     },
+     "caption": "The Gilesky family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "inishfad:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "inishfad:family:10",
+      "label": "Gilesky"
+     }
+    },
+    {
+     "id": "inishfad:beat:baptism:1867-07-12-DRH-B-p008-r79",
+     "kind": "baptism",
+     "chapter": "inishfad:ch:family-10",
+     "time": {
+      "label": "12 July 1867",
+      "iso": "1867-07-12",
+      "sort": "1867-07-12",
+      "approximate": false
+     },
+     "place": {
+      "townland": "inishfad",
+      "name": "Inishfad",
+      "logainm_id": "13788",
+      "lat": 54.581863,
+      "lon": -8.186382,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "inishfad:baptism:DRH-B-p008-r79"
+     },
+     "caption": "Maria Gilesky was baptised on 12 July 1867. Edwardus Gilesky and Anna Drummond were the parents. The page is unclear on the child's name and father's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "inishfad:baptism:DRH-B-p008-r79"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10800,
+     "audio": null,
+     "thread": {
+      "id": "inishfad:family:10",
+      "label": "Gilesky"
      }
     }
    ]

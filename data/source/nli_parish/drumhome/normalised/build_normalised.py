@@ -18,8 +18,9 @@ and the field named in `doubtful_fields`, so nothing is blanked or lost. An anno
 Other bracketed notes (a blot, faint writing, a later note) stay in the free-text remark and impediment as written. A resolved row is read from its
 `resolved_reading`, any other from `reading_1`.
 
-The marriage parents (Par:), their residences (PR:) and the banns note (Banns:) are not read into columns: those markers
-await the user's confirmation (SCHEMA.md). The raw file keeps them.
+The marriage parents' residences (PR:) are read into columns, because the stories attach a marriage to a townland by the
+couple's or their parents' residence (docs/TOWNLAND_STORY_SPEC.md). The parents' names (Par:) and the banns note (Banns:)
+are not read into columns: those markers await the user's confirmation (SCHEMA.md). The raw file keeps them.
 
 Deterministic. Never edit the outputs by hand; change the raw files and rebuild. --check rebuilds in memory and fails
 if the committed outputs differ.
@@ -56,7 +57,9 @@ BAPTISM_COLS = ["row_id", "page", "record_no", "date_iso", "birth_date_iso", "ch
                 "baptiser", "remark", "raw_status", "doubtful_fields", "annotations"]
 MARRIAGE_COLS = ["row_id", "page", "record_no", "date_iso", "groom_forename", "groom_surname", "bride_forename",
                  "bride_surname", "groom_residence_as_written", "groom_townland", "groom_logainm_id",
-                 "bride_residence_as_written", "bride_townland", "bride_logainm_id", "impediment", "witness1",
+                 "bride_residence_as_written", "bride_townland", "bride_logainm_id", "groom_parents_residence_as_written",
+                 "groom_parents_townland", "groom_parents_logainm_id", "bride_parents_residence_as_written",
+                 "bride_parents_townland", "bride_parents_logainm_id", "impediment", "witness1",
                  "witness2", "witness3", "priest", "remark", "raw_status", "doubtful_fields", "annotations"]
 PARISH = place_match.townland_ids(civil_parish_id=place_match.REGISTER_PARISH["drumhome"])
 HELD, ALIASES = place_match.townlands(), place_match.aliases()
@@ -163,12 +166,16 @@ def build_marriage(raw: dict) -> dict:
     g, b = people(row, "groom", groom), people(row, "bride", bride)
     res = listed(row, ["groom_residence", "bride_residence"], tag.get("R", ""))
     gp, bp = place(row, None, res[0]), place(row, None, res[1])
+    pres = listed(row, ["groom_parents_residence", "bride_parents_residence"], tag.get("PR", ""))
+    gpp, bpp = place(row, None, pres[0]), place(row, None, pres[1])
     w = listed(row, ["witness1", "witness2", "witness3"], tag.get("W", ""))
     return {"row_id": raw["row_id"], "page": raw["page"], "record_no": raw["record_no"],
             "date_iso": row.date("date", date),
             "groom_forename": g[0], "groom_surname": g[1], "bride_forename": b[0], "bride_surname": b[1],
             "groom_residence_as_written": gp[0], "groom_townland": gp[1], "groom_logainm_id": gp[3],
             "bride_residence_as_written": bp[0], "bride_townland": bp[1], "bride_logainm_id": bp[3],
+            "groom_parents_residence_as_written": gpp[0], "groom_parents_townland": gpp[1], "groom_parents_logainm_id": gpp[3],
+            "bride_parents_residence_as_written": bpp[0], "bride_parents_townland": bpp[1], "bride_parents_logainm_id": bpp[3],
             "impediment": row.text("impediment", tag.get("Imp", "")),
             "witness1": w[0], "witness2": w[1], "witness3": w[2],
             "priest": row.text("priest", priest), "remark": row.text("remark", tag.get("Rem", "")),

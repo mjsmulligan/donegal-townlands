@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Moneymore",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Moneymore, in Irish Muine Mór. Here is the story of Moneymore and its nine families, from 1901 to 1926.",
+     "caption": "Moneymore, in Irish Muine Mór. Here is the story of Moneymore and its ten families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "moneymore:census:1901",
+       "moneymore:baptism:DRH-B-p009-r89",
        "moneymore:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "moneymore:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "moneymore:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "moneymore:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "moneymore",
+      "name": "Moneymore",
+      "logainm_id": "13794",
+      "lat": 54.579185,
+      "lon": -8.136904,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "moneymore:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Moneymore in 1867. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "moneymore:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -622,6 +663,90 @@
      "thread": {
       "id": "moneymore:family:09",
       "label": "Stinson"
+     }
+    }
+   ]
+  },
+  {
+   "id": "moneymore:ch:family-10",
+   "title": "The Torrens family",
+   "beats": [
+    {
+     "id": "moneymore:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "moneymore:ch:family-10",
+     "time": {
+      "label": "The Torrens family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "moneymore",
+      "name": "Moneymore",
+      "logainm_id": "13794",
+      "lat": 54.579185,
+      "lon": -8.136904,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "moneymore:familypresence:10"
+     },
+     "caption": "The Torrens family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "moneymore:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "moneymore:family:10",
+      "label": "Torrens"
+     }
+    },
+    {
+     "id": "moneymore:beat:baptism:1867-08-13-DRH-B-p009-r89",
+     "kind": "baptism",
+     "chapter": "moneymore:ch:family-10",
+     "time": {
+      "label": "13 August 1867",
+      "iso": "1867-08-13",
+      "sort": "1867-08-13",
+      "approximate": false
+     },
+     "place": {
+      "townland": "moneymore",
+      "name": "Moneymore",
+      "logainm_id": "13794",
+      "lat": 54.579185,
+      "lon": -8.136904,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "moneymore:baptism:DRH-B-p009-r89"
+     },
+     "caption": "Josephus Torrens was baptised on 13 August 1867. Joannes Torrens and Marianna Nivin were the parents. The page is unclear on the mother's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "moneymore:baptism:DRH-B-p009-r89"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "moneymore:family:10",
+      "label": "Torrens"
      }
     }
    ]

@@ -30,6 +30,30 @@ NORMALISED = ROOT / 'data' / 'source' / 'nli_parish' / 'tawnawilly' / 'normalise
 PLACE_STATED = ('verified', 'dictionary')
 PLACE_DOUBTFUL = ('probable', 'possible')
 REGISTER_LABEL = 'Tawnawilly parish register (Raphoe), NLI microfilm 04599/04'
+PUBLISHED_READINGS = ('agreed', 'resolved', 'disputed')
+_NLI = ROOT / 'data' / 'source' / 'nli_parish'
+# One entry for each parish register the stories read. `stated` and `doubtful` are the place statuses of its
+# normalised file that attach a baptism to a townland firmly or with a 'possibly'. A single reader is the accepted
+# reading for the Drumhome register (docs/methods/image-only-source-method.md, section 3B), and what a reader marked
+# doubtful is named in the story (the user, 2026-12-12).
+REGISTERS = {
+    'tawnawilly': {
+        'parish': 'Tawnawilly', 'label': REGISTER_LABEL, 'url': 'https://registers.nli.ie/registers/vtls000631954',
+        'raw': REGISTER, 'normalised': NORMALISED,
+        'marriages': _NLI / 'tawnawilly' / 'normalised' / 'tawnawilly_marriages_normalised.csv',
+        'readings': PUBLISHED_READINGS, 'stated': PLACE_STATED, 'doubtful': PLACE_DOUBTFUL, 'cover': True},
+    'drumhome': {
+        'parish': 'Drumhome', 'label': 'Drumholm parish register (Raphoe), NLI microfilm 04599/06',
+        'url': 'https://registers.nli.ie/parishes/1005',
+        'raw': _NLI / 'drumhome' / 'raw' / 'drumhome_baptisms_raw.csv',
+        'normalised': _NLI / 'drumhome' / 'normalised' / 'drumhome_baptisms_normalised.csv',
+        'marriages': _NLI / 'drumhome' / 'normalised' / 'drumhome_marriages_normalised.csv',
+        'marriage_label': 'Drumholm parish register (Raphoe), NLI microfilm 04599/07',
+        'readings': PUBLISHED_READINGS + ('single_reader',), 'stated': ('exact', 'alias'), 'doubtful': (),
+        'cover': False},
+}
+# What a reader marked doubtful that a baptism caption states, and how the caption names it.
+DOUBT_WORDS = {'date': 'date', 'child': "child's name", 'father': "father's name", 'mother': "mother's name"}
 CENSUS_SOURCE = 'National Archives of Ireland, census of Ireland'
 MONTHS = {m: i for i, m in enumerate(
     ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], start=1)}
@@ -90,7 +114,6 @@ def place_doubtful(row, parsed):
     return bool(re.search(r'place\s+(blotted|illegible|unclear|doubtful)', note, re.I) or '[?]' in parsed['place'])
 
 
-PUBLISHED_READINGS = ('agreed', 'resolved', 'disputed')
 
 
 def open_points(n):
@@ -125,17 +148,40 @@ def join_name(first, last):
 
 
 def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
-    """Return (events, skipped). Baptisms are read from the normalised register (DECISIONS.md,
-    2026-11-21): the place, date, names and sponsors are the normalised spellings, and a baptism is
+    """Return (events, skipped), the baptisms of every register the stories read (REGISTERS) that belong to this
+    townland. A `register` or `normalised` path reads that one file as the Tawnawilly register, which is how the
+    tests give it a file of their own."""
+    if register or normalised:
+        cfg = dict(REGISTERS['tawnawilly'])
+        cfg['raw'] = pathlib.Path(register) if register else cfg['raw']
+        cfg['normalised'] = pathlib.Path(normalised) if normalised else cfg['normalised']
+        return register_baptisms('tawnawilly', cfg, name, today, logainm_id)
+    events, skipped = [], []
+    for key, cfg in REGISTERS.items():
+        e, s = register_baptisms(key, cfg, name, today, logainm_id)
+        events += e
+        skipped += s
+    return events, skipped
+
+
+def doubtful_fields(n):
+    """The fields a reader marked doubtful in a normalised row, as a set of names."""
+    return {x.strip() for x in (n.get('doubtful_fields') or '').split(';') if x.strip()}
+
+
+def register_baptisms(key, cfg, name, today, logainm_id=''):
+    """The baptisms of one register for one townland. Baptisms are read from the normalised register
+    (DECISIONS.md, 2026-11-21): the place, date, names and sponsors are the normalised spellings, and a baptism is
     attached to a townland only when its normalised place is that townland. The raw file is joined by
     row_id for the page image, the reading status and the clerk's place notes, and its string stays
     on the event as `recorded`. A place that is verified or from the dictionary is stated; a probable
-    place is kept and marked doubtful, so it is told with 'possibly'. A disputed entry is published with what its readings leave open named on the event (`uncertain`) and both
-    readings kept (`readings`); one whose place is open is told with 'possibly'. A baptism with only a month is told
-    by the month. Ambiguous, unresolved and unmapped places are never attributed. skipped lists rows that name the townland but are not
-    published, with the reason, so nothing disappears silently."""
-    raw_path = pathlib.Path(register) if register else REGISTER
-    nor_path = pathlib.Path(normalised) if normalised else NORMALISED
+    place is kept and marked doubtful, so it is told with 'possibly'. A disputed entry is published with what its
+    readings leave open named on the event (`uncertain`) and both readings kept (`readings`); one whose place is
+    open is told with 'possibly'. A row a single reader marked doubtful (`doubtful_fields`) names the date or a
+    name it states as unclear on the event (`unclear`), and a doubtful place is told with 'possibly'. A baptism with
+    only a month is told by the month. Ambiguous, unresolved and unmapped places are never attributed. skipped
+    lists rows that name the townland but are not published, with the reason, so nothing disappears silently."""
+    raw_path, nor_path = cfg['raw'], cfg['normalised']
     events, skipped = [], []
     if not nor_path.is_file():
         return events, skipped
@@ -144,11 +190,11 @@ def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
         if not at_townland(n, name, logainm_id):
             continue
         status = (n.get('townland_status') or '').strip()
-        if status not in PLACE_STATED + PLACE_DOUBTFUL:
+        if status not in cfg['stated'] + cfg['doubtful']:
             continue
         row = raw.get(n['row_id'], {})
         reading = n.get('raw_status') or row.get('status')
-        if reading not in PUBLISHED_READINGS:
+        if reading not in cfg['readings']:
             skipped.append((n['row_id'], 'reading ' + (reading or 'unset') + ', not published'))
             continue
         iso = (n.get('date_iso') or '').strip()
@@ -166,8 +212,12 @@ def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
             skipped.append((n['row_id'], 'under 100 years old, not published'))
             continue
         raw_parsed = parse_baptism(row.get('resolved_reading') or '') or {'place': ''}
+        if n.get('residence_as_written'):
+            raw_parsed = {'place': n['residence_as_written']}
+        marked = doubtful_fields(n)
         points = open_points(n)
-        doubt = status in PLACE_DOUBTFUL or place_doubtful(row, raw_parsed) or any(p['what'] == 'place' for p in points)
+        doubt = (status in cfg['doubtful'] or place_doubtful(row, raw_parsed) or 'residence' in marked
+                 or any(p['what'] == 'place' for p in points))
         parsed = {'child': (n.get('child_forename') or '').strip(),
                   'father': join_name(n.get('father_forename'), n.get('father_surname')),
                   'mother': join_name(n.get('mother_forename'), n.get('mother_surname')),
@@ -189,12 +239,14 @@ def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
         if written and written.casefold() != name.casefold():
             label = f'The page writes the place as {written}, read as {name}.'
         elif doubt:
-            label = 'The place is blotted on the page and reads as ' + name + '.'
+            label = ('The place is unclear on the page and reads as ' if marked else
+                     'The place is blotted on the page and reads as ') + name + '.'
         else:
             label = 'The page gives the place as ' + name + '.'
         events.append({
             'id': f'{name.lower()}:baptism:{n["row_id"]}',
             'type': 'baptism',
+            'register': key,
             'date': date,
             'sort': day.isoformat(),
             'title': baptism_title(parsed),
@@ -202,10 +254,13 @@ def baptism_events(name, today, register=None, normalised=None, logainm_id=''):
             'people': people,
             'media': [],
             'association': {'basis': 'page_place_doubtful' if doubt else 'page_place', 'label': label},
-            'source': {'label': REGISTER_LABEL + ', page ' + str(n['page']),
+            'source': {'label': cfg['label'] + ', page ' + str(n['page']),
                        'url': row.get('image_url', ''), 'reference': n['row_id']},
-            'recorded': row.get('resolved_reading', ''),
+            'recorded': row.get('resolved_reading') or row.get('reading_1', ''),
         })
+        unclear = [DOUBT_WORDS[f] for f in ('date', 'child', 'father', 'mother') if f in marked]
+        if unclear:
+            events[-1]['unclear'] = unclear
         if reading == 'disputed':
             events[-1]['uncertain'] = points
             events[-1]['readings'] = [row.get('reading_1', ''), row.get('reading_2', '')]

@@ -91,7 +91,7 @@ def survey_case(name, today):
         row['tier'] = tier(row)
         doc, refused = bd.generate(*inputs['args'])
         beats = [b for c in doc['chapters'] for b in c['beats']]
-        row['has_story'] = len(events) >= 2
+        row['has_story'] = len(events) >= 2 or any(e['type'] in ('baptism', 'marriage') for e in events)
         row['beats'] = len(beats)
         for k in KINDS:
             row['beats_' + k] = sum(1 for b in beats if b['kind'] == k)

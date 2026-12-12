@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Birra",
  "span": {
-  "from": "1901",
+  "from": "1866",
   "to": "1911"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Birra. Here is the story of Birra and its eight families, from 1901 to 1911.",
+     "caption": "Birra. Here is the story of Birra and its eight families, from 1866 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "birra:census:1901",
+       "birra:baptism:DRH-B-p004-r5",
        "birra:census:1911"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "birra:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "birra:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "birra:ch:register",
+     "time": {
+      "label": "1866",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "birra",
+      "name": "Birra",
+      "logainm_id": "13780",
+      "lat": 54.569907,
+      "lon": -8.177562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "birra:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Birra in 1866. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "birra:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
      "audio": null
     }
    ]
@@ -610,8 +651,8 @@
      "chapter": "birra:ch:family-03",
      "time": {
       "label": "The Diver family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1866",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -626,7 +667,7 @@
       "stage": "map",
       "open_card": "birra:familypresence:03"
      },
-     "caption": "The Diver family appear in the records from 1901 to 1911.",
+     "caption": "The Diver family appear in the records from 1866 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
@@ -637,6 +678,45 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "birra:family:03",
+      "label": "Diver"
+     }
+    },
+    {
+     "id": "birra:beat:baptism:1866-08-05-DRH-B-p004-r5",
+     "kind": "baptism",
+     "chapter": "birra:ch:family-03",
+     "time": {
+      "label": "5 August 1866",
+      "iso": "1866-08-05",
+      "sort": "1866-08-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "birra",
+      "name": "Birra",
+      "logainm_id": "13780",
+      "lat": 54.569907,
+      "lon": -8.177562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "birra:baptism:DRH-B-p004-r5"
+     },
+     "caption": "Jacobus Diver was baptised on 5 August 1866. Michael Diver and Anna Madden were the parents. The page is unclear on the child's name. The family was possibly from Birra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "birra:baptism:DRH-B-p004-r5"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 12000,
      "audio": null,
      "thread": {
       "id": "birra:family:03",

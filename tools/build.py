@@ -256,9 +256,11 @@ def case_summary(base, label, today=None):
         from tools import events as bt
     except ImportError:                  # run as a script: python tools/build.py
         import events as bt
-    n = len(bt.baptism_events(label, today or datetime.date.today())[0])
-    if n:
-        out.append(('Parish register', '%d %s, Tawnawilly (NLI)' % (n, 'baptism' if n == 1 else 'baptisms')))
+    found = bt.baptism_events(label, today or datetime.date.today())[0]
+    for key in dict.fromkeys(e['register'] for e in found):
+        n = sum(1 for e in found if e['register'] == key)
+        out.append(('Parish register', '%d %s, %s (NLI)' % (n, 'baptism' if n == 1 else 'baptisms',
+                                                          bt.REGISTERS[key]['parish'])))
     media = base / 'media' / 'media.csv'
     if media.is_file():
         with media.open(encoding='utf-8-sig', newline='') as h:

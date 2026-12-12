@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Greaghs",
  "span": {
-  "from": "1878",
+  "from": "1866",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1878-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Greaghs, in Irish An Ghréach. Here is the story of Greaghs and its fourteen families, from 1878 to 1926.",
+     "caption": "Greaghs, in Irish An Ghréach. Here is the story of Greaghs and its fifteen families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greaghs:census:1901",
-       "greaghs:census:1926",
-       "greaghs:civil:CIV-M-prov-006:bride"
+       "greaghs:baptism:DRH-B-p005-r17",
+       "greaghs:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "greaghs:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "greaghs:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "greaghs:ch:register",
+     "time": {
+      "label": "1866 to 1867",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records two baptisms at Greaghs between 1866 and 1867. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10000,
      "audio": null
     }
    ]
@@ -1489,13 +1529,299 @@
    ]
   },
   {
+   "id": "greaghs:ch:family-10",
+   "title": "The McGlinchy family",
+   "beats": [
+    {
+     "id": "greaghs:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "greaghs:ch:family-10",
+     "time": {
+      "label": "The McGlinchy family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:familypresence:10"
+     },
+     "caption": "The McGlinchy family appear in the records from 1866 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "greaghs:family:10",
+      "label": "McGlinchy"
+     }
+    },
+    {
+     "id": "greaghs:beat:baptism:1866-09-23-DRH-B-p005-r17",
+     "kind": "baptism",
+     "chapter": "greaghs:ch:family-10",
+     "time": {
+      "label": "23 September 1866",
+      "iso": "1866-09-23",
+      "sort": "1866-09-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:baptism:DRH-B-p005-r17"
+     },
+     "caption": "Gulielmus McGlinchy was baptised on 23 September 1866. Joannes McGlinchy and Maria McCormick were the parents. The family was possibly from Greaghs.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:baptism:DRH-B-p005-r17"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 8800,
+     "audio": null,
+     "thread": {
+      "id": "greaghs:family:10",
+      "label": "McGlinchy"
+     }
+    },
+    {
+     "id": "greaghs:beat:familycensus:10-1901",
+     "kind": "familycensus",
+     "chapter": "greaghs:ch:family-10",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:familycensus:10:1901"
+     },
+     "caption": "Greaghs had one McGlinchy household in 1901, headed by Bridget.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:familycensus:10:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Greaghs",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Bridget McGlinchey",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James McGlinchey",
+        "rent": "29",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah McGlinchey",
+        "rent": "18",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greaghs:family:10",
+      "label": "McGlinchy"
+     }
+    },
+    {
+     "id": "greaghs:beat:familycensus:10-1911",
+     "kind": "familycensus",
+     "chapter": "greaghs:ch:family-10",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:familycensus:10:1911"
+     },
+     "caption": "Greaghs had one McGlinchy household in 1911, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:familycensus:10:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Greaghs",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James McGlinchey",
+        "rent": "44",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "greaghs:family:10",
+      "label": "McGlinchy"
+     }
+    }
+   ]
+  },
+  {
    "id": "greaghs:ch:family-14",
-   "title": "The McCadden family",
+   "title": "The McCormick family",
    "beats": [
     {
      "id": "greaghs:beat:familyhead:14",
      "kind": "familyhead",
      "chapter": "greaghs:ch:family-14",
+     "time": {
+      "label": "The McCormick family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:familypresence:14"
+     },
+     "caption": "The McCormick family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:familypresence:14"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "greaghs:family:14",
+      "label": "McCormick"
+     }
+    },
+    {
+     "id": "greaghs:beat:baptism:1867-06-18-DRH-B-p008-r72",
+     "kind": "baptism",
+     "chapter": "greaghs:ch:family-14",
+     "time": {
+      "label": "18 June 1867",
+      "iso": "1867-06-18",
+      "sort": "1867-06-18",
+      "approximate": false
+     },
+     "place": {
+      "townland": "greaghs",
+      "name": "Greaghs",
+      "logainm_id": "14141",
+      "lat": 54.614619,
+      "lon": -8.061471,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "greaghs:baptism:DRH-B-p008-r72"
+     },
+     "caption": "Patricius McCormick was baptised on 18 June 1867. Daniel McCormick and Margarita Cunningham were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "greaghs:baptism:DRH-B-p008-r72"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "greaghs:family:14",
+      "label": "McCormick"
+     }
+    }
+   ]
+  },
+  {
+   "id": "greaghs:ch:family-15",
+   "title": "The McCadden family",
+   "beats": [
+    {
+     "id": "greaghs:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "greaghs:ch:family-15",
      "time": {
       "label": "The McCadden family",
       "iso": "1878",
@@ -1512,14 +1838,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "greaghs:familypresence:14"
+      "open_card": "greaghs:familypresence:15"
      },
      "caption": "The McCadden family appear in the records from 1878 to 1886. The civil registers add one marriage and one death, from 1878 to 1886.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "greaghs:familypresence:14",
+       "greaghs:familypresence:15",
        "greaghs:civil:CIV-M-prov-006:bride",
        "greaghs:civil:CIV-D-prov-008:deceased"
       ],
@@ -1529,14 +1855,14 @@
      "duration_ms": 9600,
      "audio": null,
      "thread": {
-      "id": "greaghs:family:14",
+      "id": "greaghs:family:15",
       "label": "McCadden"
      }
     },
     {
-     "id": "greaghs:beat:familycivil:14-1878-marriage-civ-m-prov-006-stated",
+     "id": "greaghs:beat:familycivil:15-1878-marriage-civ-m-prov-006-stated",
      "kind": "familycivil",
-     "chapter": "greaghs:ch:family-14",
+     "chapter": "greaghs:ch:family-15",
      "time": {
       "label": "16 July 1878",
       "iso": "1878-07-16",
@@ -1600,14 +1926,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "greaghs:family:14",
+      "id": "greaghs:family:15",
       "label": "McCadden"
      }
     },
     {
-     "id": "greaghs:beat:familycivil:14-1886-death-civ-d-prov-008-stated",
+     "id": "greaghs:beat:familycivil:15-1886-death-civ-d-prov-008-stated",
      "kind": "familycivil",
-     "chapter": "greaghs:ch:family-14",
+     "chapter": "greaghs:ch:family-15",
      "time": {
       "label": "22 January 1886",
       "iso": "1886-01-22",
@@ -1677,7 +2003,7 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "greaghs:family:14",
+      "id": "greaghs:family:15",
       "label": "McCadden"
      }
     }
@@ -2555,169 +2881,6 @@
      "thread": {
       "id": "greaghs:family:09",
       "label": "Lappin"
-     }
-    }
-   ]
-  },
-  {
-   "id": "greaghs:ch:family-10",
-   "title": "The McGlinchy family",
-   "beats": [
-    {
-     "id": "greaghs:beat:familyhead:10",
-     "kind": "familyhead",
-     "chapter": "greaghs:ch:family-10",
-     "time": {
-      "label": "The McGlinchy family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "greaghs",
-      "name": "Greaghs",
-      "logainm_id": "14141",
-      "lat": 54.614619,
-      "lon": -8.061471,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "greaghs:familypresence:10"
-     },
-     "caption": "The McGlinchy family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "greaghs:familypresence:10"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "greaghs:family:10",
-      "label": "McGlinchy"
-     }
-    },
-    {
-     "id": "greaghs:beat:familycensus:10-1901",
-     "kind": "familycensus",
-     "chapter": "greaghs:ch:family-10",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "greaghs",
-      "name": "Greaghs",
-      "logainm_id": "14141",
-      "lat": 54.614619,
-      "lon": -8.061471,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "greaghs:familycensus:10:1901"
-     },
-     "caption": "Greaghs had one McGlinchy household in 1901, headed by Bridget.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "greaghs:familycensus:10:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Greaghs",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Bridget McGlinchey",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James McGlinchey",
-        "rent": "29",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Sarah McGlinchey",
-        "rent": "18",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "greaghs:family:10",
-      "label": "McGlinchy"
-     }
-    },
-    {
-     "id": "greaghs:beat:familycensus:10-1911",
-     "kind": "familycensus",
-     "chapter": "greaghs:ch:family-10",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "greaghs",
-      "name": "Greaghs",
-      "logainm_id": "14141",
-      "lat": 54.614619,
-      "lon": -8.061471,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "greaghs:familycensus:10:1911"
-     },
-     "caption": "Greaghs had one McGlinchy household in 1911, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "greaghs:familycensus:10:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Greaghs",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James McGlinchey",
-        "rent": "44",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "greaghs:family:10",
-      "label": "McGlinchy"
      }
     }
    ]
