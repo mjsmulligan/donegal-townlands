@@ -6,7 +6,7 @@ Donegal Townlands is a townland-centred study of local history and family life i
 
 - Check the current repository, branch and relevant project state.
 - Read the specialist specification or source method for the task.
-- Consult `RESEARCH_PRINCIPLES.md` for research or interpretation; and `../DECISIONS.md` for relevant decisions.
+- Consult `RESEARCH_GOALS.md` for research or interpretation; and `../DECISIONS.md` for relevant decisions.
 - Treat repository files as the project record, not chat history or assistant memory.
 
 ## Working expectations
