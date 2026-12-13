@@ -103,11 +103,16 @@ class BaptismTests(unittest.TestCase):
         events, _ = events_from([r], [norm(row('D', GOOD), raw_status='disputed', open_points=points)])
         self.assertEqual(events[0]['association']['basis'], 'page_place_doubtful')
 
-    def test_a_reading_with_one_reader_is_still_not_published(self):
+    def test_a_reading_with_one_reader_is_published(self):
         events, skipped = events_from([row('S', GOOD, status='single_reader')],
                                       [norm(row('S', GOOD), raw_status='single_reader')])
+        self.assertEqual((len(events), skipped), (1, []))
+
+    def test_an_unresolved_reading_is_not_published(self):
+        events, skipped = events_from([row('U', GOOD, status='unresolved')],
+                                      [norm(row('U', GOOD), raw_status='unresolved')])
         self.assertEqual(events, [])
-        self.assertEqual(skipped[0][0], 'S')
+        self.assertEqual(skipped[0][0], 'U')
 
     def test_other_townland_is_not_collected(self):
         other = GOOD.replace('Cullionboy', 'Clogher')
@@ -286,8 +291,9 @@ class DrumhomeRegisterTests(unittest.TestCase):
         self.assertNotIn('unclear', events[0])
         self.assertEqual(events[0]['association']['basis'], 'page_place')
 
-    def test_the_tawnawilly_register_still_holds_back_a_single_reader(self):
-        self.assertNotIn('single_reader', bt.REGISTERS['tawnawilly']['readings'])
+    def test_every_register_publishes_a_single_reader(self):
+        for cfg in bt.REGISTERS.values():
+            self.assertIn('single_reader', cfg['readings'])
 
     def test_a_doubtful_date_and_mother_are_named(self):
         events, _ = self.run_case(doubtful_fields='date;mother;sponsor1')

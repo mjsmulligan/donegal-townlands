@@ -31,12 +31,12 @@ NORMALISED = ROOT / 'data' / 'source' / 'nli_parish' / 'tawnawilly' / 'normalise
 PLACE_STATED = ('verified', 'dictionary')
 PLACE_DOUBTFUL = ('probable', 'possible')
 REGISTER_LABEL = 'Tawnawilly parish register (Raphoe), NLI microfilm 04599/04'
-PUBLISHED_READINGS = ('agreed', 'resolved', 'disputed')
+# A single reader is the accepted reading for clear rows (docs/methods/image-only-source-method.md, section 3B), so it
+# is published for every register, and what a reader marked doubtful is named in the story (the user, 2026-12-12).
+PUBLISHED_READINGS = ('agreed', 'resolved', 'disputed', 'single_reader')
 _NLI = ROOT / 'data' / 'source' / 'nli_parish'
 # One entry for each parish register the stories read. `stated` and `doubtful` are the place statuses of its
-# normalised file that attach a baptism to a townland firmly or with a 'possibly'. A single reader is the accepted
-# reading for the Drumhome register (docs/methods/image-only-source-method.md, section 3B), and what a reader marked
-# doubtful is named in the story (the user, 2026-12-12).
+# normalised file that attach a baptism to a townland firmly or with a 'possibly'.
 REGISTERS = {
     'tawnawilly': {
         'parish': 'Tawnawilly', 'label': REGISTER_LABEL, 'url': 'https://registers.nli.ie/registers/vtls000631954',
@@ -51,7 +51,7 @@ REGISTERS = {
         'marriages': _NLI / 'drumhome' / 'normalised' / 'drumhome_marriages_normalised.csv',
         'marriage_label': 'Drumholm parish register (Raphoe), NLI microfilm 04599/07',
         'marriages_raw': _NLI / 'drumhome' / 'raw' / 'drumhome_marriages_raw.csv',
-        'readings': PUBLISHED_READINGS + ('single_reader',), 'stated': ('exact', 'alias'), 'doubtful': (),
+        'readings': PUBLISHED_READINGS, 'stated': ('exact', 'alias'), 'doubtful': (),
         'cover': False},
 }
 # What a reader marked doubtful that a baptism caption states, and how the caption names it.

@@ -21,6 +21,7 @@ A beat is one moment with a caption, a time, a place, evidence and a certainty (
 3. Family threads: one per surname (verified variants only), from census households, register entries and civil events.
 
 - A case with fewer than two events gets a title card and a note, nothing to play. Exception (the user, 2026-12-12): a case with at least one parish register event (baptism or marriage) has a story, however short.
+- A register entry read by a single reader is published like any other, for every register. What the reader marked doubtful is named in the caption ("The page is unclear on the date."), and a doubtful place is told with "possibly".
 - A case without coordinates gets data but no page. Report doubtful coordinates; do not correct them silently.
 - A build failure on one case is reported and does not stop the run. Rebuilding unchanged inputs gives identical files.
 - There are no beats comparing returns. Marriage-register beats depend on the register: the Tawnawilly marriages name no townland, so they have no beats. The Drumhome marriages record the residence of each party and of their parents, so, as decided by the user on 2026-12-12, a Drumhome marriage gets a townland beat and enters the surname's family thread where a residence in the entry reads exactly the townland (the couple's residences or their parents'; not witnesses'). A residence that is not an exact or user verified match to a townland attaches nothing. Civil marriages are told where a party's residence is the townland.
