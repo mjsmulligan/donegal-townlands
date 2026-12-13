@@ -105,7 +105,8 @@ def civil_transcript(row_ids):
     """The panel of a civil beat: whatever each of its source rows holds, as written, no image (the reuse terms of
     the register images are not clear, 2026-11-30). A study note is headed as a research note and never as a register
     entry; a name it gives by forename alone is shown that way. None when no row is held."""
-    held = [r for r in (_source_rows().get(i) for i in row_ids) if r]
+    # a marriage whose groom and bride belong to one family thread is passed once for each party: it is one row
+    held = [r for r in (_source_rows().get(i) for i in dict.fromkeys(row_ids)) if r]
     if not held:
         return None
 
