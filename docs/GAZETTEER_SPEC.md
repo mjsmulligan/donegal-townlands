@@ -45,3 +45,5 @@ Census spellings also have a review file, `data/processed/places/census_spelling
 Published pages and the repository credit Logainm: "Irish-language placename data by Logainm, Government of Ireland, licensed under CC BY 4.0."
 
 Logainm's explanatory notes and collected citations are outside that licence and must not be reproduced. Whether raw API responses can be committed is still open.
+
+Decided 2026-12-13: Logainm's historical forms are used only as evidence when checking a possible spelling variant, in the form of a short citation in the notes of the alias concerned (as for Aughnadrin). They are not loaded in bulk or stored as a dataset.

@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Kilgole. Here is the story of Kilgole and its ten families, from 1866 to 1926.",
+     "caption": "Kilgole. Here is the story of Kilgole and its eleven families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -77,7 +77,7 @@
       "stage": "map",
       "open_card": "kilgole:register:drumhome"
      },
-     "caption": "The parish register of Drumhome records one baptism and one marriage at Kilgole between 1866 and 1872.",
+     "caption": "The parish register of Drumhome records one baptism and two marriages at Kilgole between 1866 and 1872.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1109,12 +1109,96 @@
   },
   {
    "id": "kilgole:ch:family-10",
-   "title": "The Kerrigan family",
+   "title": "The Givens family",
    "beats": [
     {
      "id": "kilgole:beat:familyhead:10",
      "kind": "familyhead",
      "chapter": "kilgole:ch:family-10",
+     "time": {
+      "label": "The Givens family",
+      "iso": "1870",
+      "sort": "1870-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "kilgole",
+      "name": "Kilgole",
+      "logainm_id": "13903",
+      "lat": 54.59586,
+      "lon": -8.125419,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "kilgole:familypresence:10"
+     },
+     "caption": "The Givens family appear in the records in 1870.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "kilgole:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "kilgole:family:10",
+      "label": "Givens"
+     }
+    },
+    {
+     "id": "kilgole:beat:marriage:1870-07-28-DRH-M-p008-r76",
+     "kind": "marriage",
+     "chapter": "kilgole:ch:family-10",
+     "time": {
+      "label": "28 July 1870",
+      "iso": "1870-07-28",
+      "sort": "1870-07-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "kilgole",
+      "name": "Kilgole",
+      "logainm_id": "13903",
+      "lat": 54.59586,
+      "lon": -8.125419,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "kilgole:marriage:DRH-M-p008-r76"
+     },
+     "caption": "Joannes Gallagher and Margarita Givens were married on 28 July 1870. She possibly lived at Kilgole.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "kilgole:marriage:DRH-M-p008-r76"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "kilgole:family:10",
+      "label": "Givens"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kilgole:ch:family-11",
+   "title": "The Kerrigan family",
+   "beats": [
+    {
+     "id": "kilgole:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "kilgole:ch:family-11",
      "time": {
       "label": "The Kerrigan family",
       "iso": "1872",
@@ -1131,14 +1215,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "kilgole:familypresence:10"
+      "open_card": "kilgole:familypresence:11"
      },
      "caption": "The Kerrigan family appear in the records in 1872.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "kilgole:familypresence:10"
+       "kilgole:familypresence:11"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1146,14 +1230,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "kilgole:family:10",
+      "id": "kilgole:family:11",
       "label": "Kerrigan"
      }
     },
     {
      "id": "kilgole:beat:marriage:1872-06-16-DRH-M-p011-r114",
      "kind": "marriage",
-     "chapter": "kilgole:ch:family-10",
+     "chapter": "kilgole:ch:family-11",
      "time": {
       "label": "16 June 1872",
       "iso": "1872-06-16",
@@ -1185,7 +1269,7 @@
      "duration_ms": 11200,
      "audio": null,
      "thread": {
-      "id": "kilgole:family:10",
+      "id": "kilgole:family:11",
       "label": "Kerrigan"
      }
     }

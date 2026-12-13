@@ -167,3 +167,38 @@ class RealFileTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExternalAndVillagePlaceTests(unittest.TestCase):
+    """Places the user identified in the unmatched review: external places and villages within a townland."""
+
+    def test_an_external_place_is_classified_not_forced_into_a_townland(self):
+        ctx = rpc.load()
+        for written in ("Sligo", "Enniskillen", "Co. Leitrim", "Letterbarrow", "Pettigo"):
+            status, name, _ = rpc.classify(written, ctx)
+            self.assertEqual(status, "external", written)
+
+    def test_an_external_place_is_not_listed_as_unplaced(self):
+        import unplaced_report
+        self.assertIn("external", unplaced_report.DRUMHOME_PLACED)
+
+    def test_a_village_is_mapped_to_its_townland(self):
+        ctx = rpc.load()
+        self.assertEqual(rpc.classify("Bridgetown", ctx)[:2], ("verified_alias", "Drumaneel"))
+        self.assertEqual(rpc.classify("Laghey", ctx)[:2], ("verified_alias", "Laghy"))
+
+    def test_the_external_places_file_names_each_place(self):
+        import csv
+        with (ROOT / "data/reference/external_places.csv").open(encoding="utf-8-sig", newline="") as h:
+            rows = list(csv.DictReader(h))
+        self.assertEqual(len(rows), 8)
+        for r in rows:
+            self.assertTrue(r["written"] and r["identification"] and r["region"] and r["status"] == "verified")
+
+    def test_the_written_name_is_kept_beside_the_townland(self):
+        import csv
+        path = ROOT / "data/source/nli_parish/drumhome/normalised/drumhome_baptisms_normalised.csv"
+        with path.open(encoding="utf-8-sig", newline="") as h:
+            rows = {r["row_id"]: r for r in csv.DictReader(h)}
+        row = rows["DRH-B-p004-r11"]
+        self.assertEqual((row["residence_as_written"], row["townland"]), ("Bridgetown", "Drumaneel"))
