@@ -257,10 +257,14 @@ def case_summary(base, label, today=None):
     except ImportError:                  # run as a script: python tools/build.py
         import events as bt
     found = bt.baptism_events(label, today or datetime.date.today())[0]
-    for key in dict.fromkeys(e['register'] for e in found):
+    weddings = bt.marriage_events(label, today or datetime.date.today())[0]
+    for key in dict.fromkeys([e['register'] for e in found] + [e['register'] for e in weddings]):
         n = sum(1 for e in found if e['register'] == key)
-        out.append(('Parish register', '%d %s, %s (NLI)' % (n, 'baptism' if n == 1 else 'baptisms',
-                                                          bt.REGISTERS[key]['parish'])))
+        m = sum(1 for e in weddings if e['register'] == key)
+        what = ' and '.join(x for x in (
+            '%d %s' % (n, 'baptism' if n == 1 else 'baptisms') if n else '',
+            '%d %s' % (m, 'marriage' if m == 1 else 'marriages') if m else '') if x)
+        out.append(('Parish register', '%s, %s (NLI)' % (what, bt.REGISTERS[key]['parish'])))
     media = base / 'media' / 'media.csv'
     if media.is_file():
         with media.open(encoding='utf-8-sig', newline='') as h:

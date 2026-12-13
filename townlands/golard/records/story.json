@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Golard. Here is the story of Golard and its 21 families, from 1867 to 1926.",
+     "caption": "Golard. Here is the story of Golard and its 22 families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -60,7 +60,7 @@
      "kind": "register",
      "chapter": "golard:ch:register",
      "time": {
-      "label": "1867",
+      "label": "1867 to 1870",
       "iso": "1867",
       "sort": "1867-01-01",
       "approximate": true
@@ -77,7 +77,7 @@
       "stage": "map",
       "open_card": "golard:register:drumhome"
      },
-     "caption": "The parish register of Drumhome records three baptisms at Golard in 1867. Its marriage entries give no townland, so none are placed here.",
+     "caption": "The parish register of Drumhome records three baptisms and two marriages at Golard between 1867 and 1870.",
      "people": [],
      "media": [],
      "evidence": {
@@ -87,7 +87,7 @@
       "basis": "page_place",
       "certainty": "stated"
      },
-     "duration_ms": 9200,
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -716,6 +716,45 @@
       "certainty": "stated"
      },
      "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "golard:family:13",
+      "label": "Martin"
+     }
+    },
+    {
+     "id": "golard:beat:marriage:1868-02-24-DRH-M-p005-r36",
+     "kind": "marriage",
+     "chapter": "golard:ch:family-13",
+     "time": {
+      "label": "24 February 1868",
+      "iso": "1868-02-24",
+      "sort": "1868-02-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "golard",
+      "name": "Golard",
+      "logainm_id": "14140",
+      "lat": 54.626712,
+      "lon": -8.048709,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "golard:marriage:DRH-M-p005-r36"
+     },
+     "caption": "Georgius Boyle and Cecilia Martin were married on 24 February 1868. She lived at Golard.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "golard:marriage:DRH-M-p005-r36"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null,
      "thread": {
       "id": "golard:family:13",
@@ -1940,6 +1979,90 @@
      "thread": {
       "id": "golard:family:03",
       "label": "Brodbin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "golard:ch:family-22",
+   "title": "The O'Donnell family",
+   "beats": [
+    {
+     "id": "golard:beat:familyhead:22",
+     "kind": "familyhead",
+     "chapter": "golard:ch:family-22",
+     "time": {
+      "label": "The O'Donnell family",
+      "iso": "1870",
+      "sort": "1870-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "golard",
+      "name": "Golard",
+      "logainm_id": "14140",
+      "lat": 54.626712,
+      "lon": -8.048709,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "golard:familypresence:22"
+     },
+     "caption": "The O'Donnell family appear in the records in 1870.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "golard:familypresence:22"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "golard:family:22",
+      "label": "O'Donnell"
+     }
+    },
+    {
+     "id": "golard:beat:marriage:1870-07-28-DRH-M-p008-r75",
+     "kind": "marriage",
+     "chapter": "golard:ch:family-22",
+     "time": {
+      "label": "28 July 1870",
+      "iso": "1870-07-28",
+      "sort": "1870-07-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "golard",
+      "name": "Golard",
+      "logainm_id": "14140",
+      "lat": 54.626712,
+      "lon": -8.048709,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "golard:marriage:DRH-M-p008-r75"
+     },
+     "caption": "Dionysius O'Donnell and Catherina Maguire were married on 28 July 1870. He lived at Golard.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "golard:marriage:DRH-M-p008-r75"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "golard:family:22",
+      "label": "O'Donnell"
      }
     }
    ]

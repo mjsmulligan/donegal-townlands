@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumoske",
  "span": {
-  "from": "1901",
+  "from": "1866",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumoske. Here is the story of Drumoske and its six families, from 1901 to 1926.",
+     "caption": "Drumoske. Here is the story of Drumoske and its seven families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumoske:census:1901",
+       "drumoske:marriage:DRH-M-p004-r6",
        "drumoske:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumoske:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "drumoske:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "drumoske:ch:register",
+     "time": {
+      "label": "1866 to 1875",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumoske",
+      "name": "Drumoske",
+      "logainm_id": "13783",
+      "lat": 54.58174,
+      "lon": -8.152374,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumoske:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records two marriages at Drumoske between 1866 and 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumoske:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5600,
      "audio": null
     }
    ]
@@ -280,8 +321,8 @@
      "chapter": "drumoske:ch:family-02",
      "time": {
       "label": "The Gallagher family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1875",
+      "sort": "1875-01-01",
       "approximate": true
      },
      "place": {
@@ -296,7 +337,7 @@
       "stage": "map",
       "open_card": "drumoske:familypresence:02"
      },
-     "caption": "The Gallagher family appear in the records from 1901 to 1926.",
+     "caption": "The Gallagher family appear in the records from 1875 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -307,6 +348,45 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "drumoske:family:02",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "drumoske:beat:marriage:1875-04-26-DRH-M-p014-r155",
+     "kind": "marriage",
+     "chapter": "drumoske:ch:family-02",
+     "time": {
+      "label": "26 April 1875",
+      "iso": "1875-04-26",
+      "sort": "1875-04-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumoske",
+      "name": "Drumoske",
+      "logainm_id": "13783",
+      "lat": 54.58174,
+      "lon": -8.152374,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumoske:marriage:DRH-M-p014-r155"
+     },
+     "caption": "Georgius Gallagher and Margarita Tunney were married on 26 April 1875. He lived at Drumoske.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumoske:marriage:DRH-M-p014-r155"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null,
      "thread": {
       "id": "drumoske:family:02",
@@ -782,6 +862,90 @@
      "thread": {
       "id": "drumoske:family:05",
       "label": "McCann"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumoske:ch:family-07",
+   "title": "The McCormick family",
+   "beats": [
+    {
+     "id": "drumoske:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "drumoske:ch:family-07",
+     "time": {
+      "label": "The McCormick family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumoske",
+      "name": "Drumoske",
+      "logainm_id": "13783",
+      "lat": 54.58174,
+      "lon": -8.152374,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumoske:familypresence:07"
+     },
+     "caption": "The McCormick family appear in the records in 1866.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumoske:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumoske:family:07",
+      "label": "McCormick"
+     }
+    },
+    {
+     "id": "drumoske:beat:marriage:1866-11-01-DRH-M-p004-r6",
+     "kind": "marriage",
+     "chapter": "drumoske:ch:family-07",
+     "time": {
+      "label": "1 November 1866",
+      "iso": "1866-11-01",
+      "sort": "1866-11-01",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumoske",
+      "name": "Drumoske",
+      "logainm_id": "13783",
+      "lat": 54.58174,
+      "lon": -8.152374,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumoske:marriage:DRH-M-p004-r6"
+     },
+     "caption": "Patricius McCormick and Anna Rooman were married on 1 November 1866. He lived at Drumoske.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumoske:marriage:DRH-M-p004-r6"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "drumoske:family:07",
+      "label": "McCormick"
      }
     }
    ]

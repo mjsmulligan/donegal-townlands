@@ -123,7 +123,7 @@ def explore_block(doc):
         if m:
             add(ident, 'census', 'records', f'{m.group(1)} census, house by house', found, play=False)
     add(f'{slug}:records:census', 'returns', 'records', 'Census returns together', of('census'), play=False)
-    add(f'{slug}:records:parish', 'parish', 'records', 'Catholic parish registers', of('register', 'baptism'))
+    add(f'{slug}:records:parish', 'parish', 'records', 'Catholic parish registers', of('register', 'baptism', 'marriage'))
     add(f'{slug}:records:civil', 'civil', 'records', 'Civil records', of('civil'))
     add(f'{slug}:place:1825', 'map', 'place', 'The 1825 map', [b for b in of('overlay', 'estate') if b.get('overlay')], play=False)
     add(f'{slug}:visual:photographs', 'photographs', 'visual', 'Photographs', of('photo'))

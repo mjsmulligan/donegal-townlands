@@ -9,11 +9,12 @@ Events collected:
   baptism     a register baptism whose own place field reads exactly the townland name and whose
               reading is agreed or resolved. A disputed row is left out and reported. A row whose
               place is noted as blotted or doubtful is kept and marked, not hidden.
+  marriage    a register marriage whose couple's or parents' residence reads exactly the townland, for a register
+              that records residences (Drumhome). The Tawnawilly marriages record none, so none are collected.
   media       a photograph is attached to an event by the optional `event` column in media.csv.
 
-Marriages are never collected: the register records no townland for them.
-
-Privacy (CLAUDE.md, 100/75/50): a baptism is published only when it is 100 or more years old.
+Privacy (100/75/50, docs/ASSISTANT_GUIDE.md): a baptism is published only when it is 100 or more years old and a
+marriage when it is 75 or more.
 Census returns are published as the custodian released them.
 
 The feed is internal data: the story places its beats in time order from these events. It is not a page of its
@@ -49,19 +50,26 @@ REGISTERS = {
         'normalised': _NLI / 'drumhome' / 'normalised' / 'drumhome_baptisms_normalised.csv',
         'marriages': _NLI / 'drumhome' / 'normalised' / 'drumhome_marriages_normalised.csv',
         'marriage_label': 'Drumholm parish register (Raphoe), NLI microfilm 04599/07',
+        'marriages_raw': _NLI / 'drumhome' / 'raw' / 'drumhome_marriages_raw.csv',
         'readings': PUBLISHED_READINGS + ('single_reader',), 'stated': ('exact', 'alias'), 'doubtful': (),
         'cover': False},
 }
 # What a reader marked doubtful that a baptism caption states, and how the caption names it.
-DOUBT_WORDS = {'date': 'date', 'child': "child's name", 'father': "father's name", 'mother': "mother's name"}
+DOUBT_WORDS = {'date': 'date', 'child': "child's name", 'father': "father's name", 'mother': "mother's name",
+               'groom': "groom's name", 'bride': "bride's name"}
+# The residences of a marriage entry that can attach it to a townland, in the order they are tried: the couple's own,
+# then their parents'. A witness's residence never does (the user, 2026-12-12).
+MARRIAGE_RESIDENCES = (('groom', 'groom_residence'), ('bride', 'bride_residence'),
+                       ('groom_parents', 'groom_parents_residence'), ('bride_parents', 'bride_parents_residence'))
 CENSUS_SOURCE = 'National Archives of Ireland, census of Ireland'
 MONTHS = {m: i for i, m in enumerate(
     ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], start=1)}
 MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
                'September', 'October', 'November', 'December']
 BAPTISM_MIN_AGE = 100
+MARRIAGE_MIN_AGE = 75
 ASSOC_DIR = ROOT / 'data' / 'research' / 'associations'
-TYPE_ORDER = {'family': 0, 'estate': -1, 'valuation': 0, 'baptism': 1, 'census': 2}
+TYPE_ORDER = {'family': 0, 'estate': -1, 'valuation': 0, 'baptism': 1, 'marriage': 1, 'census': 2}
 ESTATE_DIR = ROOT / 'data' / 'source' / 'estate_records' / 'arran_donegal' / 'normalised'
 
 
@@ -264,6 +272,82 @@ def register_baptisms(key, cfg, name, today, logainm_id=''):
         if reading == 'disputed':
             events[-1]['uncertain'] = points
             events[-1]['readings'] = [row.get('reading_1', ''), row.get('reading_2', '')]
+    return events, skipped
+
+
+def marriage_events(name, today, logainm_id=''):
+    """Return (events, skipped), the marriages of every register that records residences (REGISTERS) and that
+    belong to this townland. A marriage belongs to a townland where the couple's own residence, or their parents',
+    reads exactly that townland or a spelling the user verified (a witness's residence does not). It is told with
+    'possibly' only when every residence that places it was marked doubtful by the reader. A marriage must be 75
+    or more years old. skipped lists marriages that name the townland but are not published, with the reason."""
+    events, skipped = [], []
+    for key, cfg in REGISTERS.items():
+        path = cfg['marriages']
+        if not path.is_file():
+            continue
+        rows = read_rows(path)
+        if not rows or 'groom_logainm_id' not in rows[0]:
+            continue                     # this register's marriage file carries no residences
+        raw = {r['row_id']: r for r in read_rows(cfg['marriages_raw'])} if cfg.get('marriages_raw') and cfg['marriages_raw'].is_file() else {}
+        for n in rows:
+            via = [who for who, _ in MARRIAGE_RESIDENCES
+                   if (n.get(who + '_townland') or n.get(who + '_residence_as_written')) and
+                   at_townland({'logainm_id': n.get(who + '_logainm_id', ''), 'townland': n.get(who + '_townland', '')},
+                               name, logainm_id)]
+            if not via:
+                continue
+            reading = n.get('raw_status')
+            if reading not in cfg['readings']:
+                skipped.append((n['row_id'], 'reading ' + (reading or 'unset') + ', not published'))
+                continue
+            iso = (n.get('date_iso') or '').strip()
+            try:
+                day = datetime.date.fromisoformat(iso)
+                date = {'kind': 'exact', 'label': long_date(day), 'iso': day.isoformat()}
+            except ValueError:
+                if not re.fullmatch(r'\d{4}-\d{2}', iso):
+                    skipped.append((n['row_id'], 'no date, not placed'))
+                    continue
+                day = datetime.date(int(iso[:4]), int(iso[5:7]), 1)
+                date = {'kind': 'month', 'label': f'{MONTH_NAMES[day.month - 1]} {day.year}', 'iso': iso}
+            if today.year - day.year < MARRIAGE_MIN_AGE:
+                skipped.append((n['row_id'], 'under 75 years old, not published'))
+                continue
+            marked = doubtful_fields(n)
+            doubt = all((who + '_residence') in marked for who in via)
+            groom = join_name(n.get('groom_forename'), n.get('groom_surname'))
+            bride = join_name(n.get('bride_forename'), n.get('bride_surname'))
+            witnesses = [n[k].strip() for k in ('witness1', 'witness2', 'witness3') if (n.get(k) or '').strip()]
+            people = [{'name': groom, 'role': 'groom'}, {'name': bride, 'role': 'bride'}]
+            people += [{'name': w, 'role': 'witness'} for w in witnesses]
+            bits = ['Groom: ' + groom + '.', 'Bride: ' + bride + '.']
+            if witnesses:
+                bits.append('Witnesses: ' + ' and '.join(witnesses) + '.')
+            # the family a marriage is told in is the surname of the party who lived at the townland
+            whose = 'groom' if via[0] in ('groom', 'groom_parents') else 'bride'
+            events.append({
+                'id': f'{name.lower()}:marriage:{n["row_id"]}',
+                'type': 'marriage',
+                'register': key,
+                'date': date,
+                'sort': day.isoformat(),
+                'title': f'Marriage of {groom} and {bride}',
+                'text': ' '.join(bits),
+                'people': people,
+                'media': [],
+                'via': via,
+                'whose': whose,
+                'association': {'basis': 'page_place_doubtful' if doubt else 'page_place',
+                                'label': 'The page gives ' + ('a residence' if doubt else 'the residence') +
+                                         ' at ' + name + '.'},
+                'source': {'label': cfg.get('marriage_label', cfg['label']) + ', page ' + str(n['page']),
+                           'url': raw.get(n['row_id'], {}).get('image_url', ''), 'reference': n['row_id']},
+                'recorded': (raw.get(n['row_id'], {}).get('resolved_reading') or raw.get(n['row_id'], {}).get('reading_1', '')),
+            })
+            unclear = [DOUBT_WORDS[f] for f in ('date', 'groom', 'bride') if f in marked]
+            if unclear:
+                events[-1]['unclear'] = unclear
     return events, skipped
 
 
@@ -523,5 +607,8 @@ def events_for(name, today=None):
     events += census_events(base, display, spell)
     bap, skipped = baptism_events(display, today, logainm_id=case_logainm_id(base))
     events += bap
+    mar, mskipped = marriage_events(display, today, logainm_id=case_logainm_id(base))
+    events += mar
+    skipped += mskipped
     events.sort(key=lambda e: (e['sort'], TYPE_ORDER.get(e['type'], 9), e['id']))
     return {'events': events, 'skipped': skipped, 'town': town}

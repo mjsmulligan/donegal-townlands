@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Rathfragan. Here is the story of Rathfragan and its five families, from 1867 to 1926.",
+     "caption": "Rathfragan. Here is the story of Rathfragan and its seven families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -60,7 +60,7 @@
      "kind": "register",
      "chapter": "rathfragan:ch:register",
      "time": {
-      "label": "1867",
+      "label": "1867 to 1876",
       "iso": "1867",
       "sort": "1867-01-01",
       "approximate": true
@@ -77,7 +77,7 @@
       "stage": "map",
       "open_card": "rathfragan:register:drumhome"
      },
-     "caption": "The parish register of Drumhome records one baptism at Rathfragan in 1867. Its marriage entries give no townland, so none are placed here.",
+     "caption": "The parish register of Drumhome records one baptism and three marriages at Rathfragan between 1867 and 1876.",
      "people": [],
      "media": [],
      "evidence": {
@@ -87,7 +87,7 @@
       "basis": "page_place",
       "certainty": "stated"
      },
-     "duration_ms": 9200,
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -248,6 +248,45 @@
       "certainty": "possible"
      },
      "duration_ms": 12400,
+     "audio": null,
+     "thread": {
+      "id": "rathfragan:family:01",
+      "label": "Deery"
+     }
+    },
+    {
+     "id": "rathfragan:beat:marriage:1873-08-16-DRH-M-p013-r134",
+     "kind": "marriage",
+     "chapter": "rathfragan:ch:family-01",
+     "time": {
+      "label": "16 August 1873",
+      "iso": "1873-08-16",
+      "sort": "1873-08-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rathfragan",
+      "name": "Rathfragan",
+      "logainm_id": "13796",
+      "lat": 54.561944,
+      "lon": -8.188224,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rathfragan:marriage:DRH-M-p013-r134"
+     },
+     "caption": "Patricius McGolick and Brigida Deery were married on 16 August 1873. She lived at Rathfragan.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rathfragan:marriage:DRH-M-p013-r134"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null,
      "thread": {
       "id": "rathfragan:family:01",
@@ -451,6 +490,174 @@
      "thread": {
       "id": "rathfragan:family:02",
       "label": "Dorrian"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rathfragan:ch:family-06",
+   "title": "The McCafferty family",
+   "beats": [
+    {
+     "id": "rathfragan:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "rathfragan:ch:family-06",
+     "time": {
+      "label": "The McCafferty family",
+      "iso": "1871",
+      "sort": "1871-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rathfragan",
+      "name": "Rathfragan",
+      "logainm_id": "13796",
+      "lat": 54.561944,
+      "lon": -8.188224,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rathfragan:familypresence:06"
+     },
+     "caption": "The McCafferty family appear in the records in 1871.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rathfragan:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "rathfragan:family:06",
+      "label": "McCafferty"
+     }
+    },
+    {
+     "id": "rathfragan:beat:marriage:1871-04-20-DRH-M-p010-r93",
+     "kind": "marriage",
+     "chapter": "rathfragan:ch:family-06",
+     "time": {
+      "label": "20 April 1871",
+      "iso": "1871-04-20",
+      "sort": "1871-04-20",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rathfragan",
+      "name": "Rathfragan",
+      "logainm_id": "13796",
+      "lat": 54.561944,
+      "lon": -8.188224,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rathfragan:marriage:DRH-M-p010-r93"
+     },
+     "caption": "Edvardus McCafferty and Nappy McIntyre were married on 20 April 1871. The groom's parents lived at Rathfragan.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rathfragan:marriage:DRH-M-p010-r93"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "rathfragan:family:06",
+      "label": "McCafferty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rathfragan:ch:family-07",
+   "title": "The Deeley family",
+   "beats": [
+    {
+     "id": "rathfragan:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "rathfragan:ch:family-07",
+     "time": {
+      "label": "The Deeley family",
+      "iso": "1876",
+      "sort": "1876-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rathfragan",
+      "name": "Rathfragan",
+      "logainm_id": "13796",
+      "lat": 54.561944,
+      "lon": -8.188224,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rathfragan:familypresence:07"
+     },
+     "caption": "The Deeley family appear in the records in 1876.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rathfragan:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "rathfragan:family:07",
+      "label": "Deeley"
+     }
+    },
+    {
+     "id": "rathfragan:beat:marriage:1876-05-02-DRH-M-p015-r168",
+     "kind": "marriage",
+     "chapter": "rathfragan:ch:family-07",
+     "time": {
+      "label": "2 May 1876",
+      "iso": "1876-05-02",
+      "sort": "1876-05-02",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rathfragan",
+      "name": "Rathfragan",
+      "logainm_id": "13796",
+      "lat": 54.561944,
+      "lon": -8.188224,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rathfragan:marriage:DRH-M-p015-r168"
+     },
+     "caption": "Franciscus Deeley and Brigida McGonigle were married on 2 May 1876. He lived at Rathfragan. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rathfragan:marriage:DRH-M-p015-r168"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "rathfragan:family:07",
+      "label": "Deeley"
      }
     }
    ]

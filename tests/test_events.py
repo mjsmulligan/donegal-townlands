@@ -304,3 +304,73 @@ class DrumhomeRegisterTests(unittest.TestCase):
     def test_a_row_under_100_years_old_is_withheld(self):
         events, skipped = self.run_case(date_iso='1930-01-01')
         self.assertEqual((events, skipped[0][1]), ([], 'under 100 years old, not published'))
+
+
+class DrumhomeMarriageTests(unittest.TestCase):
+    """A Drumhome marriage belongs to a townland by the couple's or their parents' residence, never a witness's."""
+
+    COLS = ['row_id', 'page', 'record_no', 'date_iso', 'groom_forename', 'groom_surname', 'bride_forename',
+            'bride_surname', 'groom_residence_as_written', 'groom_townland', 'groom_logainm_id',
+            'bride_residence_as_written', 'bride_townland', 'bride_logainm_id',
+            'groom_parents_residence_as_written', 'groom_parents_townland', 'groom_parents_logainm_id',
+            'bride_parents_residence_as_written', 'bride_parents_townland', 'bride_parents_logainm_id',
+            'witness1', 'witness2', 'witness3', 'raw_status', 'doubtful_fields']
+
+    def run_case(self, **over):
+        row = {c: '' for c in self.COLS}
+        row.update(row_id='DRH-M-p006-r1', page='6', record_no='1', date_iso='1870-07-17', groom_forename='Daniel',
+                   groom_surname='Quinn', bride_forename='Margarita', bride_surname='Flanagan',
+                   witness1='Sara Trower', raw_status='single_reader')
+        row.update(over)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'm.csv'
+            with path.open('w', newline='', encoding='utf-8') as h:
+                w = csv.DictWriter(h, self.COLS)
+                w.writeheader()
+                w.writerow(row)
+            cfg = dict(bt.REGISTERS['drumhome'], marriages=path, marriages_raw=Path(d) / 'missing.csv')
+            old = bt.REGISTERS
+            bt.REGISTERS = {'drumhome': cfg}
+            try:
+                return bt.marriage_events('Ballynakillew', TODAY, '5')
+            finally:
+                bt.REGISTERS = old
+
+    def test_the_grooms_residence_places_it(self):
+        events, _ = self.run_case(groom_residence_as_written='Ballynakillew', groom_townland='Ballynakillew', groom_logainm_id='5')
+        self.assertEqual((len(events), events[0]['via'], events[0]['whose']), (1, ['groom'], 'groom'))
+        self.assertEqual(events[0]['association']['basis'], 'page_place')
+
+    def test_the_brides_parents_place_it_and_the_bride_is_the_family(self):
+        events, _ = self.run_case(bride_parents_residence_as_written='Ballynakillew', bride_parents_townland='Ballynakillew',
+                                  bride_parents_logainm_id='5')
+        self.assertEqual((events[0]['via'], events[0]['whose']), (['bride_parents'], 'bride'))
+
+    def test_a_witness_residence_never_places_it(self):
+        events, _ = self.run_case(witness1='Sara Trower')
+        self.assertEqual(events, [])
+
+    def test_another_townland_attaches_nothing(self):
+        events, _ = self.run_case(groom_residence_as_written='Golard', groom_townland='Golard', groom_logainm_id='9')
+        self.assertEqual(events, [])
+
+    def test_a_doubtful_residence_is_told_with_possibly(self):
+        events, _ = self.run_case(groom_residence_as_written='Ballynakillew', groom_townland='Ballynakillew',
+                                  groom_logainm_id='5', doubtful_fields='groom_residence')
+        self.assertEqual(events[0]['association']['basis'], 'page_place_doubtful')
+
+    def test_one_firm_residence_keeps_it_stated(self):
+        events, _ = self.run_case(groom_residence_as_written='Ballynakillew', groom_townland='Ballynakillew', groom_logainm_id='5',
+                                  bride_residence_as_written='Ballynakillew', bride_townland='Ballynakillew', bride_logainm_id='5',
+                                  doubtful_fields='groom_residence')
+        self.assertEqual(events[0]['association']['basis'], 'page_place')
+
+    def test_a_marriage_under_75_years_old_is_withheld(self):
+        events, skipped = self.run_case(date_iso='1960-01-01', groom_residence_as_written='Ballynakillew',
+                                        groom_townland='Ballynakillew', groom_logainm_id='5')
+        self.assertEqual((events, skipped[0][1]), ([], 'under 75 years old, not published'))
+
+    def test_the_names_the_reader_doubted_are_named(self):
+        events, _ = self.run_case(groom_residence_as_written='Ballynakillew', groom_townland='Ballynakillew', groom_logainm_id='5',
+                                  doubtful_fields='bride;date')
+        self.assertEqual(events[0]['unclear'], ['date', "bride's name"])

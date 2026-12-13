@@ -362,16 +362,17 @@ def _register_milestone(key, cfg, name, today, display, place_id):
         y = (n.get('date_iso') or '')[:4]
         if y.isdigit() and today.year - int(y) >= bt.BAPTISM_MIN_AGE:
             years.append(int(y))
-    if not years:
-        return None
-    marriages = 0
-    placed = False
+    marriages, placed, marry_years = 0, False, []
     if cfg['marriages'].is_file():
         rows = bt.read_rows(cfg['marriages'])
-        placed = bool(rows) and 'townland' in rows[0]
-        if placed:
-            marriages = sum(1 for r in rows if (r.get('townland') or '').strip().casefold() == name.casefold())
-    a, z = min(years), max(years)
+        if rows and 'groom_logainm_id' in rows[0]:          # a register whose marriage entries carry residences
+            placed = True
+            found = [e for e in bt.marriage_events(display or name, today, place_id)[0] if e['register'] == key]
+            marriages = len(found)
+            marry_years = [int(e['sort'][:4]) for e in found]
+    if not years and not marry_years:
+        return None
+    a, z = min(years + marry_years), max(years + marry_years)
     label = str(a) if a == z else f'{a} to {z}'
     text = f'{len(years)} baptisms' + (f' and {marriages} marriages' if placed else '') + f' naming {display or name}, {label}.'
     return {

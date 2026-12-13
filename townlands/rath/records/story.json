@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Rath",
  "span": {
-  "from": "1901",
+  "from": "1871",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1871-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Rath, in Irish An Ráth. Here is the story of Rath and its eight families, from 1901 to 1926.",
+     "caption": "Rath, in Irish An Ráth. Here is the story of Rath and its nine families, from 1871 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "rath:census:1901",
+       "rath:marriage:DRH-M-p009-r83",
        "rath:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "rath:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "rath:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "rath:ch:register",
+     "time": {
+      "label": "1871",
+      "iso": "1871",
+      "sort": "1871-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rath",
+      "name": "Rath",
+      "logainm_id": "13912",
+      "lat": 54.587315,
+      "lon": -8.087491,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rath:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one marriage at Rath in 1871.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rath:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
      "audio": null
     }
    ]
@@ -827,6 +868,90 @@
      "thread": {
       "id": "rath:family:04",
       "label": "McCrea"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rath:ch:family-09",
+   "title": "The Devenny family",
+   "beats": [
+    {
+     "id": "rath:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "rath:ch:family-09",
+     "time": {
+      "label": "The Devenny family",
+      "iso": "1871",
+      "sort": "1871-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rath",
+      "name": "Rath",
+      "logainm_id": "13912",
+      "lat": 54.587315,
+      "lon": -8.087491,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rath:familypresence:09"
+     },
+     "caption": "The Devenny family appear in the records in 1871.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rath:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "rath:family:09",
+      "label": "Devenny"
+     }
+    },
+    {
+     "id": "rath:beat:marriage:1871-01-07-DRH-M-p009-r83",
+     "kind": "marriage",
+     "chapter": "rath:ch:family-09",
+     "time": {
+      "label": "7 January 1871",
+      "iso": "1871-01-07",
+      "sort": "1871-01-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rath",
+      "name": "Rath",
+      "logainm_id": "13912",
+      "lat": 54.587315,
+      "lon": -8.087491,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rath:marriage:DRH-M-p009-r83"
+     },
+     "caption": "Joannes Devenny and Brigida Mulhartagh were married on 7 January 1871. He possibly lived at Rath.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rath:marriage:DRH-M-p009-r83"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "rath:family:09",
+      "label": "Devenny"
      }
     }
    ]

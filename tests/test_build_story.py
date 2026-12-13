@@ -1508,3 +1508,37 @@ class RegisterStoryRuleTests(unittest.TestCase):
         self.assertEqual(bd.unclear_sentence({'unclear': ['date', "mother's name"]}, 'For Eleanora, '),
                          "For Eleanora, the page is unclear on the date and mother's name.")
         self.assertEqual(bd.unclear_sentence({}), '')
+
+
+class MarriageBeatTests(unittest.TestCase):
+    PLACE = {'townland': 'x', 'name': 'Rossilly', 'logainm_id': '', 'lat': None, 'lon': None}
+
+    def event(self, via, doubt=False, unclear=()):
+        e = {'id': 'rossilly:marriage:DRH-M-p006-r1', 'type': 'marriage', 'sort': '1873-01-02', 'title': 'Marriage',
+             'text': '', 'media': [], 'via': via, 'whose': 'groom', 'date': {'kind': 'exact', 'label': '2 January 1873', 'iso': '1873-01-02'},
+             'people': [{'name': 'Joannes Connolly', 'role': 'groom'}, {'name': 'Isabella Kelly', 'role': 'bride'}],
+             'association': {'basis': 'page_place_doubtful' if doubt else 'page_place', 'label': ''},
+             'source': {'label': 's', 'url': '', 'reference': 'DRH-M-p006-r1'}}
+        if unclear:
+            e['unclear'] = list(unclear)
+        return e
+
+    def caption(self, **kw):
+        return bd.marriage_beats([self.event(**kw)], self.PLACE)[0]['caption']
+
+    def test_who_lived_at_the_townland(self):
+        self.assertIn('Both lived at Rossilly.', self.caption(via=['groom', 'bride']))
+        self.assertIn('He lived at Rossilly.', self.caption(via=['groom', 'groom_parents']))
+        self.assertIn('She lived at Rossilly.', self.caption(via=['bride']))
+        self.assertIn("The bride's parents lived at Rossilly.", self.caption(via=['bride_parents']))
+        self.assertIn('Both sets of parents lived at Rossilly.', self.caption(via=['groom_parents', 'bride_parents']))
+
+    def test_a_doubtful_place_is_told_with_possibly(self):
+        b = bd.marriage_beats([self.event(via=['groom'], doubt=True)], self.PLACE)[0]
+        self.assertIn('He possibly lived at Rossilly.', b['caption'])
+        self.assertEqual(b['evidence']['certainty'], 'possible')
+
+    def test_unclear_details_are_named_and_the_date_is_told(self):
+        cap = self.caption(via=['groom'], unclear=["bride's name"])
+        self.assertTrue(cap.startswith('Joannes Connolly and Isabella Kelly were married on 2 January 1873.'))
+        self.assertTrue(cap.endswith("The page is unclear on the bride's name."))

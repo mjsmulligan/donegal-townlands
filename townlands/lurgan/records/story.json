@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Lurgan",
  "span": {
-  "from": "1901",
+  "from": "1868",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Lurgan. Here is the story of Lurgan and its twelve families, from 1901 to 1926.",
+     "caption": "Lurgan. Here is the story of Lurgan and its thirteen families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurgan:census:1901",
+       "lurgan:marriage:DRH-M-p005-r38",
        "lurgan:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "lurgan:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "lurgan:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "lurgan:ch:register",
+     "time": {
+      "label": "1868",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurgan",
+      "name": "Lurgan",
+      "logainm_id": "13793",
+      "lat": 54.547842,
+      "lon": -8.159097,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurgan:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one marriage at Lurgan in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurgan:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
      "audio": null
     }
    ]
@@ -1085,6 +1126,90 @@
      "thread": {
       "id": "lurgan:family:06",
       "label": "Freeborn"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lurgan:ch:family-13",
+   "title": "The Deane family",
+   "beats": [
+    {
+     "id": "lurgan:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "lurgan:ch:family-13",
+     "time": {
+      "label": "The Deane family",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurgan",
+      "name": "Lurgan",
+      "logainm_id": "13793",
+      "lat": 54.547842,
+      "lon": -8.159097,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurgan:familypresence:13"
+     },
+     "caption": "The Deane family appear in the records in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurgan:familypresence:13"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "lurgan:family:13",
+      "label": "Deane"
+     }
+    },
+    {
+     "id": "lurgan:beat:marriage:1868-03-10-DRH-M-p005-r38",
+     "kind": "marriage",
+     "chapter": "lurgan:ch:family-13",
+     "time": {
+      "label": "10 March 1868",
+      "iso": "1868-03-10",
+      "sort": "1868-03-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "lurgan",
+      "name": "Lurgan",
+      "logainm_id": "13793",
+      "lat": 54.547842,
+      "lon": -8.159097,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurgan:marriage:DRH-M-p005-r38"
+     },
+     "caption": "Jacobus Dean and Anna McHugh were married on 10 March 1868. He lived at Lurgan. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurgan:marriage:DRH-M-p005-r38"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "lurgan:family:13",
+      "label": "Deane"
      }
     }
    ]

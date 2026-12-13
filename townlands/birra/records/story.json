@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Birra. Here is the story of Birra and its eight families, from 1866 to 1911.",
+     "caption": "Birra. Here is the story of Birra and its nine families, from 1866 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
@@ -60,7 +60,7 @@
      "kind": "register",
      "chapter": "birra:ch:register",
      "time": {
-      "label": "1866",
+      "label": "1866 to 1876",
       "iso": "1866",
       "sort": "1866-01-01",
       "approximate": true
@@ -77,7 +77,7 @@
       "stage": "map",
       "open_card": "birra:register:drumhome"
      },
-     "caption": "The parish register of Drumhome records one baptism at Birra in 1866. Its marriage entries give no townland, so none are placed here.",
+     "caption": "The parish register of Drumhome records one baptism and one marriage at Birra between 1866 and 1876.",
      "people": [],
      "media": [],
      "evidence": {
@@ -87,7 +87,7 @@
       "basis": "page_place",
       "certainty": "stated"
      },
-     "duration_ms": 9200,
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -887,6 +887,90 @@
      "thread": {
       "id": "birra:family:03",
       "label": "Diver"
+     }
+    }
+   ]
+  },
+  {
+   "id": "birra:ch:family-09",
+   "title": "The McGonigle family",
+   "beats": [
+    {
+     "id": "birra:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "birra:ch:family-09",
+     "time": {
+      "label": "The McGonigle family",
+      "iso": "1876",
+      "sort": "1876-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "birra",
+      "name": "Birra",
+      "logainm_id": "13780",
+      "lat": 54.569907,
+      "lon": -8.177562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "birra:familypresence:09"
+     },
+     "caption": "The McGonigle family appear in the records in 1876.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "birra:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "birra:family:09",
+      "label": "McGonigle"
+     }
+    },
+    {
+     "id": "birra:beat:marriage:1876-05-02-DRH-M-p015-r168",
+     "kind": "marriage",
+     "chapter": "birra:ch:family-09",
+     "time": {
+      "label": "2 May 1876",
+      "iso": "1876-05-02",
+      "sort": "1876-05-02",
+      "approximate": false
+     },
+     "place": {
+      "townland": "birra",
+      "name": "Birra",
+      "logainm_id": "13780",
+      "lat": 54.569907,
+      "lon": -8.177562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "birra:marriage:DRH-M-p015-r168"
+     },
+     "caption": "Franciscus Deeley and Brigida McGonigle were married on 2 May 1876. She lived at Birra. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "birra:marriage:DRH-M-p015-r168"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "birra:family:09",
+      "label": "McGonigle"
      }
     }
    ]
