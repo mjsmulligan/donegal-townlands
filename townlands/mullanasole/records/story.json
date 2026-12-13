@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Mullanasole, in Irish Mullach na Sabhall. Here is the story of Mullanasole and its 25 families, from 1866 to 1926.",
+     "caption": "Mullanasole, in Irish Mullach na Sabhall. Here is the story of Mullanasole and its 26 families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -101,9 +101,9 @@
      "kind": "civil",
      "chapter": "mullanasole:ch:civil",
      "time": {
-      "label": "1868",
-      "iso": "1868",
-      "sort": "1868-01-01",
+      "label": "1867 to 1868",
+      "iso": "1867",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -118,7 +118,7 @@
       "stage": "map",
       "open_card": "mullanasole:civil:summary"
      },
-     "caption": "The civil records gathered so far name Mullanasole in one marriage, in 1868.",
+     "caption": "The civil records gathered so far name Mullanasole in three marriages, between 1867 and 1868.",
      "people": [],
      "media": [],
      "evidence": {
@@ -128,7 +128,7 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 5200,
+     "duration_ms": 6000,
      "audio": null
     }
    ]
@@ -707,17 +707,18 @@
       "stage": "map",
       "open_card": "mullanasole:familypresence:10"
      },
-     "caption": "The Martin family appear in the records from 1867 to 1926.",
+     "caption": "The Martin family appear in the records from 1867 to 1926. The civil registers add one marriage, in 1867.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "mullanasole:familypresence:10"
+       "mullanasole:familypresence:10",
+       "mullanasole:civil:CIV-M-laghey-1867-045:groom"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "mullanasole:family:10",
@@ -758,6 +759,101 @@
      },
      "duration_ms": 8800,
      "audio": null,
+     "thread": {
+      "id": "mullanasole:family:10",
+      "label": "Martin"
+     }
+    },
+    {
+     "id": "mullanasole:beat:familycivil:10-1867-marriage-civ-m-laghey-1867-045-stated",
+     "kind": "familycivil",
+     "chapter": "mullanasole:ch:family-10",
+     "time": {
+      "label": "31 January 1867",
+      "iso": "1867-01-31",
+      "sort": "1867-01-31",
+      "approximate": false
+     },
+     "place": {
+      "townland": "mullanasole",
+      "name": "Mullanasole",
+      "logainm_id": "14147",
+      "lat": 54.60888,
+      "lon": -8.127037,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "mullanasole:civil:CIV-M-laghey-1867-045:groom"
+     },
+     "caption": "Patrick Martin married Ann McHenry [?] on 31 January 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "mullanasole:civil:CIV-M-laghey-1867-045:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Laghey district, 1867, entry 45",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "31 January 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "St Brigid, Ballintra",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Patrick Martin, age Full age, Bachelor, Farmer, Mullinasole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Francis Martin, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Ann McHenry [?], age Full age, Spinster, Ballycalone [?]",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "James McHenry [?], Cotter",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "John Ward, P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "John Doherty and Denis Gallagher",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "mullanasole:family:10",
       "label": "Martin"
@@ -2442,12 +2538,217 @@
   },
   {
    "id": "mullanasole:ch:family-25",
-   "title": "The Dawson family",
+   "title": "The Mc[?] family",
    "beats": [
     {
      "id": "mullanasole:beat:familyhead:25",
      "kind": "familyhead",
      "chapter": "mullanasole:ch:family-25",
+     "time": {
+      "label": "The Mc[?] family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "mullanasole",
+      "name": "Mullanasole",
+      "logainm_id": "14147",
+      "lat": 54.60888,
+      "lon": -8.127037,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "mullanasole:familypresence:25"
+     },
+     "caption": "The Mc[?] family appear in the records in 1867. The civil registers add one marriage, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "mullanasole:familypresence:25",
+       "mullanasole:civil:CIV-M-laghey-1867-044:bride",
+       "mullanasole:civil:CIV-M-laghey-1867-044:groom"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "mullanasole:family:25",
+      "label": "Mc[?]"
+     }
+    },
+    {
+     "id": "mullanasole:beat:familycivil:25-1867-marriage-civ-m-laghey-1867-044-stated",
+     "kind": "familycivil",
+     "chapter": "mullanasole:ch:family-25",
+     "time": {
+      "label": "7 February 1867",
+      "iso": "1867-02-07",
+      "sort": "1867-02-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "mullanasole",
+      "name": "Mullanasole",
+      "logainm_id": "14147",
+      "lat": 54.60888,
+      "lon": -8.127037,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "mullanasole:civil:CIV-M-laghey-1867-044:bride"
+     },
+     "caption": "Catherine Mc[?] married Thomas Mc[?] on 7 February 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "mullanasole:civil:CIV-M-laghey-1867-044:bride",
+       "mullanasole:civil:CIV-M-laghey-1867-044:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage records",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Marriage register, Laghey district, 1867, entry 44",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married",
+        "name": "7 February 1867 [?]",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "St Brigid, Ballintra",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Thomas Mc[?], age Full age, Bachelor, Farmer, Mullinasole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Condy Mc[?], Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Catherine Mc[?], age Full age, Spinster, Mullinasole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "John Mc[?], Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "John Ward, P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "[unclear] and Hugh Kelly",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "group": true,
+        "ref": "",
+        "name": "Marriage register, Laghey district, 1867, entry 44",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married",
+        "name": "7 February 1867 [?]",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "St Brigid, Ballintra",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Thomas Mc[?], age Full age, Bachelor, Farmer, Mullinasole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Condy Mc[?], Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Catherine Mc[?], age Full age, Spinster, Mullinasole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "John Mc[?], Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "John Ward, P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "[unclear] and Hugh Kelly",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "mullanasole:family:25",
+      "label": "Mc[?]"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mullanasole:ch:family-26",
+   "title": "The Dawson family",
+   "beats": [
+    {
+     "id": "mullanasole:beat:familyhead:26",
+     "kind": "familyhead",
+     "chapter": "mullanasole:ch:family-26",
      "time": {
       "label": "The Dawson family",
       "iso": "1868",
@@ -2464,14 +2765,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "mullanasole:familypresence:25"
+      "open_card": "mullanasole:familypresence:26"
      },
      "caption": "The Dawson family appear in the records in 1868. The civil registers add one marriage, in 1868.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "mullanasole:familypresence:25",
+       "mullanasole:familypresence:26",
        "mullanasole:civil:CIV-M-laghey-1868-029:bride"
       ],
       "basis": "census_surname",
@@ -2480,14 +2781,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "mullanasole:family:25",
+      "id": "mullanasole:family:26",
       "label": "Dawson"
      }
     },
     {
-     "id": "mullanasole:beat:familycivil:25-1868-marriage-civ-m-laghey-1868-029-stated",
+     "id": "mullanasole:beat:familycivil:26-1868-marriage-civ-m-laghey-1868-029-stated",
      "kind": "familycivil",
-     "chapter": "mullanasole:ch:family-25",
+     "chapter": "mullanasole:ch:family-26",
      "time": {
       "label": "24 November 1868",
       "iso": "1868-11-24",
@@ -2575,7 +2876,7 @@
       "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
-      "id": "mullanasole:family:25",
+      "id": "mullanasole:family:26",
       "label": "Dawson"
      }
     }

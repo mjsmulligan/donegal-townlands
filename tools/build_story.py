@@ -446,14 +446,15 @@ def civil_beats(thread, place):
     groups = {}
     for e in sorted(thread.get('civil', []), key=lambda e: (e['sort'], e['id'])):
         c = e['civil']
-        key = (e['sort'], c['kind'], c['doubt'], (c['father'], c['mother'])) if c['kind'] == 'birth' else (e['sort'], c['kind'], c['doubt'], e['id'])
+        key = (e['sort'], c['kind'], c['doubt'], (c['father'], c['mother'])) if c['kind'] == 'birth' else (e['sort'], c['kind'], c['doubt'], c['row_id'])
         groups.setdefault(key, []).append(e)
     out = []
     for key, group in groups.items():
         first = group[0]
         c0 = first['civil']
         kind, doubt, ids = c0['kind'], c0['doubt'], [e['id'] for e in group]
-        one = len(group) == 1
+        # a marriage whose groom and bride sit in the same family thread arrives as two events of one row: one beat
+        one = len({e['civil']['row_id'] for e in group}) == 1
         if one:
             cap = first['text']
         else:

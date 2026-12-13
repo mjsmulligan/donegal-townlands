@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Oughtnadrin",
  "span": {
-  "from": "1875",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1875-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,12 +35,12 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Oughtnadrin. Here is the story of Oughtnadrin and its eight families, from 1875 to 1926.",
+     "caption": "Oughtnadrin. Here is the story of Oughtnadrin and its nine families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "oughtnadrin:marriage:DRH-M-p015-r158",
+       "oughtnadrin:baptism:DRH-B-p007-r53",
        "oughtnadrin:census:1926"
       ],
       "basis": "place_record",
@@ -60,9 +60,9 @@
      "kind": "register",
      "chapter": "oughtnadrin:ch:register",
      "time": {
-      "label": "1875",
-      "iso": "1875",
-      "sort": "1875-01-01",
+      "label": "1867 to 1875",
+      "iso": "1867",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -77,7 +77,7 @@
       "stage": "map",
       "open_card": "oughtnadrin:register:drumhome"
      },
-     "caption": "The parish register of Drumhome records one marriage at Oughtnadrin in 1875.",
+     "caption": "The parish register of Drumhome records one baptism and one marriage at Oughtnadrin between 1867 and 1875.",
      "people": [],
      "media": [],
      "evidence": {
@@ -87,7 +87,7 @@
       "basis": "page_place",
       "certainty": "stated"
      },
-     "duration_ms": 4800,
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -871,6 +871,90 @@
      "thread": {
       "id": "oughtnadrin:family:04",
       "label": "Dorrian"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oughtnadrin:ch:family-09",
+   "title": "The Tummony family",
+   "beats": [
+    {
+     "id": "oughtnadrin:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "oughtnadrin:ch:family-09",
+     "time": {
+      "label": "The Tummony family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "oughtnadrin",
+      "name": "Oughtnadrin",
+      "logainm_id": "14149",
+      "lat": 54.614885,
+      "lon": -8.102165,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "oughtnadrin:familypresence:09"
+     },
+     "caption": "The Tummony family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "oughtnadrin:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "oughtnadrin:family:09",
+      "label": "Tummony"
+     }
+    },
+    {
+     "id": "oughtnadrin:beat:baptism:1867-03-14-DRH-B-p007-r53",
+     "kind": "baptism",
+     "chapter": "oughtnadrin:ch:family-09",
+     "time": {
+      "label": "14 March 1867",
+      "iso": "1867-03-14",
+      "sort": "1867-03-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "oughtnadrin",
+      "name": "Oughtnadrin",
+      "logainm_id": "14149",
+      "lat": 54.614885,
+      "lon": -8.102165,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "oughtnadrin:baptism:DRH-B-p007-r53"
+     },
+     "caption": "Patricius Tummony was baptised on 14 March 1867. Jacobus Tummony and Anna McElhare were the parents. The page is unclear on the mother's name. The family was possibly from Oughtnadrin.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "oughtnadrin:baptism:DRH-B-p007-r53"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 12000,
+     "audio": null,
+     "thread": {
+      "id": "oughtnadrin:family:09",
+      "label": "Tummony"
      }
     }
    ]
