@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Dromore",
  "span": {
-  "from": "1901",
+  "from": "1866",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Dromore, in Irish An Droim Mór. Here is the story of Dromore and its seventeen families, from 1901 to 1926.",
+     "caption": "Dromore, in Irish An Droim Mór. Here is the story of Dromore and its eighteen families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "dromore:census:1901",
+       "dromore:baptism:DRH-B-p004-r13",
        "dromore:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "dromore-13781:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "dromore-13781:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "dromore-13781:ch:register",
+     "time": {
+      "label": "1866 to 1873",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records two baptisms and eight marriages at Dromore between 1866 and 1873.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -581,8 +622,8 @@
      "chapter": "dromore-13781:ch:family-13",
      "time": {
       "label": "The McGarrigle family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1866",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -597,7 +638,7 @@
       "stage": "map",
       "open_card": "dromore-13781:familypresence:13"
      },
-     "caption": "The McGarrigle family appear in the records from 1901 to 1926.",
+     "caption": "The McGarrigle family appear in the records from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -608,6 +649,45 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:13",
+      "label": "McGarrigle"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:baptism:1866-08-19-DRH-B-p004-r13",
+     "kind": "baptism",
+     "chapter": "dromore-13781:ch:family-13",
+     "time": {
+      "label": "19 August 1866",
+      "iso": "1866-08-19",
+      "sort": "1866-08-19",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:baptism:DRH-B-p004-r13"
+     },
+     "caption": "Brigida McGarrigle was baptised on 19 August 1866. Nicholas McGarrigle and Gratia McGarrigle were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:baptism:DRH-B-p004-r13"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "dromore-13781:family:13",
@@ -1548,6 +1628,1258 @@
    ]
   },
   {
+   "id": "dromore-13781:ch:family-02",
+   "title": "The Barron family",
+   "beats": [
+    {
+     "id": "dromore-13781:beat:familyhead:02",
+     "kind": "familyhead",
+     "chapter": "dromore-13781:ch:family-02",
+     "time": {
+      "label": "The Barron family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familypresence:02"
+     },
+     "caption": "The Barron family appear in the records from 1866 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familypresence:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:02",
+      "label": "Barron"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:marriage:1866-10-04-DRH-M-p004-r4",
+     "kind": "marriage",
+     "chapter": "dromore-13781:ch:family-02",
+     "time": {
+      "label": "4 October 1866",
+      "iso": "1866-10-04",
+      "sort": "1866-10-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:marriage:DRH-M-p004-r4"
+     },
+     "caption": "Jacobus Barron and Brigida Flanagan were married on 4 October 1866. Both lived at Dromore.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:marriage:DRH-M-p004-r4"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:02",
+      "label": "Barron"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:baptism:1867-08-25-DRH-B-p009-r94",
+     "kind": "baptism",
+     "chapter": "dromore-13781:ch:family-02",
+     "time": {
+      "label": "25 August 1867",
+      "iso": "1867-08-25",
+      "sort": "1867-08-25",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:baptism:DRH-B-p009-r94"
+     },
+     "caption": "Jacobus Barron was baptised on 25 August 1867. Jacobus Barron and Brigida Flanagan were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:baptism:DRH-B-p009-r94"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:02",
+      "label": "Barron"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:02-1901",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-02",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:02:1901"
+     },
+     "caption": "Dromore had one Barron household in 1901, headed by Bridget.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:02:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Bridget Barron",
+        "rent": "45",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:02",
+      "label": "Barron"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:02-1911",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-02",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:02:1911"
+     },
+     "caption": "Dromore had one Barron household in 1911, headed by Bridget.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:02:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Bridget Barron",
+        "rent": "71",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:02",
+      "label": "Barron"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dromore-13781:ch:family-03",
+   "title": "The Doherty family",
+   "beats": [
+    {
+     "id": "dromore-13781:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "dromore-13781:ch:family-03",
+     "time": {
+      "label": "The Doherty family",
+      "iso": "1870",
+      "sort": "1870-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familypresence:03"
+     },
+     "caption": "The Doherty family appear in the records from 1870 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familypresence:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:03",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:marriage:1870-01-24-DRH-M-p008-r67",
+     "kind": "marriage",
+     "chapter": "dromore-13781:ch:family-03",
+     "time": {
+      "label": "24 January 1870",
+      "iso": "1870-01-24",
+      "sort": "1870-01-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:marriage:DRH-M-p008-r67"
+     },
+     "caption": "Georgius Doherty and Maria Carron were married on 24 January 1870. He lived at Dromore.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:marriage:DRH-M-p008-r67"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:03",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:marriage:1871-01-24-DRH-M-p009-r86",
+     "kind": "marriage",
+     "chapter": "dromore-13781:ch:family-03",
+     "time": {
+      "label": "24 January 1871",
+      "iso": "1871-01-24",
+      "sort": "1871-01-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:marriage:DRH-M-p009-r86"
+     },
+     "caption": "Joannes Kildea and Eleanora Doherty were married on 24 January 1871. She lived at Dromore.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:marriage:DRH-M-p009-r86"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:03",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:marriage:1871-04-16-DRH-M-p010-r92",
+     "kind": "marriage",
+     "chapter": "dromore-13781:ch:family-03",
+     "time": {
+      "label": "16 April 1871",
+      "iso": "1871-04-16",
+      "sort": "1871-04-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:marriage:DRH-M-p010-r92"
+     },
+     "caption": "Joannes Doherty and Joanna Mulhern were married on 16 April 1871. Both lived at Dromore.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:marriage:DRH-M-p010-r92"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:03",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:03-1901",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-03",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:03:1901"
+     },
+     "caption": "Dromore had one Doherty household in 1901, headed by Jane.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:03:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Jane Doherty",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Michael Doherty",
+        "rent": "29",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Philip Doherty",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Doherty",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Anne Doherty",
+        "rent": "20",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:03",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:03-1911",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-03",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:03:1911"
+     },
+     "caption": "Dromore had one Doherty household in 1911, headed by Jane.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:03:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Jane Doherty",
+        "rent": "71",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Michael Doherty",
+        "rent": "38",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary A Doherty",
+        "rent": "29",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:03",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:03-1926",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-03",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:03:1926"
+     },
+     "caption": "Dromore had one Doherty household in 1926, headed by Mary Anne.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:03:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Mary Anne Doherty",
+        "rent": "43",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Henry James Travers",
+        "rent": "15",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:03",
+      "label": "Doherty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dromore-13781:ch:family-05",
+   "title": "The Gallagher family",
+   "beats": [
+    {
+     "id": "dromore-13781:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "dromore-13781:ch:family-05",
+     "time": {
+      "label": "The Gallagher family",
+      "iso": "1871",
+      "sort": "1871-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familypresence:05"
+     },
+     "caption": "The Gallagher family appear in the records from 1871 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:05",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:marriage:1871-05-29-DRH-M-p010-r94",
+     "kind": "marriage",
+     "chapter": "dromore-13781:ch:family-05",
+     "time": {
+      "label": "29 May 1871",
+      "iso": "1871-05-29",
+      "sort": "1871-05-29",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:marriage:DRH-M-p010-r94"
+     },
+     "caption": "Bernardus Timmony and Maria Gallagher were married on 29 May 1871. She lived at Dromore.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:marriage:DRH-M-p010-r94"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:05",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:marriage:1872-02-13-DRH-M-p011-r113",
+     "kind": "marriage",
+     "chapter": "dromore-13781:ch:family-05",
+     "time": {
+      "label": "13 February 1872",
+      "iso": "1872-02-13",
+      "sort": "1872-02-13",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:marriage:DRH-M-p011-r113"
+     },
+     "caption": "Henricus Trower and Eleonora Gallagher were married on 13 February 1872. The bride's parents possibly lived at Dromore. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:marriage:DRH-M-p011-r113"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 10400,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:05",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:05-1901",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-05",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:05:1901"
+     },
+     "caption": "Dromore had two Gallagher households in 1901, headed by Elizabeth and Anne.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:05:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Elizabeth Gallagher",
+        "rent": "78",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Peter Gallagher",
+        "rent": "46",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Gallagher",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Visitor",
+        "name": "Ellen Doherty",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Anne Gallagher",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "Edward Travers",
+        "rent": "24",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:05",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:05-1911",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-05",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:05:1911"
+     },
+     "caption": "Dromore had one Gallagher household in 1911, headed by Peter.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:05:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Peter Gallagher",
+        "rent": "64",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "Patrick Gallagher",
+        "rent": "49",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Ellen Doherty",
+        "rent": "42",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Charles J Doherty",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Elizabeth Doherty",
+        "rent": "2",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:05",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:05-1926",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-05",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:05:1926"
+     },
+     "caption": "Dromore had one Gallagher household in 1926, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:05:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Patrick Gallagher",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Cassie Frances Doherty",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary Anne Doherty",
+        "rent": "56",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:05",
+      "label": "Gallagher"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dromore-13781:ch:family-16",
+   "title": "The Ward family",
+   "beats": [
+    {
+     "id": "dromore-13781:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "dromore-13781:ch:family-16",
+     "time": {
+      "label": "The Ward family",
+      "iso": "1872",
+      "sort": "1872-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familypresence:16"
+     },
+     "caption": "The Ward family appear in the records from 1872 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familypresence:16"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:16",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:marriage:1872-11-28-DRH-M-p012-r120",
+     "kind": "marriage",
+     "chapter": "dromore-13781:ch:family-16",
+     "time": {
+      "label": "28 November 1872",
+      "iso": "1872-11-28",
+      "sort": "1872-11-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:marriage:DRH-M-p012-r120"
+     },
+     "caption": "Gulielmus Ward and Margarita Martin were married on 28 November 1872. He lived at Dromore.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:marriage:DRH-M-p012-r120"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:16",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:16-1901",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-16",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:16:1901"
+     },
+     "caption": "Dromore had one Ward household in 1901, headed by William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:16:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "William Ward",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Ward",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margaret Ward",
+        "rent": "21",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:16",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:familycensus:16-1911",
+     "kind": "familycensus",
+     "chapter": "dromore-13781:ch:family-16",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familycensus:16:1911"
+     },
+     "caption": "Dromore had one Ward household in 1911, headed by William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familycensus:16:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Dromore",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "William Ward",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Marget Ward",
+        "rent": "77",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Ward",
+        "rent": "31",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "dromore-13781:family:16",
+      "label": "Ward"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dromore-13781:ch:family-18",
+   "title": "The McGolick family",
+   "beats": [
+    {
+     "id": "dromore-13781:beat:familyhead:18",
+     "kind": "familyhead",
+     "chapter": "dromore-13781:ch:family-18",
+     "time": {
+      "label": "The McGolick family",
+      "iso": "1873",
+      "sort": "1873-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore-13781:familypresence:18"
+     },
+     "caption": "The McGolick family appear in the records in 1873.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore-13781:familypresence:18"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:18",
+      "label": "McGolick"
+     }
+    },
+    {
+     "id": "dromore-13781:beat:marriage:1873-08-16-DRH-M-p013-r134",
+     "kind": "marriage",
+     "chapter": "dromore-13781:ch:family-18",
+     "time": {
+      "label": "16 August 1873",
+      "iso": "1873-08-16",
+      "sort": "1873-08-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "dromore-13781",
+      "name": "Dromore",
+      "logainm_id": "13781",
+      "lat": 54.573035,
+      "lon": -8.156791,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "dromore:marriage:DRH-M-p013-r134"
+     },
+     "caption": "Patricius McGolick and Brigida Deery were married on 16 August 1873. He lived at Dromore.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "dromore:marriage:DRH-M-p013-r134"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "dromore-13781:family:18",
+      "label": "McGolick"
+     }
+    }
+   ]
+  },
+  {
    "id": "dromore-13781:ch:family-01",
    "title": "The Anderson family",
    "beats": [
@@ -1800,403 +3132,6 @@
    ]
   },
   {
-   "id": "dromore-13781:ch:family-02",
-   "title": "The Barron family",
-   "beats": [
-    {
-     "id": "dromore-13781:beat:familyhead:02",
-     "kind": "familyhead",
-     "chapter": "dromore-13781:ch:family-02",
-     "time": {
-      "label": "The Barron family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familypresence:02"
-     },
-     "caption": "The Barron family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familypresence:02"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "dromore-13781:family:02",
-      "label": "Barron"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:02-1901",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-02",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:02:1901"
-     },
-     "caption": "Dromore had one Barron household in 1901, headed by Bridget.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:02:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Bridget Barron",
-        "rent": "45",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:02",
-      "label": "Barron"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:02-1911",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-02",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:02:1911"
-     },
-     "caption": "Dromore had one Barron household in 1911, headed by Bridget.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:02:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Bridget Barron",
-        "rent": "71",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:02",
-      "label": "Barron"
-     }
-    }
-   ]
-  },
-  {
-   "id": "dromore-13781:ch:family-03",
-   "title": "The Doherty family",
-   "beats": [
-    {
-     "id": "dromore-13781:beat:familyhead:03",
-     "kind": "familyhead",
-     "chapter": "dromore-13781:ch:family-03",
-     "time": {
-      "label": "The Doherty family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familypresence:03"
-     },
-     "caption": "The Doherty family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familypresence:03"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "dromore-13781:family:03",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:03-1901",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-03",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:03:1901"
-     },
-     "caption": "Dromore had one Doherty household in 1901, headed by Jane.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:03:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Jane Doherty",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Michael Doherty",
-        "rent": "29",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Philip Doherty",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bridget Doherty",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Anne Doherty",
-        "rent": "20",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:03",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:03-1911",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-03",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:03:1911"
-     },
-     "caption": "Dromore had one Doherty household in 1911, headed by Jane.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:03:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Jane Doherty",
-        "rent": "71",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Michael Doherty",
-        "rent": "38",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary A Doherty",
-        "rent": "29",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:03",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:03-1926",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-03",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:03:1926"
-     },
-     "caption": "Dromore had one Doherty household in 1926, headed by Mary Anne.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:03:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Mary Anne Doherty",
-        "rent": "43",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Henry James Travers",
-        "rent": "15",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:03",
-      "label": "Doherty"
-     }
-    }
-   ]
-  },
-  {
    "id": "dromore-13781:ch:family-04",
    "title": "The Freeborn family",
    "beats": [
@@ -2426,290 +3361,6 @@
      "thread": {
       "id": "dromore-13781:family:04",
       "label": "Freeborn"
-     }
-    }
-   ]
-  },
-  {
-   "id": "dromore-13781:ch:family-05",
-   "title": "The Gallagher family",
-   "beats": [
-    {
-     "id": "dromore-13781:beat:familyhead:05",
-     "kind": "familyhead",
-     "chapter": "dromore-13781:ch:family-05",
-     "time": {
-      "label": "The Gallagher family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familypresence:05"
-     },
-     "caption": "The Gallagher family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familypresence:05"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "dromore-13781:family:05",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:05-1901",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-05",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:05:1901"
-     },
-     "caption": "Dromore had two Gallagher households in 1901, headed by Elizabeth and Anne.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:05:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Elizabeth Gallagher",
-        "rent": "78",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Peter Gallagher",
-        "rent": "46",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Gallagher",
-        "rent": "36",
-        "note": ""
-       },
-       {
-        "ref": "Visitor",
-        "name": "Ellen Doherty",
-        "rent": "25",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Anne Gallagher",
-        "rent": "58",
-        "note": ""
-       },
-       {
-        "ref": "Nephew",
-        "name": "Edward Travers",
-        "rent": "24",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:05",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:05-1911",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-05",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:05:1911"
-     },
-     "caption": "Dromore had one Gallagher household in 1911, headed by Peter.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:05:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Peter Gallagher",
-        "rent": "64",
-        "note": ""
-       },
-       {
-        "ref": "Brother",
-        "name": "Patrick Gallagher",
-        "rent": "49",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Ellen Doherty",
-        "rent": "42",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Charles J Doherty",
-        "rent": "8",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Elizabeth Doherty",
-        "rent": "2",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:05",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:05-1926",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-05",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:05:1926"
-     },
-     "caption": "Dromore had one Gallagher household in 1926, headed by Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:05:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Patrick Gallagher",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Cassie Frances Doherty",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary Anne Doherty",
-        "rent": "56",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:05",
-      "label": "Gallagher"
      }
     }
    ]
@@ -4140,181 +4791,6 @@
      "thread": {
       "id": "dromore-13781:family:14",
       "label": "Melly"
-     }
-    }
-   ]
-  },
-  {
-   "id": "dromore-13781:ch:family-16",
-   "title": "The Ward family",
-   "beats": [
-    {
-     "id": "dromore-13781:beat:familyhead:16",
-     "kind": "familyhead",
-     "chapter": "dromore-13781:ch:family-16",
-     "time": {
-      "label": "The Ward family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familypresence:16"
-     },
-     "caption": "The Ward family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familypresence:16"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "dromore-13781:family:16",
-      "label": "Ward"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:16-1901",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-16",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:16:1901"
-     },
-     "caption": "Dromore had one Ward household in 1901, headed by William.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:16:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "William Ward",
-        "rent": "58",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Margaret Ward",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Margaret Ward",
-        "rent": "21",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:16",
-      "label": "Ward"
-     }
-    },
-    {
-     "id": "dromore-13781:beat:familycensus:16-1911",
-     "kind": "familycensus",
-     "chapter": "dromore-13781:ch:family-16",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "dromore-13781",
-      "name": "Dromore",
-      "logainm_id": "13781",
-      "lat": 54.573035,
-      "lon": -8.156791,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "dromore-13781:familycensus:16:1911"
-     },
-     "caption": "Dromore had one Ward household in 1911, headed by William.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "dromore-13781:familycensus:16:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Dromore",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "William Ward",
-        "rent": "72",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Marget Ward",
-        "rent": "77",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie Ward",
-        "rent": "31",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "dromore-13781:family:16",
-      "label": "Ward"
      }
     }
    ]

@@ -27,7 +27,8 @@ except ImportError:                  # run as a script: python tools/build_story
 ROOT = bt.ROOT
 SCHEMA = 1
 BAPTISM_MIN_AGE = bt.BAPTISM_MIN_AGE
-KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyhead': 1, 'family': 2, 'baptism': 2, 'familycivil': 2, 'civil': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'householdindex': 3, 'household': 4, 'photo': 5, 'closing': 9}
+MARRIAGE_MIN_AGE = bt.MARRIAGE_MIN_AGE
+KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyhead': 1, 'family': 2, 'baptism': 2, 'marriage': 2, 'familycivil': 2, 'civil': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'householdindex': 3, 'household': 4, 'photo': 5, 'closing': 9}
 CERTAINTY = ('stated', 'accepted', 'possible')
 CAMERAS = ('parish', 'townland', 'household')
 
@@ -318,6 +319,24 @@ def uncertain_sentences(e, subject=''):
     return ' '.join(parts)
 
 
+def unclear_sentence(e, subject=''):
+    """What a single reader marked doubtful in a baptism, named: 'The page is unclear on the date and the mother's
+    name.' With a subject ('For Patrick, ') the sentence is led by it."""
+    words = e.get('unclear') or []
+    if not words:
+        return ''
+    what = words[0] if len(words) == 1 else ', '.join(words[:-1]) + ' and ' + words[-1]
+    if subject:
+        return f'{subject}the page is unclear on the {what}.'
+    return f'The page is unclear on the {what}.'
+
+
+def enough_for_story(events):
+    """A case has a story with two events, or with one parish register event (a baptism or a marriage), however
+    short (the user, 2026-12-12). Anything less has a title card and a note."""
+    return len(events) >= 2 or any(e.get('type') in ('baptism', 'marriage') for e in events)
+
+
 def baptised_when(date):
     """'on 13 October 1873', or 'in August 1875' where the register gives only the month."""
     return ('in ' if date.get('kind') == 'month' else 'on ') + date['label']
@@ -346,6 +365,8 @@ def baptism_beats(events, place, media=()):
                 cap += f" {parents} were the parents." if father and mother else f" {parents} was the parent."
             if e.get('uncertain'):
                 cap += ' ' + uncertain_sentences(e)
+            if e.get('unclear'):
+                cap += ' ' + unclear_sentence(e)
             if doubtful:
                 cap += f' The family was possibly from {town}.'
             out.append(beat('baptism', e['sort'] + '-' + e['id'].split(':')[-1], chapter, e, cap, place, media=media,
@@ -366,6 +387,9 @@ def baptism_beats(events, place, media=()):
                 if e.get('uncertain'):
                     who = e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
                     cap += ' ' + uncertain_sentences(e, f"For {who.split()[0]}, ")
+                if e.get('unclear'):
+                    who = e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
+                    cap += ' ' + unclear_sentence(e, f"For {who.split()[0]}, ")
             if doubtful:
                 names = [e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
                          for e in doubtful]
@@ -373,6 +397,42 @@ def baptism_beats(events, place, media=()):
                 cap += f' {who} {"was" if len(names) == 1 else "were"} possibly from {town}.'
             out.append(beat('baptism', f'{year}', chapter, group[0], cap, place, certainty=cert, media=media,
                             basis=group[0]['association']['basis'], events=ids))
+    return out
+
+
+def lived_sentence(e, town):
+    """Who lived at the townland, from the residences of the entry that placed the marriage. 'Both lived at X.',
+    'He lived at X.', 'The bride's parents lived at X.' With a doubtful place the verb is 'possibly lived'."""
+    via = e.get('via') or []
+    possibly = 'possibly ' if e['association']['basis'] == 'page_place_doubtful' else ''
+    own = [s for s in ('groom', 'bride') if s in via]
+    parents = [s for s in ('groom', 'bride') if s not in via and s + '_parents' in via]
+    out = []
+    if own:
+        who = 'Both' if len(own) == 2 else ('He' if own[0] == 'groom' else 'She')
+        out.append(f'{who} {possibly}lived at {town}.')
+    if parents:
+        who = 'Both sets of parents' if len(parents) == 2 else f"The {parents[0]}'s parents"
+        out.append(f'{who} {possibly}lived at {town}.')
+    return ' '.join(out)
+
+
+def marriage_beats(events, place, media=(), chapter=None):
+    """One beat for each register marriage placed at the townland. Told as stated unless every residence that placed
+    it was marked doubtful, when it is told with 'possibly'. What the reader marked unclear is named."""
+    out = []
+    town = place['name']
+    for e in events:
+        groom = next(p['name'] for p in e['people'] if p['role'] == 'groom')
+        bride = next(p['name'] for p in e['people'] if p['role'] == 'bride')
+        doubt = e['association']['basis'] == 'page_place_doubtful'
+        cap = f"{groom} and {bride} were married {baptised_when(e['date'])}. {lived_sentence(e, town)}"
+        if e.get('unclear'):
+            cap += ' ' + unclear_sentence(e)
+        out.append(beat('marriage', e['sort'] + '-' + e['id'].split(':')[-1],
+                        chapter or f"{place['townland']}:ch:marriages", e, cap, place, media=media,
+                        certainty='possible' if doubt else 'stated', basis=e['association']['basis'],
+                        events=[e['id']]))
     return out
 
 
@@ -508,19 +568,27 @@ def register_beat(ev, place, names=()):
     """The parish register as one milestone: how many baptisms and marriages it holds for the townland."""
     town = place['name']
     n, m = ev['baptisms'], ev['marriages']
-    cap = f"The parish register of Tawnawilly records {num(n)} {'baptism' if n == 1 else 'baptisms'}"
+    counted = []
+    if n:
+        counted.append(f"{num(n)} {'baptism' if n == 1 else 'baptisms'}")
+    if ev['marriages_placed'] and m:
+        counted.append(f"{num(m)} {'marriage' if m == 1 else 'marriages'}")
+    cap = f"The parish register of {ev.get('parish', 'Tawnawilly')} records {' and '.join(counted)}"
     lab = ev['date']['label']
     when = 'between ' + lab.replace(' to ', ' and ') if ' to ' in lab else 'in ' + lab
     if ev['marriages_placed']:
-        cap += f" and {num(m)} {'marriage' if m == 1 else 'marriages'} at {town} {when}."
+        cap += f" at {town} {when}."
     else:
         cap += f" at {town} {when}. Its marriage entries give no townland, so none are placed here."
-    return beat('register', 'tawnawilly', f"{place['townland']}:ch:register", ev, cap, place,
-                basis=ev['association']['basis'], events=[ev['id']], media=[COVER_FILE])
+    return beat('register', ev.get('register', 'tawnawilly'), f"{place['townland']}:ch:register", ev, cap, place,
+                basis=ev['association']['basis'], events=[ev['id']], media=[COVER_FILE] if ev.get('cover', True) else [])
 
 
 def parent_name(e):
-    """The parent a baptism names for its family: the father, else the mother when no father is recorded."""
+    """The person a register event names for its family: for a baptism the father, else the mother when no father is
+    recorded; for a marriage the party who lived at the townland (the groom unless only the bride did)."""
+    if e['type'] == 'marriage':
+        return next((p['name'] for p in e['people'] if p['role'] == e.get('whose', 'groom')), '')
     for role in ('father', 'mother'):
         who = next((p['name'] for p in e['people'] if p['role'] == role), '')
         if who:
@@ -689,7 +757,7 @@ def closing_beat(events, place, later=None):
         return beat('closing', 'end', f"{place['townland']}:ch:{ly}", later, cap, place,
                     basis=last['association']['basis'], events=[last['id']])
     return beat('closing', 'end', f"{place['townland']}:ch:" + (last['date']['label'] if last['type'] == 'census' else
-                                                 '1850s' if last['type'] == 'valuation' else 'baptisms'),
+                                                 '1850s' if last['type'] == 'valuation' else 'marriages' if last['type'] == 'marriage' else 'baptisms'),
                 last, cap, place, basis=last['association']['basis'], events=[last['id']])
 
 
@@ -760,11 +828,13 @@ def check_beat(b, by_id, known_ids, extra=frozenset()):
 
 
 def privacy_refusals(events, today):
-    """A baptism must be 100 or more years old. Census returns to 1926 are exempt (docs/ASSISTANT_GUIDE.md)."""
+    """A baptism must be 100 or more years old and a marriage 75. Census returns to 1926 are exempt (docs/ASSISTANT_GUIDE.md)."""
     keep, refused = [], []
     for ev in events:
         if ev['type'] == 'baptism' and today.year - year_of(ev) < BAPTISM_MIN_AGE:
             refused.append((ev['id'], 'under 100 years old, no beat built'))
+        elif ev['type'] == 'marriage' and today.year - year_of(ev) < MARRIAGE_MIN_AGE:
+            refused.append((ev['id'], 'under 75 years old, no beat built'))
         else:
             keep.append(ev)
     return keep, refused
@@ -789,6 +859,9 @@ def chapter_title(key, beats, display, threads=None):
         return 'Civil records'
     if key == 'census':
         return beats[0]['time']['label']
+    if key == 'marriages':
+        years = sorted({b['time']['sort'][:4] for b in beats if b['kind'] == 'marriage'})
+        return 'Marriages' if not years else 'Marriages, ' + (years[0] if len(years) == 1 else f'{years[0]} to {years[-1]}')
     if key == 'baptisms':
         years = sorted({b['time']['sort'][:4] for b in beats if b['kind'] == 'baptism'})
         if not years:
@@ -806,7 +879,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
     events = sorted(events, key=lambda e: (e['sort'], bt.TYPE_ORDER.get(e['type'], 9), e['id']))
     place = {'townland': slug, 'name': display, 'logainm_id': str(place_record.get('logainm_id', '')),
              'lat': _num(place_record.get('latitude')), 'lon': _num(place_record.get('longitude'))}
-    dated_beats = dated_photo_beats(dated or [], place) if len(events) >= 2 else []
+    dated_beats = dated_photo_beats(dated or [], place) if enough_for_story(events) else []
     later = None
     if dated_beats:
         top = max(dated_beats, key=lambda b: b['time']['sort'])
@@ -820,7 +893,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         t['key'] = 'family-' + t['id'].rsplit(':', 1)[1]
     parish, barony = place_names(place_record)
     if threads and all(x.get('auto') for x in threads):
-        added = register_families(threads, [e for e in events if e['type'] == 'baptism'], nm.get('labels'), slug)
+        added = register_families(threads, [e for e in events if e['type'] in ('baptism', 'marriage')], nm.get('labels'), slug)
         for x in threads:
             x.setdefault('key', 'family-' + x['id'].rsplit(':', 1)[1])
         if added:
@@ -840,11 +913,12 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                         span_z, nm.get('families', 0), parish, barony, span_a, span_ids)]
     tbeats = {}
     note = ''
-    if len(events) < 2:
+    if not enough_for_story(events):
         note = 'Fewer than two events are held, so there is no story to play yet.'
     else:
         vals = [e for e in events if e['type'] == 'valuation']
         baps = [e for e in events if e['type'] == 'baptism']
+        mars = [e for e in events if e['type'] == 'marriage']
         cens = [e for e in events if e['type'] == 'census']
         beats += [estate_beat(e, place, (nm.get('estate') or {}).get(e['date']['label'], ())) for e in events if e['type'] == 'estate']
         ov = load_overlay(slug)
@@ -876,12 +950,15 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                 tbeats[t['id']] = [family_head_beat(t, place)] + [family_census_beat(x, place, t) for x in t['events']]
         # a baptism joins the thread of the family named by the father's surname; the rest stay in the townland story
         left = []
-        for e in baps:
-            father = parent_name(e) if all(x.get('auto') for x in threads) else next((p['name'] for p in e['people'] if p['role'] == 'father'), '')
+        for e in baps + mars:
+            if e['type'] == 'marriage':
+                father = parent_name(e)
+            else:
+                father = parent_name(e) if all(x.get('auto') for x in threads) else next((p['name'] for p in e['people'] if p['role'] == 'father'), '')
             home = next((t for t in threads if t['id'] in tbeats and father and
                          vr_key(father.split()[-1]) in set(t.get('spellings', ()))), None)
             if home:
-                for bb in baptism_beats([e], place, parish_files or ()):
+                for bb in (marriage_beats if e['type'] == 'marriage' else baptism_beats)([e], place, parish_files or ()):
                     bb['chapter'] = f"{slug}:ch:{home['key']}"
                     tbeats[home['id']].append(bb)
             else:
@@ -894,7 +971,8 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
             beats.append(register_beat(reg, place))
         if fam.get('civil_summary'):
             beats.append(civil_summary_beat(fam['civil_summary'], place))
-        beats += baptism_beats(left, place, parish_files or ())
+        beats += baptism_beats([e for e in left if e['type'] == 'baptism'], place, parish_files or ())
+        beats += marriage_beats([e for e in left if e['type'] == 'marriage'], place, parish_files or ())
         if len(cens) > 1 and threads:
             seen = list(dict.fromkeys(x for e in cens for x in (nm.get('census') or {}).get(e['date']['label'], ())))
             # the milestone for all the returns shows the forms of the latest return that has them
@@ -1172,7 +1250,7 @@ def threads_with_register(name, today=None):
     found = sf.threads(base, name)
     added = 0
     if found and all(x.get('auto') for x in found):
-        baps = [e for e in bt.events_for(name, today or datetime.date.today())['events'] if e['type'] == 'baptism']
+        baps = [e for e in bt.events_for(name, today or datetime.date.today())['events'] if e['type'] in ('baptism', 'marriage')]
         added = register_families(found, baps, sf.names(base)['labels'], name)
     added += join_civil(found, cs.events_for(name, today or datetime.date.today()), sf.names(base)['labels'], name)[1]
     return found, added
@@ -1328,9 +1406,9 @@ def check_document(doc, events, families=0):
     for b in beats:
         problems += [f"{b.get('id', '?')}: {p}" for p in
                      check_beat(b, by_id, set(by_id), years if b.get('kind') == 'title' else ())]
-    if len([e for e in events if e.get('type') != 'household']) < 2:
+    if not enough_for_story([e for e in events if e.get('type') != 'household']):
         if len(beats) > 1:
-            problems.append('a case with fewer than two events may hold only the title beat')
+            problems.append('a case with no story may hold only the title beat')
         if not doc.get('note'):
             problems.append('a case with no story needs its note')
     return problems

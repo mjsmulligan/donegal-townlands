@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Kilgole",
  "span": {
-  "from": "1901",
+  "from": "1866",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Kilgole. Here is the story of Kilgole and its eight families, from 1901 to 1926.",
+     "caption": "Kilgole. Here is the story of Kilgole and its ten families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "kilgole:census:1901",
+       "kilgole:baptism:DRH-B-p005-r27",
        "kilgole:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "kilgole:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "kilgole:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "kilgole:ch:register",
+     "time": {
+      "label": "1866 to 1872",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "kilgole",
+      "name": "Kilgole",
+      "logainm_id": "13903",
+      "lat": 54.59586,
+      "lon": -8.125419,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "kilgole:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism and one marriage at Kilgole between 1866 and 1872.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "kilgole:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -978,6 +1019,174 @@
      "thread": {
       "id": "kilgole:family:03",
       "label": "Hammond"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kilgole:ch:family-09",
+   "title": "The Keenan family",
+   "beats": [
+    {
+     "id": "kilgole:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "kilgole:ch:family-09",
+     "time": {
+      "label": "The Keenan family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "kilgole",
+      "name": "Kilgole",
+      "logainm_id": "13903",
+      "lat": 54.59586,
+      "lon": -8.125419,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "kilgole:familypresence:09"
+     },
+     "caption": "The Keenan family appear in the records in 1866.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "kilgole:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "kilgole:family:09",
+      "label": "Keenan"
+     }
+    },
+    {
+     "id": "kilgole:beat:baptism:1866-11-11-DRH-B-p005-r27",
+     "kind": "baptism",
+     "chapter": "kilgole:ch:family-09",
+     "time": {
+      "label": "11 November 1866",
+      "iso": "1866-11-11",
+      "sort": "1866-11-11",
+      "approximate": false
+     },
+     "place": {
+      "townland": "kilgole",
+      "name": "Kilgole",
+      "logainm_id": "13903",
+      "lat": 54.59586,
+      "lon": -8.125419,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "kilgole:baptism:DRH-B-p005-r27"
+     },
+     "caption": "Margarita Keenan was baptised on 11 November 1866. Jacobus Keenan and Margarita McGonigle were the parents. The page is unclear on the child's name and mother's name. The family was possibly from Kilgole.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "kilgole:baptism:DRH-B-p005-r27"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 13200,
+     "audio": null,
+     "thread": {
+      "id": "kilgole:family:09",
+      "label": "Keenan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kilgole:ch:family-10",
+   "title": "The Kerrigan family",
+   "beats": [
+    {
+     "id": "kilgole:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "kilgole:ch:family-10",
+     "time": {
+      "label": "The Kerrigan family",
+      "iso": "1872",
+      "sort": "1872-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "kilgole",
+      "name": "Kilgole",
+      "logainm_id": "13903",
+      "lat": 54.59586,
+      "lon": -8.125419,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "kilgole:familypresence:10"
+     },
+     "caption": "The Kerrigan family appear in the records in 1872.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "kilgole:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "kilgole:family:10",
+      "label": "Kerrigan"
+     }
+    },
+    {
+     "id": "kilgole:beat:marriage:1872-06-16-DRH-M-p011-r114",
+     "kind": "marriage",
+     "chapter": "kilgole:ch:family-10",
+     "time": {
+      "label": "16 June 1872",
+      "iso": "1872-06-16",
+      "sort": "1872-06-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "kilgole",
+      "name": "Kilgole",
+      "logainm_id": "13903",
+      "lat": 54.59586,
+      "lon": -8.125419,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "kilgole:marriage:DRH-M-p011-r114"
+     },
+     "caption": "Martinus Kerrigan and Eleonora Hanigan were married on 16 June 1872. Both possibly lived at Kilgole. The page is unclear on the date, groom's name and bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "kilgole:marriage:DRH-M-p011-r114"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 11200,
+     "audio": null,
+     "thread": {
+      "id": "kilgole:family:10",
+      "label": "Kerrigan"
      }
     }
    ]

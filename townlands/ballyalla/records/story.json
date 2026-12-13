@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ballyalla",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballyalla. Here is the story of Ballyalla and its four families, from 1901 to 1926.",
+     "caption": "Ballyalla. Here is the story of Ballyalla and its six families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ballyalla:census:1901",
+       "ballyalla:baptism:DRH-B-p008-r67",
        "ballyalla:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballyalla:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "ballyalla:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "ballyalla:ch:register",
+     "time": {
+      "label": "1867 to 1875",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism and three marriages at Ballyalla between 1867 and 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -973,8 +1014,8 @@
      "chapter": "ballyalla:ch:family-03",
      "time": {
       "label": "The Hegarty family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1867",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -989,7 +1030,7 @@
       "stage": "map",
       "open_card": "ballyalla:familypresence:03"
      },
-     "caption": "The Hegarty family appear in the records from 1901 to 1926.",
+     "caption": "The Hegarty family appear in the records from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1000,6 +1041,45 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballyalla:family:03",
+      "label": "Hegarty"
+     }
+    },
+    {
+     "id": "ballyalla:beat:baptism:1867-05-25-DRH-B-p008-r67",
+     "kind": "baptism",
+     "chapter": "ballyalla:ch:family-03",
+     "time": {
+      "label": "25 May 1867",
+      "iso": "1867-05-25",
+      "sort": "1867-05-25",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:baptism:DRH-B-p008-r67"
+     },
+     "caption": "Maria Hegarty was baptised on 25 May 1867. Thomas Hegarty and Alicia Carron were the parents. The family was possibly from Ballyalla.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:baptism:DRH-B-p008-r67"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 8800,
      "audio": null,
      "thread": {
       "id": "ballyalla:family:03",
@@ -1205,6 +1285,213 @@
      "thread": {
       "id": "ballyalla:family:03",
       "label": "Hegarty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballyalla:ch:family-05",
+   "title": "The Greer family",
+   "beats": [
+    {
+     "id": "ballyalla:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "ballyalla:ch:family-05",
+     "time": {
+      "label": "The Greer family",
+      "iso": "1873",
+      "sort": "1873-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:familypresence:05"
+     },
+     "caption": "The Greer family appear in the records in 1873.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballyalla:family:05",
+      "label": "Greer"
+     }
+    },
+    {
+     "id": "ballyalla:beat:marriage:1873-02-23-DRH-M-p012-r129",
+     "kind": "marriage",
+     "chapter": "ballyalla:ch:family-05",
+     "time": {
+      "label": "23 February 1873",
+      "iso": "1873-02-23",
+      "sort": "1873-02-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:marriage:DRH-M-p012-r129"
+     },
+     "caption": "Jacobus Trower and Maria Greer were married on 23 February 1873. She possibly lived at Ballyalla. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:marriage:DRH-M-p012-r129"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "ballyalla:family:05",
+      "label": "Greer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballyalla:ch:family-06",
+   "title": "The McElhar family",
+   "beats": [
+    {
+     "id": "ballyalla:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "ballyalla:ch:family-06",
+     "time": {
+      "label": "The McElhar family",
+      "iso": "1874",
+      "sort": "1874-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:familypresence:06"
+     },
+     "caption": "The McElhar family appear in the records from 1874 to 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballyalla:family:06",
+      "label": "McElhar"
+     }
+    },
+    {
+     "id": "ballyalla:beat:marriage:1874-02-15-DRH-M-p013-r142",
+     "kind": "marriage",
+     "chapter": "ballyalla:ch:family-06",
+     "time": {
+      "label": "15 February 1874",
+      "iso": "1874-02-15",
+      "sort": "1874-02-15",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:marriage:DRH-M-p013-r142"
+     },
+     "caption": "Joannes Carr and Brigida Mullen were married on 15 February 1874. He possibly lived at Ballyalla. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:marriage:DRH-M-p013-r142"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "ballyalla:family:06",
+      "label": "McElhar"
+     }
+    },
+    {
+     "id": "ballyalla:beat:marriage:1875-02-07-DRH-M-p014-r152",
+     "kind": "marriage",
+     "chapter": "ballyalla:ch:family-06",
+     "time": {
+      "label": "7 February 1875",
+      "iso": "1875-02-07",
+      "sort": "1875-02-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballyalla",
+      "name": "Ballyalla",
+      "logainm_id": "13889",
+      "lat": 54.575603,
+      "lon": -8.067356,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballyalla:marriage:DRH-M-p014-r152"
+     },
+     "caption": "Jacobus Langan and Margarita Carr were married on 7 February 1875. She lived at Ballyalla.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballyalla:marriage:DRH-M-p014-r152"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballyalla:family:06",
+      "label": "McElhar"
      }
     }
    ]

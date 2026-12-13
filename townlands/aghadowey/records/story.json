@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Aghadowey",
  "span": {
-  "from": "1911",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1911-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Aghadowey. Here is the story of Aghadowey and its ten families, from 1911 to 1926.",
+     "caption": "Aghadowey. Here is the story of Aghadowey and its ten families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "aghadowey:census:1911",
+       "aghadowey:baptism:DRH-B-p007-r51",
        "aghadowey:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "aghadowey:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "aghadowey:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "aghadowey:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Aghadowey in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
      "audio": null
     }
    ]
@@ -276,6 +317,244 @@
    ]
   },
   {
+   "id": "aghadowey:ch:family-03",
+   "title": "The Gallagher family",
+   "beats": [
+    {
+     "id": "aghadowey:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "aghadowey:ch:family-03",
+     "time": {
+      "label": "The Gallagher family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:familypresence:03"
+     },
+     "caption": "The Gallagher family appear in the records from 1867 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:familypresence:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "aghadowey:family:03",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "aghadowey:beat:baptism:1867-03-03-DRH-B-p007-r51",
+     "kind": "baptism",
+     "chapter": "aghadowey:ch:family-03",
+     "time": {
+      "label": "3 March 1867",
+      "iso": "1867-03-03",
+      "sort": "1867-03-03",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:baptism:DRH-B-p007-r51"
+     },
+     "caption": "Catharina Gallagher was baptised on 3 March 1867. Patricius Gallagher and Catharina Hilly were the parents. The family was possibly from Aghadowey.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:baptism:DRH-B-p007-r51"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 8800,
+     "audio": null,
+     "thread": {
+      "id": "aghadowey:family:03",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "aghadowey:beat:familycensus:03-1911",
+     "kind": "familycensus",
+     "chapter": "aghadowey:ch:family-03",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:familycensus:03:1911"
+     },
+     "caption": "Aghadowey had one Gallagher household in 1911, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:familycensus:03:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Aghadowey",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Patrick Gallagher",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Gallagher",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Gallagher",
+        "rent": "11",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Catherine Gallagher",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah Jane Gallagher",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Catherine Gallagher",
+        "rent": "82",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "aghadowey:family:03",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "aghadowey:beat:familycensus:03-1926",
+     "kind": "familycensus",
+     "chapter": "aghadowey:ch:family-03",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:familycensus:03:1926"
+     },
+     "caption": "Aghadowey had one Gallagher household in 1926, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:familycensus:03:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Aghadowey",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Patrick Gallagher",
+        "rent": "63",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary Gallagher",
+        "rent": "69",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Patrick Gallagher",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Patrick Gallagher",
+        "rent": "6",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "aghadowey:family:03",
+      "label": "Gallagher"
+     }
+    }
+   ]
+  },
+  {
    "id": "aghadowey:ch:family-02",
    "title": "The Fyffe family",
    "beats": [
@@ -464,205 +743,6 @@
      "thread": {
       "id": "aghadowey:family:02",
       "label": "Fyffe"
-     }
-    }
-   ]
-  },
-  {
-   "id": "aghadowey:ch:family-03",
-   "title": "The Gallagher family",
-   "beats": [
-    {
-     "id": "aghadowey:beat:familyhead:03",
-     "kind": "familyhead",
-     "chapter": "aghadowey:ch:family-03",
-     "time": {
-      "label": "The Gallagher family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "aghadowey",
-      "name": "Aghadowey",
-      "logainm_id": "13887",
-      "lat": 54.586348,
-      "lon": -8.051562,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "aghadowey:familypresence:03"
-     },
-     "caption": "The Gallagher family appear in the records from 1911 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "aghadowey:familypresence:03"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "aghadowey:family:03",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "aghadowey:beat:familycensus:03-1911",
-     "kind": "familycensus",
-     "chapter": "aghadowey:ch:family-03",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "aghadowey",
-      "name": "Aghadowey",
-      "logainm_id": "13887",
-      "lat": 54.586348,
-      "lon": -8.051562,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "aghadowey:familycensus:03:1911"
-     },
-     "caption": "Aghadowey had one Gallagher household in 1911, headed by Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "aghadowey:familycensus:03:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Aghadowey",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Patrick Gallagher",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Gallagher",
-        "rent": "52",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Gallagher",
-        "rent": "11",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Catherine Gallagher",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Sarah Jane Gallagher",
-        "rent": "13",
-        "note": ""
-       },
-       {
-        "ref": "Mother",
-        "name": "Catherine Gallagher",
-        "rent": "82",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "aghadowey:family:03",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "aghadowey:beat:familycensus:03-1926",
-     "kind": "familycensus",
-     "chapter": "aghadowey:ch:family-03",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "aghadowey",
-      "name": "Aghadowey",
-      "logainm_id": "13887",
-      "lat": 54.586348,
-      "lon": -8.051562,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "aghadowey:familycensus:03:1926"
-     },
-     "caption": "Aghadowey had one Gallagher household in 1926, headed by Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "aghadowey:familycensus:03:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Aghadowey",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Patrick Gallagher",
-        "rent": "63",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary Gallagher",
-        "rent": "69",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Patrick Gallagher",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Patrick Gallagher",
-        "rent": "6",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "aghadowey:family:03",
-      "label": "Gallagher"
      }
     }
    ]

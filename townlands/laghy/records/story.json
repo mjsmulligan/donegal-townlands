@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Laghy",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1930"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,12 +35,12 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Laghy, in Irish An Lathaigh. Here is the story of Laghy and its 30 families, from 1901 to 1930.",
+     "caption": "Laghy, in Irish An Lathaigh. Here is the story of Laghy and its 31 families, from 1867 to 1930.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:census:1901",
+       "laghy:baptism:DRH-B-p007-r49",
        "laghy:census:1926",
        "laghy:civil:CIV-D-prov-009:deceased"
       ],
@@ -48,6 +48,47 @@
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "laghy:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "laghy:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "laghy:ch:register",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one baptism at Laghy in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
      "audio": null
     }
    ]
@@ -1662,6 +1703,90 @@
      "thread": {
       "id": "laghy:family:17",
       "label": "McClay"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laghy:ch:family-31",
+   "title": "The McCaddon family",
+   "beats": [
+    {
+     "id": "laghy:beat:familyhead:31",
+     "kind": "familyhead",
+     "chapter": "laghy:ch:family-31",
+     "time": {
+      "label": "The McCaddon family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familypresence:31"
+     },
+     "caption": "The McCaddon family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familypresence:31"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:31",
+      "label": "McCaddon"
+     }
+    },
+    {
+     "id": "laghy:beat:baptism:1867-02-28-DRH-B-p007-r49",
+     "kind": "baptism",
+     "chapter": "laghy:ch:family-31",
+     "time": {
+      "label": "28 February 1867",
+      "iso": "1867-02-28",
+      "sort": "1867-02-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:baptism:DRH-B-p007-r49"
+     },
+     "caption": "Georgius McCaddon was baptised on 28 February 1867. Gulielmus McCaddon and Anna Tunny were the parents. The family was possibly from Laghy.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:baptism:DRH-B-p007-r49"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 8800,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:31",
+      "label": "McCaddon"
      }
     }
    ]

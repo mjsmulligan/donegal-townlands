@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumnahoul",
  "span": {
-  "from": "1901",
+  "from": "1869",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1869-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumnahoul, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumnahoul and its ten families, from 1901 to 1926.",
+     "caption": "Drumnahoul, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumnahoul and its ten families, from 1869 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumnahoul:census:1901",
+       "drumnahoul:marriage:DRH-M-p007-r60",
        "drumnahoul:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 10400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumnahoul:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "drumnahoul:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "drumnahoul:ch:register",
+     "time": {
+      "label": "1869",
+      "iso": "1869",
+      "sort": "1869-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumnahoul",
+      "name": "Drumnahoul",
+      "logainm_id": "14279",
+      "lat": 54.655672,
+      "lon": -8.046802,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnahoul:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records one marriage at Drumnahoul in 1869.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnahoul:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
      "audio": null
     }
    ]
@@ -788,6 +829,270 @@
    ]
   },
   {
+   "id": "drumnahoul:ch:family-06",
+   "title": "The Lawn family",
+   "beats": [
+    {
+     "id": "drumnahoul:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "drumnahoul:ch:family-06",
+     "time": {
+      "label": "The Lawn family",
+      "iso": "1869",
+      "sort": "1869-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumnahoul",
+      "name": "Drumnahoul",
+      "logainm_id": "14279",
+      "lat": 54.655672,
+      "lon": -8.046802,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnahoul:familypresence:06"
+     },
+     "caption": "The Lawn family appear in the records from 1869 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnahoul:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "drumnahoul:family:06",
+      "label": "Lawn"
+     }
+    },
+    {
+     "id": "drumnahoul:beat:marriage:1869-10-14-DRH-M-p007-r60",
+     "kind": "marriage",
+     "chapter": "drumnahoul:ch:family-06",
+     "time": {
+      "label": "14 October 1869",
+      "iso": "1869-10-14",
+      "sort": "1869-10-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumnahoul",
+      "name": "Drumnahoul",
+      "logainm_id": "14279",
+      "lat": 54.655672,
+      "lon": -8.046802,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnahoul:marriage:DRH-M-p007-r60"
+     },
+     "caption": "Edwardus Lawn and Brigida Likely were married on 14 October 1869. He possibly lived at Drumnahoul. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnahoul:marriage:DRH-M-p007-r60"
+      ],
+      "basis": "page_place_doubtful",
+      "certainty": "possible"
+     },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "drumnahoul:family:06",
+      "label": "Lawn"
+     }
+    },
+    {
+     "id": "drumnahoul:beat:familycensus:06-1901",
+     "kind": "familycensus",
+     "chapter": "drumnahoul:ch:family-06",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumnahoul",
+      "name": "Drumnahoul",
+      "logainm_id": "14279",
+      "lat": 54.655672,
+      "lon": -8.046802,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnahoul:familycensus:06:1901"
+     },
+     "caption": "Drumnahoul had one Lawn household in 1901, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnahoul:familycensus:06:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Drumnahoul",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Lawn",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Mary Jane Bell",
+        "rent": "28",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumnahoul:family:06",
+      "label": "Lawn"
+     }
+    },
+    {
+     "id": "drumnahoul:beat:familycensus:06-1911",
+     "kind": "familycensus",
+     "chapter": "drumnahoul:ch:family-06",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumnahoul",
+      "name": "Drumnahoul",
+      "logainm_id": "14279",
+      "lat": 54.655672,
+      "lon": -8.046802,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnahoul:familycensus:06:1911"
+     },
+     "caption": "Drumnahoul had two Lawn households in 1911, headed by Robert and James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnahoul:familycensus:06:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Drumnahoul",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Robert Lawn",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Jane Lawn",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margaret Lawn",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Charles Lawn",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Jane Lawn",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Jas Lawn",
+        "rent": "11",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Anthony Lawn",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph Lawn",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "James Lawn",
+        "rent": "67",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Mary Jane Bell",
+        "rent": "38",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumnahoul:family:06",
+      "label": "Lawn"
+     }
+    }
+   ]
+  },
+  {
    "id": "drumnahoul:ch:family-02",
    "title": "The Cassidy family",
    "beats": [
@@ -1163,231 +1468,6 @@
      "thread": {
       "id": "drumnahoul:family:05",
       "label": "Hammond"
-     }
-    }
-   ]
-  },
-  {
-   "id": "drumnahoul:ch:family-06",
-   "title": "The Lawn family",
-   "beats": [
-    {
-     "id": "drumnahoul:beat:familyhead:06",
-     "kind": "familyhead",
-     "chapter": "drumnahoul:ch:family-06",
-     "time": {
-      "label": "The Lawn family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumnahoul",
-      "name": "Drumnahoul",
-      "logainm_id": "14279",
-      "lat": 54.655672,
-      "lon": -8.046802,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumnahoul:familypresence:06"
-     },
-     "caption": "The Lawn family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumnahoul:familypresence:06"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "drumnahoul:family:06",
-      "label": "Lawn"
-     }
-    },
-    {
-     "id": "drumnahoul:beat:familycensus:06-1901",
-     "kind": "familycensus",
-     "chapter": "drumnahoul:ch:family-06",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumnahoul",
-      "name": "Drumnahoul",
-      "logainm_id": "14279",
-      "lat": 54.655672,
-      "lon": -8.046802,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumnahoul:familycensus:06:1901"
-     },
-     "caption": "Drumnahoul had one Lawn household in 1901, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumnahoul:familycensus:06:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Drumnahoul",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James Lawn",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Mary Jane Bell",
-        "rent": "28",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "drumnahoul:family:06",
-      "label": "Lawn"
-     }
-    },
-    {
-     "id": "drumnahoul:beat:familycensus:06-1911",
-     "kind": "familycensus",
-     "chapter": "drumnahoul:ch:family-06",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumnahoul",
-      "name": "Drumnahoul",
-      "logainm_id": "14279",
-      "lat": 54.655672,
-      "lon": -8.046802,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumnahoul:familycensus:06:1911"
-     },
-     "caption": "Drumnahoul had two Lawn households in 1911, headed by Robert and James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumnahoul:familycensus:06:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Drumnahoul",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Robert Lawn",
-        "rent": "53",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Jane Lawn",
-        "rent": "48",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Margaret Lawn",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Charles Lawn",
-        "rent": "14",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Jane Lawn",
-        "rent": "13",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert Jas Lawn",
-        "rent": "11",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Anthony Lawn",
-        "rent": "9",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Joseph Lawn",
-        "rent": "5",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "James Lawn",
-        "rent": "67",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Mary Jane Bell",
-        "rent": "38",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "drumnahoul:family:06",
-      "label": "Lawn"
      }
     }
    ]

@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ballymagrorty",
  "span": {
-  "from": "1901",
+  "from": "1866",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballymagrorty, in Irish Baile Mhic Rabhartaigh. Here is the story of Ballymagrorty and its fourteen families, from 1901 to 1926.",
+     "caption": "Ballymagrorty, in Irish Baile Mhic Rabhartaigh. Here is the story of Ballymagrorty and its 23 families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ballymagrorty:census:1901",
+       "ballymagrorty:marriage:DRH-M-p004-r2",
        "ballymagrorty:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "ballymagrorty:ch:register",
+     "time": {
+      "label": "1866 to 1875",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records three baptisms and nine marriages at Ballymagrorty between 1866 and 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -483,8 +524,8 @@
      "chapter": "ballymagrorty:ch:family-07",
      "time": {
       "label": "The McCafferty family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1868",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -499,7 +540,7 @@
       "stage": "map",
       "open_card": "ballymagrorty:familypresence:07"
      },
-     "caption": "The McCafferty family appear in the records from 1901 to 1926.",
+     "caption": "The McCafferty family appear in the records from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -510,6 +551,84 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:07",
+      "label": "McCafferty"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1868-08-30-DRH-M-p006-r41",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-07",
+     "time": {
+      "label": "30 August 1868",
+      "iso": "1868-08-30",
+      "sort": "1868-08-30",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p006-r41"
+     },
+     "caption": "Joannes McCafferty and Maria Campbell were married on 30 August 1868. He lived at Ballymagrorty.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p006-r41"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:07",
+      "label": "McCafferty"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1869-02-05-DRH-M-p007-r53",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-07",
+     "time": {
+      "label": "5 February 1869",
+      "iso": "1869-02-05",
+      "sort": "1869-02-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p007-r53"
+     },
+     "caption": "Joannes Mulharty and Catherina McCafferty were married on 5 February 1869. She lived at Ballymagrorty.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p007-r53"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null,
      "thread": {
       "id": "ballymagrorty:family:07",
@@ -1519,6 +1638,801 @@
      "thread": {
       "id": "ballymagrorty:family:11",
       "label": "McMullin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-15",
+   "title": "The McCartney family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-15",
+     "time": {
+      "label": "The McCartney family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:15"
+     },
+     "caption": "The McCartney family appear in the records in 1866.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:15"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:15",
+      "label": "McCartney"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1866-10-01-DRH-M-p004-r2",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-15",
+     "time": {
+      "label": "1 October 1866",
+      "iso": "1866-10-01",
+      "sort": "1866-10-01",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p004-r2"
+     },
+     "caption": "Patricius Slevin and Anna McCartney were married on 1 October 1866. She lived at Ballymagrorty.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p004-r2"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:15",
+      "label": "McCartney"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-16",
+   "title": "The McGarrigle family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-16",
+     "time": {
+      "label": "The McGarrigle family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:16"
+     },
+     "caption": "The McGarrigle family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:16"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:16",
+      "label": "McGarrigle"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1867-01-24-DRH-M-p004-r10",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-16",
+     "time": {
+      "label": "24 January 1867",
+      "iso": "1867-01-24",
+      "sort": "1867-01-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p004-r10"
+     },
+     "caption": "Thomas McGarrigle and Catharina McGonigle were married on 24 January 1867. The groom's parents lived at Ballymagrorty.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p004-r10"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:16",
+      "label": "McGarrigle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-17",
+   "title": "The McNulty family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:17",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-17",
+     "time": {
+      "label": "The McNulty family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:17"
+     },
+     "caption": "The McNulty family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:17"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:17",
+      "label": "McNulty"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:baptism:1867-07-14-DRH-B-p009-r80",
+     "kind": "baptism",
+     "chapter": "ballymagrorty:ch:family-17",
+     "time": {
+      "label": "14 July 1867",
+      "iso": "1867-07-14",
+      "sort": "1867-07-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:baptism:DRH-B-p009-r80"
+     },
+     "caption": "Margarita McNulty was baptised on 14 July 1867. Michael McNulty and Maria McCafferty were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:baptism:DRH-B-p009-r80"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:17",
+      "label": "McNulty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-18",
+   "title": "The Gorman family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:18",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-18",
+     "time": {
+      "label": "The Gorman family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:18"
+     },
+     "caption": "The Gorman family appear in the records from 1867 to 1874.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:18"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:18",
+      "label": "Gorman"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:baptism:1867-07-21-DRH-B-p009-r82",
+     "kind": "baptism",
+     "chapter": "ballymagrorty:ch:family-18",
+     "time": {
+      "label": "21 July 1867",
+      "iso": "1867-07-21",
+      "sort": "1867-07-21",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:baptism:DRH-B-p009-r82"
+     },
+     "caption": "Hugo Gorman was baptised on 21 July 1867. Lucas Gorman and Margarita McCafferty were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:baptism:DRH-B-p009-r82"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:18",
+      "label": "Gorman"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1874-07-27-DRH-M-p014-r144",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-18",
+     "time": {
+      "label": "27 July 1874",
+      "iso": "1874-07-27",
+      "sort": "1874-07-27",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p014-r144"
+     },
+     "caption": "Michael Gorman and Rosa Keenan were married on 27 July 1874. The groom's parents lived at Ballymagrorty.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p014-r144"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:18",
+      "label": "Gorman"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-19",
+   "title": "The Moohan family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:19",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-19",
+     "time": {
+      "label": "The Moohan family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:19"
+     },
+     "caption": "The Moohan family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:19"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:19",
+      "label": "Moohan"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:baptism:1867-08-16-DRH-B-p009-r91",
+     "kind": "baptism",
+     "chapter": "ballymagrorty:ch:family-19",
+     "time": {
+      "label": "16 August 1867",
+      "iso": "1867-08-16",
+      "sort": "1867-08-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:baptism:DRH-B-p009-r91"
+     },
+     "caption": "Brigida Moohan was baptised on 16 August 1867. Patricius Moohan and Joanna Gallagher were the parents. The page is unclear on the child's name and father's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:baptism:DRH-B-p009-r91"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10800,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:19",
+      "label": "Moohan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-20",
+   "title": "The McClanahan family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:20",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-20",
+     "time": {
+      "label": "The McClanahan family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:20"
+     },
+     "caption": "The McClanahan family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:20"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:20",
+      "label": "McClanahan"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1867-12-16-DRH-M-p005-r31",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-20",
+     "time": {
+      "label": "16 December 1867",
+      "iso": "1867-12-16",
+      "sort": "1867-12-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p005-r31"
+     },
+     "caption": "Patricius McClanahan and Margarita Gibbons were married on 16 December 1867. He lived at Ballymagrorty. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p005-r31"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:20",
+      "label": "McClanahan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-21",
+   "title": "The Mulhartagh family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:21",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-21",
+     "time": {
+      "label": "The Mulhartagh family",
+      "iso": "1872",
+      "sort": "1872-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:21"
+     },
+     "caption": "The Mulhartagh family appear in the records in 1872.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:21"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:21",
+      "label": "Mulhartagh"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1872-11-07-DRH-M-p012-r118",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-21",
+     "time": {
+      "label": "7 November 1872",
+      "iso": "1872-11-07",
+      "sort": "1872-11-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p012-r118"
+     },
+     "caption": "Joannes Mulhartagh and Brigida Gallagher were married on 7 November 1872. He lived at Ballymagrorty.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p012-r118"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:21",
+      "label": "Mulhartagh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-22",
+   "title": "The McCaffrey family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:22",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-22",
+     "time": {
+      "label": "The McCaffrey family",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:22"
+     },
+     "caption": "The McCaffrey family appear in the records in 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:22"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:22",
+      "label": "McCaffrey"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1875-05-06-DRH-M-p015-r157",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-22",
+     "time": {
+      "label": "6 May 1875",
+      "iso": "1875-05-06",
+      "sort": "1875-05-06",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p015-r157"
+     },
+     "caption": "Georgius McCaffrey and Margarita Trower were married on 6 May 1875. He lived at Ballymagrorty.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p015-r157"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:22",
+      "label": "McCaffrey"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballymagrorty:ch:family-23",
+   "title": "The Keenan family",
+   "beats": [
+    {
+     "id": "ballymagrorty:beat:familyhead:23",
+     "kind": "familyhead",
+     "chapter": "ballymagrorty:ch:family-23",
+     "time": {
+      "label": "The Keenan family",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:familypresence:23"
+     },
+     "caption": "The Keenan family appear in the records in 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:familypresence:23"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:23",
+      "label": "Keenan"
+     }
+    },
+    {
+     "id": "ballymagrorty:beat:marriage:1875-05-16-DRH-M-p015-r159",
+     "kind": "marriage",
+     "chapter": "ballymagrorty:ch:family-23",
+     "time": {
+      "label": "16 May 1875",
+      "iso": "1875-05-16",
+      "sort": "1875-05-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballymagrorty",
+      "name": "Ballymagrorty",
+      "logainm_id": "13865",
+      "lat": 54.553659,
+      "lon": -8.061094,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballymagrorty:marriage:DRH-M-p015-r159"
+     },
+     "caption": "Joannes Walsh and Ellena Keenan were married on 16 May 1875. She lived at Ballymagrorty. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballymagrorty:marriage:DRH-M-p015-r159"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballymagrorty:family:23",
+      "label": "Keenan"
      }
     }
    ]

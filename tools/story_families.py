@@ -333,48 +333,56 @@ def add_register_years(thread, years):
         thread['span'] = z - a
 
 
-MARRIAGES = bt.NORMALISED.parent / 'tawnawilly_marriages_normalised.csv'
-
-
 def register_event(name, today, display=None):
+    """The parish register as one milestone: how many baptisms and marriages it holds for the townland. A
+    townland belongs to one parish, so the first register that holds something for it speaks for it."""
     place_id = bt.case_logainm_id(build.ROOT / 'townlands' / name)
-    """The parish register as one milestone: how many baptisms and marriages it holds for the townland.
-    Counts the same rows the baptism events are made from (place stated or doubtful, reading agreed, resolved or
-    disputed, a day or only a month, 100 years old). A marriage entry has no
-    townland column, so marriages are counted only if the file gains one; until then none can be placed."""
-    if not bt.NORMALISED.is_file():
+    for key, cfg in bt.REGISTERS.items():
+        found = _register_milestone(key, cfg, name, today, display, place_id)
+        if found:
+            return found
+    return None
+
+
+def _register_milestone(key, cfg, name, today, display, place_id):
+    """The milestone for one register. Counts the same rows the baptism events are made from (place stated or
+    doubtful, reading published for that register, a day or only a month, 100 years old). A register whose marriage
+    entries carry no townland column places none of them here."""
+    if not cfg['normalised'].is_file():
         return None
-    raw = {r['row_id']: r for r in bt.read_rows(bt.REGISTER)} if bt.REGISTER.is_file() else {}
+    raw = {r['row_id']: r for r in bt.read_rows(cfg['raw'])} if cfg['raw'].is_file() else {}
     years = []
-    for n in bt.read_rows(bt.NORMALISED):
+    for n in bt.read_rows(cfg['normalised']):
         if not bt.at_townland(n, display or name, place_id):
             continue
-        if (n.get('townland_status') or '').strip() not in bt.PLACE_STATED + bt.PLACE_DOUBTFUL:
+        if (n.get('townland_status') or '').strip() not in cfg['stated'] + cfg['doubtful']:
             continue
-        if (n.get('raw_status') or raw.get(n['row_id'], {}).get('status')) not in bt.PUBLISHED_READINGS:
+        if (n.get('raw_status') or raw.get(n['row_id'], {}).get('status')) not in cfg['readings']:
             continue
         y = (n.get('date_iso') or '')[:4]
         if y.isdigit() and today.year - int(y) >= bt.BAPTISM_MIN_AGE:
             years.append(int(y))
-    if not years:
+    marriages, placed, marry_years = 0, False, []
+    if cfg['marriages'].is_file():
+        rows = bt.read_rows(cfg['marriages'])
+        if rows and 'groom_logainm_id' in rows[0]:          # a register whose marriage entries carry residences
+            placed = True
+            found = [e for e in bt.marriage_events(display or name, today, place_id)[0] if e['register'] == key]
+            marriages = len(found)
+            marry_years = [int(e['sort'][:4]) for e in found]
+    if not years and not marry_years:
         return None
-    marriages = 0
-    placed = False
-    if MARRIAGES.is_file():
-        rows = bt.read_rows(MARRIAGES)
-        placed = bool(rows) and 'townland' in rows[0]
-        if placed:
-            marriages = sum(1 for r in rows if (r.get('townland') or '').strip().casefold() == name.casefold())
-    a, z = min(years), max(years)
+    a, z = min(years + marry_years), max(years + marry_years)
     label = str(a) if a == z else f'{a} to {z}'
     text = f'{len(years)} baptisms' + (f' and {marriages} marriages' if placed else '') + f' naming {display or name}, {label}.'
     return {
-        'id': f'{name.lower()}:register:tawnawilly', 'type': 'register', 'milestone': False,
+        'id': f'{name.lower()}:register:{key}', 'type': 'register', 'milestone': False, 'register': key,
+        'parish': cfg['parish'], 'cover': cfg['cover'],
         'date': {'kind': 'range', 'label': label, 'iso': str(a)}, 'sort': f'{a}-01-01', 'approximate_sort': True,
-        'title': 'The Tawnawilly parish register', 'text': text, 'people': [], 'media': [],
+        'title': f"The {cfg['parish']} parish register", 'text': text, 'people': [], 'media': [],
         'baptisms': len(years), 'marriages': marriages, 'marriages_placed': placed,
         'association': {'basis': 'page_place', 'label': 'The place is written on the page.'},
-        'source': {'label': bt.REGISTER_LABEL, 'url': 'https://registers.nli.ie/registers/vtls000631954', 'reference': 'baptisms'},
+        'source': {'label': cfg['label'], 'url': cfg['url'], 'reference': 'baptisms'},
     }
 
 

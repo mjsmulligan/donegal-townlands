@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ballintra",
  "span": {
-  "from": "1868",
+  "from": "1866",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1868-01-01",
+      "sort": "1866-01-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballintra, in Irish Baile an tSratha. Here is the story of Ballintra and its 94 families, from 1868 to 1926.",
+     "caption": "Ballintra, in Irish Baile an tSratha. Here is the story of Ballintra and its 110 families, from 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ballintra:census:1901",
-       "ballintra:census:1926",
-       "ballintra:civil:CIV-M-laghey-1868-026:bride"
+       "ballintra:baptism:DRH-B-p004-r1",
+       "ballintra:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "ballintra:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "ballintra:ch:register",
+     "time": {
+      "label": "1866 to 1875",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records nine baptisms and 25 marriages at Ballintra between 1866 and 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
      "audio": null
     }
    ]
@@ -1167,471 +1207,6 @@
    ]
   },
   {
-   "id": "ballintra:ch:family-15",
-   "title": "The Colvin family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:15",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-15",
-     "time": {
-      "label": "The Colvin family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:15"
-     },
-     "caption": "The Colvin family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:15"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:15",
-      "label": "Colvin"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:15-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-15",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:15:1901"
-     },
-     "caption": "Ballintra had three Colvin households in 1901, headed by two named William and David.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:15:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 5600,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "William Colvin",
-        "rent": "52",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Eliza Colvin",
-        "rent": "48",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James Colvin",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Annie R Colvin",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "David Colvin",
-        "rent": "54",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Ann Jane Colvin",
-        "rent": "35",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Catherine Colvin",
-        "rent": "31",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 3",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "William Colvin",
-        "rent": "28",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Susan Colvin",
-        "rent": "25",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Vilot Jane Colvin",
-        "rent": "0",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:15",
-      "label": "Colvin"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:15-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-15",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:15:1911"
-     },
-     "caption": "Ballintra had three Colvin households in 1911, headed by three named William.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:15:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "William Colvin",
-        "rent": "63",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Eliza Colvin",
-        "rent": "62",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Annie Rebecca Colvin",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "William Colvin",
-        "rent": "38",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Susan Colvin",
-        "rent": "34",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Violet Jane Colvin",
-        "rent": "10",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "William David Colvin",
-        "rent": "8",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Ethel Hannah Colvin",
-        "rent": "7",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Rebecca Colvin",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Evelyne Margret Colvin",
-        "rent": "0",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary Byrne",
-        "rent": "70",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 3",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "William Colvin",
-        "rent": "57",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Ann Colvin",
-        "rent": "59",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Dora Colvin",
-        "rent": "21",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert Colvin",
-        "rent": "19",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Sarah Colvin",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maude Colvin",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Lottie Colvin",
-        "rent": "10",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "[Mrs] Nesbitt",
-        "rent": "53",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:15",
-      "label": "Colvin"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:15-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-15",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:15:1926"
-     },
-     "caption": "Ballintra had three Colvin households in 1926, headed by Mary E and two named William.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:15:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 6000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head",
-        "name": "Mary E Colvin",
-        "rent": "63",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Ida Colvin",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head",
-        "name": "William Colvin",
-        "rent": "78",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Elizabeth Colvin",
-        "rent": "76",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 3",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head",
-        "name": "William Colvin",
-        "rent": "74",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Ann Cohrin",
-        "rent": "72",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Charlotte S Colvin",
-        "rent": "25",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:15",
-      "label": "Colvin"
-     }
-    }
-   ]
-  },
-  {
    "id": "ballintra:ch:family-29",
    "title": "The Gallagher family",
    "beats": [
@@ -1641,8 +1216,8 @@
      "chapter": "ballintra:ch:family-29",
      "time": {
       "label": "The Gallagher family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1870",
+      "sort": "1870-01-01",
       "approximate": true
      },
      "place": {
@@ -1657,7 +1232,7 @@
       "stage": "map",
       "open_card": "ballintra:familypresence:29"
      },
-     "caption": "The Gallagher family appear in the records from 1901 to 1926.",
+     "caption": "The Gallagher family appear in the records from 1870 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1668,6 +1243,123 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:29",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1870-09-27-DRH-M-p008-r78",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-29",
+     "time": {
+      "label": "27 September 1870",
+      "iso": "1870-09-27",
+      "sort": "1870-09-27",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p008-r78"
+     },
+     "caption": "Jacobus Gallagher and Eleanora McIntyre were married on 27 September 1870. He lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p008-r78"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:29",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1870-10-04-DRH-M-p009-r79",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-29",
+     "time": {
+      "label": "4 October 1870",
+      "iso": "1870-10-04",
+      "sort": "1870-10-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p009-r79"
+     },
+     "caption": "Michael Mulhartagh and Catherina Gallagher were married on 4 October 1870. She lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p009-r79"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:29",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1872-10-04-DRH-M-p011-r117",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-29",
+     "time": {
+      "label": "4 October 1872",
+      "iso": "1872-10-04",
+      "sort": "1872-10-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p011-r117"
+     },
+     "caption": "Michael Kelly and Anna Gallagher were married on 4 October 1872. She lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p011-r117"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null,
      "thread": {
       "id": "ballintra:family:29",
@@ -2566,6 +2258,2626 @@
    ]
   },
   {
+   "id": "ballintra:ch:family-15",
+   "title": "The Colvin family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-15",
+     "time": {
+      "label": "The Colvin family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:15"
+     },
+     "caption": "The Colvin family appear in the records from 1901 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:15"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:15",
+      "label": "Colvin"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:15-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-15",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:15:1901"
+     },
+     "caption": "Ballintra had three Colvin households in 1901, headed by two named William and David.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:15:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 5600,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "William Colvin",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Eliza Colvin",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Colvin",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Annie R Colvin",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "David Colvin",
+        "rent": "54",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Ann Jane Colvin",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Catherine Colvin",
+        "rent": "31",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "William Colvin",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Susan Colvin",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Vilot Jane Colvin",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:15",
+      "label": "Colvin"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:15-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-15",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:15:1911"
+     },
+     "caption": "Ballintra had three Colvin households in 1911, headed by three named William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:15:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "William Colvin",
+        "rent": "63",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Eliza Colvin",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Annie Rebecca Colvin",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "William Colvin",
+        "rent": "38",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Susan Colvin",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Violet Jane Colvin",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William David Colvin",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Ethel Hannah Colvin",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Rebecca Colvin",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Evelyne Margret Colvin",
+        "rent": "0",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary Byrne",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "William Colvin",
+        "rent": "57",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Ann Colvin",
+        "rent": "59",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Dora Colvin",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Colvin",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah Colvin",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maude Colvin",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lottie Colvin",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "[Mrs] Nesbitt",
+        "rent": "53",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:15",
+      "label": "Colvin"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:15-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-15",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:15:1926"
+     },
+     "caption": "Ballintra had three Colvin households in 1926, headed by Mary E and two named William.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:15:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Mary E Colvin",
+        "rent": "63",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Ida Colvin",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "William Colvin",
+        "rent": "78",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Elizabeth Colvin",
+        "rent": "76",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 3",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "William Colvin",
+        "rent": "74",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Ann Cohrin",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Charlotte S Colvin",
+        "rent": "25",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:15",
+      "label": "Colvin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-32",
+   "title": "The Green family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:32",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-32",
+     "time": {
+      "label": "The Green family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:32"
+     },
+     "caption": "The Green family appear in the records from 1866 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:32"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:32",
+      "label": "Green"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1866-10-31-DRH-M-p004-r5",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-32",
+     "time": {
+      "label": "31 October 1866",
+      "iso": "1866-10-31",
+      "sort": "1866-10-31",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p004-r5"
+     },
+     "caption": "Nigellus Green and Rosanna Burns were married on 31 October 1866. Both lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p004-r5"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:32",
+      "label": "Green"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:32-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-32",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:32:1901"
+     },
+     "caption": "Ballintra had one Green household in 1901, headed by Neil.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:32:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Neil Green",
+        "rent": "54",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rose Anne Green",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie Green",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Jane Green",
+        "rent": "16",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:32",
+      "label": "Green"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:32-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-32",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:32:1926"
+     },
+     "caption": "Ballintra had one Green household in 1926, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:32:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "James Green",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Annie Green",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Maggie Green",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Charles J Green",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Vincent Green",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "John Green",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Michael J Green",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Sarah A Green",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Kevin E Green",
+        "rent": "4",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Kathleen J Green",
+        "rent": "3",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:32",
+      "label": "Green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-95",
+   "title": "The Brady family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:95",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-95",
+     "time": {
+      "label": "The Brady family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:95"
+     },
+     "caption": "The Brady family appear in the records from 1866 to 1874.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:95"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:95",
+      "label": "Brady"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1866-06-17-DRH-B-p004-r1",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-95",
+     "time": {
+      "label": "17 June 1866",
+      "iso": "1866-06-17",
+      "sort": "1866-06-17",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p004-r1"
+     },
+     "caption": "Margarita Brady was baptised on 17 June 1866. Joannes Brady and Anna Scott were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p004-r1"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:95",
+      "label": "Brady"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1866-10-01-DRH-M-p004-r3",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-95",
+     "time": {
+      "label": "1 October 1866",
+      "iso": "1866-10-01",
+      "sort": "1866-10-01",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p004-r3"
+     },
+     "caption": "Joannes Brady and Anna Scott were married on 1 October 1866. Both lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p004-r3"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:95",
+      "label": "Brady"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1874-02-07-DRH-M-p013-r139",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-95",
+     "time": {
+      "label": "7 February 1874",
+      "iso": "1874-02-07",
+      "sort": "1874-02-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p013-r139"
+     },
+     "caption": "Edwardus Brady and Anna Slane were married on 7 February 1874. Both lived at Ballintra. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p013-r139"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:95",
+      "label": "Brady"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-96",
+   "title": "The McCabe family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:96",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-96",
+     "time": {
+      "label": "The McCabe family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:96"
+     },
+     "caption": "The McCabe family appear in the records in 1866.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:96"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:96",
+      "label": "McCabe"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1866-08-19-DRH-B-p004-r12",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-96",
+     "time": {
+      "label": "19 August 1866",
+      "iso": "1866-08-19",
+      "sort": "1866-08-19",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p004-r12"
+     },
+     "caption": "Bernardus McCabe was baptised on 19 August 1866. Nicholas McCabe and Margarita Kelly were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p004-r12"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:96",
+      "label": "McCabe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-97",
+   "title": "The Nash family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:97",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-97",
+     "time": {
+      "label": "The Nash family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:97"
+     },
+     "caption": "The Nash family appear in the records in 1866.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:97"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:97",
+      "label": "Nash"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1866-10-24-DRH-B-p005-r23",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-97",
+     "time": {
+      "label": "24 October 1866",
+      "iso": "1866-10-24",
+      "sort": "1866-10-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p005-r23"
+     },
+     "caption": "Maria Nash was baptised on 24 October 1866. Jacobus Nash and Maria McCaffry were the parents. The page is unclear on the child's name and father's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p005-r23"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10800,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:97",
+      "label": "Nash"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-98",
+   "title": "The Quinn family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:98",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-98",
+     "time": {
+      "label": "The Quinn family",
+      "iso": "1866",
+      "sort": "1866-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:98"
+     },
+     "caption": "The Quinn family appear in the records in 1866.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:98"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:98",
+      "label": "Quinn"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1866-11-18-DRH-B-p005-r28",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-98",
+     "time": {
+      "label": "18 November 1866",
+      "iso": "1866-11-18",
+      "sort": "1866-11-18",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p005-r28"
+     },
+     "caption": "Joannes Quin was baptised on 18 November 1866. Patricius Quin and Brigida Browne were the parents. The page is unclear on the child's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p005-r28"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:98",
+      "label": "Quinn"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-10",
+   "title": "The Carney family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-10",
+     "time": {
+      "label": "The Carney family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:10"
+     },
+     "caption": "The Carney family appear in the records from 1867 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:10",
+      "label": "Carney"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1867-12-09-DRH-M-p005-r30",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-10",
+     "time": {
+      "label": "9 December 1867",
+      "iso": "1867-12-09",
+      "sort": "1867-12-09",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p005-r30"
+     },
+     "caption": "Joannes Carney and Anna McCahill were married on 9 December 1867. Both lived at Ballintra. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p005-r30"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:10",
+      "label": "Carney"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:10-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-10",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:10:1901"
+     },
+     "caption": "Ballintra had one Carney household in 1901, headed by John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:10:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "John Carney",
+        "rent": "61",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Anne Carney",
+        "rent": "59",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "Eliza Crawford",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "John Crawford",
+        "rent": "16",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:10",
+      "label": "Carney"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:10-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-10",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:10:1911"
+     },
+     "caption": "Ballintra had one Carney household in 1911, headed by Anne.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:10:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Anne Carney",
+        "rent": "74",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:10",
+      "label": "Carney"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-100",
+   "title": "The Fox family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:100",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-100",
+     "time": {
+      "label": "The Fox family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:100"
+     },
+     "caption": "The Fox family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:100"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:100",
+      "label": "Fox"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1867-08-18-DRH-B-p009-r93",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-100",
+     "time": {
+      "label": "18 August 1867",
+      "iso": "1867-08-18",
+      "sort": "1867-08-18",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p009-r93"
+     },
+     "caption": "Jacobus Fox was baptised on 18 August 1867. Joannes Fox and Maria Anna Welsh were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p009-r93"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:100",
+      "label": "Fox"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-101",
+   "title": "The Gibbons family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:101",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-101",
+     "time": {
+      "label": "The Gibbons family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:101"
+     },
+     "caption": "The Gibbons family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:101"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:101",
+      "label": "Gibbons"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1867-12-16-DRH-M-p005-r31",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-101",
+     "time": {
+      "label": "16 December 1867",
+      "iso": "1867-12-16",
+      "sort": "1867-12-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p005-r31"
+     },
+     "caption": "Patricius McClanahan and Margarita Gibbons were married on 16 December 1867. She lived at Ballintra. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p005-r31"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:101",
+      "label": "Gibbons"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-25",
+   "title": "The Doherty family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:25",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-25",
+     "time": {
+      "label": "The Doherty family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:25"
+     },
+     "caption": "The Doherty family appear in the records from 1867 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:25"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:25",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1867-04-17-DRH-B-p007-r60",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-25",
+     "time": {
+      "label": "17 April 1867",
+      "iso": "1867-04-17",
+      "sort": "1867-04-17",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p007-r60"
+     },
+     "caption": "Michael Doherty was baptised on 17 April 1867. Joannes Doherty and Anna Boyle were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p007-r60"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:25",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1875-02-09-DRH-M-p014-r154",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-25",
+     "time": {
+      "label": "9 February 1875",
+      "iso": "1875-02-09",
+      "sort": "1875-02-09",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p014-r154"
+     },
+     "caption": "Joannes Bunyan and Margarita Doherty were married on 9 February 1875. She lived at Ballintra. The page is unclear on the groom's name and bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p014-r154"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:25",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:25-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-25",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:25:1901"
+     },
+     "caption": "Ballintra had one Doherty household in 1901, headed by Ann.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:25:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Ann Doherty",
+        "rent": "60",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:25",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:25-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-25",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:25:1911"
+     },
+     "caption": "Ballintra had one Doherty household in 1911, headed by Philip.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:25:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Philip Doherty",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Josephine Doherty",
+        "rent": "20",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:25",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:25-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-25",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:25:1926"
+     },
+     "caption": "Ballintra had one Doherty household in 1926, headed by Philip.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:25:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Philip Doherty",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary Josephine Doherty",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Michael Mathew Doherty",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Patrick John Doherty",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "William Thomas Doherty",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Ellen Jane Doherty",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary Josephine Doherty",
+        "rent": "0",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Catherine Gowan",
+        "rent": "20",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:25",
+      "label": "Doherty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-72",
+   "title": "The Melly family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:72",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-72",
+     "time": {
+      "label": "The Melly family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:72"
+     },
+     "caption": "The Melly family appear in the records from 1867 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:72"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:72",
+      "label": "Melly"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1867-03-01-DRH-B-p007-r50",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-72",
+     "time": {
+      "label": "1 March 1867",
+      "iso": "1867-03-01",
+      "sort": "1867-03-01",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p007-r50"
+     },
+     "caption": "Catharina Melly was baptised on 1 March 1867. Jacobus Melly and Maria Warnock were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p007-r50"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:72",
+      "label": "Melly"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1867-08-14-DRH-B-p009-r90",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-72",
+     "time": {
+      "label": "14 August 1867",
+      "iso": "1867-08-14",
+      "sort": "1867-08-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p009-r90"
+     },
+     "caption": "Maria Melly was baptised on 14 August 1867. Jacobus Melly and Maria Gallagher were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p009-r90"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:72",
+      "label": "Melly"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:72-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-72",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:72:1901"
+     },
+     "caption": "Ballintra had one Melly household in 1901, headed by Hugh.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:72:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Hugh Melly",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Melly",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Patrick Gildea",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Michael Gildea",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Lodger",
+        "name": "James Smith",
+        "rent": "56",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:72",
+      "label": "Melly"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:72-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-72",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:72:1911"
+     },
+     "caption": "Ballintra had one Melly household in 1911, headed by Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:72:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Mary Melly",
+        "rent": "73",
+        "note": ""
+       },
+       {
+        "ref": "Granson",
+        "name": "Micheal Gildea",
+        "rent": "29",
+        "note": ""
+       },
+       {
+        "ref": "Lodger",
+        "name": "Catherine Ward",
+        "rent": "73",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:72",
+      "label": "Melly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-99",
+   "title": "The Farrell family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:99",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-99",
+     "time": {
+      "label": "The Farrell family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:99"
+     },
+     "caption": "The Farrell family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:99"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:99",
+      "label": "Farrell"
+     }
+    },
+    {
+     "id": "ballintra:beat:baptism:1867-01-20-DRH-B-p006-r40",
+     "kind": "baptism",
+     "chapter": "ballintra:ch:family-99",
+     "time": {
+      "label": "20 January 1867",
+      "iso": "1867-01-20",
+      "sort": "1867-01-20",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:baptism:DRH-B-p006-r40"
+     },
+     "caption": "Margarita Farrell was baptised on 20 January 1867. Michael Farrell and Margarita McNeely were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:baptism:DRH-B-p006-r40"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:99",
+      "label": "Farrell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-102",
+   "title": "The O'Connor family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:102",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-102",
+     "time": {
+      "label": "The O'Connor family",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:102"
+     },
+     "caption": "The O'Connor family appear in the records in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:102"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:102",
+      "label": "O'Connor"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1868-06-22-DRH-M-p005-r39",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-102",
+     "time": {
+      "label": "22 June 1868",
+      "iso": "1868-06-22",
+      "sort": "1868-06-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p005-r39"
+     },
+     "caption": "Hugo O'Beirne and Eleanora O'Connor were married on 22 June 1868. She lived at Ballintra. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p005-r39"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:102",
+      "label": "O'Connor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-103",
+   "title": "The Campbell family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:103",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-103",
+     "time": {
+      "label": "The Campbell family",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:103"
+     },
+     "caption": "The Campbell family appear in the records in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:103"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:103",
+      "label": "Campbell"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1868-08-30-DRH-M-p006-r41",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-103",
+     "time": {
+      "label": "30 August 1868",
+      "iso": "1868-08-30",
+      "sort": "1868-08-30",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p006-r41"
+     },
+     "caption": "Joannes McCafferty and Maria Campbell were married on 30 August 1868. She lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p006-r41"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:103",
+      "label": "Campbell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-65",
+   "title": "The McHugh family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:65",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-65",
+     "time": {
+      "label": "The McHugh family",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:65"
+     },
+     "caption": "The McHugh family appear in the records from 1868 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:65"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:65",
+      "label": "McHugh"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1868-03-10-DRH-M-p005-r38",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-65",
+     "time": {
+      "label": "10 March 1868",
+      "iso": "1868-03-10",
+      "sort": "1868-03-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p005-r38"
+     },
+     "caption": "Jacobus Dean and Anna McHugh were married on 10 March 1868. She lived at Ballintra. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p005-r38"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:65",
+      "label": "McHugh"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:65-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-65",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:65:1901"
+     },
+     "caption": "Ballintra had one McHugh household in 1901, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:65:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Patrick McHugh",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Hannah McHugh",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie J McHugh",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick J McHugh",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Catherine McHugh",
+        "rent": "0",
+        "note": ""
+       },
+       {
+        "ref": "Sister In Law",
+        "name": "Jane Weir",
+        "rent": "24",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:65",
+      "label": "McHugh"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:65-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-65",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:65:1926"
+     },
+     "caption": "Ballintra had one McHugh household in 1926, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:65:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Patrick McHugh",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Hannah McHugh",
+        "rent": "59",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Patrick McHugh",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Kate McHugh",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Susan McHugh",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary McHugh",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Gretta McHugh",
+        "rent": "9",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:65",
+      "label": "McHugh"
+     }
+    }
+   ]
+  },
+  {
    "id": "ballintra:ch:family-88",
    "title": "The Travers family",
    "beats": [
@@ -2953,6 +5265,2013 @@
      "thread": {
       "id": "ballintra:family:88",
       "label": "Travers"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-104",
+   "title": "The Connolly family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:104",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-104",
+     "time": {
+      "label": "The Connolly family",
+      "iso": "1869",
+      "sort": "1869-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:104"
+     },
+     "caption": "The Connolly family appear in the records in 1869.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:104"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:104",
+      "label": "Connolly"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1869-08-15-DRH-M-p007-r59",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-104",
+     "time": {
+      "label": "15 August 1869",
+      "iso": "1869-08-15",
+      "sort": "1869-08-15",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p007-r59"
+     },
+     "caption": "Patricius Connolly and Brigida Meenan were married on 15 August 1869. He lived at Ballintra. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p007-r59"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:104",
+      "label": "Connolly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-105",
+   "title": "The McGroarty family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:105",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-105",
+     "time": {
+      "label": "The McGroarty family",
+      "iso": "1870",
+      "sort": "1870-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:105"
+     },
+     "caption": "The McGroarty family appear in the records in 1870.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:105"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:105",
+      "label": "McGroarty"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1870-01-31-DRH-M-p008-r69",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-105",
+     "time": {
+      "label": "31 January 1870",
+      "iso": "1870-01-31",
+      "sort": "1870-01-31",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p008-r69"
+     },
+     "caption": "Jacobus Morris and Anna McGroarty were married on 31 January 1870. She lived at Ballintra. The page is unclear on the groom's name and bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p008-r69"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:105",
+      "label": "McGroarty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-106",
+   "title": "The Scott family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:106",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-106",
+     "time": {
+      "label": "The Scott family",
+      "iso": "1870",
+      "sort": "1870-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:106"
+     },
+     "caption": "The Scott family appear in the records in 1870.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:106"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:106",
+      "label": "Scott"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1870-02-27-DRH-M-p008-r72",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-106",
+     "time": {
+      "label": "27 February 1870",
+      "iso": "1870-02-27",
+      "sort": "1870-02-27",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p008-r72"
+     },
+     "caption": "Michael Gallagher and Margarita Scott were married on 27 February 1870. She lived at Ballintra. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p008-r72"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:106",
+      "label": "Scott"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-107",
+   "title": "The Daly family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:107",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-107",
+     "time": {
+      "label": "The Daly family",
+      "iso": "1870",
+      "sort": "1870-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:107"
+     },
+     "caption": "The Daly family appear in the records in 1870.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:107"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:107",
+      "label": "Daly"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1870-02-27-DRH-M-p008-r73",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-107",
+     "time": {
+      "label": "27 February 1870",
+      "iso": "1870-02-27",
+      "sort": "1870-02-27",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p008-r73"
+     },
+     "caption": "Jacobus Daly and Isabella McGonigle were married on 27 February 1870. Both lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p008-r73"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:107",
+      "label": "Daly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-57",
+   "title": "The McCormick family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:57",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-57",
+     "time": {
+      "label": "The McCormick family",
+      "iso": "1870",
+      "sort": "1870-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:57"
+     },
+     "caption": "The McCormick family appear in the records from 1870 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:57"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:57",
+      "label": "McCormick"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1870-01-09-DRH-M-p008-r66",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-57",
+     "time": {
+      "label": "9 January 1870",
+      "iso": "1870-01-09",
+      "sort": "1870-01-09",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p008-r66"
+     },
+     "caption": "Joannes McCormick and Catherina Gallagher were married on 9 January 1870. Both lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p008-r66"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:57",
+      "label": "McCormick"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:57-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-57",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:57:1911"
+     },
+     "caption": "Ballintra had one McCormick household in 1911, headed by John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:57:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "John McCormack",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Catherine McCormack",
+        "rent": "71",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James McCormack",
+        "rent": "41",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McCormack",
+        "rent": "32",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie McCormack",
+        "rent": "28",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:57",
+      "label": "McCormick"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:57-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-57",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:57:1926"
+     },
+     "caption": "Ballintra had one McCormick household in 1926, headed by John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:57:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "John McCormack",
+        "rent": "76",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "James McCormack",
+        "rent": "54",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "John McCormack",
+        "rent": "46",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Margret McCormack",
+        "rent": "42",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:57",
+      "label": "McCormick"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-91",
+   "title": "The Walsh family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:91",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-91",
+     "time": {
+      "label": "The Walsh family",
+      "iso": "1870",
+      "sort": "1870-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:91"
+     },
+     "caption": "The Walsh family appear in the records from 1870 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:91"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:91",
+      "label": "Walsh"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1870-01-09-DRH-M-p007-r64",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-91",
+     "time": {
+      "label": "9 January 1870",
+      "iso": "1870-01-09",
+      "sort": "1870-01-09",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p007-r64"
+     },
+     "caption": "Patricius Walsh and Maria McGinty were married on 9 January 1870. He lived at Ballintra. The page is unclear on the groom's name and bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p007-r64"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:91",
+      "label": "Walsh"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:91-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-91",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:91:1901"
+     },
+     "caption": "Ballintra had two Walsh households in 1901, headed by Edward and Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:91:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Edward Walsh",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Wimfred Touchett",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Mary Walsh",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Patrick Walsh",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Walsh",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Richard Walsh",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Walsh",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Agnes Gallagher",
+        "rent": "1",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "Mary Deery",
+        "rent": "39",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:91",
+      "label": "Walsh"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:91-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-91",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:91:1911"
+     },
+     "caption": "Ballintra had two Walsh households in 1911, headed by Patrick and Edward.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:91:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Patrick Walsh",
+        "rent": "66",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Walsh",
+        "rent": "59",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Richard Walsh",
+        "rent": "38",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Walsh",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Edward Gallagher",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Edward Walsh",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Giles Walsh",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "James Walsh",
+        "rent": "59",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "Richard Walsh",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "James Langan",
+        "rent": "45",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:91",
+      "label": "Walsh"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:91-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-91",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:91:1926"
+     },
+     "caption": "Ballintra had two Walsh households in 1926, headed by Richard and Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:91:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Richard Walsh",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Sarah Walsh",
+        "rent": "32",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary Walsh",
+        "rent": "1",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Mary Walsh",
+        "rent": "74",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Richard Walsh",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Brigid Walsh",
+        "rent": "42",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Isabel Gallagher",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Edward Gallagher",
+        "rent": "17",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:91",
+      "label": "Walsh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-108",
+   "title": "The McGlinchy family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:108",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-108",
+     "time": {
+      "label": "The McGlinchy family",
+      "iso": "1871",
+      "sort": "1871-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:108"
+     },
+     "caption": "The McGlinchy family appear in the records in 1871.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:108"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:108",
+      "label": "McGlinchy"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1871-06-07-DRH-M-p010-r95",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-108",
+     "time": {
+      "label": "7 June 1871",
+      "iso": "1871-06-07",
+      "sort": "1871-06-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p010-r95"
+     },
+     "caption": "Petrus McGlynn and Brigida McGlanchy were married on 7 June 1871. She lived at Ballintra. The page is unclear on the groom's name and bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p010-r95"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:108",
+      "label": "McGlinchy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-92",
+   "title": "The Ward family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:92",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-92",
+     "time": {
+      "label": "The Ward family",
+      "iso": "1871",
+      "sort": "1871-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:92"
+     },
+     "caption": "The Ward family appear in the records from 1871 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:92"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:92",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1871-02-12-DRH-M-p009-r90",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-92",
+     "time": {
+      "label": "12 February 1871",
+      "iso": "1871-02-12",
+      "sort": "1871-02-12",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p009-r90"
+     },
+     "caption": "Patricius Deery and Maria Ward were married on 12 February 1871. She lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p009-r90"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:92",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:92-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-92",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:92:1901"
+     },
+     "caption": "Ballintra had one Ward household in 1901, headed by Catherine.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:92:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Catherine Ward",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Ward",
+        "rent": "32",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Ward",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bella Ward",
+        "rent": "30",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:92",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:92-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-92",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:92:1911"
+     },
+     "caption": "Ballintra had one Ward household in 1911, headed by Catherine.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:92:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Catherine Ward",
+        "rent": "80",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Ward",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Ward",
+        "rent": "37",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:92",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:92-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-92",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:92:1926"
+     },
+     "caption": "Ballintra had one Ward household in 1926, headed by Isabella.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:92:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Isabella Ward",
+        "rent": "50",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:92",
+      "label": "Ward"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-109",
+   "title": "The O'Reilly family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:109",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-109",
+     "time": {
+      "label": "The O'Reilly family",
+      "iso": "1872",
+      "sort": "1872-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:109"
+     },
+     "caption": "The O'Reilly family appear in the records in 1872.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:109"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:109",
+      "label": "O'Reilly"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1872-01-28-DRH-M-p011-r109",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-109",
+     "time": {
+      "label": "28 January 1872",
+      "iso": "1872-01-28",
+      "sort": "1872-01-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p011-r109"
+     },
+     "caption": "Bernardus O'Reilly and Brigida Sheran were married on 28 January 1872. Both lived at Ballintra. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p011-r109"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:109",
+      "label": "O'Reilly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-110",
+   "title": "The McCawile family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:110",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-110",
+     "time": {
+      "label": "The McCawile family",
+      "iso": "1873",
+      "sort": "1873-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:110"
+     },
+     "caption": "The McCawile family appear in the records in 1873.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:110"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:110",
+      "label": "McCawile"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1873-05-19-DRH-M-p013-r132",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-110",
+     "time": {
+      "label": "19 May 1873",
+      "iso": "1873-05-19",
+      "sort": "1873-05-19",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p013-r132"
+     },
+     "caption": "Patricius McCawile and Margarita Deery were married on 19 May 1873. Both lived at Ballintra. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p013-r132"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:110",
+      "label": "McCawile"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-61",
+   "title": "The McGonigle family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:61",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-61",
+     "time": {
+      "label": "The McGonigle family",
+      "iso": "1873",
+      "sort": "1873-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:61"
+     },
+     "caption": "The McGonigle family appear in the records from 1873 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:61"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:61",
+      "label": "McGonigle"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1873-07-29-DRH-M-p013-r133",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-61",
+     "time": {
+      "label": "29 July 1873",
+      "iso": "1873-07-29",
+      "sort": "1873-07-29",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p013-r133"
+     },
+     "caption": "Petrus Healy and Maggie McGonigle were married on 29 July 1873. She lived at Ballintra.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p013-r133"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:61",
+      "label": "McGonigle"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1874-05-08-DRH-M-p013-r143",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-61",
+     "time": {
+      "label": "8 May 1874",
+      "iso": "1874-05-08",
+      "sort": "1874-05-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p013-r143"
+     },
+     "caption": "Petrus McGonigle and Teresa McGrane were married on 8 May 1874. He lived at Ballintra. The page is unclear on the bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p013-r143"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:61",
+      "label": "McGonigle"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:61-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-61",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:61:1901"
+     },
+     "caption": "Ballintra had one McGonigle household in 1901, headed by Peter.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:61:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Peter McGonigle",
+        "rent": "47",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Teresa McGonigle",
+        "rent": "42",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "George McGonigle",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "James Ward",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Susan Harvey",
+        "rent": "21",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:61",
+      "label": "McGonigle"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:61-1911",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-61",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:61:1911"
+     },
+     "caption": "Ballintra had one McGonigle household in 1911, headed by Peter.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:61:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Peter McGonigle",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Teresa McGonigle",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "George McGonigle",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Sarah Gormley",
+        "rent": "20",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:61",
+      "label": "McGonigle"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:61-1926",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-61",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:61:1926"
+     },
+     "caption": "Ballintra had one McGonigle household in 1926, headed by Teresa.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:61:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Teresa McGonigle",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "George McGonigle",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Sarah Gormley",
+        "rent": "39",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:61",
+      "label": "McGonigle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballintra:ch:family-69",
+   "title": "The McNeely family",
+   "beats": [
+    {
+     "id": "ballintra:beat:familyhead:69",
+     "kind": "familyhead",
+     "chapter": "ballintra:ch:family-69",
+     "time": {
+      "label": "The McNeely family",
+      "iso": "1873",
+      "sort": "1873-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familypresence:69"
+     },
+     "caption": "The McNeely family appear in the records from 1873 to 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familypresence:69"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:69",
+      "label": "McNeely"
+     }
+    },
+    {
+     "id": "ballintra:beat:marriage:1873-11-29-DRH-M-p013-r136",
+     "kind": "marriage",
+     "chapter": "ballintra:ch:family-69",
+     "time": {
+      "label": "29 November 1873",
+      "iso": "1873-11-29",
+      "sort": "1873-11-29",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:marriage:DRH-M-p013-r136"
+     },
+     "caption": "Jacobus McNeely and Catharina McGrane were married on 29 November 1873. He lived at Ballintra. The page is unclear on the groom's name and bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:marriage:DRH-M-p013-r136"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10400,
+     "audio": null,
+     "thread": {
+      "id": "ballintra:family:69",
+      "label": "McNeely"
+     }
+    },
+    {
+     "id": "ballintra:beat:familycensus:69-1901",
+     "kind": "familycensus",
+     "chapter": "ballintra:ch:family-69",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballintra",
+      "name": "Ballintra",
+      "logainm_id": "13776",
+      "lat": 54.57778,
+      "lon": -8.127614,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballintra:familycensus:69:1901"
+     },
+     "caption": "Ballintra had one McNeely household in 1901, headed by Catherine.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballintra:familycensus:69:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballintra",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Catherine McNeely",
+        "rent": "80",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Margaret McNeely",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Mary Doherty",
+        "rent": "24",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballintra:family:69",
+      "label": "McNeely"
      }
     }
    ]
@@ -3896,175 +8215,6 @@
      "thread": {
       "id": "ballintra:family:08",
       "label": "Bustard"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-10",
-   "title": "The Carney family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:10",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-10",
-     "time": {
-      "label": "The Carney family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:10"
-     },
-     "caption": "The Carney family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:10"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:10",
-      "label": "Carney"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:10-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-10",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:10:1901"
-     },
-     "caption": "Ballintra had one Carney household in 1901, headed by John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:10:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "John Carney",
-        "rent": "61",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Anne Carney",
-        "rent": "59",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "Eliza Crawford",
-        "rent": "52",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "John Crawford",
-        "rent": "16",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:10",
-      "label": "Carney"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:10-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-10",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:10:1911"
-     },
-     "caption": "Ballintra had one Carney household in 1911, headed by Anne.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:10:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Anne Carney",
-        "rent": "74",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:10",
-      "label": "Carney"
      }
     }
    ]
@@ -5831,258 +9981,6 @@
    ]
   },
   {
-   "id": "ballintra:ch:family-25",
-   "title": "The Doherty family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:25",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-25",
-     "time": {
-      "label": "The Doherty family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:25"
-     },
-     "caption": "The Doherty family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:25"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:25",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:25-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-25",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:25:1901"
-     },
-     "caption": "Ballintra had one Doherty household in 1901, headed by Ann.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:25:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Ann Doherty",
-        "rent": "60",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:25",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:25-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-25",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:25:1911"
-     },
-     "caption": "Ballintra had one Doherty household in 1911, headed by Philip.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:25:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Philip Doherty",
-        "rent": "36",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Josephine Doherty",
-        "rent": "20",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:25",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:25-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-25",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:25:1926"
-     },
-     "caption": "Ballintra had one Doherty household in 1926, headed by Philip.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:25:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Philip Doherty",
-        "rent": "52",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary Josephine Doherty",
-        "rent": "36",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Michael Mathew Doherty",
-        "rent": "10",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Patrick John Doherty",
-        "rent": "8",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "William Thomas Doherty",
-        "rent": "5",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Ellen Jane Doherty",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary Josephine Doherty",
-        "rent": "0",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Catherine Gowan",
-        "rent": "20",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:25",
-      "label": "Doherty"
-     }
-    }
-   ]
-  },
-  {
    "id": "ballintra:ch:family-27",
    "title": "The Dunlop family",
    "beats": [
@@ -6629,229 +10527,6 @@
      "thread": {
       "id": "ballintra:family:30",
       "label": "Graham"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-32",
-   "title": "The Green family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:32",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-32",
-     "time": {
-      "label": "The Green family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:32"
-     },
-     "caption": "The Green family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:32"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:32",
-      "label": "Green"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:32-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-32",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:32:1901"
-     },
-     "caption": "Ballintra had one Green household in 1901, headed by Neil.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:32:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Neil Green",
-        "rent": "54",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Rose Anne Green",
-        "rent": "55",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Lizzie Green",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie Jane Green",
-        "rent": "16",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:32",
-      "label": "Green"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:32-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-32",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:32:1926"
-     },
-     "caption": "Ballintra had one Green household in 1926, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:32:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "James Green",
-        "rent": "45",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Annie Green",
-        "rent": "39",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Maggie Green",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Charles J Green",
-        "rent": "16",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Vincent Green",
-        "rent": "14",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "John Green",
-        "rent": "12",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Michael J Green",
-        "rent": "10",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Sarah A Green",
-        "rent": "8",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Kevin E Green",
-        "rent": "4",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Kathleen J Green",
-        "rent": "3",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:32",
-      "label": "Green"
      }
     }
    ]
@@ -10864,264 +14539,6 @@
    ]
   },
   {
-   "id": "ballintra:ch:family-61",
-   "title": "The McGonigle family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:61",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-61",
-     "time": {
-      "label": "The McGonigle family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:61"
-     },
-     "caption": "The McGonigle family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:61"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:61",
-      "label": "McGonigle"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:61-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-61",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:61:1901"
-     },
-     "caption": "Ballintra had one McGonigle household in 1901, headed by Peter.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:61:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Peter McGonigle",
-        "rent": "47",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Teresa McGonigle",
-        "rent": "42",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "George McGonigle",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Servant",
-        "name": "James Ward",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "Servant",
-        "name": "Susan Harvey",
-        "rent": "21",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:61",
-      "label": "McGonigle"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:61-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-61",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:61:1911"
-     },
-     "caption": "Ballintra had one McGonigle household in 1911, headed by Peter.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:61:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Peter McGonigle",
-        "rent": "58",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Teresa McGonigle",
-        "rent": "55",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "George McGonigle",
-        "rent": "35",
-        "note": ""
-       },
-       {
-        "ref": "Servant",
-        "name": "Sarah Gormley",
-        "rent": "20",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:61",
-      "label": "McGonigle"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:61-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-61",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:61:1926"
-     },
-     "caption": "Ballintra had one McGonigle household in 1926, headed by Teresa.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:61:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Teresa McGonigle",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "George McGonigle",
-        "rent": "40",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Sarah Gormley",
-        "rent": "39",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:61",
-      "label": "McGonigle"
-     }
-    }
-   ]
-  },
-  {
    "id": "ballintra:ch:family-62",
    "title": "The McGrane family",
    "beats": [
@@ -11377,223 +14794,6 @@
      "thread": {
       "id": "ballintra:family:62",
       "label": "McGrane"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-65",
-   "title": "The McHugh family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:65",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-65",
-     "time": {
-      "label": "The McHugh family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:65"
-     },
-     "caption": "The McHugh family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:65"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:65",
-      "label": "McHugh"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:65-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-65",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:65:1901"
-     },
-     "caption": "Ballintra had one McHugh household in 1901, headed by Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:65:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Patrick McHugh",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Hannah McHugh",
-        "rent": "28",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie J McHugh",
-        "rent": "5",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick J McHugh",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Catherine McHugh",
-        "rent": "0",
-        "note": ""
-       },
-       {
-        "ref": "Sister In Law",
-        "name": "Jane Weir",
-        "rent": "24",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:65",
-      "label": "McHugh"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:65-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-65",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:65:1926"
-     },
-     "caption": "Ballintra had one McHugh household in 1926, headed by Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:65:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Patrick McHugh",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Hannah McHugh",
-        "rent": "59",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Patrick McHugh",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Kate McHugh",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Susan McHugh",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary McHugh",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Gretta McHugh",
-        "rent": "9",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:65",
-      "label": "McHugh"
      }
     }
    ]
@@ -12016,116 +15216,6 @@
      "thread": {
       "id": "ballintra:family:68",
       "label": "McNamara"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-69",
-   "title": "The McNeely family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:69",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-69",
-     "time": {
-      "label": "The McNeely family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:69"
-     },
-     "caption": "The McNeely family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:69"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:69",
-      "label": "McNeely"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:69-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-69",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:69:1901"
-     },
-     "caption": "Ballintra had one McNeely household in 1901, headed by Catherine.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:69:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Catherine McNeely",
-        "rent": "80",
-        "note": ""
-       },
-       {
-        "ref": "Grand Daughter",
-        "name": "Margaret McNeely",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "Servant",
-        "name": "Mary Doherty",
-        "rent": "24",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:69",
-      "label": "McNeely"
      }
     }
    ]
@@ -12750,193 +15840,6 @@
      "thread": {
       "id": "ballintra:family:71",
       "label": "McVitty"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-72",
-   "title": "The Melly family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:72",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-72",
-     "time": {
-      "label": "The Melly family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:72"
-     },
-     "caption": "The Melly family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:72"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:72",
-      "label": "Melly"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:72-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-72",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:72:1901"
-     },
-     "caption": "Ballintra had one Melly household in 1901, headed by Hugh.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:72:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Hugh Melly",
-        "rent": "53",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Melly",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Patrick Gildea",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Michael Gildea",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Lodger",
-        "name": "James Smith",
-        "rent": "56",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:72",
-      "label": "Melly"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:72-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-72",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:72:1911"
-     },
-     "caption": "Ballintra had one Melly household in 1911, headed by Mary.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:72:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Mary Melly",
-        "rent": "73",
-        "note": ""
-       },
-       {
-        "ref": "Granson",
-        "name": "Micheal Gildea",
-        "rent": "29",
-        "note": ""
-       },
-       {
-        "ref": "Lodger",
-        "name": "Catherine Ward",
-        "rent": "73",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:72",
-      "label": "Melly"
      }
     }
    ]
@@ -14741,630 +17644,6 @@
      "thread": {
       "id": "ballintra:family:90",
       "label": "Walls"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-91",
-   "title": "The Walsh family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:91",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-91",
-     "time": {
-      "label": "The Walsh family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:91"
-     },
-     "caption": "The Walsh family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:91"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:91",
-      "label": "Walsh"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:91-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-91",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:91:1901"
-     },
-     "caption": "Ballintra had two Walsh households in 1901, headed by Edward and Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:91:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Edward Walsh",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Wimfred Touchett",
-        "rent": "65",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Mary Walsh",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Patrick Walsh",
-        "rent": "53",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Walsh",
-        "rent": "48",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Richard Walsh",
-        "rent": "28",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bridget Walsh",
-        "rent": "21",
-        "note": ""
-       },
-       {
-        "ref": "Grand Daughter",
-        "name": "Agnes Gallagher",
-        "rent": "1",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "Mary Deery",
-        "rent": "39",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:91",
-      "label": "Walsh"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:91-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-91",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:91:1911"
-     },
-     "caption": "Ballintra had two Walsh households in 1911, headed by Patrick and Edward.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:91:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Patrick Walsh",
-        "rent": "66",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Walsh",
-        "rent": "59",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Richard Walsh",
-        "rent": "38",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bridget Walsh",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Edward Gallagher",
-        "rent": "2",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Edward Walsh",
-        "rent": "72",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Giles Walsh",
-        "rent": "70",
-        "note": ""
-       },
-       {
-        "ref": "Brother",
-        "name": "James Walsh",
-        "rent": "59",
-        "note": ""
-       },
-       {
-        "ref": "Nephew",
-        "name": "Richard Walsh",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "James Langan",
-        "rent": "45",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:91",
-      "label": "Walsh"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:91-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-91",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:91:1926"
-     },
-     "caption": "Ballintra had two Walsh households in 1926, headed by Richard and Mary.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:91:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head",
-        "name": "Richard Walsh",
-        "rent": "35",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Sarah Walsh",
-        "rent": "32",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary Walsh",
-        "rent": "1",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head",
-        "name": "Mary Walsh",
-        "rent": "74",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Richard Walsh",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Brigid Walsh",
-        "rent": "42",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Isabel Gallagher",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Edward Gallagher",
-        "rent": "17",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:91",
-      "label": "Walsh"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-92",
-   "title": "The Ward family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:92",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-92",
-     "time": {
-      "label": "The Ward family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:92"
-     },
-     "caption": "The Ward family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:92"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:92",
-      "label": "Ward"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:92-1901",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-92",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:92:1901"
-     },
-     "caption": "Ballintra had one Ward household in 1901, headed by Catherine.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:92:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Catherine Ward",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John Ward",
-        "rent": "32",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert Ward",
-        "rent": "34",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bella Ward",
-        "rent": "30",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:92",
-      "label": "Ward"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:92-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-92",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:92:1911"
-     },
-     "caption": "Ballintra had one Ward household in 1911, headed by Catherine.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:92:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Catherine Ward",
-        "rent": "80",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert Ward",
-        "rent": "39",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John Ward",
-        "rent": "37",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:92",
-      "label": "Ward"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:92-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-92",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:92:1926"
-     },
-     "caption": "Ballintra had one Ward household in 1926, headed by Isabella.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:92:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Isabella Ward",
-        "rent": "50",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:92",
-      "label": "Ward"
      }
     }
    ]
@@ -17367,199 +19646,6 @@
      "thread": {
       "id": "ballintra:family:51",
       "label": "Maguire"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballintra:ch:family-57",
-   "title": "The McCormick family",
-   "beats": [
-    {
-     "id": "ballintra:beat:familyhead:57",
-     "kind": "familyhead",
-     "chapter": "ballintra:ch:family-57",
-     "time": {
-      "label": "The McCormick family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familypresence:57"
-     },
-     "caption": "The McCormick family appear in the records from 1911 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familypresence:57"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballintra:family:57",
-      "label": "McCormick"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:57-1911",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-57",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:57:1911"
-     },
-     "caption": "Ballintra had one McCormick household in 1911, headed by John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:57:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "John McCormack",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Catherine McCormack",
-        "rent": "71",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James McCormack",
-        "rent": "41",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John McCormack",
-        "rent": "32",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie McCormack",
-        "rent": "28",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:57",
-      "label": "McCormick"
-     }
-    },
-    {
-     "id": "ballintra:beat:familycensus:57-1926",
-     "kind": "familycensus",
-     "chapter": "ballintra:ch:family-57",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballintra",
-      "name": "Ballintra",
-      "logainm_id": "13776",
-      "lat": 54.57778,
-      "lon": -8.127614,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballintra:familycensus:57:1926"
-     },
-     "caption": "Ballintra had one McCormick household in 1926, headed by John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballintra:familycensus:57:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballintra",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "John McCormack",
-        "rent": "76",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "James McCormack",
-        "rent": "54",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "John McCormack",
-        "rent": "46",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Margret McCormack",
-        "rent": "42",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballintra:family:57",
-      "label": "McCormick"
      }
     }
    ]

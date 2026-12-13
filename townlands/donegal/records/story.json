@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Donegal",
  "span": {
-  "from": "1901",
+  "from": "1868",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,59 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Donegal, in Irish Dún na nGall, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Donegal and its ten families, from 1901 to 1926.",
+     "caption": "Donegal, in Irish Dún na nGall, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Donegal and its twelve families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:census:1901",
+       "donegal:marriage:DRH-M-p005-r34",
        "donegal:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 12400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "donegal:beat:register:drumhome",
+     "kind": "register",
+     "chapter": "donegal:ch:register",
+     "time": {
+      "label": "1868 to 1872",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:register:drumhome"
+     },
+     "caption": "The parish register of Drumhome records two marriages at Donegal between 1868 and 1872.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:register:drumhome"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5600,
      "audio": null
     }
    ]
@@ -592,6 +633,174 @@
      "thread": {
       "id": "donegal:family:04",
       "label": "Griffith"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-10",
+   "title": "The Gallaghan family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-10",
+     "time": {
+      "label": "The Gallaghan family",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:10"
+     },
+     "caption": "The Gallaghan family appear in the records in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:10",
+      "label": "Gallaghan"
+     }
+    },
+    {
+     "id": "donegal:beat:marriage:1868-02-11-DRH-M-p005-r34",
+     "kind": "marriage",
+     "chapter": "donegal:ch:family-10",
+     "time": {
+      "label": "11 February 1868",
+      "iso": "1868-02-11",
+      "sort": "1868-02-11",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:marriage:DRH-M-p005-r34"
+     },
+     "caption": "Franciscus Gallaghan and Catherina McCafferty were married on 11 February 1868. He lived at Donegal. The page is unclear on the groom's name and bride's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:marriage:DRH-M-p005-r34"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10400,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:10",
+      "label": "Gallaghan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-11",
+   "title": "The McDevitt family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-11",
+     "time": {
+      "label": "The McDevitt family",
+      "iso": "1872",
+      "sort": "1872-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:11"
+     },
+     "caption": "The McDevitt family appear in the records in 1872.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:11"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:11",
+      "label": "McDevitt"
+     }
+    },
+    {
+     "id": "donegal:beat:marriage:1872-09-22-DRH-M-p011-r116",
+     "kind": "marriage",
+     "chapter": "donegal:ch:family-11",
+     "time": {
+      "label": "22 September 1872",
+      "iso": "1872-09-22",
+      "sort": "1872-09-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:marriage:DRH-M-p011-r116"
+     },
+     "caption": "Gulielmus McDevitt and Catharina Martin were married on 22 September 1872. He lived at Donegal. The page is unclear on the groom's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:marriage:DRH-M-p011-r116"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:11",
+      "label": "McDevitt"
      }
     }
    ]
