@@ -34,7 +34,7 @@ EXAMPLES = 5
 # Census statuses that are matched or decided. Anything else is unplaced.
 CENSUS_PLACED = {'accepted', 'accepted_in_case', 'alias'}
 # Drumhome statuses the parish check counts as a placed residence.
-DRUMHOME_PLACED = {'in_parish', 'verified_alias'}
+DRUMHOME_PLACED = {'in_parish', 'verified_alias', 'external'}
 REASONS = {
     'unreviewed': 'a spelling not yet reviewed',
     'ambiguous': 'a spelling that fits more than one townland',

@@ -5,7 +5,7 @@ candidates. It never edits a reading: a doubtful or unmatched residence stays as
 
 Statuses: in_parish (one parish townland), parish_ambiguous (the name fits more than one parish townland
 once a suffix such as Upper, Barr or Glebe is set aside, for example Ardeelan; every candidate is listed),
-verified_alias, near_parish, known_elsewhere, near_elsewhere, not_read, unmatched.
+verified_alias, external (a place the user identified outside the study area), near_parish, known_elsewhere, near_elsewhere, not_read, unmatched.
 A name written in full (Mullanasole, Mullanasole Barr) is matched to that townland before suffixes are dropped.
 The parish is civil parish 785 in data/processed/places/places.csv. Whole names and agreed aliases are resolved by the
 shared matcher (tools/place_match.py) with the parish as the scope; the review statuses (suffixes dropped, near, known
@@ -22,6 +22,7 @@ import place_match  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/source/nli_parish/drumhome/raw"
 PLACES = place_match.PLACES
+EXTERNAL = ROOT / "data/reference/external_places.csv"
 PARISH_ID = place_match.REGISTER_PARISH["drumhome"]
 SUFFIX = re.compile(r"\b(mountain|mountains|uplands|toplands|tops|upper|lower|east|west|barr|glebe|irish|scotch)\b")
 
@@ -62,9 +63,10 @@ class Names(dict):
 
 class Context:
     """What a check needs: the review tables, and the shared matcher's inputs for the parish."""
-    def __init__(self, parish, elsewhere, alias, held=None, alias_rows=None, parish_ids=None):
+    def __init__(self, parish, elsewhere, alias, held=None, alias_rows=None, parish_ids=None, external=None):
         self.parish, self.elsewhere, self.alias = parish, elsewhere, alias
         self.held, self.alias_rows, self.parish_ids = held or {}, alias_rows or {}, parish_ids
+        self.external = external or {}
 
 
 def load(path=PLACES, alias_path=place_match.ALIASES, parish_id=PARISH_ID):
@@ -82,7 +84,12 @@ def load(path=PLACES, alias_path=place_match.ALIASES, parish_id=PARISH_ID):
     for r in alias_rows.values():
         if r["logainm_id"] in parish_ids:
             alias.add(r["alias"], r["townland"])
-    return Context(parish, elsewhere, alias, place_match.townlands(path), alias_rows, parish_ids)
+    external = {}
+    if EXTERNAL.is_file():           # places the user has identified outside the study area (data/reference/external_places.csv)
+        for r in place_match.read_csv(EXTERNAL):
+            if r["status"] == "verified":
+                external[key(r["written"])] = r["identification"] + ", " + r["region"]
+    return Context(parish, elsewhere, alias, place_match.townlands(path), alias_rows, parish_ids, external)
 
 
 def fields(kind, reading):
@@ -119,6 +126,8 @@ def classify(raw, ctx):
         return ("in_parish" if n == 1 else "parish_ambiguous"), parish[k], "1.00"
     if k in alias:
         return "verified_alias", alias[k], "1.00"
+    if k in ctx.external:
+        return "external", ctx.external[k], "1.00"
     near = difflib.get_close_matches(k, parish.keys(), n=3, cutoff=0.72)
     if near:
         return "near_parish", "; ".join(parish[n] for n in near), f"{difflib.SequenceMatcher(None, k, near[0]).ratio():.2f}"
