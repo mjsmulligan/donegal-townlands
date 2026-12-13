@@ -138,6 +138,25 @@ class BeatTests(unittest.TestCase):
         self.assertEqual(out[0]['caption'], 'Joseph and Andrew were born on 24 November 1886. Owen McCadden and Mary Kelly were the parents.')
         self.assertEqual(len(out[0]['evidence']['events']), 2)
 
+    def test_a_marriage_whose_partners_share_a_family_thread_is_one_beat_with_one_transcript(self):
+        """Groom and bride are both McCadden, so both events land in the one thread: still one marriage (build_story
+        once failed on 'duplicate beat ids', then showed the register entry twice in the transcript panel)."""
+        both = lambda role: obs('CIV-M-prov-001', 'marriage', role, 'Owen McCadden' if role == 'groom' else 'Mary McCadden',
+                                event_date_iso='1905-02-25')
+        row = {'record_type': 'marriage', 'provenance': 'image_read', 'registrar_district': 'Laghey', 'entry_no': '44',
+               'date_married': '25 February 1905', 'groom_name': 'Owen McCadden', 'bride_name': 'Mary McCadden'}
+        with mock.patch.object(cs, '_source_rows', return_value={'CIV-M-prov-001': row}):
+            out = self.beats([both('groom'), both('bride')])
+        self.assertEqual(len(out), 1)
+        self.assertEqual(len({b['id'] for b in out}), 1)
+        self.assertEqual(len(out[0]['evidence']['events']), 2)
+        panel = out[0]['transcript']
+        self.assertEqual(panel['title'], 'Marriage register, Laghey district, 1905, entry 44')
+        self.assertEqual([r for r in panel['rows'] if r.get('group')], [])
+        refs = [r['ref'] for r in panel['rows']]
+        self.assertEqual(refs.count('Groom'), 1)
+        self.assertEqual(refs.count('Bride'), 1)
+
     def test_a_doubtful_place_says_possibly_once_in_each_beat_and_the_beat_is_possible(self):
         rows = birth(1, 'Mary McCadden', '1879-09-20') + birth(2, 'Joseph McCadden', '1890-02-07')
         q = {('CIV-B-prov-001', ''): 'Which place is meant?', ('CIV-B-prov-002', ''): 'Which place is meant?'}
@@ -311,6 +330,12 @@ class CivilPanelTests(unittest.TestCase):
         self.assertFalse([r for r in t['rows'] if r['ref'] == 'Father'])
         self.rows['d'] = {'record_type': 'death', 'provenance': 'study_note', 'date_died': '6 Jan 1933', 'age': '71'}
         self.assertEqual(self.panel('d')[1], {'Died': '6 Jan 1933', 'Age': '71'})
+
+    def test_a_row_given_twice_is_shown_once(self):
+        t, rows = self.panel('CIV-M-x-1897-1', 'CIV-M-x-1897-1')
+        self.assertEqual(t['title'], 'Marriage register, Donegal district, 1897, entry 1')
+        self.assertEqual([r for r in t['rows'] if r.get('group')], [])
+        self.assertEqual([r['ref'] for r in t['rows']].count('Groom'), 1)
 
     def test_every_committed_civil_beat_has_a_panel(self):
         cs._source_rows = self._rows
