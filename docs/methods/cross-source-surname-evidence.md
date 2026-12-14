@@ -1,0 +1,102 @@
+# Cross-source surname evidence specification
+
+Repo location: `docs/methods/cross-source-surname-evidence.md`
+
+Status: approach agreed with the user, 14 December 2026. The shared mechanism is not yet built. `tools/register_surname_check.py` covers part of it (section 9).
+Scope: shared research and transcription capability.
+Purpose: provide locally grounded surname evidence to inform the transcription and interpretation of historical records.
+
+## 1. Purpose
+
+Transcription should be informed by context, not blind.
+
+Human transcribers use their knowledge of local surnames, families, places and records when they meet difficult handwriting or print. Professional transcription often uses frequency tables for this. Automated transcription should have equivalent evidence.
+
+The mechanism assesses how plausible a surname reading is in its local historical context. It is more than a variant lookup.
+
+## 2. Stated assumption and its limits
+
+Barnesmore is an unusually closed community for this purpose. From about 1800 to 1930 families commonly stayed in the same townland and often the same house, some surnames faded and some arrived, but the change is small. This makes local surname evidence unusually strong.
+
+The assumption is limited to Barnesmore and about 1800 to 1930. Test it again before applying the same weight to another area or period.
+
+## 3. Sources and tiers
+
+The mechanism draws on all relevant transcribed project sources: census returns, Griffith's Valuation, Catholic parish registers, civil registration, estate records, school records and other transcribed material. It must not be designed around one source.
+
+Sources do not carry equal weight:
+
+| Order | Source | Use |
+|---|---|---|
+| 1 | Census returns (1901, 1911, 1926) | Primary baseline. Transcriptions have been closely reviewed, though errors remain. Doubtful Griffith's readings are checked against it |
+| 2 | Griffith's Valuation | Printed and mostly unambiguous. Clear entries stand on their own and support the sources below. Nearer to the early register years than the census |
+| 3 | Parish registers | An additional check, at lower confidence. Often the hardest source to read |
+
+Civil records vary in legibility and are weighed case by case. Other sources are placed when their profiles are written.
+
+A reading that was clear on the image, or later verified, carries more weight than a doubtful one.
+
+## 4. Use during transcription
+
+Surname evidence is available from the start. It is not only a check applied afterwards. This replaces the earlier rule that census surname evidence was consulted only after the image reading.
+
+1. Identify the record's townland, parish and approximate period.
+2. Have the townland and parish surname list to hand.
+3. Read the image.
+4. **Clear reading:** transcribe it. No lookup is needed.
+5. **Ambiguous reading:** look up the evidence, in the order of section 3, then other independent sources. Ideally several independent sources agree.
+6. **No support:** keep the reading the image gives and leave it open.
+
+Rules:
+
+- The image sets the candidates. Context chooses among readings the letters can support and never overrides a clear reading.
+- For example, where the letters could be B, R or K and earlier independent sources give McKee, McKee is the reading to take.
+- A familiar surname is not forced onto an image that does not support it. Do not smooth incomers or rare names into common ones.
+- A surname is not rejected because it has not been seen before. New surnames are possible.
+
+## 5. Avoiding circular evidence
+
+- A record does not contribute to the evidence for its own reading.
+- Unreviewed material from the page or batch being read is excluded by default.
+- A reading settled with the help of context is flagged as context-assisted. It is not counted as fresh support for that surname. Readings that were clear on the image count in full.
+- A reading settled using a source is not then used to confirm that source.
+
+## 6. Evidence model
+
+- **Frequency:** at townland and parish level, distinguishable by source and period where useful. State the unit. Count census households, not people, so one large household does not outweigh several separate families.
+- **Source diversity:** which independent source types support a surname, shown separately from the number of records. One event recorded twice, such as a civil birth and a baptism of the same child, is not two independent events. Say so where it can be told without creating identities.
+- **Duplicates:** repeated or derived copies of one record count once.
+- **Geography:** whether the surname is established in the townland, present elsewhere in the parish, or rare or unattested. Neighbouring townlands need adjacency data that is not yet defined, so that view waits.
+- **Period:** when the surname is attested, where the source allows.
+- **Variants:** from `data/reference/surname_variants.csv`. Keep the form each source gives. Similar spelling does not by itself make two surnames the same.
+
+## 7. Presentation of results
+
+A short evidence summary, not an unexplained list of names: surname and recognised variants, townland and parish counts, source types, distribution, period. It lets candidate readings be compared and does not choose one. Each figure can be traced to the underlying records.
+
+## 8. Data integrity and limits
+
+- Build on the shared data in `data/reference/`. No parallel reference system and no separate variant files.
+- Source transcriptions stay unchanged. Evidence, interpretation and conclusion stay distinct.
+- No person identities or kinship are created from shared surnames. Frequency is not proof that a record belongs to a family.
+- Coverage is uneven by source, period and townland. Absence does not establish historical absence: a name may have gone by 1901.
+- Show these limits. Do not present results as probabilities.
+
+Source profiles say how to apply this mechanism and keep their own image-reading, transcription and validation steps. They do not build separate surname frequency tables.
+
+## 9. Current position
+
+`tools/register_surname_check.py` (method section 4A) already screens register surnames against census and Griffith's holdings by townland and parish, with variants from the shared file. It does not yet count households, include register or civil evidence, show periods, or exclude unreviewed or context-assisted readings.
+
+How a context-assisted reading is flagged in each source's files is still to be defined in its `SCHEMA.md`.
+
+## 10. Acceptance criteria
+
+1. Aggregates evidence from several source types, with townland and parish views.
+2. Shows frequency separately from source diversity, with the unit stated.
+3. Keeps original surname forms and supports recognised variants.
+4. Traces to the underlying records.
+5. Excludes the target record, unreviewed material and context-assisted readings.
+6. Is available from the start of transcription and supports comparing readings without deciding them.
+7. Is usable by any source-specific method.
+8. **Trial:** run on Tawnawilly readings already adjudicated, with those records excluded from the evidence, including some rare and incoming surnames, and report where it helped and where it misled.
