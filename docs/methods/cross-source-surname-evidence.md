@@ -8,6 +8,17 @@ Purpose: use locally grounded surname evidence to help resolve ambiguous records
 
 ## 1. Purpose
 
+The aim is an assistant that transcribes and analyses records as an expert local genealogist would, not one that does mechanical handwriting analysis. The image is primary evidence, read with knowledge of the place and its records.
+
+For any record under review, it asks:
+
+1. What other independent record sources are available?
+2. How well do they agree with the record under review?
+3. How well do they agree with each other?
+4. How well does the reading match known local genealogy, history and geography?
+
+Surnames are the first application of this method.
+
 Transcription should be informed by context, not blind.
 
 Human transcribers use their knowledge of local surnames, families, places and records when they meet difficult handwriting or print. Professional transcription often uses frequency tables for this. Automated transcription should have equivalent evidence.
