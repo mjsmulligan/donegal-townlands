@@ -24,3 +24,5 @@ In a number column `nil` means the page prints a dash. An empty cell means nothi
 | File | Image read | Printed totals |
 |---|---|---|
 | `mullanalamphry_valuation_page093.csv` | https://griffiths.librariesireland.ie/gv4/z/pix/066/066103.jpg (supplied by the user, 1802 by 2537 pixels, SHA-256 ee9f49fd3721b9c1a4080635b4fa87c61d9cfed1aad55fa4c936288d4313f7e1) | Area 179a 0r 15p, land £53 4s 0d, buildings £6 13s 0d, total £59 17s 0d. The lines add to all four |
+| `druminnin_valuation_page093.csv`, `druminnin_valuation_page094.csv` | Page 93 as above (plots 1 to 3a). Page 94: https://griffiths.librariesireland.ie/gv4/z/pix/066/066104.jpg (supplied by the user, 1803 by 2536 pixels, SHA-256 67b30b504b51b38a738c07e5af02f36441e877ef5691a218e4907e4471e2527e) | Area 313a 0r 1p, land £82 12s 0d, buildings £13 18s 0d, total £96 10s 0d. The lines of both files together add to all four |
+| `birchhill_valuation_page094.csv` | Page 94 as above | No total on the page: the townland may continue on page 95. Each line or bracket adds |
