@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Garvagh",
  "span": {
-  "from": "1873",
+  "from": "1869",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1873-01-01",
+      "sort": "1869-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Garvagh, in Irish Garbhachadh, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Garvagh and its twelve families, from 1873 to 1926.",
+     "caption": "Garvagh, in Irish Garbhachadh, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Garvagh and its thirteen families, from 1869 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "garvagh:baptism:TAW-B-p006-r30",
-       "garvagh:census:1926"
+       "garvagh:census:1926",
+       "garvagh:civil:CIV-M-donegal-1869-055:groom"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 11600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "garvagh:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "garvagh:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "garvagh:ch:civil",
+     "time": {
+      "label": "1869",
+      "iso": "1869",
+      "sort": "1869-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "garvagh",
+      "name": "Garvagh",
+      "logainm_id": "14242",
+      "lat": 54.707058,
+      "lon": -8.029315,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "garvagh:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Garvagh in one marriage, in 1869.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "garvagh:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -1943,6 +1985,147 @@
      "thread": {
       "id": "garvagh:family:06",
       "label": "McGinty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "garvagh:ch:family-13",
+   "title": "The Callaghan family",
+   "beats": [
+    {
+     "id": "garvagh:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "garvagh:ch:family-13",
+     "time": {
+      "label": "The Callaghan family",
+      "iso": "1869",
+      "sort": "1869-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "garvagh",
+      "name": "Garvagh",
+      "logainm_id": "14242",
+      "lat": 54.707058,
+      "lon": -8.029315,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "garvagh:familypresence:13"
+     },
+     "caption": "The Callaghan family appear in the records in 1869. The civil registers add one marriage, in 1869.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "garvagh:familypresence:13",
+       "garvagh:civil:CIV-M-donegal-1869-055:groom"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "garvagh:family:13",
+      "label": "Callaghan"
+     }
+    },
+    {
+     "id": "garvagh:beat:familycivil:13-1869-marriage-civ-m-donegal-1869-055-stated",
+     "kind": "familycivil",
+     "chapter": "garvagh:ch:family-13",
+     "time": {
+      "label": "8 February 1869",
+      "iso": "1869-02-08",
+      "sort": "1869-02-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "garvagh",
+      "name": "Garvagh",
+      "logainm_id": "14242",
+      "lat": 54.707058,
+      "lon": -8.029315,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "garvagh:civil:CIV-M-donegal-1869-055:groom"
+     },
+     "caption": "James Callaghan married Unity McGinty on 8 February 1869.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "garvagh:civil:CIV-M-donegal-1869-055:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1869, entry 55",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "8th February 1869",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "James Callaghan, age 40, Bachelor, Farmer, Garvagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Jas Callaghan, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Unity McGinty, age 24, Spinster, Carvagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Chas McGinty, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Richd Mulreany P.P. Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Daniel Martin and Wm McGinty",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "garvagh:family:13",
+      "label": "Callaghan"
      }
     }
    ]

@@ -79,7 +79,7 @@ class ReferenceTests(unittest.TestCase):
 
     def test_the_real_reference_is_valid(self):
         self.assertEqual(vr.check(), [])
-        self.assertEqual(len(vr.load()), 75)
+        self.assertEqual(len(vr.load()), 77)
         self.assertEqual([r["family_id"] for r in vr.lookup("McKenna")], ["mcanaw"])
         self.assertEqual([r["family_id"] for r in vr.lookup("Gilday")], ["gildea-guildea"])
 

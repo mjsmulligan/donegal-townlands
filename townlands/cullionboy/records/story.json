@@ -6,7 +6,7 @@
  "title": "Cullionboy",
  "span": {
   "from": "the 1850s",
-  "to": "1926"
+  "to": "1954"
  },
  "chapters": [
   {
@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Cullionboy, in Irish Cuilleann Buí, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Cullionboy and its 22 families, from the 1850s to 1954.",
+     "caption": "Cullionboy, in Irish Cuilleann Buí, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Cullionboy and its 23 families, from the 1850s to 1954.",
      "people": [],
      "media": [
       "cullionboy-panorama.jpg"
@@ -135,6 +135,47 @@
       "certainty": "stated"
      },
      "duration_ms": 11000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "cullionboy:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "cullionboy:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "cullionboy:ch:civil",
+     "time": {
+      "label": "1880",
+      "iso": "1880",
+      "sort": "1880-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cullionboy",
+      "name": "Cullionboy",
+      "logainm_id": "13967",
+      "lat": 54.685502,
+      "lon": -7.975892,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cullionboy:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Cullionboy in one marriage, in 1880.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cullionboy:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -3916,6 +3957,147 @@
      "thread": {
       "id": "cullionboy:family:22",
       "label": "Harraghy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cullionboy:ch:family-23",
+   "title": "The McCoole family",
+   "beats": [
+    {
+     "id": "cullionboy:beat:familyhead:23",
+     "kind": "familyhead",
+     "chapter": "cullionboy:ch:family-23",
+     "time": {
+      "label": "The McCoole family",
+      "iso": "1880",
+      "sort": "1880-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cullionboy",
+      "name": "Cullionboy",
+      "logainm_id": "13967",
+      "lat": 54.685502,
+      "lon": -7.975892,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cullionboy:familypresence:23"
+     },
+     "caption": "The McCoole family appear in the records in 1880. The civil registers add one marriage, in 1880.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cullionboy:familypresence:23",
+       "cullionboy:civil:CIV-M-donegal-1880-094:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "cullionboy:family:23",
+      "label": "McCoole"
+     }
+    },
+    {
+     "id": "cullionboy:beat:familycivil:23-1880-marriage-civ-m-donegal-1880-094-stated",
+     "kind": "familycivil",
+     "chapter": "cullionboy:ch:family-23",
+     "time": {
+      "label": "31 January 1880",
+      "iso": "1880-01-31",
+      "sort": "1880-01-31",
+      "approximate": false
+     },
+     "place": {
+      "townland": "cullionboy",
+      "name": "Cullionboy",
+      "logainm_id": "13967",
+      "lat": 54.685502,
+      "lon": -7.975892,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cullionboy:civil:CIV-M-donegal-1880-094:bride"
+     },
+     "caption": "Mary McCoole married Hugh McGettigan on 31 January 1880.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cullionboy:civil:CIV-M-donegal-1880-094:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1880, entry 94",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "31st January 1880",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of St Patricks",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Hugh McGettigan, age 28, Bachelor, Farmer, Driminnon",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Hugh McGettigan dead, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary McCoole, age 22, Spinster, House Maid, Cullenbuoy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Edward McCoole living, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "John Doherty P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "John Quinn and Mary Quinn",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "cullionboy:family:23",
+      "label": "McCoole"
      }
     }
    ]

@@ -70,7 +70,7 @@ def split_name(name):
     name = re.sub(r'\s+', ' ', (name or '').replace('×', ' ')).strip()
     if not name or name.upper() in ('N/A', 'NA'):
         return '', '', ''
-    name = re.sub(r'[\s,]*\(?\b(deceased|dec[a-z]*d|dead)\b\.?\)?$', '', name, flags=re.I).strip()
+    name = re.sub(r'[\s,]*\(?\b(deceased|dec[a-z]*d|dead|living|alive)\b\.?\)?$', '', name, flags=re.I).strip()
     other = ''
     m = re.search(r'\s+formerly\s+(.+)$', name, re.I)
     if m:
@@ -134,12 +134,14 @@ def observations(directory=None, places=None, alias_rows=None, family_rows=None,
             iso, precision = parse_date(r.get(date_field))
             year = int(iso[:4]) if iso else (cr.year_in(r.get(date_field)) or '')
             names = {role: r.get(col, '') for role, col in ROLES[kind]}
-            child_surname = split_name(names.get('child', ''))[1]
+            child_surname = '' if r.get('provenance', '').startswith('image_') else split_name(names.get('child', ''))[1]
             for role, col in ROLES[kind]:
                 name = (r.get(col) or '').strip()
                 if not name:
                     continue
                 fore, sur, other = split_name(name)
+                if kind == 'births' and role == 'child' and r.get('provenance', '').startswith('image_'):
+                    fore, sur, other = name, '', ''      # the register gives the child a forename only
                 basis, note = ('recorded' if sur else ''), ''
                 if name.upper() in ('N/A', 'NA'):
                     basis, note = '', 'The study gives N/A.'

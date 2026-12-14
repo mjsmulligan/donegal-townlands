@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Skreen. Here is the story of Skreen and its fifteen families, from December 1873 to 1926.",
+     "caption": "Skreen. Here is the story of Skreen and its sixteen families, from December 1873 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -90,6 +90,47 @@
       "certainty": "stated"
      },
      "duration_ms": 11000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "skreen:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "skreen:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "skreen:ch:civil",
+     "time": {
+      "label": "1880",
+      "iso": "1880",
+      "sort": "1880-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "skreen",
+      "name": "Skreen",
+      "logainm_id": "14299",
+      "lat": 54.643906,
+      "lon": -8.00866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "skreen:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Skreen in one marriage, in 1880.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "skreen:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -1625,6 +1666,483 @@
    ]
   },
   {
+   "id": "skreen:ch:family-08",
+   "title": "The Gallagher family",
+   "beats": [
+    {
+     "id": "skreen:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "skreen:ch:family-08",
+     "time": {
+      "label": "The Gallagher family",
+      "iso": "1880",
+      "sort": "1880-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "skreen",
+      "name": "Skreen",
+      "logainm_id": "14299",
+      "lat": 54.643906,
+      "lon": -8.00866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "skreen:familypresence:08"
+     },
+     "caption": "The Gallagher family appear in the records from 1880 to 1926. The civil registers add one marriage, in 1880.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "skreen:familypresence:08",
+       "skreen:civil:CIV-M-donegal-1880-095:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "skreen:family:08",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "skreen:beat:familycivil:08-1880-marriage-civ-m-donegal-1880-095-stated",
+     "kind": "familycivil",
+     "chapter": "skreen:ch:family-08",
+     "time": {
+      "label": "8 February 1880",
+      "iso": "1880-02-08",
+      "sort": "1880-02-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "skreen",
+      "name": "Skreen",
+      "logainm_id": "14299",
+      "lat": 54.643906,
+      "lon": -8.00866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "skreen:civil:CIV-M-donegal-1880-095:bride"
+     },
+     "caption": "Mary Gallagher married John Doherty on 8 February 1880.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "skreen:civil:CIV-M-donegal-1880-095:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1880, entry 95",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "8th February 1880",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of St Agathas",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "John Doherty, age 26, Bachelor, Farmer, Skreen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Frank Doherty dead, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary Gallagher, age 23, Spinster, do, Skreen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Anthony Gallagher dead, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Hugh Devine C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Connell Cassidy and Anne Carbine",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "skreen:family:08",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "skreen:beat:familycensus:08-1901",
+     "kind": "familycensus",
+     "chapter": "skreen:ch:family-08",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "skreen",
+      "name": "Skreen",
+      "logainm_id": "14299",
+      "lat": 54.643906,
+      "lon": -8.00866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "skreen:familycensus:08:1901"
+     },
+     "caption": "Skreen had one Gallagher household in 1901, headed by Anthony.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "skreen:familycensus:08:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Skreen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Anthony Gallagher",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary An Gallagher",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Rose Ann Gallagher",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Ann Gallagher",
+        "rent": "64",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "skreen:family:08",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "skreen:beat:familycensus:08-1911",
+     "kind": "familycensus",
+     "chapter": "skreen:ch:family-08",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "skreen",
+      "name": "Skreen",
+      "logainm_id": "14299",
+      "lat": 54.643906,
+      "lon": -8.00866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "skreen:familycensus:08:1911"
+     },
+     "caption": "Skreen had one Gallagher household in 1911, headed by Anthony.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "skreen:familycensus:08:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Skreen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Anthony Gallagher",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Anne Gallagher",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Anne Gallagher",
+        "rent": "75",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "skreen:family:08",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "skreen:beat:familycensus:08-1926",
+     "kind": "familycensus",
+     "chapter": "skreen:ch:family-08",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "skreen",
+      "name": "Skreen",
+      "logainm_id": "14299",
+      "lat": 54.643906,
+      "lon": -8.00866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "skreen:familycensus:08:1926"
+     },
+     "caption": "Skreen had one Gallagher household in 1926, headed by Anthony.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "skreen:familycensus:08:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Skreen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Anthony Gallagher",
+        "rent": "86",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Gallagher",
+        "rent": "71",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "skreen:family:08",
+      "label": "Gallagher"
+     }
+    }
+   ]
+  },
+  {
+   "id": "skreen:ch:family-16",
+   "title": "The Doherty family",
+   "beats": [
+    {
+     "id": "skreen:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "skreen:ch:family-16",
+     "time": {
+      "label": "The Doherty family",
+      "iso": "1880",
+      "sort": "1880-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "skreen",
+      "name": "Skreen",
+      "logainm_id": "14299",
+      "lat": 54.643906,
+      "lon": -8.00866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "skreen:familypresence:16"
+     },
+     "caption": "The Doherty family appear in the records in 1880. The civil registers add one marriage, in 1880.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "skreen:familypresence:16",
+       "skreen:civil:CIV-M-donegal-1880-095:groom"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "skreen:family:16",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "skreen:beat:familycivil:16-1880-marriage-civ-m-donegal-1880-095-stated",
+     "kind": "familycivil",
+     "chapter": "skreen:ch:family-16",
+     "time": {
+      "label": "8 February 1880",
+      "iso": "1880-02-08",
+      "sort": "1880-02-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "skreen",
+      "name": "Skreen",
+      "logainm_id": "14299",
+      "lat": 54.643906,
+      "lon": -8.00866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "skreen:civil:CIV-M-donegal-1880-095:groom"
+     },
+     "caption": "John Doherty married Mary Gallagher on 8 February 1880.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "skreen:civil:CIV-M-donegal-1880-095:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1880, entry 95",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "8th February 1880",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of St Agathas",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "John Doherty, age 26, Bachelor, Farmer, Skreen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Frank Doherty dead, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary Gallagher, age 23, Spinster, do, Skreen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Anthony Gallagher dead, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Hugh Devine C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Connell Cassidy and Anne Carbine",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "skreen:family:16",
+      "label": "Doherty"
+     }
+    }
+   ]
+  },
+  {
    "id": "skreen:ch:family-05",
    "title": "The Curristin family",
    "beats": [
@@ -2160,246 +2678,6 @@
      "thread": {
       "id": "skreen:family:07",
       "label": "Elliott"
-     }
-    }
-   ]
-  },
-  {
-   "id": "skreen:ch:family-08",
-   "title": "The Gallagher family",
-   "beats": [
-    {
-     "id": "skreen:beat:familyhead:08",
-     "kind": "familyhead",
-     "chapter": "skreen:ch:family-08",
-     "time": {
-      "label": "The Gallagher family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "skreen",
-      "name": "Skreen",
-      "logainm_id": "14299",
-      "lat": 54.643906,
-      "lon": -8.00866,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "skreen:familypresence:08"
-     },
-     "caption": "The Gallagher family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "skreen:familypresence:08"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "skreen:family:08",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "skreen:beat:familycensus:08-1901",
-     "kind": "familycensus",
-     "chapter": "skreen:ch:family-08",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "skreen",
-      "name": "Skreen",
-      "logainm_id": "14299",
-      "lat": 54.643906,
-      "lon": -8.00866,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "skreen:familycensus:08:1901"
-     },
-     "caption": "Skreen had one Gallagher household in 1901, headed by Anthony.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "skreen:familycensus:08:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Skreen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Anthony Gallagher",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary An Gallagher",
-        "rent": "40",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Rose Ann Gallagher",
-        "rent": "7",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Ann Gallagher",
-        "rent": "64",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "skreen:family:08",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "skreen:beat:familycensus:08-1911",
-     "kind": "familycensus",
-     "chapter": "skreen:ch:family-08",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "skreen",
-      "name": "Skreen",
-      "logainm_id": "14299",
-      "lat": 54.643906,
-      "lon": -8.00866,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "skreen:familycensus:08:1911"
-     },
-     "caption": "Skreen had one Gallagher household in 1911, headed by Anthony.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "skreen:familycensus:08:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Skreen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Anthony Gallagher",
-        "rent": "70",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Anne Gallagher",
-        "rent": "55",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Anne Gallagher",
-        "rent": "75",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "skreen:family:08",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "skreen:beat:familycensus:08-1926",
-     "kind": "familycensus",
-     "chapter": "skreen:ch:family-08",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "skreen",
-      "name": "Skreen",
-      "logainm_id": "14299",
-      "lat": 54.643906,
-      "lon": -8.00866,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "skreen:familycensus:08:1926"
-     },
-     "caption": "Skreen had one Gallagher household in 1926, headed by Anthony.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "skreen:familycensus:08:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Skreen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Anthony Gallagher",
-        "rent": "86",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Gallagher",
-        "rent": "71",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "skreen:family:08",
-      "label": "Gallagher"
      }
     }
    ]

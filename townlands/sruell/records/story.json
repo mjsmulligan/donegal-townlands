@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Sruell",
  "span": {
-  "from": "1901",
+  "from": "1878",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1878-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Sruell, in Irish An tSruthail. Here is the story of Sruell and its four families, from 1901 to 1926.",
+     "caption": "Sruell, in Irish An tSruthail. Here is the story of Sruell and its four families, from 1878 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "sruell:census:1901",
-       "sruell:census:1926"
+       "sruell:census:1926",
+       "sruell:civil:CIV-D-donegal-1878-192:deceased"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "sruell:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "sruell:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "sruell:ch:civil",
+     "time": {
+      "label": "1878",
+      "iso": "1878",
+      "sort": "1878-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "sruell",
+      "name": "Sruell",
+      "logainm_id": "14172",
+      "lat": 54.753927,
+      "lon": -8.114137,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "sruell:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Sruell in one death, in 1878.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "sruell:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -315,8 +357,8 @@
      "chapter": "sruell:ch:family-02",
      "time": {
       "label": "The Kennedy family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1878",
+      "sort": "1878-01-01",
       "approximate": true
      },
      "place": {
@@ -331,18 +373,126 @@
       "stage": "map",
       "open_card": "sruell:familypresence:02"
      },
-     "caption": "The Kennedy family appear in the records from 1901 to 1926.",
+     "caption": "The Kennedy family appear in the records from 1878 to 1926. The civil registers add one death, in 1878.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "sruell:familypresence:02"
+       "sruell:familypresence:02",
+       "sruell:civil:CIV-D-donegal-1878-192:deceased"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "sruell:family:02",
+      "label": "Kennedy"
+     }
+    },
+    {
+     "id": "sruell:beat:familycivil:02-1878-death-civ-d-donegal-1878-192-stated",
+     "kind": "familycivil",
+     "chapter": "sruell:ch:family-02",
+     "time": {
+      "label": "10 September 1878",
+      "iso": "1878-09-10",
+      "sort": "1878-09-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "sruell",
+      "name": "Sruell",
+      "logainm_id": "14172",
+      "lat": 54.753927,
+      "lon": -8.114137,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "sruell:civil:CIV-D-donegal-1878-192:deceased"
+     },
+     "caption": "Patrick Kennedy died on 10 September 1878.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "sruell:civil:CIV-D-donegal-1878-192:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Death register, Donegal district, 1878, entry 192",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Died",
+        "name": "Tenth September 1878",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Sruell",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Name",
+        "name": "Patrick Kennedy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "M",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Condition",
+        "name": "Married",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Age",
+        "name": "28 years",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Occupation",
+        "name": "Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Cause",
+        "name": "Fever, 3 weeks, certified",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Susan Kennedy, Present at death, her mark, Sruell",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Third September 1878",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "sruell:family:02",
       "label": "Kennedy"

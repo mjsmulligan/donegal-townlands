@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Clarlougheask",
  "span": {
-  "from": "1873",
+  "from": "1865",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1873-01-01",
+      "sort": "1865-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Clarlougheask, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Clarlougheask and its sixteen families, from 1873 to 1926.",
+     "caption": "Clarlougheask, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Clarlougheask and its sixteen families, from 1865 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "clarlougheask:baptism:TAW-B-p005-r18",
-       "clarlougheask:census:1926"
+       "clarlougheask:census:1926",
+       "clarlougheask:civil:CIV-M-donegal-1865-016:bride"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 10400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "clarlougheask:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "clarlougheask:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "clarlougheask:ch:civil",
+     "time": {
+      "label": "1865 to 1919",
+      "iso": "1865",
+      "sort": "1865-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarlougheask",
+      "name": "Clarlougheask",
+      "logainm_id": "13963",
+      "lat": 54.678353,
+      "lon": -8.054077,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarlougheask:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Clarlougheask in five births and one marriage, between 1865 and 1919.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarlougheask:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
      "audio": null
     }
    ]
@@ -409,47 +451,6 @@
        "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "clarlougheask:ch:civil",
-   "title": "Civil records",
-   "beats": [
-    {
-     "id": "clarlougheask:beat:civil:summary",
-     "kind": "civil",
-     "chapter": "clarlougheask:ch:civil",
-     "time": {
-      "label": "1906 to 1919",
-      "iso": "1906",
-      "sort": "1906-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clarlougheask",
-      "name": "Clarlougheask",
-      "logainm_id": "13963",
-      "lat": 54.678353,
-      "lon": -8.054077,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarlougheask:civil:summary"
-     },
-     "caption": "The civil records gathered so far name Clarlougheask in five births, between 1906 and 1919.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarlougheask:civil:summary"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 6000,
-     "audio": null
     }
    ]
   },
@@ -1157,6 +1158,186 @@
      "thread": {
       "id": "clarlougheask:family:09",
       "label": "Martin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clarlougheask:ch:family-16",
+   "title": "The Murray family",
+   "beats": [
+    {
+     "id": "clarlougheask:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "clarlougheask:ch:family-16",
+     "time": {
+      "label": "The Murray family",
+      "iso": "1865",
+      "sort": "1865-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarlougheask",
+      "name": "Clarlougheask",
+      "logainm_id": "13963",
+      "lat": 54.678353,
+      "lon": -8.054077,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarlougheask:familypresence:16"
+     },
+     "caption": "The Murray family appear in the records from 1865 to 1874. The civil registers add one marriage, in 1865.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarlougheask:familypresence:16",
+       "clarlougheask:civil:CIV-M-donegal-1865-016:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "clarlougheask:family:16",
+      "label": "Murray"
+     }
+    },
+    {
+     "id": "clarlougheask:beat:familycivil:16-1865-marriage-civ-m-donegal-1865-016-stated",
+     "kind": "familycivil",
+     "chapter": "clarlougheask:ch:family-16",
+     "time": {
+      "label": "26 November 1865",
+      "iso": "1865-11-26",
+      "sort": "1865-11-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "clarlougheask",
+      "name": "Clarlougheask",
+      "logainm_id": "13963",
+      "lat": 54.678353,
+      "lon": -8.054077,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarlougheask:civil:CIV-M-donegal-1865-016:bride"
+     },
+     "caption": "Cathe Murry married Denis McGettigan on 26 November 1865.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarlougheask:civil:CIV-M-donegal-1865-016:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1865, entry 16",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "26th November 1865",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Denis McGettigan, age 25, Farmer, Farmer, Clogher",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Denis McGettigan, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Cathe Murry, age 24, Spinster, C L Eask",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Owen Murry, Do",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Eugene McCafferty P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Mary McCafferty and Neil Marten",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "clarlougheask:family:16",
+      "label": "Murray"
+     }
+    },
+    {
+     "id": "clarlougheask:beat:baptism:1874-06-21-TAW-B-p011-r132",
+     "kind": "baptism",
+     "chapter": "clarlougheask:ch:family-16",
+     "time": {
+      "label": "21 June 1874",
+      "iso": "1874-06-21",
+      "sort": "1874-06-21",
+      "approximate": false
+     },
+     "place": {
+      "townland": "clarlougheask",
+      "name": "Clarlougheask",
+      "logainm_id": "13963",
+      "lat": 54.678353,
+      "lon": -8.054077,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarlougheask:baptism:TAW-B-p011-r132"
+     },
+     "caption": "Mary Murray was baptised on 21 June 1874. Thomas Murray and Catherine Cunningham were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarlougheask:baptism:TAW-B-p011-r132"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "thread": {
+      "id": "clarlougheask:family:16",
+      "label": "Murray"
      }
     }
    ]
@@ -2108,90 +2289,6 @@
      "thread": {
       "id": "clarlougheask:family:10",
       "label": "McDermott"
-     }
-    }
-   ]
-  },
-  {
-   "id": "clarlougheask:ch:family-16",
-   "title": "The Murray family",
-   "beats": [
-    {
-     "id": "clarlougheask:beat:familyhead:16",
-     "kind": "familyhead",
-     "chapter": "clarlougheask:ch:family-16",
-     "time": {
-      "label": "The Murray family",
-      "iso": "1874",
-      "sort": "1874-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clarlougheask",
-      "name": "Clarlougheask",
-      "logainm_id": "13963",
-      "lat": 54.678353,
-      "lon": -8.054077,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarlougheask:familypresence:16"
-     },
-     "caption": "The Murray family appear in the records in 1874.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarlougheask:familypresence:16"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "clarlougheask:family:16",
-      "label": "Murray"
-     }
-    },
-    {
-     "id": "clarlougheask:beat:baptism:1874-06-21-TAW-B-p011-r132",
-     "kind": "baptism",
-     "chapter": "clarlougheask:ch:family-16",
-     "time": {
-      "label": "21 June 1874",
-      "iso": "1874-06-21",
-      "sort": "1874-06-21",
-      "approximate": false
-     },
-     "place": {
-      "townland": "clarlougheask",
-      "name": "Clarlougheask",
-      "logainm_id": "13963",
-      "lat": 54.678353,
-      "lon": -8.054077,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarlougheask:baptism:TAW-B-p011-r132"
-     },
-     "caption": "Mary Murray was baptised on 21 June 1874. Thomas Murray and Catherine Cunningham were the parents.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarlougheask:baptism:TAW-B-p011-r132"
-      ],
-      "basis": "page_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "clarlougheask:family:16",
-      "label": "Murray"
      }
     }
    ]
