@@ -2,7 +2,7 @@
 
 Repo location: `docs/methods/cross-source-surname-evidence.md`
 
-Status: approach agreed with the user, 14 December 2026. The shared mechanism is not yet built. `tools/register_surname_check.py` covers part of it (section 9).
+Status: approach agreed with the user, 14 December 2026. First implementation: `tools/surname_evidence.py` (section 9).
 Scope: all sources. A shared, source-agnostic capability.
 Purpose: use locally grounded surname evidence to help resolve ambiguous records, whatever their source.
 
@@ -110,9 +110,21 @@ Source profiles say how to apply this mechanism and keep their own image-reading
 
 ## 9. Current position
 
-`tools/register_surname_check.py` (method section 4A) already screens register surnames against census and Griffith's holdings by townland and parish, with variants from the shared file. It does not yet count households, include register or civil evidence, show periods, or exclude unreviewed or context-assisted readings.
+`tools/surname_evidence.py` implements the mechanism over the census, the Griffith's index, both parish registers and image-read civil records:
 
-How a context-assisted reading is flagged in each source's files is still to be defined in its `SCHEMA.md`.
+- `lookup "<townland>"` lists the surnames held there. Add candidate readings to compare them, and `--exclude REF` for the record, page or batch under review.
+- `check` writes `data/processed/surname_evidence_review.csv`, the cross-source differences. Decisions entered in `status` and `note` are kept.
+- `trial` tests the evidence against adjudicated Tawnawilly readings.
+
+Not yet covered:
+
+- Context-assisted readings cannot be excluded until each source's `SCHEMA.md` says how they are flagged.
+- A census or Griffith's row not placed in a townland counts nowhere, town streets among them.
+- One event recorded in two sources is not recognised as one event.
+- Neighbouring townlands, estate and school records.
+- A difference is listed only where two other sources agree for the same townland, and by spelling likeness, not letter shapes.
+
+`tools/register_surname_check.py` (method section 4A) still screens whole registers.
 
 ## 10. Acceptance criteria
 
