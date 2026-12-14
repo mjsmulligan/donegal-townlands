@@ -30,7 +30,7 @@ Follows the template in `docs/methods/image-only-source-method.md`. Status: draf
 - **Enhancement allowed:** greyscale and enlargement of a working copy only. No sharpening or thresholding.
 - **Trouble spots:** broken digits and faint braces. Read the plot column against the braces before assigning a plot to a value line.
 - **Doubt markers:** `reading` of `probable` or `possible`, with the reason in `notes`. A gap is left empty.
-- **Reference check:** names may be compared with the askaboutireland index for the townland after reading. The index does not overwrite the page.
+- **Reference check:** names may be compared with the askaboutireland index for the townland after reading. The index does not overwrite the page. A doubtful surname is checked against the census (`../cross-source-surname-evidence.md`).
 - **Evidence kept:** the image address, size and SHA-256 in `SCHEMA.md`.
 - **Companion reading:** only for a doubt the arithmetic does not settle.
 - **Source-specific checks:** the lines must add to the printed townland totals for area (40 perches to a rood, 4 roods to an acre) and for each value column (12 pence to a shilling, 20 shillings to a pound). Land plus buildings must equal the total for each line or bracket.

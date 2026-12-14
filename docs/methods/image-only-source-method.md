@@ -143,14 +143,17 @@ Adjust the order per source, and record in the comment which evidence was actual
 
 ## 4A. Surname plausibility checks using census evidence
 
+The shared approach, source order and circularity rules are in `cross-source-surname-evidence.md`. This section covers the census check.
+
 When a surname reading is uncertain, census data may be used as contextual evidence to judge whether a proposed form is historically and geographically plausible, and to suggest alternatives that may not be obvious from the source alone.
 
 Use the 1901, 1911 and 1926 returns held for the locality (`data/source/census/`), where they exist. Check the surname in its local and townland context rather than relying only on county-wide frequency. Consider the spelling variants already recorded in `data/reference/surname_variants.csv`, and distinguish an exact spelling from a plausible variant.
 
 Safeguards:
 
-- Make the palaeographic reading from the image before consulting census surname evidence, so the census does not steer the reading.
-- Use census occurrences to generate or assess candidate readings, not to decide what the clerk wrote.
+- The evidence may be to hand from the start (`cross-source-surname-evidence.md`). Clear readings need no lookup. In an ambiguous one, the image sets the candidates and context chooses only among readings the letters can support.
+- Flag a reading that context settled as context-assisted, and do not count it as fresh support for that surname.
+- Use census occurrences to generate or assess candidate readings, not to override what the strokes show.
 - Record the census returns, locality and surname form consulted, and label this as census (contextual) evidence, separately from the visible letter forms.
 - A surname's presence in the local census makes a reading more plausible. It does not prove the reading or identify the person in the source.
 - A surname's absence from the census does not disprove it. The family may have moved, died, emigrated, been missed by the return, or used another spelling.
