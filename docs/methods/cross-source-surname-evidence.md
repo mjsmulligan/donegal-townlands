@@ -3,8 +3,8 @@
 Repo location: `docs/methods/cross-source-surname-evidence.md`
 
 Status: approach agreed with the user, 14 December 2026. The shared mechanism is not yet built. `tools/register_surname_check.py` covers part of it (section 9).
-Scope: shared research and transcription capability.
-Purpose: provide locally grounded surname evidence to inform the transcription and interpretation of historical records.
+Scope: all sources. A shared, source-agnostic capability.
+Purpose: use locally grounded surname evidence to help resolve ambiguous records, whatever their source.
 
 ## 1. Purpose
 
@@ -13,6 +13,8 @@ Transcription should be informed by context, not blind.
 Human transcribers use their knowledge of local surnames, families, places and records when they meet difficult handwriting or print. Professional transcription often uses frequency tables for this. Automated transcription should have equivalent evidence.
 
 The mechanism assesses how plausible a surname reading is in its local historical context. It is more than a variant lookup.
+
+No source is exempt. Census returns and Griffith's Valuation can be checked by it as well as serve as evidence in it. It applies to new transcriptions and to records already transcribed, including transcriptions published by others.
 
 ## 2. Stated assumption and its limits
 
@@ -24,7 +26,7 @@ The assumption is limited to Barnesmore and about 1800 to 1930. Test it again be
 
 The mechanism draws on all relevant transcribed project sources: census returns, Griffith's Valuation, Catholic parish registers, civil registration, estate records, school records and other transcribed material. It must not be designed around one source.
 
-Sources do not carry equal weight:
+Every source can be checked. As evidence, they do not carry equal weight:
 
 | Order | Source | Use |
 |---|---|---|
@@ -36,7 +38,7 @@ Civil records vary in legibility and are weighed case by case. Other sources are
 
 A reading that was clear on the image, or later verified, carries more weight than a doubtful one.
 
-## 4. Use during transcription
+## 4. Resolving an ambiguous record
 
 Surname evidence is available from the start. It is not only a check applied afterwards. This replaces the earlier rule that census surname evidence was consulted only after the image reading.
 
@@ -54,9 +56,20 @@ Rules:
 - A familiar surname is not forced onto an image that does not support it. Do not smooth incomers or rare names into common ones.
 - A surname is not rejected because it has not been seen before. New surnames are possible.
 
+## 4A. Consistency checks across sources
+
+The same evidence can raise questions about records nobody had marked as doubtful. For example, a townland gives one surname in 1901 and 1926 and a near spelling only in 1911.
+
+- Compare surnames by townland. No person or household identity is needed or implied.
+- A difference is a question, not a finding. It may be a transcription or enumeration error, a spelling variant, or two different families.
+- Check the record image where one exists.
+- Never edit source data. Record the flag and its outcome in a separate downstream file.
+- Agree a new variant with the user before adding it to `data/reference/surname_variants.csv`.
+- Agreement between two sources does not by itself show that the third is wrong.
+
 ## 5. Avoiding circular evidence
 
-- A record does not contribute to the evidence for its own reading.
+- A record does not contribute to the evidence for its own reading. This applies to a census or Griffith's record being checked too.
 - Unreviewed material from the page or batch being read is excluded by default.
 - A reading settled with the help of context is flagged as context-assisted. It is not counted as fresh support for that surname. Readings that were clear on the image count in full.
 - A reading settled using a source is not then used to confirm that source.
@@ -98,5 +111,5 @@ How a context-assisted reading is flagged in each source's files is still to be 
 4. Traces to the underlying records.
 5. Excludes the target record, unreviewed material and context-assisted readings.
 6. Is available from the start of transcription and supports comparing readings without deciding them.
-7. Is usable by any source-specific method.
+7. Checks records from any source, census and Griffith's included, and lists cross-source spelling differences for review without changing source data.
 8. **Trial:** run on Tawnawilly readings already adjudicated, with those records excluded from the evidence, including some rare and incoming surnames, and report where it helped and where it misled.

@@ -27,7 +27,7 @@ See "docs/DATA_ARCHITECTURE.md" and the relevant source profiles and methods.
 - Place matching uses the shared place-matching process and agreed aliases. Source spellings remain available as recorded.
 - Qualifiers such as Upper, Lower and Middle identify distinct places. They must not be dropped or treated as interchangeable.
 - Surname and given-name equivalences are maintained in shared reference data. New equivalences are agreed with the user before being added.
-- Local surname evidence may inform an ambiguous reading from the start of transcription. It never overrides a clear image reading, and a context-assisted reading is not counted as fresh evidence (14 December 2026).
+- Local surname evidence, from a shared source-agnostic mechanism, may help resolve an ambiguous record from any source, from the start of transcription. It never overrides a clear image reading, and a context-assisted reading is not counted as fresh evidence (14 December 2026).
 
 See "docs/GAZETTEER_SPEC.md", "docs/methods/cross-source-surname-evidence.md", "data/reference/" and the relevant source methods.
 
