@@ -56,7 +56,15 @@ FIELDS = ["register", "row_id", "record_type", "role", "name_as_read", "surname"
 
 
 def skey(s):
-    return variants_reference.key(s)
+    """The surname key used to compare spellings in the evidence checks.
+
+    Mac, Mc, M' and a separate M ("M Kee") are one prefix, so MacKee, McKee and M'Kee share a key. Mac is folded only
+    before three or more letters, so Mack and Mace stay as they are. The household and story code keeps the plain key
+    in variants_reference.key."""
+    text = str(s).strip()
+    text = re.sub(r"^M['\u2018\u2019`\u00b4]\s*|^M\s+(?=[A-Za-z])", "Mc", text)
+    k = variants_reference.key(text)
+    return re.sub(r"^mac(?=[a-z]{3})", "mc", k)
 
 
 def surname_of(name):
