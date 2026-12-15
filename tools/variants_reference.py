@@ -26,7 +26,14 @@ FIELDS = ['family_id', 'label', 'spellings', 'authority', 'basis', 'observed_in'
 
 
 def key(spelling):
-    return re.sub(r'[^a-z]', '', str(spelling).casefold())
+    """A comparison key for a surname: lower case letters only, with the Irish prefix written one way.
+
+    Mac, Mc, M' and a separate M ("M Kee") are one prefix, so MacGinty, McGinty, M'Ginty and M Ginty share a key.
+    Mac is folded only before three or more letters, so Mack and Mace stay as they are."""
+    text = str(spelling).strip()
+    text = re.sub(r"^M['\u2018\u2019`\u00b4]\s*|^M\s+(?=[A-Za-z])", 'Mc', text)
+    k = re.sub(r'[^a-z]', '', text.casefold())
+    return re.sub(r'^mac(?=[a-z]{3})', 'mc', k)
 
 
 def load(path=PATH):
@@ -73,8 +80,8 @@ def overlaps(rows):
     """A message for each spelling held by more than one family."""
     holders = {}
     for r in rows:
-        for sp in r['spellings']:
-            holders.setdefault(key(sp), []).append(r['family_id'])
+        for k in {key(sp) for sp in r['spellings']}:
+            holders.setdefault(k, []).append(r['family_id'])
     return ['surname_variants.csv: the spelling %s is in more than one family (%s)' % (k, ', '.join(ids))
             for k, ids in sorted(holders.items()) if len(ids) > 1]
 
