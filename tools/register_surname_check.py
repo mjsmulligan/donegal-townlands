@@ -157,6 +157,8 @@ class Evidence:
                      if r["place_type"] == "townland" and r["ded_id"] in ded_ids}
             for year, path in files.items():
                 for row in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
+                    if not attach_census.row_in_ded(row, ded, ded_ids, year):
+                        continue  # a row of another DED (Magheraclogher in the Clogher files)
                     spelling = row.get("townland", "")
                     tid = names.get(attach_census.normalise_name(spelling))
                     if not tid:

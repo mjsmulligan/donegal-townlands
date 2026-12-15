@@ -264,6 +264,17 @@ def register_ded_ids(ded, places_all):
     return shared if shared and all(i in known for i in shared) else []
 
 
+def row_in_ded(raw, ded, ded_ids, year):
+    """False for a row that belongs to another DED.
+
+    NAI's search for a DED name is a substring match, so the Clogher files also hold the Magheraclogher DED. A
+    file shared by several register DEDs (Ballintra) keeps every row: NAI may divide it into parts in a year
+    (Ballintra Rural and Ballintra Town in 1926), and rows are placed by townland."""
+    if not (raw.get("ded") or "").strip():
+        return True
+    return census_ded_names.row_belongs(raw["ded"], census_ded_names.nai_name(ded, year), len(ded_ids) > 1)
+
+
 def attach_ded(ded, files, places_all, index, review_old, alias_rows=None):
     """Attach one DED. Returns (review_rows, counts)."""
     alias_rows = place_match.aliases() if alias_rows is None else alias_rows
@@ -299,14 +310,8 @@ def attach_ded(ded, files, places_all, index, review_old, alias_rows=None):
             continue
         by_spelling = {}
         for raw in read_csv(files[year]):
-            # NAI's search for a DED name is a substring match, so the Clogher files also hold
-            # the Magheraclogher DED. Those rows belong to another DED and are not attached here.
-            row_ded = (raw.get("ded") or "").strip()
-            # A file shared by several register DEDs (Ballintra) keeps every row: NAI may divide it into
-            # parts in a year (Ballintra Rural and Ballintra Town in 1926), and rows are placed by townland.
-            if (len(ded_ids) == 1 and row_ded
-                    and row_ded.casefold() not in {ded.casefold(), census_ded_names.nai_name(ded, year).casefold()}):
-                continue
+            if not row_in_ded(raw, ded, ded_ids, year):
+                continue  # another DED's row: attached to nothing here
             by_spelling.setdefault(raw.get("townland", ""), []).append(raw)
 
         for spelling, raws in sorted(by_spelling.items()):

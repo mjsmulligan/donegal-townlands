@@ -26,6 +26,28 @@ def nai_name(ded_name: str, year: int, path: pathlib.Path | None = None) -> str:
     return ded_name
 
 
+def row_belongs(row_ded: str, nai: str, shared: bool = False) -> bool:
+    """Whether a census row's DED is the DED asked for.
+
+    NAI's search matches a DED name as a substring, so the Clogher query also returns the Magheraclogher DED
+    (west Donegal). A row belongs only when its DED is exactly the name asked for. A shared file, where NAI
+    may divide its DED in a year (Ballintra Rural and Ballintra Town in 1926), also takes names that begin with
+    it and continue after a space. This one rule is used when files are acquired, checked and read."""
+    row_ded, nai = (row_ded or "").strip().casefold(), nai.casefold()
+    return row_ded == nai or (shared and row_ded.startswith(nai + " "))
+
+
+def foreign_deds(file_ded: str, year: int, row_deds, path: pathlib.Path | None = None) -> dict:
+    """{DED name: rows} for the rows of a census file that belong to another DED."""
+    nai = nai_name(file_ded, year, path)
+    shared = bool(sharing(nai, year, path))
+    out: dict = {}
+    for d in row_deds:
+        if not row_belongs(d, nai, shared):
+            out[d] = out.get(d, 0) + 1
+    return out
+
+
 def _rows(path: pathlib.Path | None = None) -> list[dict]:
     path = path or FILE
     if not path.is_file():

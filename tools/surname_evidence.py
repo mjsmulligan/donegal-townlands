@@ -78,8 +78,14 @@ class Index:
             held = pm.townlands(keyer=attach_census.normalise_name, rows=inside)
             scope = {r["logainm_id"] for r in inside}
             in_case = attach_census.accepted_in_case(inside, index)
+            # the civil parish of rows the place layer cannot place (town streets, spellings awaiting review),
+            # when the DED lies in one parish
+            only = {r["civil_parish_id"] for r in inside}
+            only = only.pop() if len(only) == 1 else ""
             for year, path in files.items():
                 for row in rows_of(path):
+                    if not attach_census.row_in_ded(row, ded, ded_ids, year):
+                        continue  # a row of another DED (Magheraclogher in the Clogher files)
                     spelling = row.get("townland", "")
                     decided = review.get((ded, str(year), spelling), {})
                     if decided.get("status", "").startswith("accepted"):
@@ -89,9 +95,7 @@ class Index:
                             spelling, held, aliases, scope=scope, keyer=attach_census.normalise_name)[0]
                     # one reference per household, so a large family counts once
                     house = row.get("aform_name") or f"{ded}_{spelling}_house_{row.get('house_number', '')}"
-                    # A row not placed in a townland is not given a parish either: one DED name in the NAI files
-                    # can cover districts far apart (the Clogher files include a second Clogher in west Donegal).
-                    self.add(f"census {year}", row.get("surname", ""), tid, house, year)
+                    self.add(f"census {year}", row.get("surname", ""), tid, house, year, parish=only)
 
     def _griffiths(self):
         master = rsc.GRIFFITHS / "donegal_griffiths_parish_master_complete.csv"
@@ -175,7 +179,7 @@ def lookup(index, args):
     townland = hits[0]
     records = index.usable(args.exclude)
     print(f"{index.townlands[townland]['name_en']} (Logainm {townland}). Counts are records, parish includes the townland. "
-          "Records not placed in a townland (town streets among them) are in neither count, except register entries.")
+          "Records not placed in a townland count for the parish only, where their DED lies in one parish.")
     if not args.surnames:
         held = collections.defaultdict(set)
         for r in records:

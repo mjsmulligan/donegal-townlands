@@ -35,3 +35,12 @@ def test_lookup_counts_records_once_and_excludes_the_one_under_review():
                rec("Tawnawilly register", "McKee", "TAW-B-p004-r1")])
     summary = se.summarise(i, i.usable(["TAW-B-p004"]), "McKee", "1")
     assert summary["townland"] == {"census 1901": 1}
+
+
+def test_rows_of_another_ded_are_not_used():
+    import attach_census as ac
+    one = ["1"]
+    assert ac.row_in_ded({"ded": "Clogher"}, "Clogher", one, 1901)
+    assert not ac.row_in_ded({"ded": "Magheraclogher"}, "Clogher", one, 1901)
+    assert ac.row_in_ded({"ded": "Ballintra Town"}, "Ballintra", ["1", "2"], 1926)  # a shared file keeps every row
+    assert ac.row_in_ded({}, "Clogher", one, 1901)

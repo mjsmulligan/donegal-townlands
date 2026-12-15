@@ -171,6 +171,7 @@ class Download:
     pages: int
     page_rows: list
     other_year_rows: int = 0
+    other_ded_rows: int = 0
 
 
 @dataclass
@@ -194,6 +195,7 @@ class Result:
     removed_columns: list = field(default_factory=list)
     added_columns: list = field(default_factory=list)
     other_year_rows: int = 0
+    other_ded_rows: int = 0
 
     @property
     def kind(self) -> str:
@@ -431,6 +433,31 @@ def check_page(resp: Response) -> None:
                            f"{resp.content[:200].decode('utf-8', 'replace')!r}")
 
 
+def select_ded(dl: "Download", ds: "Dataset") -> "Download":
+    """Keep the rows of the DED asked for. NAI's search matches a DED name as a substring, so the Clogher query
+    also returns the Magheraclogher DED, a different district. Each kept row is the original bytes."""
+    records = split_records(dl.content)
+    if not records:
+        return dl
+    header_row = parse_csv(records[0])[0]
+    if "ded" not in header_row:
+        return dl                      # validate_download reports the missing column
+    col = header_row.index("ded")
+    kept, others = [records[0]], 0
+    for rec in records[1:]:
+        row = parse_csv(rec)[0]
+        if len(row) <= col:
+            raise RefreshError(f"A row has too few fields to hold ded: {rec[:80]!r}")
+        if census_ded_names.row_belongs(row[col], ds.nai_name, ds.shared):
+            kept.append(rec)
+        else:
+            others += 1
+    if not others:
+        return dl
+    return Download(content=b"".join(kept), pages=dl.pages, page_rows=[len(kept) - 1] if len(kept) > 1 else [],
+                    other_year_rows=dl.other_year_rows, other_ded_rows=others)
+
+
 def download_ded(ded_name: str, county: str, get: Callable[[dict], Response], *,
                  page_size: int = PAGE_SIZE, delay: float = 1.0, retries: int = 4,
                  sleep: Callable[[float], None] = time.sleep, max_pages: int = MAX_PAGES) -> Download:
@@ -521,7 +548,7 @@ def validate_download(dl: Download, ds: Dataset, previous: bytes, allow_shrink: 
         deds[r[idx["ded"]]] = deds.get(r[idx["ded"]], 0) + 1
     if ds.nai_name.casefold() not in {d.casefold() for d in deds} and not (ds.shared and deds):
         raise RefreshError(f"DED {ds.nai_name!r} is not represented; found {sorted(deds)}")
-    stray = [d for d in deds if ds.nai_name.casefold() not in d.casefold()]
+    stray = [d for d in deds if not census_ded_names.row_belongs(d, ds.nai_name, ds.shared)]
     if stray:
         raise RefreshError(f"DED values that do not match the query {ds.nai_name!r}: {stray}")
     ids = [r[idx[locator]] for r in data]
@@ -647,7 +674,7 @@ def stage_all(datasets: list[Dataset], get, staging: pathlib.Path, *, delay: flo
             whole = cache[key]
             if isinstance(whole, RefreshError):
                 raise whole
-            dl = select_year(whole, spec)
+            dl = select_ded(select_year(whole, spec), ds)
             facts = validate_download(dl, ds, previous, allow_shrink, allow_schema_change)
             staged = staging / ds.filename
             staged.write_bytes(dl.content)
@@ -667,6 +694,7 @@ def stage_all(datasets: list[Dataset], get, staging: pathlib.Path, *, delay: flo
             res.removed_columns = facts["schema"]["removed"]
             res.added_columns = facts["schema"]["added"]
             res.other_year_rows = dl.other_year_rows
+            res.other_ded_rows = dl.other_ded_rows
             res.status = "passed"
         except (RefreshError, OSError) as exc:
             res.status = "failed"
@@ -760,6 +788,9 @@ def render_report(results: list[Result], run_id: str, acquired: str, replaced: s
         L.append("DEDs in the file: " + ", ".join(f"{d} ({n})" for d, n in sorted(r.deds_in_file.items())))
         if len(r.dataset.spec.years_in_response) > 1:
             L.append(f"NAI's response also held {r.other_year_rows} rows of the other census year, which are not in this file.")
+        if r.other_ded_rows:
+            L.append(f"NAI's search also returned {r.other_ded_rows} rows of other DEDs whose names contain "
+                     f"{r.dataset.nai_name!r}, which are not in this file.")
         if r.removed_columns or r.added_columns:
             L.append(f"Columns in the previous file that NAI's file does not have: {', '.join(r.removed_columns) or 'none'}. "
                      f"Columns in NAI's file that the previous file did not have: {', '.join(r.added_columns) or 'none'}.")

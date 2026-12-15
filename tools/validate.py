@@ -22,6 +22,8 @@ from source_manifest import verify_manifest
 import media
 import variants_reference
 import given_names_reference
+import attach_census
+import census_ded_names
 import census_links
 import build_story
 import civil_records
@@ -62,6 +64,15 @@ for path in (ROOT / 'data' / 'source' / 'census').glob('*.csv'):
     match = re.match(r'(\d{4})_', path.name)
     if match and int(match.group(1)) > 1926:
         bad.append(f'census year after 1926: {path.name}')
+
+# A census file holds one DED only. NAI's search also returns other DEDs whose names contain the query
+# (Magheraclogher for Clogher); their rows are never kept.
+for ded, files in attach_census.discover_deds().items():
+    for year, path in files.items():
+        with open(path, encoding='utf-8-sig', newline='') as handle:
+            foreign = census_ded_names.foreign_deds(ded, year, (r.get('ded', '') for r in csv.DictReader(handle)))
+        if foreign:
+            bad.append(f'census file {path.name} holds rows of another DED: {foreign}')
 
 # Verify the source manifest and its exact file inventory. This is also called
 # by the command-line tool, but importing the function keeps one implementation.
