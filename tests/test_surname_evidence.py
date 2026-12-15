@@ -44,3 +44,10 @@ def test_rows_of_another_ded_are_not_used():
     assert not ac.row_in_ded({"ded": "Magheraclogher"}, "Clogher", one, 1901)
     assert ac.row_in_ded({"ded": "Ballintra Town"}, "Ballintra", ["1", "2"], 1926)  # a shared file keeps every row
     assert ac.row_in_ded({}, "Clogher", one, 1901)
+
+
+def test_mc_mac_and_m_apostrophe_are_one_prefix():
+    key = se.rsc.skey
+    assert len({key(n) for n in ("McKee", "MacKee", "M'Kee", "M' Kee", "Mc Kee", "M Kee")}) == 1
+    assert key("Mack") != key("Mc") and key("Mace") == "mace"
+    assert key("Maguire") == "maguire"

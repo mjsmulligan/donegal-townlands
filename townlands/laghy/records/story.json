@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Laghy, in Irish An Lathaigh. Here is the story of Laghy and its 33 families, from 1867 to 1930.",
+     "caption": "Laghy, in Irish An Lathaigh. Here is the story of Laghy and its 35 families, from 1867 to 1930.",
      "people": [],
      "media": [],
      "evidence": {
@@ -78,7 +78,7 @@
       "stage": "map",
       "open_card": "laghy:register:drumhome"
      },
-     "caption": "The parish register of Drumhome records one baptism and two marriages at Laghy between 1867 and 1870.",
+     "caption": "The parish register of Drumhome records three baptisms and two marriages at Laghy between 1867 and 1870.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1793,12 +1793,180 @@
   },
   {
    "id": "laghy:ch:family-32",
-   "title": "The Connolly family",
+   "title": "The McGroarty family",
    "beats": [
     {
      "id": "laghy:beat:familyhead:32",
      "kind": "familyhead",
      "chapter": "laghy:ch:family-32",
+     "time": {
+      "label": "The McGroarty family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familypresence:32"
+     },
+     "caption": "The McGroarty family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familypresence:32"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:32",
+      "label": "McGroarty"
+     }
+    },
+    {
+     "id": "laghy:beat:baptism:1867-08-30-DRH-B-p010-r96",
+     "kind": "baptism",
+     "chapter": "laghy:ch:family-32",
+     "time": {
+      "label": "30 August 1867",
+      "iso": "1867-08-30",
+      "sort": "1867-08-30",
+      "approximate": false
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:baptism:DRH-B-p010-r96"
+     },
+     "caption": "Maria Joanna McGroarty was baptised on 30 August 1867. Joannes McGroarty and Eleanora McGlaughly were the parents. The page is unclear on the mother's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:baptism:DRH-B-p010-r96"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10000,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:32",
+      "label": "McGroarty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laghy:ch:family-33",
+   "title": "The Barron family",
+   "beats": [
+    {
+     "id": "laghy:beat:familyhead:33",
+     "kind": "familyhead",
+     "chapter": "laghy:ch:family-33",
+     "time": {
+      "label": "The Barron family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familypresence:33"
+     },
+     "caption": "The Barron family appear in the records in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familypresence:33"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:33",
+      "label": "Barron"
+     }
+    },
+    {
+     "id": "laghy:beat:baptism:1867-11-04-DRH-B-p010-r104",
+     "kind": "baptism",
+     "chapter": "laghy:ch:family-33",
+     "time": {
+      "label": "4 November 1867",
+      "iso": "1867-11-04",
+      "sort": "1867-11-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:baptism:DRH-B-p010-r104"
+     },
+     "caption": "Michael Barron was baptised on 4 November 1867. Michael Barron and Margarita Flaherty were the parents. The page is unclear on the mother's name.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:baptism:DRH-B-p010-r104"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:33",
+      "label": "Barron"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laghy:ch:family-34",
+   "title": "The Connolly family",
+   "beats": [
+    {
+     "id": "laghy:beat:familyhead:34",
+     "kind": "familyhead",
+     "chapter": "laghy:ch:family-34",
      "time": {
       "label": "The Connolly family",
       "iso": "1870",
@@ -1815,14 +1983,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:32"
+      "open_card": "laghy:familypresence:34"
      },
      "caption": "The Connolly family appear in the records in 1870.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:32"
+       "laghy:familypresence:34"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1830,14 +1998,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:32",
+      "id": "laghy:family:34",
       "label": "Connolly"
      }
     },
     {
      "id": "laghy:beat:marriage:1870-01-26-DRH-M-p008-r68",
      "kind": "marriage",
-     "chapter": "laghy:ch:family-32",
+     "chapter": "laghy:ch:family-34",
      "time": {
       "label": "26 January 1870",
       "iso": "1870-01-26",
@@ -1869,20 +2037,20 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "laghy:family:32",
+      "id": "laghy:family:34",
       "label": "Connolly"
      }
     }
    ]
   },
   {
-   "id": "laghy:ch:family-33",
+   "id": "laghy:ch:family-35",
    "title": "The Gallagher family",
    "beats": [
     {
-     "id": "laghy:beat:familyhead:33",
+     "id": "laghy:beat:familyhead:35",
      "kind": "familyhead",
-     "chapter": "laghy:ch:family-33",
+     "chapter": "laghy:ch:family-35",
      "time": {
       "label": "The Gallagher family",
       "iso": "1870",
@@ -1899,14 +2067,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "laghy:familypresence:33"
+      "open_card": "laghy:familypresence:35"
      },
      "caption": "The Gallagher family appear in the records in 1870.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "laghy:familypresence:33"
+       "laghy:familypresence:35"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1914,14 +2082,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "laghy:family:33",
+      "id": "laghy:family:35",
       "label": "Gallagher"
      }
     },
     {
      "id": "laghy:beat:marriage:1870-02-27-DRH-M-p008-r72",
      "kind": "marriage",
-     "chapter": "laghy:ch:family-33",
+     "chapter": "laghy:ch:family-35",
      "time": {
       "label": "27 February 1870",
       "iso": "1870-02-27",
@@ -1953,7 +2121,7 @@
      "duration_ms": 9600,
      "audio": null,
      "thread": {
-      "id": "laghy:family:33",
+      "id": "laghy:family:35",
       "label": "Gallagher"
      }
     }
