@@ -86,3 +86,9 @@ class ReferenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_key_writes_the_mc_mac_m_prefix_one_way():
+    keys = {vr.key(n) for n in ("McKee", "MacKee", "M'Kee", "M' Kee", "Mc Kee", "M Kee")}
+    assert len(keys) == 1
+    assert vr.key("Mack") == "mack" and vr.key("Maguire") == "maguire"
