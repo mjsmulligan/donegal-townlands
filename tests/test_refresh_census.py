@@ -363,10 +363,14 @@ class ValidationTests(unittest.TestCase):
         facts = rc.validate_download(self.dl(make_csv("Alpha", [1, 2, 3, 4, 5])), self.ds, self.old)
         self.assertEqual(facts["records"], 5)
 
-    def test_icontains_extras_are_allowed_but_reported(self):
+    def test_icontains_extras_are_left_out_before_validation_and_refused_if_left_in(self):
         content = make_csv("Alpha", [1, 2]) + make_csv("Alphabet", [3, 4])[len(HEADER):]
-        facts = rc.validate_download(self.dl(content), self.ds, self.old)
-        self.assertEqual(facts["deds"], {"Alpha": 2, "Alphabet": 2})
+        whole = self.dl(content)
+        kept = rc.select_ded(whole, self.ds)
+        self.assertEqual(kept.other_ded_rows, 2)
+        facts = rc.validate_download(kept, self.ds, make_csv("Alpha", [1, 2]))
+        self.assertEqual(facts["deds"], {"Alpha": 2})
+        self.expect(content, "do not match the query")   # a download that was not selected is refused
 
     def expect(self, content, message, rows=None, **kw):
         with self.assertRaisesRegex(rc.RefreshError, message):
@@ -616,6 +620,23 @@ class SplitTests(unittest.TestCase):
         self.assertEqual(out.content, header + rows[0] + rows[2])
         self.assertEqual(out.other_year_rows, 1)
         self.assertEqual(rc.select_year(dl, rc.SPECS[1911]).content, header + rows[1])
+
+    def test_select_ded_drops_another_deds_rows_unchanged(self):
+        header = b"a_id,county,ded\n"
+        rows = [b"1,Donegal,Alpha\n", b"2,Donegal,Magheraclogher\n", b"3,Donegal,Alpha\n"]
+        ds = mock.Mock(nai_name="Alpha", shared=False)
+        out = rc.select_ded(rc.Download(content=header + b"".join(rows), pages=1, page_rows=[3]), ds)
+        self.assertEqual(out.content, header + rows[0] + rows[2])
+        self.assertEqual((out.other_ded_rows, out.page_rows), (1, [2]))
+        clean = rc.Download(content=header + rows[0], pages=1, page_rows=[1])
+        self.assertIs(rc.select_ded(clean, ds), clean)
+
+    def test_a_shared_file_keeps_the_parts_nai_divides_it_into(self):
+        header = b"a_id,county,ded\n"
+        body = b"1,Donegal,Ballintra Rural\n2,Donegal,Ballintra Town\n3,Donegal,Ballintrabeg\n"
+        ds = mock.Mock(nai_name="Ballintra", shared=True)
+        out = rc.select_ded(rc.Download(content=header + body, pages=1, page_rows=[3]), ds)
+        self.assertEqual(out.other_ded_rows, 1)
 
     def test_an_unexpected_census_year_is_refused(self):
         dl = rc.Download(content=H19 + row19(1, 1921, "Alpha"), pages=1, page_rows=[1])

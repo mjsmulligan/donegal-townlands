@@ -94,6 +94,8 @@ The subsequent processing pipeline is separate:
 - "records/corrections.json" holds applicable researcher corrections to derived records.
 - Story and site builds consume the resulting processed data.
 
+One DED per file. NAI's search matches a DED name as a substring, so the Clogher query also returns the Magheraclogher DED, a district in west Donegal. Its rows are not kept (decision of the user, 2026-12-15). "tools/refresh_census.py" selects the rows of the DED asked for, as it selects the census year, and reports how many it left out. "tools/validate.py" fails if a census file holds another DED's rows. One rule, "census_ded_names.row_belongs", is used by both and by the tools that read the files. A file shared by several register DEDs (Ballintra) keeps the parts NAI divides it into.
+
 The source CSVs remain unchanged by this processing. Matching, normalisation and corrections must remain distinguishable from NAI's original transcription.
 
 See "docs/DATA_ARCHITECTURE.md" for the wider relationship between source, processed and research data.

@@ -270,10 +270,9 @@ def row_in_ded(raw, ded, ded_ids, year):
     NAI's search for a DED name is a substring match, so the Clogher files also hold the Magheraclogher DED. A
     file shared by several register DEDs (Ballintra) keeps every row: NAI may divide it into parts in a year
     (Ballintra Rural and Ballintra Town in 1926), and rows are placed by townland."""
-    row_ded = (raw.get("ded") or "").strip()
-    if len(ded_ids) != 1 or not row_ded:
+    if not (raw.get("ded") or "").strip():
         return True
-    return row_ded.casefold() in {ded.casefold(), census_ded_names.nai_name(ded, year).casefold()}
+    return census_ded_names.row_belongs(raw["ded"], census_ded_names.nai_name(ded, year), len(ded_ids) > 1)
 
 
 def attach_ded(ded, files, places_all, index, review_old, alias_rows=None):
