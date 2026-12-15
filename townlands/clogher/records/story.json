@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Clogher, in Irish An Clochar, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Clogher and its 33 families, from the 1850s to 1926.",
+     "caption": "Clogher, in Irish An Clochar, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Clogher and its 31 families, from the 1850s to 1926.",
      "people": [],
      "media": [
       "clogher-landscape.jpg"
@@ -1100,6 +1100,45 @@
       "certainty": "accepted"
      },
      "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "clogher:family:08",
+      "label": "Flanagan"
+     }
+    },
+    {
+     "id": "clogher:beat:baptism:1874-02-15-TAW-B-p010-r107",
+     "kind": "baptism",
+     "chapter": "clogher:ch:family-08",
+     "time": {
+      "label": "15 February 1874",
+      "iso": "1874-02-15",
+      "sort": "1874-02-15",
+      "approximate": false
+     },
+     "place": {
+      "townland": "clogher",
+      "name": "Clogher",
+      "logainm_id": "13964",
+      "lat": 54.677864,
+      "lon": -7.976911,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clogher:baptism:TAW-B-p010-r107"
+     },
+     "caption": "John Flanaghan was baptised on 15 February 1874. Michael Flanaghan and Margaret Breen were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clogher:baptism:TAW-B-p010-r107"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null,
      "thread": {
       "id": "clogher:family:08",
@@ -2450,14 +2489,14 @@
   },
   {
    "id": "clogher:ch:family-03",
-   "title": "The Browne family",
+   "title": "The Brown family",
    "beats": [
     {
      "id": "clogher:beat:familyhead:03",
      "kind": "familyhead",
      "chapter": "clogher:ch:family-03",
      "time": {
-      "label": "The Browne family",
+      "label": "The Brown family",
       "iso": "1855",
       "sort": "1855-01-01",
       "approximate": true
@@ -2474,21 +2513,117 @@
       "stage": "map",
       "open_card": "clogher:familypresence:03"
      },
-     "caption": "The Browne family appear in the records from 1855 to 1926.",
+     "caption": "The Brown family appear in the records from 1855 to 1926. The civil registers add one marriage, in 1869.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clogher:familypresence:03"
+       "clogher:familypresence:03",
+       "clogher:civil:CIV-M-donegal-1869-046:groom"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "clogher:family:03",
-      "label": "Browne"
+      "label": "Brown"
+     }
+    },
+    {
+     "id": "clogher:beat:familycivil:03-1869-marriage-civ-m-donegal-1869-046-stated",
+     "kind": "familycivil",
+     "chapter": "clogher:ch:family-03",
+     "time": {
+      "label": "10 January 1869",
+      "iso": "1869-01-10",
+      "sort": "1869-01-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "clogher",
+      "name": "Clogher",
+      "logainm_id": "13964",
+      "lat": 54.677864,
+      "lon": -7.976911,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clogher:civil:CIV-M-donegal-1869-046:groom"
+     },
+     "caption": "John Brown married Bridget McGettigan on 10 January 1869.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clogher:civil:CIV-M-donegal-1869-046:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1869, entry 46",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "10th January 1869",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "John Brown, age 37, Bachelor, Farmer, Clogher",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Hugh Brown, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Bridget McGettigan, age 25, Spinster, Clogher",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Hugh McGettigan, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Richd Mulreany P.P. Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Patrick Kelly and Anne Manely",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "clogher:family:03",
+      "label": "Brown"
      }
     },
     {
@@ -2513,7 +2648,7 @@
       "stage": "map",
       "open_card": "clogher:familycensus:03:1926"
      },
-     "caption": "Clogher had one Browne household in 1926, headed by Michael.",
+     "caption": "Clogher had one Brown household in 1926, headed by Michael.",
      "people": [],
      "media": [],
      "evidence": {
@@ -2565,7 +2700,7 @@
      },
      "thread": {
       "id": "clogher:family:03",
-      "label": "Browne"
+      "label": "Brown"
      }
     }
    ]
@@ -5205,231 +5340,6 @@
      "thread": {
       "id": "clogher:family:20",
       "label": "McGettigan"
-     }
-    }
-   ]
-  },
-  {
-   "id": "clogher:ch:family-33",
-   "title": "The Brown family",
-   "beats": [
-    {
-     "id": "clogher:beat:familyhead:33",
-     "kind": "familyhead",
-     "chapter": "clogher:ch:family-33",
-     "time": {
-      "label": "The Brown family",
-      "iso": "1869",
-      "sort": "1869-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clogher",
-      "name": "Clogher",
-      "logainm_id": "13964",
-      "lat": 54.677864,
-      "lon": -7.976911,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clogher:familypresence:33"
-     },
-     "caption": "The Brown family appear in the records in 1869. The civil registers add one marriage, in 1869.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clogher:familypresence:33",
-       "clogher:civil:CIV-M-donegal-1869-046:groom"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 6800,
-     "audio": null,
-     "thread": {
-      "id": "clogher:family:33",
-      "label": "Brown"
-     }
-    },
-    {
-     "id": "clogher:beat:familycivil:33-1869-marriage-civ-m-donegal-1869-046-stated",
-     "kind": "familycivil",
-     "chapter": "clogher:ch:family-33",
-     "time": {
-      "label": "10 January 1869",
-      "iso": "1869-01-10",
-      "sort": "1869-01-10",
-      "approximate": false
-     },
-     "place": {
-      "townland": "clogher",
-      "name": "Clogher",
-      "logainm_id": "13964",
-      "lat": 54.677864,
-      "lon": -7.976911,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clogher:civil:CIV-M-donegal-1869-046:groom"
-     },
-     "caption": "John Brown married Bridget McGettigan on 10 January 1869.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clogher:civil:CIV-M-donegal-1869-046:groom"
-      ],
-      "basis": "civil_residence",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Marriage register, Donegal district, 1869, entry 46",
-      "refhead": "Entry",
-      "renthead": "",
-      "rows": [
-       {
-        "ref": "Married",
-        "name": "10th January 1869",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Chapel",
-        "name": "Roman Catholic Chapel of Donegal",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Groom",
-        "name": "John Brown, age 37, Bachelor, Farmer, Clogher",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Groom's father",
-        "name": "Hugh Brown, Farmer",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Bride",
-        "name": "Bridget McGettigan, age 25, Spinster, Clogher",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Bride's father",
-        "name": "Hugh McGettigan, Farmer",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Married by",
-        "name": "Richd Mulreany P.P. Donegal",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Witnesses",
-        "name": "Patrick Kelly and Anne Manely",
-        "rent": "",
-        "note": ""
-       }
-      ],
-      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
-     },
-     "thread": {
-      "id": "clogher:family:33",
-      "label": "Brown"
-     }
-    }
-   ]
-  },
-  {
-   "id": "clogher:ch:family-32",
-   "title": "The Flanaghan family",
-   "beats": [
-    {
-     "id": "clogher:beat:familyhead:32",
-     "kind": "familyhead",
-     "chapter": "clogher:ch:family-32",
-     "time": {
-      "label": "The Flanaghan family",
-      "iso": "1874",
-      "sort": "1874-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clogher",
-      "name": "Clogher",
-      "logainm_id": "13964",
-      "lat": 54.677864,
-      "lon": -7.976911,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clogher:familypresence:32"
-     },
-     "caption": "The Flanaghan family appear in the records in 1874.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clogher:familypresence:32"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "clogher:family:32",
-      "label": "Flanaghan"
-     }
-    },
-    {
-     "id": "clogher:beat:baptism:1874-02-15-TAW-B-p010-r107",
-     "kind": "baptism",
-     "chapter": "clogher:ch:family-32",
-     "time": {
-      "label": "15 February 1874",
-      "iso": "1874-02-15",
-      "sort": "1874-02-15",
-      "approximate": false
-     },
-     "place": {
-      "townland": "clogher",
-      "name": "Clogher",
-      "logainm_id": "13964",
-      "lat": 54.677864,
-      "lon": -7.976911,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clogher:baptism:TAW-B-p010-r107"
-     },
-     "caption": "John Flanaghan was baptised on 15 February 1874. Michael Flanaghan and Margaret Breen were the parents.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clogher:baptism:TAW-B-p010-r107"
-      ],
-      "basis": "page_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 6400,
-     "audio": null,
-     "thread": {
-      "id": "clogher:family:32",
-      "label": "Flanaghan"
      }
     }
    ]
