@@ -119,12 +119,12 @@ Source profiles say how to apply this mechanism and keep their own image-reading
 Not yet covered:
 
 - Context-assisted readings cannot be excluded until each source's `SCHEMA.md` says how they are flagged.
-- A census or Griffith's row not placed in a townland counts nowhere, town streets among them.
+- A census row the place layer cannot place (Donegal town streets, spellings awaiting review) counts for its civil parish only. Town streets need their own handling.
 - One event recorded in two sources is not recognised as one event.
 - Neighbouring townlands, estate and school records.
 - A difference is listed only where two other sources agree for the same townland, and by spelling likeness, not letter shapes.
 
-`tools/register_surname_check.py` (method section 4A) still screens whole registers.
+`tools/register_surname_check.py` (method section 4A) still screens whole registers. Both tools leave out census rows of another DED, such as Magheraclogher in the Clogher files, using `attach_census.row_in_ded`.
 
 ## 10. Acceptance criteria
 
