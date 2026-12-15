@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Carrickbreeny. Here is the story of Carrickbreeny and its five families, from 1901 to 1926.",
+     "caption": "Carrickbreeny. Here is the story of Carrickbreeny and its four families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1074,13 +1074,13 @@
    ]
   },
   {
-   "id": "carrickbreeny:ch:family-05",
+   "id": "carrickbreeny:ch:family-04",
    "title": "The McIntyre family",
    "beats": [
     {
-     "id": "carrickbreeny:beat:familyhead:05",
+     "id": "carrickbreeny:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "carrickbreeny:ch:family-05",
+     "chapter": "carrickbreeny:ch:family-04",
      "time": {
       "label": "The McIntyre family",
       "iso": "1901",
@@ -1097,14 +1097,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carrickbreeny:familypresence:05"
+      "open_card": "carrickbreeny:familypresence:04"
      },
-     "caption": "The McIntyre family appear in the records from 1901 to 1911.",
+     "caption": "The McIntyre family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carrickbreeny:familypresence:05"
+       "carrickbreeny:familypresence:04"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1112,14 +1112,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "carrickbreeny:family:05",
+      "id": "carrickbreeny:family:04",
       "label": "McIntyre"
      }
     },
     {
-     "id": "carrickbreeny:beat:familycensus:05-1901",
+     "id": "carrickbreeny:beat:familycensus:04-1901",
      "kind": "familycensus",
-     "chapter": "carrickbreeny:ch:family-05",
+     "chapter": "carrickbreeny:ch:family-04",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1136,14 +1136,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carrickbreeny:familycensus:05:1901"
+      "open_card": "carrickbreeny:familycensus:04:1901"
      },
      "caption": "Carrickbreeny had one McIntyre household in 1901, headed by Elizabeth.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carrickbreeny:familycensus:05:1901"
+       "carrickbreeny:familycensus:04:1901"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1195,14 +1195,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carrickbreeny:family:05",
+      "id": "carrickbreeny:family:04",
       "label": "McIntyre"
      }
     },
     {
-     "id": "carrickbreeny:beat:familycensus:05-1911",
+     "id": "carrickbreeny:beat:familycensus:04-1911",
      "kind": "familycensus",
-     "chapter": "carrickbreeny:ch:family-05",
+     "chapter": "carrickbreeny:ch:family-04",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1219,14 +1219,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carrickbreeny:familycensus:05:1911"
+      "open_card": "carrickbreeny:familycensus:04:1911"
      },
      "caption": "Carrickbreeny had one McIntyre household in 1911, headed by Elizabeth.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carrickbreeny:familycensus:05:1911"
+       "carrickbreeny:familycensus:04:1911"
       ],
       "basis": "census_surname",
       "certainty": "accepted"
@@ -1272,7 +1272,72 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carrickbreeny:family:05",
+      "id": "carrickbreeny:family:04",
+      "label": "McIntyre"
+     }
+    },
+    {
+     "id": "carrickbreeny:beat:familycensus:04-1926",
+     "kind": "familycensus",
+     "chapter": "carrickbreeny:ch:family-04",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "carrickbreeny",
+      "name": "Carrickbreeny",
+      "logainm_id": "13895",
+      "lat": 54.588926,
+      "lon": -8.10059,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "carrickbreeny:familycensus:04:1926"
+     },
+     "caption": "Carrickbreeny had one McIntyre household in 1926, headed by John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "carrickbreeny:familycensus:04:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "accepted"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Carrickbreeny",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "John McEntyre",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Lizzie McEntyre",
+        "rent": "56",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Jane McEntyre",
+        "rent": "54",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "carrickbreeny:family:04",
       "label": "McIntyre"
      }
     }
@@ -1384,116 +1449,6 @@
      "thread": {
       "id": "carrickbreeny:family:03",
       "label": "McCrea"
-     }
-    }
-   ]
-  },
-  {
-   "id": "carrickbreeny:ch:family-04",
-   "title": "The McEntyre family",
-   "beats": [
-    {
-     "id": "carrickbreeny:beat:familyhead:04",
-     "kind": "familyhead",
-     "chapter": "carrickbreeny:ch:family-04",
-     "time": {
-      "label": "The McEntyre family",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "carrickbreeny",
-      "name": "Carrickbreeny",
-      "logainm_id": "13895",
-      "lat": 54.588926,
-      "lon": -8.10059,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "carrickbreeny:familypresence:04"
-     },
-     "caption": "The McEntyre family appear in the records in 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "carrickbreeny:familypresence:04"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "carrickbreeny:family:04",
-      "label": "McEntyre"
-     }
-    },
-    {
-     "id": "carrickbreeny:beat:familycensus:04-1926",
-     "kind": "familycensus",
-     "chapter": "carrickbreeny:ch:family-04",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "carrickbreeny",
-      "name": "Carrickbreeny",
-      "logainm_id": "13895",
-      "lat": 54.588926,
-      "lon": -8.10059,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "carrickbreeny:familycensus:04:1926"
-     },
-     "caption": "Carrickbreeny had one McEntyre household in 1926, headed by John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "carrickbreeny:familycensus:04:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "accepted"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Carrickbreeny",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "John McEntyre",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Lizzie McEntyre",
-        "rent": "56",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Jane McEntyre",
-        "rent": "54",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "carrickbreeny:family:04",
-      "label": "McEntyre"
      }
     }
    ]
