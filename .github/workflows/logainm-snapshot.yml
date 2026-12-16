@@ -69,6 +69,15 @@ jobs:
         id: check
         shell: bash
         run: python tools/logainm.py check --date "$(date -u +%F)" | tee check.txt
+      - name: Show what each town response holds (key names only)
+        env:
+          TOWN_IDS: ${{ inputs.town_ids }}
+        run: |
+          # Names and types of the response keys, never their values, so no Logainm text reaches the log.
+          # It shows whether a response carries an outline, and what the geography block holds.
+          for id in $(echo "$TOWN_IDS" | tr ',' ' '); do
+            python tools/logainm.py shape --place "$id" --date "$(date -u +%F)" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
       - name: Build place table
         env:
           PARISH_ID: ${{ inputs.parish_id }}

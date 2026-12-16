@@ -10,6 +10,7 @@ Commands:
     python tools/logainm.py fetch --id 111482 [--id ...] [--date YYYY-MM-DD]
     python tools/logainm.py fetch --town 1414072 [--town ...] [--date YYYY-MM-DD]
     python tools/logainm.py check [--date YYYY-MM-DD]
+    python tools/logainm.py shape --place 1414072 [--date YYYY-MM-DD]
     python tools/logainm.py build [--date YYYY-MM-DD]
 
 `--id` takes a DED and fetches its townlands. `--town` takes a town or village and fetches the place itself and its
@@ -348,6 +349,46 @@ def check(date: str) -> int:
     return 1 if errors else 0
 
 
+OUTLINE_KEY = re.compile(r"polygon|geojson|boundar|geometry|outline|ring|shape|wkt", re.IGNORECASE)
+
+
+def key_paths(data, prefix=""):
+    """{path: type name} for every key in a response, lists collapsed to [] (the longest list is reported as its
+    length). Names and types only: no value is ever returned, so the result holds no Logainm text."""
+    out = {}
+    if isinstance(data, dict):
+        for k, v in data.items():
+            path = f"{prefix}.{k}" if prefix else str(k)
+            out[path] = type(v).__name__
+            out.update(key_paths(v, path))
+    elif isinstance(data, list):
+        out[prefix + "[]"] = f"list of {len(data)}"
+        for v in data:
+            for path, kind in key_paths(v, prefix + "[]").items():
+                if path not in out or out[path].startswith("list"):
+                    out[path] = kind
+    return out
+
+
+def shape(date: str, place_id: int) -> int:
+    """Print the key structure of one place's raw response, and flag any key that could hold an outline.
+
+    The raw files are never committed (check reports why), so this is how a run shows what a response holds."""
+    path = snapshot_dir(date) / "raw" / f"place_{place_id}.json"
+    if not path.is_file():
+        print(f"No raw file for place {place_id} in snapshot {date}.", file=sys.stderr)
+        return 1
+    paths = key_paths(json.loads(path.read_text(encoding="utf-8")))
+    print(f"keys in place {place_id} (names and types only):")
+    for p in sorted(paths):
+        print(f"  {p}  {paths[p]}")
+    found = sorted(p for p in paths if OUTLINE_KEY.search(p.split(".")[-1]))
+    print("keys that could hold an outline: " + (", ".join(found) if found else "none"))
+    coords = _safe_get(_safe_get(json.loads(path.read_text(encoding="utf-8")), "geography", {}), "coordinates", [])
+    print(f"geography.coordinates entries: {len(coords) if isinstance(coords, list) else 'not a list'}")
+    return 0
+
+
 def build_rows(date: str) -> list[dict]:
     base = snapshot_dir(date)
     manifest = read_manifest(date)
@@ -509,8 +550,9 @@ def build(date: str, replace: bool = False, parish: int | None = None) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("fetch", "check", "build"))
+    parser.add_argument("command", choices=("fetch", "check", "shape", "build"))
     parser.add_argument("--id", type=int, action="append", help="Logainm ID of a DED (repeatable)")
+    parser.add_argument("--place", type=int, help="shape: Logainm ID of the place whose response keys are shown")
     parser.add_argument("--town", type=int, action="append", help="fetch: Logainm ID of a town or village, fetched with its streets (repeatable)")
     parser.add_argument("--date", default=dt.date.today().isoformat(), help="snapshot date, YYYY-MM-DD")
     parser.add_argument("--replace", action="store_true", help="build: rewrite places.csv from this snapshot only (old behaviour)")
@@ -521,6 +563,10 @@ def main() -> int:
         if not args.id and not args.town:
             parser.error("fetch needs at least one --id or --town")
         return fetch(args.id or [], args.date, args.rate_delay, args.town)
+    if args.command == "shape":
+        if not args.place:
+            parser.error("shape needs --place")
+        return shape(args.date, args.place)
     return check(args.date) if args.command == "check" else build(args.date, args.replace, args.parish)
 
 

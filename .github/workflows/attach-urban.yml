@@ -1,0 +1,123 @@
+name: Attach urban census rows
+
+# Manual run only. Puts a town's street-labelled census rows into its settlement record under settlements/<slug>/
+# (tools/attach_urban.py) and pushes the result to a new branch for review, the same convention as the Logainm
+# snapshot workflow.
+#
+# Needs the town and its streets in places.csv, so run the Logainm snapshot with town_ids first. A label is
+# attached only where the return names the town, where the written label is a Logainm street name exactly, or
+# where data/reference/urban_labels.csv holds a row the user agreed. Everything else is listed in
+# census_match.json under unattached. No census source file is changed.
+#
+# No secret is needed. The settlement files are generated and safe to regenerate. A folder under settlements/
+# that this tool did not write is never overwritten.
+
+on:
+  workflow_dispatch:
+    inputs:
+      town_id:
+        description: "Logainm ID of the town (Donegal Town is 1414072)"
+        required: true
+        default: "1414072"
+        type: string
+      ded:
+        description: "Name of the DED whose census returns are read, as in data/source/census (for example Donegal)"
+        required: true
+        default: "Donegal"
+        type: string
+      apply:
+        description: "Commit a review branch. Untick for a dry run that only reports."
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: attach-urban
+  cancel-in-progress: false
+
+# An explicit bash shell runs with pipefail, so a failure inside "| tee" fails its step.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOWN_ID: ${{ inputs.town_id }}
+      DED: ${{ inputs.ded }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the inputs
+        run: |
+          case "$TOWN_ID" in ''|*[!0-9]*) echo "Bad town ID: $TOWN_ID"; exit 1;; esac
+
+      - name: Test the tool
+        run: |
+          pip install pytest
+          python -m pytest -q tests/test_attach_urban.py tests/test_urban_labels.py
+
+      - name: Attach
+        run: python tools/attach_urban.py --town "$TOWN_ID" --ded "$DED" | tee "$RUNNER_TEMP/attach.txt"
+
+      - name: Summarise for the run page
+        run: |
+          {
+            echo "## Urban census rows: town $TOWN_ID, $DED DED"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/attach.txt"
+            echo '```'
+            echo
+            echo "### Left out, and waiting for the user"
+            echo
+            python - <<'EOF'
+          import glob, json, os
+          path = max(glob.glob("settlements/*/records/census_match.json"), key=os.path.getmtime)
+          match = json.load(open(path, encoding="utf-8"))
+          print("| Year | Records | Class | Written label | Similar street, not confirmed |")
+          print("|---|---|---|---|---|")
+          for year, rows in match["unattached"].items():
+              for r in rows:
+                  print("| {} | {} | {} | {} | {} |".format(year, r["rows"], r["class"], r["spelling"],
+                                                          r["similar_streets_not_confirmed"]))
+          EOF
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guard that only the settlement record changed
+        if: ${{ inputs.apply }}
+        run: |
+          changed="$(git status --porcelain -z --untracked-files=all | tr '\0' '\n' | cut -c4-)"
+          echo "Changed paths:"; echo "$changed"
+          bad="$(echo "$changed" | grep -v -E '^settlements/' || true)"
+          if [ -n "$bad" ]; then
+            echo "Unexpected changes, refusing to commit:"; echo "$bad"; exit 1
+          fi
+
+      - name: Validate the repository
+        if: ${{ inputs.apply }}
+        run: python tools/validate.py
+
+      - name: Push the settlement record to a review branch
+        if: ${{ inputs.apply }}
+        run: |
+          if [ -z "$(git status --porcelain --untracked-files=all -- settlements)" ]; then
+            echo "The settlement record is unchanged. Nothing to push." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          b="settlement-$TOWN_ID-$(date -u +%F)-${{ github.run_number }}"
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$b"
+          git add settlements
+          git commit -m "Settlement record for town $TOWN_ID: census rows from the $DED DED"
+          git push origin "$b"
+          echo "Pushed branch $b" >> "$GITHUB_STEP_SUMMARY"

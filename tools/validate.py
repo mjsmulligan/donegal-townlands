@@ -28,6 +28,7 @@ import census_links
 import build_story
 import civil_records
 import civil_observations
+import attach_urban
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 THIS = datetime.date.today().year
@@ -81,6 +82,7 @@ if verify_manifest() != 0:
 
 bad += variants_reference.check()
 bad += given_names_reference.check()
+bad += attach_urban.check_reference()
 bad += census_links.check_decisions()
 bad += build_story.check_repo()
 
