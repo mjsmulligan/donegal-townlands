@@ -211,7 +211,7 @@ class CommittedDonegalReturns(unittest.TestCase):
         # 850 (1901), 1,098 (1911) and 943 (1926) with no agreement, and the labels the user agreed on 2026-12-16
         # (Diamond 182, Tyrconnell Street 73, Meetinghouse Row 65) on top.
         got = {y: len(v) for y, v in self.rows.items()}
-        self.assertGreaterEqual(got["1901"], 1032)
+        self.assertGreaterEqual(got["1901"], 1185)
         self.assertGreaterEqual(got["1911"], 1098)
         self.assertGreaterEqual(got["1926"], 1081)
 
@@ -222,7 +222,7 @@ class CommittedDonegalReturns(unittest.TestCase):
 
     def test_what_the_user_has_not_decided_waits(self):
         waiting = {s["spelling"] for v in self.left.values() for s in v}
-        for label in ("The Mullans", "The Glebe", "Bridge End", "Water Lane"):
+        for label in ("The Mullans", "The Glebe", "Brighams Court"):
             self.assertIn(label, waiting)
 
     def test_what_the_user_agreed_is_attached_to_the_agreed_street(self):
@@ -233,6 +233,10 @@ class CommittedDonegalReturns(unittest.TestCase):
         self.assertEqual(by[("1926", "Meetinghouse Row")], "1427653")
         self.assertEqual(by[("1911", "Donegal Town: New Ross (part of)")], "1427655")
         self.assertEqual(by[("1901", "Main Street")], "1427652")
+        self.assertEqual(by[("1901", "Bridge End")], "1427639")
+        self.assertEqual(by[("1911", "Donegal Town: Bridge End (part of)")], "1427639")
+        self.assertEqual(by[("1901", "Water Lane")], "1427674")
+        self.assertEqual(by[("1911", "Donegal Town: Water Lane (part of)")], "1427674")
 
 
 if __name__ == "__main__":
