@@ -1,0 +1,55 @@
+name: Tailte probe
+
+# Read only. Looks in the Tailte Eireann layers that could hold a town outline and prints, for each, its field names
+# and whether it has a feature for the given Logainm ID. Nothing is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      logainm_id:
+        description: Logainm ID of the town
+        default: "1414072"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe candidate layers
+        env:
+          LID: ${{ inputs.logainm_id }}
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, os, urllib.parse, urllib.request
+          base = "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/"
+          lid = os.environ["LID"]
+          def get(url):
+              with urllib.request.urlopen(url, timeout=60) as r:
+                  return json.load(r)
+          for name in ("Centres_of_Population___OSi_National_Placenames_Gazetteer",
+                       "Built_Up_Areas___OSi_National_1m_Map_Of_Ireland",
+                       "Settlements_Ungeneralised", "Settlements_Generalised_20m"):
+              print("## " + name)
+              try:
+                  meta = get(base + name + "/FeatureServer/0?f=json")
+                  fields = [f["name"] for f in meta.get("fields", [])]
+                  print("type:", meta.get("geometryType"), "| fields:", ", ".join(fields))
+                  key = next((f for f in fields if "LOGAINM" in f.upper()), None)
+                  if not key:
+                      print("no Logainm ID field; skipped the lookup")
+                      continue
+                  q = urllib.parse.urlencode({"where": "%s=%s" % (key, lid), "outFields": "*", "returnGeometry": "true", "f": "geojson"})
+                  feats = get(base + name + "/FeatureServer/0/query?" + q).get("features", [])
+                  print("features for %s: %d" % (lid, len(feats)))
+                  for ft in feats:
+                      g = ft.get("geometry") or {}
+                      n = sum(len(r) for p in (g.get("coordinates") or []) for r in (p if g.get("type") == "MultiPolygon" else [p]))
+                      print("  ", g.get("type"), "points:", n, "| properties:", {k: v for k, v in ft["properties"].items() if v not in (None, "")})
+              except Exception as e:
+                  print("failed:", e)
+          PY
