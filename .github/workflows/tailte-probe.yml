@@ -8,6 +8,9 @@ on:
       logainm_id:
         description: Logainm ID of the town
         default: "1414072"
+      point:
+        description: "A point inside the town as lng,lat (the middle of its streets)"
+        default: "-8.109092,54.654780"
 
 permissions:
   contents: read
@@ -23,6 +26,7 @@ jobs:
       - name: Probe candidate layers
         env:
           LID: ${{ inputs.logainm_id }}
+          POINT: ${{ inputs.point }}
         run: |
           python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, os, urllib.parse, urllib.request
@@ -31,9 +35,23 @@ jobs:
           def get(url):
               with urllib.request.urlopen(url, timeout=60) as r:
                   return json.load(r)
-          for name in ("Centres_of_Population___OSi_National_Placenames_Gazetteer",
-                       "Built_Up_Areas___OSi_National_1m_Map_Of_Ireland",
-                       "Settlements_Ungeneralised", "Settlements_Generalised_20m"):
+          # Layers without a Logainm ID are searched by the point instead: which polygon holds it?
+          for name in ("Settlements_Ungeneralised", "Settlements_Generalised_20m",
+                       "Built_Up_Areas___OSi_National_1m_Map_Of_Ireland"):
+              print("## " + name + " at " + os.environ["POINT"])
+              try:
+                  q = urllib.parse.urlencode({"geometry": os.environ["POINT"], "geometryType": "esriGeometryPoint", "inSR": 4326,
+                                              "spatialRel": "esriSpatialRelIntersects", "outFields": "*", "returnGeometry": "true", "outSR": 4326, "f": "geojson"})
+                  for ft in get(base + name + "/FeatureServer/0/query?" + q).get("features", []):
+                      g = ft.get("geometry") or {}
+                      polys = g.get("coordinates") or []
+                      polys = polys if g.get("type") == "MultiPolygon" else [polys]
+                      lons = [c[0] for p in polys for r in p for c in r]; lats = [c[1] for p in polys for r in p for c in r]
+                      print("  ", g.get("type"), "points:", len(lons), "| bbox lng %.4f..%.4f lat %.4f..%.4f" % (min(lons), max(lons), min(lats), max(lats)),
+                            "| properties:", {k: v for k, v in ft["properties"].items() if v not in (None, "")})
+              except Exception as e:
+                  print("failed:", e)
+          for name in ():
               print("## " + name)
               try:
                   meta = get(base + name + "/FeatureServer/0?f=json")
