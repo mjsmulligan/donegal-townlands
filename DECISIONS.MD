@@ -4,7 +4,7 @@ This document records decisions that continue to guide work across Donegal Townl
 
 1. Townland-centred research
 
-- The townland is the principal unit for organising and presenting research.
+- The townland is the principal unit for organising and presenting research. Where a source is organised by street rather than by townland, such as a town's census returns, its records attach to a settlement record identified by the Logainm town ID (16 December 2026).
 - Research follows the surviving sources and develops incrementally. A townland does not need comprehensive records or a complete family history to be worthwhile.
 - People and families are important to the history of a place, but the project is not organised as a comprehensive genealogy or person-linking exercise.
 
@@ -25,6 +25,7 @@ See "docs/DATA_ARCHITECTURE.md" and the relevant source profiles and methods.
 
 - Logainm provides the authoritative identities and identifiers for recognised places.
 - Place matching uses the shared place-matching process and agreed aliases. Source spellings remain available as recorded.
+- A town is a Logainm place in its own right, separate from the townland and the electoral division of the same name, and its streets are Logainm places within it. A street label in a source stays as written. Its link to a Logainm street rests on an exact name or on a reading agreed with the user, and a name that is both a street and a townland is not matched automatically (16 December 2026).
 - Qualifiers such as Upper, Lower and Middle identify distinct places. They must not be dropped or treated as interchangeable.
 - Surname and given-name equivalences are maintained in shared reference data. New equivalences are agreed with the user before being added.
 - Local surname evidence, from a shared source-agnostic mechanism, may help resolve an ambiguous record from any source, from the start of transcription. It never overrides a clear image reading, and a context-assisted reading is not counted as fresh evidence (14 December 2026).

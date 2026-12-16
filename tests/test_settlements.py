@@ -168,3 +168,19 @@ class SettlementMatching(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_settlement_is_on_the_map_index():
+    """Donegal Town appears as its own card tagged Town, as a point, and the townland Donegal is untouched."""
+    import json
+    import re
+    from tools import build
+    entries = {e['slug']: e for e in build.index_entries()}
+    town = entries['donegal-town']
+    assert town['name'] == 'Donegal Town' and town['settlement'] and town['outline'] is None
+    assert town['lat'] and town['lng'] and not town['doc']
+    assert all(k != 'Parish register' for k, _ in town['summary'])
+    assert entries['donegal']['name'] == 'Donegal' and not entries['donegal'].get('settlement')
+    page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
+    assert re.search(r'data-slug="donegal-town".*?<span class="card-tag">Town</span>', page, re.S)
+    assert '"slug": "donegal-town"' in page

@@ -29,8 +29,15 @@
      "street_name": "Church Street"
     },
     {
+     "spelling": "Diamond",
+     "method": "reference",
+     "rows": 182,
+     "street_id": "1427668",
+     "street_name": "The Diamond"
+    },
+    {
      "spelling": "Main Street",
-     "method": "exact_street_name",
+     "method": "reference",
      "rows": 418,
      "street_id": "1427652",
      "street_name": "Main Street"
@@ -50,7 +57,7 @@
      "street_name": "Quay Street"
     }
    ],
-   "people": 850
+   "people": 1032
   },
   "1911": {
    "spellings": [
@@ -98,17 +105,17 @@
     },
     {
      "spelling": "Donegal Town: Main Street (part of)",
-     "method": "return_names_town",
+     "method": "reference",
      "rows": 407,
      "street_id": "1427652",
      "street_name": "Main Street"
     },
     {
      "spelling": "Donegal Town: New Ross (part of)",
-     "method": "return_names_town",
+     "method": "reference",
      "rows": 125,
-     "street_id": "",
-     "street_name": ""
+     "street_id": "1427655",
+     "street_name": "New Row"
     },
     {
      "spelling": "Donegal Town: Quay Street (part of)",
@@ -126,10 +133,10 @@
     },
     {
      "spelling": "Donegal Town: Tyrconnell St. (part of)",
-     "method": "return_names_town",
+     "method": "reference",
      "rows": 24,
-     "street_id": "",
-     "street_name": ""
+     "street_id": "1427672",
+     "street_name": "Tirchonaill Street"
     },
     {
      "spelling": "Donegal Town: Water Lane (part of)",
@@ -173,10 +180,17 @@
     },
     {
      "spelling": "Main Street",
-     "method": "exact_street_name",
+     "method": "reference",
      "rows": 362,
      "street_id": "1427652",
      "street_name": "Main Street"
+    },
+    {
+     "spelling": "Meetinghouse Row",
+     "method": "reference",
+     "rows": 65,
+     "street_id": "1427653",
+     "street_name": "Meetinghouse Street"
     },
     {
      "spelling": "New Row",
@@ -200,11 +214,11 @@
      "street_name": "The Diamond"
     },
     {
-     "spelling": "The Glebe",
-     "method": "exact_street_name",
-     "rows": 23,
-     "street_id": "1427670",
-     "street_name": "The Glebe"
+     "spelling": "Tyrconnell Street",
+     "method": "reference",
+     "rows": 73,
+     "street_id": "1427672",
+     "street_name": "Tirchonaill Street"
     },
     {
      "spelling": "Water Street",
@@ -221,124 +235,136 @@
      "street_name": "Waterloo Place"
     }
    ],
-   "people": 966
+   "people": 1081
   }
  },
  "unattached": {
   "1901": [
    {
-    "spelling": "Diamond",
-    "rows": 182,
-    "class": "street_logainm",
-    "similar_streets_not_confirmed": "The Diamond"
-   },
-   {
     "spelling": "Edrim Glebe",
     "rows": 120,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Altidoo",
     "rows": 103,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Bridge End",
     "rows": 91,
     "class": "street_pattern",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Water Lane",
     "rows": 62,
     "class": "street_pattern",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Drumkeehan",
     "rows": 61,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Doonam",
     "rows": 51,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Drumgorman",
     "rows": 51,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Drumcar",
     "rows": 40,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Aberna Dorney",
     "rows": 31,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Rossy Longan",
     "rows": 27,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Brighams Court",
     "rows": 22,
     "class": "street_pattern",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Drumlanagher",
     "rows": 22,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Muckross",
     "rows": 22,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Gortloskey",
     "rows": 12,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Town Larry",
     "rows": 10,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Claber Lane",
     "rows": 7,
     "class": "street_pattern",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Donegal Port",
     "rows": 4,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Ardeanagh",
     "rows": 3,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    }
   ],
   "1911": [
@@ -346,7 +372,8 @@
     "spelling": "Gregstown or Brookfield",
     "rows": 12,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    }
   ],
   "1926": [
@@ -354,85 +381,92 @@
     "spelling": "The Mullans",
     "rows": 109,
     "class": "unclassified",
-    "similar_streets_not_confirmed": "The Mullins"
-   },
-   {
-    "spelling": "Tyrconnell Street",
-    "rows": 73,
-    "class": "street_pattern",
-    "similar_streets_not_confirmed": "Tirchonaill Street"
+    "similar_streets_not_confirmed": "The Mullins",
+    "note": ""
    },
    {
     "spelling": "Altidoo",
     "rows": 69,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Edrim Glebe",
     "rows": 67,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
-   },
-   {
-    "spelling": "Meetinghouse Row",
-    "rows": 65,
-    "class": "street_pattern",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Tullycullion",
     "rows": 38,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
+   },
+   {
+    "spelling": "The Glebe",
+    "rows": 23,
+    "class": "street_logainm",
+    "similar_streets_not_confirmed": "The Glebe",
+    "note": "the name is also a townland of the project: a street or the townland"
    },
    {
     "spelling": "Drumrooske Middle",
     "rows": 22,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Drumrooske West",
     "rows": 18,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Miltown",
     "rows": 17,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Drumrooske",
     "rows": 12,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Abbernadoorney",
     "rows": 9,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "The Holmes",
     "rows": 9,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Rarooy",
     "rows": 6,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    },
    {
     "spelling": "Muckross",
     "rows": 2,
     "class": "unclassified",
-    "similar_streets_not_confirmed": ""
+    "similar_streets_not_confirmed": "",
+    "note": ""
    }
   ]
  }
