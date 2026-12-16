@@ -1,0 +1,26 @@
+name: Tailte services
+
+# Lists the services published under the same Tailte Eireann ArcGIS account the townland outlines come from,
+# so we can see whether a town or settlement boundary layer exists. Read only: nothing is committed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List services and their layers
+        run: |
+          base="https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services"
+          curl -fsS "$base?f=json" | python3 -c '
+          import json, sys
+          for s in json.load(sys.stdin).get("services", []):
+              print(s["name"], s["type"])
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
