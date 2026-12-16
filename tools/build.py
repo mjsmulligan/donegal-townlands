@@ -199,7 +199,7 @@ def index_page(entries, template, deds=None, parishes=None):
         if not (point or e.get('outline')):
             continue                                 # no known geography: never invent one
         props = {'name': e['name'], 'name_ga': e['name_ga'], 'slug': e['slug'], 'kind': KIND[e['state']],
-                 'doc': bool(e.get('doc')), 'ded': str(e.get('ded', '')),
+                 'doc': bool(e.get('doc')), 'settlement': bool(e.get('settlement')), 'ded': str(e.get('ded', '')),
                  'href': './story.html?t=%s' % e['slug'] if e.get('doc') else ''}
         if place_of.get(e['slug']):
             props.update(place_of[e['slug']])
@@ -300,6 +300,18 @@ def index_entries():
     return entries
 
 
+def town_centre(town_id, place):
+    """Where to put a town on the map: the middle of its streets (median of their Logainm points), because the
+    town's own Logainm point can sit at the edge of the built-up area (Donegal's is about 500 m from the Diamond).
+    Falls back to the town's own point when no street has one. The place record keeps the Logainm point unchanged."""
+    pts = [(float(r['latitude']), float(r['longitude'])) for r in parish_layers.rows(ROOT / 'data' / 'processed' / 'places' / 'places.csv')
+           if r.get('parent_id') == str(town_id) and r.get('latitude') and r.get('longitude')]
+    if not pts:
+        return place.get('latitude', ''), place.get('longitude', '')
+    mid = lambda v: sorted(v)[len(v) // 2] if len(v) % 2 else sum(sorted(v)[len(v) // 2 - 1:len(v) // 2 + 1]) / 2
+    return repr(mid([p[0] for p in pts])), repr(mid([p[1] for p in pts]))
+
+
 def settlement_entries():
     """A town or village with records of its own (settlements/<slug>/), shown as one point at its Logainm centre.
     It is named '<name> Town' on the page so it is not mistaken for a townland of the same name. Its outline is added
@@ -311,9 +323,10 @@ def settlement_entries():
             continue
         place = load(base / 'place.json')
         name = place.get('name_en') or base.name
+        lat, lng = town_centre(place.get('logainm_id', ''), place)
         out.append({'slug': base.name, 'name': '%s Town' % name if place.get('place_type') == 'town' else name,
                     'state': 'partial', 'settlement': True, 'name_ga': place.get('name_ga', ''),
-                    'lat': place.get('latitude', ''), 'lng': place.get('longitude', ''), 'outline': None,
+                    'lat': lat, 'lng': lng, 'outline': None,
                     'ded': place.get('ded_id', ''), 'doc': (ROOT / 'docs' / 'data' / (base.name + '.js')).is_file(),
                     'summary': case_summary(base, name, settlement=True)})
     return out
