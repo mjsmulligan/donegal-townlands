@@ -12,7 +12,8 @@ adds no alias and decides nothing: a row is a prompt for the user.
 Writes data/processed/places/urban_label_review.csv (generated, safe to regenerate) and prints counts per year.
 
 Columns: ded, census_year, written_label, rows, class, parsed_town, parsed_street, matched_logainm_id, matched_name,
-basis, status.
+match, basis, status. `match` is exact (the written name is the Logainm name, apart from case, accents and spaces) or
+variant (it needed a leading "The" dropped or St read as Street, a spelling the user has not agreed).
 
 Classes, tried in this order:
 
@@ -30,6 +31,7 @@ Classes, tried in this order:
 `unreviewed`: a label is attached to a street only after the user has agreed it.
 """
 import argparse
+import collections
 import csv
 import pathlib
 import re
@@ -42,7 +44,7 @@ import place_match  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / 'data' / 'processed' / 'places' / 'urban_label_review.csv'
 FIELDS = ['ded', 'census_year', 'written_label', 'rows', 'class', 'parsed_town', 'parsed_street',
-          'matched_logainm_id', 'matched_name', 'basis', 'status']
+          'matched_logainm_id', 'matched_name', 'match', 'basis', 'status']
 STREET_WORDS = {'street', 'st', 'lane', 'row', 'court', 'place', 'alley', 'road', 'terrace', 'square', 'quay',
                 'end', 'diamond'}
 # "Donegal Town: Main Street (part of)"
@@ -97,38 +99,56 @@ class Context:
         return hits[0] if len(hits) == 1 else None
 
     def street(self, written, town=None):
-        """(logainm_id, name) of the one held street the written name stands for, within `town` if given."""
+        """(logainm_id, name, how) of the one held street the written name stands for, within `town` if given.
+
+        `how` is `exact` when the written name is the street's Logainm name apart from case, accents and spaces
+        (the rule census matching uses for townlands), and `variant` when it needed the street key: a leading
+        "The" dropped, or St read as Street. A variant is a spelling the user has not agreed."""
         hits = [h for h in self.streets.get(street_key(written), []) if town is None or h[2] == town['logainm_id']]
-        return (hits[0][0], hits[0][1]) if len(hits) == 1 else None
+        if len(hits) != 1:
+            return None
+        how = 'exact' if ac.normalise_name(written) == ac.normalise_name(hits[0][1]) else 'variant'
+        return hits[0][0], hits[0][1], how
+
+
+Result = collections.namedtuple(
+    'Result', 'cls town street street_id street_name match basis town_id',
+    defaults=('', '', '', '', '', '', '', ''))
 
 
 def classify(label, ctx):
-    """(class, parsed_town, parsed_street, matched_id, matched_name, basis) for one written label."""
+    """A Result for one written label: its class, the town and street parsed from it, the Logainm street it stands
+    for (`match` is exact or variant), the basis in words, and the Logainm ID of the town it belongs to."""
     town, street = parse_label(label)
     tid, tname, status = place_match.resolve(label, ctx.townlands, ctx.aliases, scope=ctx.scope,
                                              keyer=ac.normalise_name)
     if status in ('exact', 'alias'):
-        return 'townland', '', '', tid, tname, f'{status} match to a townland held for this DED'
+        return Result('townland', street_id=tid, street_name=tname,
+                      basis=f'{status} match to a townland held for this DED')
     if status == 'ambiguous':
-        return 'townland_ambiguous', '', '', '', '', 'the name fits more than one townland held for this DED'
+        return Result('townland_ambiguous', basis='the name fits more than one townland held for this DED')
     if town:
         held_town = ctx.town_for(town)
         found = ctx.street(street, held_town) if held_town else None
         basis = 'the return names the town'
+        town_id = held_town['logainm_id'] if held_town else ''
         if found:
-            return 'urban_labelled', town, street, found[0], found[1], basis + '; street is a Logainm street of that town'
+            return Result('urban_labelled', town, street, found[0], found[1], found[2],
+                          basis + '; street is a Logainm street of that town', town_id)
         if held_town:
-            return 'urban_labelled', town, street, '', '', basis + '; no Logainm street of that name in that town'
-        return 'urban_labelled', town, street, '', '', basis + '; the town is not held in places.csv'
+            return Result('urban_labelled', town, street, basis=basis + '; no Logainm street of that name in that town',
+                          town_id=town_id)
+        return Result('urban_labelled', town, street, basis=basis + '; the town is not held in places.csv')
     found = ctx.street(label) if len(ctx.towns) == 1 else None
     if found:
-        return 'street_logainm', '', '', found[0], found[1], 'the one town in this DED has a Logainm street of this name'
+        return Result('street_logainm', '', '', found[0], found[1], found[2],
+                      'the one town in this DED has a Logainm street of this name', ctx.towns[0]['logainm_id'])
     if len(ctx.towns) > 1 and street_key(label) in ctx.streets:
-        return 'street_logainm', '', '', '', '', 'more than one town in this DED has a street of this name'
+        return Result('street_logainm', basis='more than one town in this DED has a street of this name')
     words = street_key(label).split()
     if words and words[-1] in STREET_WORDS:
-        return 'street_pattern', '', '', '', '', 'wording only: the last word is a generic street word'
-    return 'unclassified', '', '', '', '', ''
+        return Result('street_pattern', basis='wording only: the last word is a generic street word')
+    return Result('unclassified')
 
 
 def review(ded, places_all):
@@ -144,10 +164,10 @@ def review(ded, places_all):
             if ac.row_in_ded(raw, ded, ctx.ded_ids, year):
                 counts[raw.get('townland', '')] = counts.get(raw.get('townland', ''), 0) + 1
         for label, n in counts.items():
-            cls, town, street, mid, mname, basis = classify(label, ctx)
-            out.append({'ded': ded, 'census_year': year, 'written_label': label, 'rows': n, 'class': cls,
-                        'parsed_town': town, 'parsed_street': street, 'matched_logainm_id': mid,
-                        'matched_name': mname, 'basis': basis, 'status': 'unreviewed'})
+            r = classify(label, ctx)
+            out.append({'ded': ded, 'census_year': year, 'written_label': label, 'rows': n, 'class': r.cls,
+                        'parsed_town': r.town, 'parsed_street': r.street, 'matched_logainm_id': r.street_id,
+                        'matched_name': r.street_name, 'match': r.match, 'basis': r.basis, 'status': 'unreviewed'})
     return sorted(out, key=lambda r: (r['census_year'], -r['rows'], r['written_label']))
 
 

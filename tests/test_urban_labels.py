@@ -49,43 +49,54 @@ class Classification(unittest.TestCase):
         self.ctx = ul.Context("Testded", PLACES)
 
     def test_a_townland_of_the_ded_is_a_townland(self):
-        self.assertEqual(ul.classify("Straness", self.ctx)[0], "townland")
+        self.assertEqual(ul.classify("Straness", self.ctx).cls, "townland")
 
     def test_a_townland_of_another_ded_is_not(self):
-        self.assertEqual(ul.classify("Elsewhere", self.ctx)[0], "unclassified")
+        self.assertEqual(ul.classify("Elsewhere", self.ctx).cls, "unclassified")
 
     def test_a_labelled_street_of_a_held_town_is_matched(self):
-        cls, town, street, mid, mname, _ = ul.classify("Testtown: Tyrconnell St. (part of)", self.ctx)
-        self.assertEqual((cls, town, street, mid, mname), ("urban_labelled", "Testtown", "Tyrconnell St.", "12",
-                                                           "Tyrconnell Street"))
+        r = ul.classify("Testtown: Main Street (part of)", self.ctx)
+        self.assertEqual((r.cls, r.town, r.street, r.street_id, r.street_name, r.match, r.town_id),
+                         ("urban_labelled", "Testtown", "Main Street", "11", "Main Street", "exact", "10"))
 
-    def test_a_labelled_street_with_no_logainm_street_stays_unmatched(self):
-        cls, _, _, mid, _, basis = ul.classify("Testtown: Bridge End (part of)", self.ctx)
-        self.assertEqual((cls, mid), ("urban_labelled", ""))
-        self.assertIn("no Logainm street", basis)
+    def test_an_abbreviated_street_is_a_variant_not_an_exact_match(self):
+        r = ul.classify("Testtown: Tyrconnell St. (part of)", self.ctx)
+        self.assertEqual((r.cls, r.street_id, r.street_name, r.match), ("urban_labelled", "12", "Tyrconnell Street", "variant"))
 
-    def test_a_labelled_street_of_a_town_not_held_is_still_urban(self):
-        cls, _, _, mid, _, basis = ul.classify("Otherville: Main Street (part of)", self.ctx)
-        self.assertEqual((cls, mid), ("urban_labelled", ""))
-        self.assertIn("not held", basis)
+    def test_a_labelled_street_with_no_logainm_street_stays_unmatched_but_keeps_the_town(self):
+        r = ul.classify("Testtown: Bridge End (part of)", self.ctx)
+        self.assertEqual((r.cls, r.street_id, r.match, r.town_id), ("urban_labelled", "", "", "10"))
+        self.assertIn("no Logainm street", r.basis)
+
+    def test_a_labelled_street_of_a_town_not_held_is_still_urban_with_no_town(self):
+        r = ul.classify("Otherville: Main Street (part of)", self.ctx)
+        self.assertEqual((r.cls, r.street_id, r.town_id), ("urban_labelled", "", ""))
+        self.assertIn("not held", r.basis)
 
     def test_a_bare_street_name_is_matched_when_the_ded_has_one_town(self):
-        self.assertEqual(ul.classify("Main Street", self.ctx)[:5],
-                         ("street_logainm", "", "", "11", "Main Street"))
+        r = ul.classify("Main Street", self.ctx)
+        self.assertEqual((r.cls, r.street_id, r.street_name, r.match, r.town_id),
+                         ("street_logainm", "11", "Main Street", "exact", "10"))
+
+    def test_a_dropped_article_is_a_variant(self):
+        ctx = ul.Context("Testded", PLACES + [place("13", "The Diamond", "street", parent="10")])
+        for written in ("Diamond", "The Diamond"):
+            r = ul.classify(written, ctx)
+            self.assertEqual((r.street_id, r.match), ("13", "variant" if written == "Diamond" else "exact"))
 
     def test_a_bare_street_name_is_not_matched_when_the_ded_has_two_towns(self):
         ctx = ul.Context("Testded", PLACES + [place("20", "Othertown", "town", ded="900"),
                                               place("21", "Main Street", "street", parent="20")])
-        cls, _, _, mid, _, basis = ul.classify("Main Street", ctx)
-        self.assertEqual((cls, mid), ("street_logainm", ""))
-        self.assertIn("more than one town", basis)
+        r = ul.classify("Main Street", ctx)
+        self.assertEqual((r.cls, r.street_id), ("street_logainm", ""))
+        self.assertIn("more than one town", r.basis)
 
     def test_wording_alone_gives_the_weakest_class_and_no_place(self):
-        cls, _, _, mid, _, _ = ul.classify("Water Lane", self.ctx)
-        self.assertEqual((cls, mid), ("street_pattern", ""))
+        r = ul.classify("Water Lane", self.ctx)
+        self.assertEqual((r.cls, r.street_id), ("street_pattern", ""))
 
     def test_an_unrecognised_label_is_visible_not_dropped(self):
-        self.assertEqual(ul.classify("Town Larry", self.ctx)[0], "unclassified")
+        self.assertEqual(ul.classify("Town Larry", self.ctx).cls, "unclassified")
 
 
 class CommittedDonegalReturns(unittest.TestCase):

@@ -54,7 +54,7 @@ jobs:
           python -m pytest -q tests/test_urban_labels.py tests/test_settlements.py
 
       - name: Classify the labels
-        run: python tools/urban_labels.py --ded "$DED" | tee urban.txt
+        run: python tools/urban_labels.py --ded "$DED" | tee "$RUNNER_TEMP/urban.txt"
 
       - name: Summarise for the run page
         run: |
@@ -62,7 +62,7 @@ jobs:
             echo "## Urban census labels: $DED DED"
             echo
             echo '```'
-            cat urban.txt
+            cat "$RUNNER_TEMP/urban.txt"
             echo '```'
             echo
             echo "### Labels that are not a townland, by records"
