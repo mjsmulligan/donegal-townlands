@@ -33,9 +33,11 @@ PLACES = [
     place("11", "Main Street", "street", parent="10"),
     place("12", "Tirchonaill Street", "street", parent="10"),
     place("13", "The Diamond", "street", parent="10"),
+    place("14", "The Glebe", "street", parent="10"),
+    place("2", "Glebe", "townland", ded="900"),
 ]
 ROWS_1901 = [("Main Street", "Ann"), ("Main Street", "Bob"), ("Diamond", "Cy"), ("Bridge End", "Di"),
-             ("Straness", "Ed"), ("Edrim Glebe", "Flo")]
+             ("Straness", "Ed"), ("Edrim Glebe", "Flo"), ("The Glebe", "Gus")]
 ROWS_1911 = [("Testtown: Main Street (part of)", "Ann"), ("Testtown: Tyrconnell St. (part of)", "Bob"),
              ("Testtown: Bridge End (part of)", "Cy"), ("Straness", "Di")]
 
@@ -110,6 +112,20 @@ class AttachUrban(unittest.TestCase):
         self.assertEqual(left["Diamond"]["rows"], 1)
         self.assertIn("Bridge End", left)
         self.assertNotIn("Straness", left)   # a townland is not an urban label
+
+    def test_a_street_name_that_is_also_a_townland_is_held_for_the_user(self):
+        self.run_attach()
+        left = {r["spelling"]: r for r in self.load("census_match.json")["unattached"]["1901"]}
+        self.assertIn("also a townland", left["The Glebe"]["note"])
+        written = {r["st"] for r in self.load("census.json")["1901"]}
+        self.assertNotIn("The Glebe", written)
+
+    def test_the_user_can_settle_it_with_a_reference_row(self):
+        write_csv(self.ref, au.FIELDS, [
+            {"label": "The Glebe", "census_year": "1901", "town_logainm_id": "10", "street_logainm_id": "14",
+             "authority": "user", "basis": "x"}])
+        self.run_attach()
+        self.assertIn(("The Glebe", "14"), {(r["st"], r["sid"]) for r in self.load("census.json")["1901"]})
 
     def test_an_agreed_reference_row_attaches_a_variant_with_its_street(self):
         write_csv(self.ref, au.FIELDS, [
@@ -192,20 +208,31 @@ class CommittedDonegalReturns(unittest.TestCase):
         cls.rows, cls.spellings, cls.left = au.plan("Donegal", "1414072", cls.places, au.read_reference())
 
     def test_most_of_the_street_labelled_records_attach_on_a_basis_that_needs_no_agreement(self):
+        # 850 (1901), 1,098 (1911) and 943 (1926) with no agreement, and the labels the user agreed on 2026-12-16
+        # (Diamond 182, Tyrconnell Street 73, Meetinghouse Row 65) on top.
         got = {y: len(v) for y, v in self.rows.items()}
-        self.assertGreaterEqual(got["1901"], 850)
+        self.assertGreaterEqual(got["1901"], 1032)
         self.assertGreaterEqual(got["1911"], 1098)
-        self.assertGreaterEqual(got["1926"], 966)
+        self.assertGreaterEqual(got["1926"], 1081)
 
     def test_every_attached_row_keeps_its_written_label(self):
         written = {r["st"] for v in self.rows.values() for r in v}
         self.assertIn("Donegal Town: Main Street (part of)", written)
         self.assertIn("Main Street", written)
 
-    def test_the_variants_wait_for_the_user(self):
+    def test_what_the_user_has_not_decided_waits(self):
         waiting = {s["spelling"] for v in self.left.values() for s in v}
-        for label in ("Diamond", "Tyrconnell Street", "The Mullans", "Bridge End", "Water Lane"):
+        for label in ("The Mullans", "The Glebe", "Bridge End", "Water Lane"):
             self.assertIn(label, waiting)
+
+    def test_what_the_user_agreed_is_attached_to_the_agreed_street(self):
+        by = {(y, r["st"]): r["sid"] for y, v in self.rows.items() for r in v}
+        self.assertEqual(by[("1901", "Diamond")], "1427668")
+        self.assertEqual(by[("1926", "Tyrconnell Street")], "1427672")
+        self.assertEqual(by[("1911", "Donegal Town: Tyrconnell St. (part of)")], "1427672")
+        self.assertEqual(by[("1926", "Meetinghouse Row")], "1427653")
+        self.assertEqual(by[("1911", "Donegal Town: New Ross (part of)")], "1427655")
+        self.assertEqual(by[("1901", "Main Street")], "1427652")
 
 
 if __name__ == "__main__":

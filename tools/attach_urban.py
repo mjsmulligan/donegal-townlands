@@ -20,7 +20,8 @@ A label is attached only on a basis that needs no spelling agreed with the user,
                         only if its written name is the Logainm name; otherwise sid is blank and the label is
                         listed as unattached to a street for the user to agree
     exact_street_name   the written label is the Logainm name of a street of this town, apart from case, accents
-                        and spaces, and the DED holds one town
+                        and spaces, and the DED holds one town. Not used when the name is also a townland of the
+                        project (The Glebe is a street and the Glebe townland): that is held back for the user
 
 Everything else stays out and is listed in census_match.json with its row count: a variant spelling (Diamond for The
 Diamond, Tyrconnell Street for Tirchonaill Street), a label Logainm has no street for (Bridge End, Water Lane) and
@@ -113,6 +114,7 @@ def decide(label, year, result, town_id, reference):
 def plan(ded, town_id, places_all, reference):
     """What attaches to the town: ({year: [row]}, {year: [spelling record]}, {year: [left-out record]})."""
     ctx = ul.Context(ded, places_all)
+    townland_keys = {ul.street_key(r['name_en']) for r in places_all if r['place_type'] == 'townland'}
     names = {r['logainm_id']: r['name_en'] for r in places_all if r['place_type'] == 'street'
              and r.get('parent_id') == town_id}
     files = ac.discover_deds().get(ded, {})
@@ -127,12 +129,16 @@ def plan(ded, town_id, places_all, reference):
         for label, raws in sorted(by_label.items()):
             result = ul.classify(label, ctx)
             method, sid = decide(label, year, result, town_id, reference)
+            note = ''
+            if method == 'exact_street_name' and ul.street_key(result.street_name) in townland_keys:
+                method, sid, note = None, '', 'the name is also a townland of the project: a street or the townland'
             if method is None:
                 if result.cls != 'townland':
                     similar = [result.street_name] if result.match == 'variant' else difflib.get_close_matches(
                         label, sorted(set(names.values())), n=2, cutoff=0.8)
                     left.setdefault(str(year), []).append({'spelling': label, 'rows': len(raws), 'class': result.cls,
-                                                           'similar_streets_not_confirmed': '; '.join(similar)})
+                                                           'similar_streets_not_confirmed': '; '.join(similar),
+                                                           'note': note})
                 continue
             spellings.setdefault(str(year), []).append({'spelling': label, 'method': method, 'rows': len(raws),
                                                         'street_id': sid, 'street_name': names.get(sid, '')})
