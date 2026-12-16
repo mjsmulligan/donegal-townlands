@@ -49,8 +49,8 @@ The townland stays the default unit (DECISIONS.MD, section 1). A town is a diffe
 
 Three levels, each usable without the next:
 
-1. **Recognition.** A town is a Logainm place of type `town`, separate from the townland and the DED of the same name (Donegal: townland 14030, town 1414072, DED 1372456). Its streets are Logainm places of type `street`, each with the town in `parent_id`. `python tools/logainm.py fetch --town <id>` fetches the town and its streets (Logainm category SR). Townland rows are unchanged.
-2. **Context.** A source label is recognised as urban without changing the source. `python tools/urban_labels.py` sorts the labels of one DED's returns into classes and writes `data/processed/places/urban_label_review.csv`. It attaches nothing. A label is tied to a street only by a row the user has agreed.
+1. **Recognition.** A town is a Logainm place of type `town`, separate from the townland and the DED of the same name (Donegal: townland 14030, town 1414072, DED 1372456). Its streets are Logainm places of type `street`, each with the town in `parent_id`. The Logainm snapshot workflow takes a `town_ids` input (`tools/logainm.py fetch --town <id>`), which fetches the town and its streets (Logainm category SR). Townland rows are unchanged.
+2. **Context.** A source label is recognised as urban without changing the source. The Urban census labels workflow (`tools/urban_labels.py`) sorts the labels of one DED's returns into classes and pushes `data/processed/places/urban_label_review.csv` to a review branch. It attaches nothing. A label is tied to a street only by a row the user has agreed.
 3. **Research.** Settlement histories, properties and households. Not designed here. No town or street has a research case: cases stay a townland feature until the user decides otherwise.
 
 Rules:
