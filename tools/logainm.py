@@ -8,8 +8,13 @@ code, the person-matching context and the CSV schema were not carried over.
 
 Commands:
     python tools/logainm.py fetch --id 111482 [--id ...] [--date YYYY-MM-DD]
+    python tools/logainm.py fetch --town 1414072 [--town ...] [--date YYYY-MM-DD]
     python tools/logainm.py check [--date YYYY-MM-DD]
     python tools/logainm.py build [--date YYYY-MM-DD]
+
+`--id` takes a DED and fetches its townlands. `--town` takes a town or village and fetches the place itself and its
+streets (Logainm category SR), so the town and each street get a row in places.csv, a street pointing at its town in
+parent_id. A snapshot may hold both.
 
 The API key is read from the LOGAINM_API_KEY environment variable and is never
 written to disk. Raw responses are saved byte for byte under
@@ -43,8 +48,12 @@ PAGE_SIZE = 1000
 PLACE_FIELDS = [
     "logainm_id", "name_en", "name_ga", "place_type",
     "ded_id", "civil_parish_id", "barony_id", "county_id",
-    "latitude", "longitude", "snapshot_date",
+    "latitude", "longitude", "snapshot_date", "parent_id",
 ]
+# parent_id is the town a street belongs to. It is blank for every other place type, whose parents are in the
+# ded_id, civil_parish_id, barony_id and county_id columns.
+STREET_CATEGORY = "SR"
+TOWNLAND_CATEGORY = "BF"
 MANIFEST_FIELDS = ["file", "kind", "logainm_id", "query", "retrieved_at", "sha256", "licence_note"]
 LICENCE_NOTE = (
     "Logainm placename data CC BY 4.0 (Government of Ireland). Logainm notes and "
@@ -153,6 +162,10 @@ def place_row(place: dict, logainm_id: int, snapshot_date: str, root_id=None, ro
     # As in GRA: when the fetch root is a DED, it is the DED of its children.
     if root_type == "ded" and not par["ded_id"] and ptype == "townland":
         par["ded_id"] = root_id
+    # Every child of a town fetched with the street category is a street, whatever name Logainm gives its category.
+    parent_id = ""
+    if root_type == "town" and ptype not in ("town", "ded"):
+        ptype, parent_id = "street", root_id
     return {
         "logainm_id": logainm_id,
         "name_en": name_en(place),
@@ -165,6 +178,7 @@ def place_row(place: dict, logainm_id: int, snapshot_date: str, root_id=None, ro
         "latitude": "" if lat is None else lat,
         "longitude": "" if lon is None else lon,
         "snapshot_date": snapshot_date,
+        "parent_id": parent_id,
     }
 
 
@@ -226,7 +240,15 @@ def verify_snapshot(date: str) -> list[str]:
 # Fetch
 # ---------------------------------------------------------------------------
 
-def fetch(ids: list[int], date: str, rate_delay: float = 0.1) -> int:
+def children_file(root: int, category: str, page: int) -> str:
+    """Raw file name of one page of a place's children. The townland category keeps its original name, so a
+    snapshot made before streets were fetched still verifies."""
+    if category == TOWNLAND_CATEGORY:
+        return f"children_{root}_p{page}.json"
+    return f"children_{root}_{category}_p{page}.json"
+
+
+def fetch(ids: list[int], date: str, rate_delay: float = 0.1, towns: list[int] | None = None) -> int:
     import requests  # imported here so tests and `build` need no network library
 
     api_key = os.environ.get("LOGAINM_API_KEY")
@@ -259,18 +281,19 @@ def fetch(ids: list[int], date: str, rate_delay: float = 0.1) -> int:
         time.sleep(rate_delay)
         return resp.json()
 
-    for root in ids:
+    roots = [(root, TOWNLAND_CATEGORY) for root in ids] + [(root, STREET_CATEGORY) for root in (towns or [])]
+    for root, category in roots:
         root_data = get_place(root)
         page = 1
         while True:
-            name = f"children_{root}_p{page}.json"
-            params = {"PlaceID": root, "CategoryID": "BF", "Page": page}
+            name = children_file(root, category, page)
+            params = {"PlaceID": root, "CategoryID": category, "Page": page}
             if (raw / name).exists():
                 data = json.loads((raw / name).read_text(encoding="utf-8"))
             else:
                 resp = session.get(BASE_URL, params=params)
                 resp.raise_for_status()
-                save(name, "children", root, f"GET ?PlaceID={root}&CategoryID=BF&Page={page}", resp.content)
+                save(name, "children", root, f"GET ?PlaceID={root}&CategoryID={category}&Page={page}", resp.content)
                 data = resp.json()
                 time.sleep(rate_delay)
             results = _safe_get(data, "results", []) or []
@@ -427,14 +450,31 @@ def filter_parish(rows: list[dict], parish: int) -> list[dict]:
     parents = {str(r[f]) for r in kept for f in PARENT_FIELDS if str(r.get(f, "") or "")}
     kept_ids = {str(r["logainm_id"]) for r in kept}
     kept += [r for r in rows if str(r["logainm_id"]) in parents and str(r["logainm_id"]) not in kept_ids]
+    # A town sits in no civil parish in Logainm, only in a DED, so it is kept with the DED its parish's townlands
+    # name, and its streets with it.
+    kept_ids = {str(r["logainm_id"]) for r in kept}
+    deds = {str(r["logainm_id"]) for r in kept if r.get("place_type") == "ded"}
+    towns = [r for r in rows if r.get("place_type") == "town" and str(r.get("ded_id", "") or "") in deds
+             and str(r["logainm_id"]) not in kept_ids]
+    kept += towns
+    town_ids = {str(r["logainm_id"]) for r in kept if r.get("place_type") == "town"}
+    kept += [r for r in rows if r.get("place_type") == "street" and str(r.get("parent_id", "") or "") in town_ids
+             and str(r["logainm_id"]) not in {str(k["logainm_id"]) for k in kept}]
     return sorted(kept, key=lambda r: int(r["logainm_id"]))
 
 
 def missing_parents(rows: list[dict]) -> list[str]:
-    """DED ids that a townland names but that have no DED row (the DED outlines need one)."""
+    """DED ids that a townland or town names but that have no DED row (the DED outlines need one)."""
     deds = {str(r["logainm_id"]) for r in rows if r.get("place_type") == "ded"}
-    wanted = {str(r["ded_id"]) for r in rows if r.get("place_type") == "townland" and str(r.get("ded_id", "") or "")}
+    wanted = {str(r["ded_id"]) for r in rows if r.get("place_type") in ("townland", "town") and str(r.get("ded_id", "") or "")}
     return sorted(wanted - deds)
+
+
+def missing_towns(rows: list[dict]) -> list[str]:
+    """Town ids that a street names but that have no town row."""
+    towns = {str(r["logainm_id"]) for r in rows if r.get("place_type") == "town"}
+    wanted = {str(r["parent_id"]) for r in rows if r.get("place_type") == "street" and str(r.get("parent_id", "") or "")}
+    return sorted(wanted - towns)
 
 
 def build(date: str, replace: bool = False, parish: int | None = None) -> int:
@@ -454,8 +494,13 @@ def build(date: str, replace: bool = False, parish: int | None = None) -> int:
         print("place correction: " + note)
     missing = missing_parents(rows)
     if missing:
-        print("Not written: townlands name DEDs with no DED row: " + ", ".join(missing)
+        print("Not written: townlands or towns name DEDs with no DED row: " + ", ".join(missing)
               + ". Fetch with those DED ids in the list.", file=sys.stderr)
+        return 1
+    missing = missing_towns(rows)
+    if missing:
+        print("Not written: streets name towns with no town row: " + ", ".join(missing)
+              + ". Fetch with those town ids as --town.", file=sys.stderr)
         return 1
     write_places(rows)
     print(f"wrote {PLACES_CSV.relative_to(ROOT)}: {len(rows)} places")
@@ -466,15 +511,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("fetch", "check", "build"))
     parser.add_argument("--id", type=int, action="append", help="Logainm ID of a DED (repeatable)")
+    parser.add_argument("--town", type=int, action="append", help="fetch: Logainm ID of a town or village, fetched with its streets (repeatable)")
     parser.add_argument("--date", default=dt.date.today().isoformat(), help="snapshot date, YYYY-MM-DD")
     parser.add_argument("--replace", action="store_true", help="build: rewrite places.csv from this snapshot only (old behaviour)")
     parser.add_argument("--parish", type=int, help="build: keep only places in this civil parish id, e.g. 785")
     parser.add_argument("--rate-delay", type=float, default=0.1)
     args = parser.parse_args()
     if args.command == "fetch":
-        if not args.id:
-            parser.error("fetch needs at least one --id")
-        return fetch(args.id, args.date, args.rate_delay)
+        if not args.id and not args.town:
+            parser.error("fetch needs at least one --id or --town")
+        return fetch(args.id or [], args.date, args.rate_delay, args.town)
     return check(args.date) if args.command == "check" else build(args.date, args.replace, args.parish)
 
 

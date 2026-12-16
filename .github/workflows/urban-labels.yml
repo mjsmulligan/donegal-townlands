@@ -1,0 +1,113 @@
+name: Urban census labels
+
+# Manual run only. Reads the census files of one DED and sorts every written townland label into townland,
+# urban_labelled, street_logainm, street_pattern or unclassified (tools/urban_labels.py), then pushes the
+# review file to a new branch, the same convention as the Logainm snapshot workflow.
+#
+# Read-only on the sources: no census file, alias or case is changed, and nothing is attached to a street. Run
+# the Logainm snapshot workflow with town_ids first, so the street rows exist; without them every bare street
+# name stays street_pattern.
+#
+# No secret is needed. The review file is generated and safe to regenerate.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ded:
+        description: "Name of the DED whose census returns are read, as in data/source/census (for example Donegal)"
+        required: true
+        default: "Donegal"
+        type: string
+      apply:
+        description: "Commit a review branch. Untick for a dry run that only reports."
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: urban-labels
+  cancel-in-progress: false
+
+# An explicit bash shell runs with pipefail, so a failure inside "| tee" fails its step.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DED: ${{ inputs.ded }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the classifier
+        run: |
+          pip install pytest
+          python -m pytest -q tests/test_urban_labels.py tests/test_settlements.py
+
+      - name: Classify the labels
+        run: python tools/urban_labels.py --ded "$DED" | tee urban.txt
+
+      - name: Summarise for the run page
+        run: |
+          {
+            echo "## Urban census labels: $DED DED"
+            echo
+            echo '```'
+            cat urban.txt
+            echo '```'
+            echo
+            echo "### Labels that are not a townland, by records"
+            echo
+            python - <<'EOF'
+          import csv
+          rows = [r for r in csv.DictReader(open("data/processed/places/urban_label_review.csv", encoding="utf-8"))
+                  if r["class"] != "townland"]
+          rows.sort(key=lambda r: (r["census_year"], -int(r["rows"])))
+          print("| Year | Records | Class | Written label | Matched street |")
+          print("|---|---|---|---|---|")
+          for r in rows:
+              print("| {census_year} | {rows} | {class} | {written_label} | {matched_name} |".format(**r))
+          EOF
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: urban-label-review
+          path: data/processed/places/urban_label_review.csv
+          retention-days: 30
+
+      - name: Guard that only the review file changed
+        if: ${{ inputs.apply }}
+        run: |
+          changed="$(git status --porcelain -z --untracked-files=all | tr '\0' '\n' | cut -c4-)"
+          echo "Changed paths:"; echo "$changed"
+          bad="$(echo "$changed" | grep -v -x 'data/processed/places/urban_label_review.csv' || true)"
+          if [ -n "$bad" ]; then
+            echo "Unexpected changes, refusing to commit:"; echo "$bad"; exit 1
+          fi
+
+      - name: Push the review file to a review branch
+        if: ${{ inputs.apply }}
+        run: |
+          if git diff --quiet -- data/processed/places/urban_label_review.csv \
+             && git ls-files --error-unmatch data/processed/places/urban_label_review.csv >/dev/null 2>&1; then
+            echo "The review file is unchanged. Nothing to push." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          b="urban-labels-$(date -u +%F)-${{ github.run_number }}"
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$b"
+          git add data/processed/places/urban_label_review.csv
+          git commit -m "Urban census labels, $DED DED: review file"
+          git push origin "$b"
+          echo "Pushed branch $b" >> "$GITHUB_STEP_SUMMARY"

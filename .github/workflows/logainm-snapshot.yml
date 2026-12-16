@@ -4,6 +4,10 @@ name: Logainm snapshot
 # table and pushes the manifest and place table to a new branch for review.
 # The build merges into the existing places.csv: places already there are kept, a place in the
 # snapshot replaces its own row. The optional parish_id input keeps only that civil parish.
+# ded_ids fetches the townlands of each DED. town_ids fetches each town or village and its streets, which
+# are added to places.csv as place types town and street (docs/GAZETTEER_SPEC.md, Towns and streets). Give at
+# least one of the two. A town's DED must already have a row in places.csv or be listed in ded_ids, or the build
+# stops and writes nothing.
 # Needs a repository secret named LOGAINM_API_KEY (Settings, Secrets and variables, Actions).
 # Raw responses are NOT committed. They are kept as a workflow artifact
 # only when the check finds no note or citation fields. In a public repository any
@@ -13,8 +17,14 @@ on:
   workflow_dispatch:
     inputs:
       ded_ids:
-        description: "Logainm IDs of the DEDs, comma separated"
-        required: true
+        description: "Logainm IDs of the DEDs whose townlands are fetched, comma separated. Optional if town_ids is given"
+        required: false
+        default: ""
+        type: string
+      town_ids:
+        description: "Logainm IDs of towns or villages, fetched with their streets, comma separated (Donegal Town is 1414072)"
+        required: false
+        default: ""
         type: string
       parish_id:
         description: "Optional civil parish Logainm ID. Keeps only places in that parish (for example 785)"
@@ -42,12 +52,18 @@ jobs:
         env:
           LOGAINM_API_KEY: ${{ secrets.LOGAINM_API_KEY }}
           DED_IDS: ${{ inputs.ded_ids }}
+          TOWN_IDS: ${{ inputs.town_ids }}
         run: |
           args=""
           for id in $(echo "$DED_IDS" | tr ',' ' '); do
-            case "$id" in ''|*[!0-9]*) echo "Bad ID: $id"; exit 1;; esac
+            case "$id" in ''|*[!0-9]*) echo "Bad DED ID: $id"; exit 1;; esac
             args="$args --id $id"
           done
+          for id in $(echo "$TOWN_IDS" | tr ',' ' '); do
+            case "$id" in ''|*[!0-9]*) echo "Bad town ID: $id"; exit 1;; esac
+            args="$args --town $id"
+          done
+          if [ -z "$args" ]; then echo "Give at least one DED ID or town ID."; exit 1; fi
           python tools/logainm.py fetch $args --date "$(date -u +%F)"
       - name: Check
         id: check

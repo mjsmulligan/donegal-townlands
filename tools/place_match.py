@@ -38,6 +38,9 @@ ALIASES = ROOT / 'data' / 'reference' / 'place_aliases.csv'
 # The civil parish each parish register covers. A name shared by two townlands is settled by it (see `prefer`).
 REGISTER_PARISH = {'drumhome': '785', 'tawnawilly': '784'}
 FIELDS = ['alias', 'logainm_id', 'townland', 'authority', 'basis', 'added', 'notes']
+# What an alias may stand for. The column is still called `townland`, and holds the target's name. A street alias
+# only applies inside its town: resolve it with `scope=street_ids(town_id)`.
+ALIAS_TARGETS = ('townland', 'town', 'street')
 
 
 def key(text):
@@ -53,14 +56,28 @@ def read_csv(path):
         return list(csv.DictReader(h))
 
 
-def townlands(path=PLACES, keyer=None, rows=None):
-    """{place key: [(logainm_id, name_en)]} for every Logainm townland held (from `rows` if they are already read)."""
+def by_name(kinds, path=PLACES, keyer=None, rows=None):
+    """{place key: [(logainm_id, name_en)]} for every held place of the given types (from `rows` if already read).
+
+    Types are townland, town and street. A street name is only meaningful inside its town (many towns have a Main
+    Street), so a caller resolving streets passes `scope=street_ids(town_id)` to `resolve`."""
     keyer = keyer or key
     out = {}
     for r in (read_csv(path) if rows is None else rows):
-        if r.get('place_type') == 'townland':
+        if r.get('place_type') in kinds:
             out.setdefault(keyer(r['name_en']), []).append((r['logainm_id'], r['name_en']))
     return out
+
+
+def townlands(path=PLACES, keyer=None, rows=None):
+    """{place key: [(logainm_id, name_en)]} for every Logainm townland held (from `rows` if they are already read)."""
+    return by_name(('townland',), path, keyer, rows)
+
+
+def street_ids(town_id, path=PLACES, rows=None):
+    """The set of Logainm IDs of the streets of one town."""
+    return {r['logainm_id'] for r in (read_csv(path) if rows is None else rows)
+            if r.get('place_type') == 'street' and r.get('parent_id') == str(town_id)}
 
 
 def aliases(path=ALIASES, keyer=None):
@@ -118,8 +135,8 @@ def check(path=ALIASES, places=PLACES):
         header = next(csv.reader(h), [])
     if header != FIELDS:
         return [f'place_aliases.csv header is {header}, expected {FIELDS}']
-    held = townlands(places)
-    names = {r['logainm_id']: r['name_en'] for r in read_csv(places) if r.get('place_type') == 'townland'}
+    exact = townlands(places)
+    names = {r['logainm_id']: r['name_en'] for r in read_csv(places) if r.get('place_type') in ALIAS_TARGETS}
     kinds = {r['logainm_id']: r.get('place_type') for r in read_csv(places)}
     errors, seen = [], set()
     for i, r in enumerate(read_csv(path), 2):
@@ -132,10 +149,10 @@ def check(path=ALIASES, places=PLACES):
         if lid not in kinds:
             errors.append(where + f': logainm_id {lid} is not in places.csv')
         elif lid not in names:
-            errors.append(where + f': logainm_id {lid} is a {kinds[lid] or "place"}, not a townland')
+            errors.append(where + f': logainm_id {lid} is a {kinds[lid] or "place"}, not a townland, town or street')
         elif (r.get('townland') or '') != names[lid]:
             errors.append(where + f': townland is "{r.get("townland")}" but logainm_id {lid} is "{names[lid]}"')
-        if k in held:
+        if k in exact:
             errors.append(where + ': the alias is already the exact name of a townland')
         for field in ('authority', 'basis'):
             if not (r.get(field) or '').strip():
