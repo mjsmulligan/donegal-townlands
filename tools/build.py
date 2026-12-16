@@ -167,7 +167,7 @@ def index_page(entries, template, deds=None, parishes=None):
         main = './story.html?t=%s' % q(e['slug']) if e.get('doc') else ''
         where = (' data-lat="%s" data-lng="%s"' % (q(e['lat']), q(e['lng']))) if e['lat'] and e['lng'] else ''
         ga = '<div class="card-ga">%s</div>' % q(e['name_ga']) if e['name_ga'] else ''
-        links = '<a class="pill main" href="%s">Zoom to townland</a>' % main if main else ''
+        links = '<a class="pill main" href="%s">Zoom to %s</a>' % (main, 'town' if e.get('settlement') else 'townland') if main else ''
         name_link = ('<a class="card-en" href="%s">%s</a>' % (main, q(e['name']))) if main else '<span class="card-en">%s</span>' % q(e['name'])
         if e.get('summary'):
             held = '<ul class="card-sum">%s</ul>' % ''.join(
@@ -191,7 +191,7 @@ def index_page(entries, template, deds=None, parishes=None):
             '                <span class="card-tag">%s</span>\n'
             '                %s\n'
             '            </div>\n'
-            '        </article>\n' % (q(e['slug']), q(e['name']), where, name_link, ga, held, INDEX_TAGS[e['state']], links))
+            '        </article>\n' % (q(e['slug']), q(e['name']), where, name_link, ga, held, 'Town' if e.get('settlement') else INDEX_TAGS[e['state']], links))
     features = []
     place_of = (parishes or {}).get('townlands', {})
     for e in entries:
@@ -231,7 +231,7 @@ def write_index(entries):
           % (states.count('ready'), states.count('partial'), states.count('empty')))
 
 
-def case_summary(base, label, today=None):
+def case_summary(base, label, today=None, settlement=False):
     """What the project holds for one case, as (source, detail) pairs for the index card. Counts only, taken from
     the same files the pages are built from: the census returns, the Griffith's transcription or index, the
     published baptisms (so the 100-year rule has already been applied) and the images.
@@ -252,6 +252,8 @@ def case_summary(base, label, today=None):
         n = len(load(rec / 'griffiths_index.json').get('rows') or [])
         if n:
             out.append(("Griffith's Valuation", '%d entries in the index' % n))
+    if settlement:                       # register entries are filed by townland name, so a town of the same name would borrow the townland's
+        return out
     try:
         from tools import events as bt
     except ImportError:                  # run as a script: python tools/build.py
@@ -294,7 +296,27 @@ def index_entries():
                         'outline': outlines.get(str(place.get('logainm_id', ''))), 'ded': place.get('ded_id', ''),
                         'doc': (ROOT / 'docs' / 'data' / (base.name + '.js')).is_file(),
                         'summary': case_summary(base, label)})
+    entries += settlement_entries()
     return entries
+
+
+def settlement_entries():
+    """A town or village with records of its own (settlements/<slug>/), shown as one point at its Logainm centre.
+    It is named '<name> Town' on the page so it is not mistaken for a townland of the same name. Its outline is added
+    only when one has been obtained; none is invented."""
+    out = []
+    root = ROOT / 'settlements'
+    for base in sorted(root.iterdir()) if root.is_dir() else []:
+        if not (base / 'place.json').is_file():
+            continue
+        place = load(base / 'place.json')
+        name = place.get('name_en') or base.name
+        out.append({'slug': base.name, 'name': '%s Town' % name if place.get('place_type') == 'town' else name,
+                    'state': 'partial', 'settlement': True, 'name_ga': place.get('name_ga', ''),
+                    'lat': place.get('latitude', ''), 'lng': place.get('longitude', ''), 'outline': None,
+                    'ded': place.get('ded_id', ''), 'doc': (ROOT / 'docs' / 'data' / (base.name + '.js')).is_file(),
+                    'summary': case_summary(base, name, settlement=True)})
+    return out
 
 
 def main(argv):
