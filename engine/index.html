@@ -184,6 +184,7 @@ __CARDS__    </div>
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:17,attribution:'Imagery: Esri, Maxar, Earthstar Geographics'}).addTo(map);
     group=L.featureGroup();
     if(data.attribution) map.attributionControl.addAttribution(data.attribution);
+    var towns=[];   /* towns and villages sit above the townland outlines they overlap, so a tap on one selects it */
     data.features.forEach(function(f){
       var p=f.properties, c=f.geometry?f.geometry.coordinates:null;
       if(!c){ var mid=L.geoJSON(p.outline).getBounds().getCenter(); c=[mid.lng,mid.lat]; }   /* outline and no point */
@@ -209,11 +210,11 @@ __CARDS__    </div>
         if(go&&src.dataset.lat){ closeSheet(); leave(parseFloat(src.dataset.lat),parseFloat(src.dataset.lng),go.getAttribute('href')); }
         else openSheet(p.slug,m,c[1],c[0]);
       });
-      m.addTo(group); markers[p.slug]=m;
+      m.addTo(group); markers[p.slug]=m; if(p.settlement) towns.push(m);
     });
     var deds=data.deds||[];
     if(deds.length){ dedLevel(deds); }
-    else { group.addTo(map); map.on('click',closeSheet); if(data.features.length>1){ map.fitBounds(group.getBounds().pad(.08)); } }
+    else { group.addTo(map); towns.forEach(function(l){ l.bringToFront() }); map.on('click',closeSheet); if(data.features.length>1){ map.fitBounds(group.getBounds().pad(.08)); } }
   } else { showList(true); }
 
   /* The map opens on parishes. Civil view: civil parish, then DED, then townland. Catholic view: Catholic
@@ -265,7 +266,7 @@ __CARDS__    </div>
       }
       if(close&&!map.hasLayer(group)) group.addTo(map);
       if(!close&&map.hasLayer(group)) map.removeLayer(group);
-      if(close) group.eachLayer(function(l){ l.bringToFront&&l.bringToFront() }); else closeSheet();
+      if(close){ group.eachLayer(function(l){ l.bringToFront&&l.bringToFront() }); towns.forEach(function(l){ l.bringToFront() }); } else closeSheet();
     }
     var views=document.getElementById('views');
     if(cath.shapes.length) views.hidden=false;

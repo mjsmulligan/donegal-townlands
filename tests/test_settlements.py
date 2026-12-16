@@ -184,3 +184,12 @@ def test_settlement_is_on_the_map_index():
     page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
     assert re.search(r'data-slug="donegal-town".*?<span class="card-tag">Town</span>', page, re.S)
     assert '"slug": "donegal-town"' in page
+
+
+def test_town_point_is_the_middle_of_its_streets_and_drawn_on_top():
+    """The map point is the median of the streets' points, not Logainm's town point, which is at the edge of Donegal."""
+    from tools import build
+    town = {e['slug']: e for e in build.index_entries()}['donegal-town']
+    assert abs(float(town['lat']) - 54.6548) < 0.001 and abs(float(town['lng']) + 8.1091) < 0.001
+    page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
+    assert '"settlement": true' in page and 'towns.forEach' in page
