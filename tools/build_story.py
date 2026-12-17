@@ -559,8 +559,9 @@ def heads_transcript(ev, town):
     if not heads:
         return None
     y = ev['date']['label']
-    return {'title': f'Heads of household, {y}, {town}', 'refhead': 'Household', 'renthead': 'Age',
-            'rows': [{'ref': str(n), 'name': f"{h['f']} {h['s']}".strip(), 'rent': str(h['a']), 'note': ''}
+    return {'title': f'Heads of household, {y}, {town}', 'refhead': 'Household', 'renthead': 'Age', 'year': y,
+            'rows': [{'ref': str(n), 'name': f"{h['f']} {h['s']}".strip(), 'rent': str(h['a']), 'note': '',
+                      'people': [{'r': m['r'], 'name': f"{m['f']} {m['s']}".strip(), 'age': str(m['a'])} for m in h.get('members') or []]}
                      for n, h in enumerate(heads, 1)],
             'credit': f'As returned in the {y} census, spellings as recorded. National Archives of Ireland.'}
 

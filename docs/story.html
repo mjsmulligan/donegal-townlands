@@ -39,10 +39,6 @@ body.introing .app,body.introing .bg{opacity:0}
 @keyframes drift{from{transform:scale(1.02) translate3d(-1.2%,0,0)}to{transform:scale(1.08) translate3d(1.2%,-.8%,0)}}
 
 .app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}
-.top{display:flex;gap:8px;align-items:center;flex:0 0 auto}
-.top .replay{background:rgba(251,252,250,.88);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font:400 13px var(--body);color:var(--ink);cursor:pointer;min-height:32px}
-.top a,.top span{background:rgba(251,252,250,.88);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;backdrop-filter:blur(6px)}
-
 /* the stage is a window that opens for a photograph or the people dots, and closes for the opening, the end and any moment with neither */
 .stage{position:relative;flex:0 0 34%;min-height:0;border-radius:16px;overflow:hidden;background:rgba(251,252,250,.9);border:1px solid var(--rule);transition:flex-basis .9s var(--ease),opacity .6s,margin .9s var(--ease)}
 .app.pic .stage{flex-basis:46%}
@@ -118,7 +114,8 @@ a.zoomable{cursor:zoom-in}
 .sheet .sbox{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:8px 10px}
 .sheet h3{margin:0 0 6px;font:600 14px var(--body);color:var(--ink)}
 .sheet .sscroll{flex:1 1 auto;min-height:0;overflow:auto}
-.sheet.on .sscroll{pointer-events:auto}
+.sheet.on .sscroll,.sheet.on .sback{pointer-events:auto}
+.sheet .sback{appearance:none;align-self:flex-start;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 14px var(--body);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;margin-bottom:6px}
 .sheet table{width:100%;border-collapse:collapse;font-size:13px}
 .sheet th{position:sticky;top:0;background:var(--paper);text-align:left;font:600 11px var(--body);letter-spacing:.05em;color:var(--ink2);padding:2px 6px 4px;border-bottom:1px solid var(--rule)}
 .sheet td{padding:3px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -158,7 +155,8 @@ details p{margin:4px 0;overflow-wrap:anywhere}
 .controls .btn{min-height:40px;min-width:44px;padding:0 14px;border-radius:12px}
 .btn:hover{background:var(--ink);color:#fff}
 .btn[disabled]{opacity:.35;cursor:default}
-.btn.main{background:var(--ink);color:#fff;flex:1}
+.btn.main{background:var(--ink);color:#fff}
+#prev,#next{flex:1}
 .btn.main:hover{background:var(--hill-d);border-color:var(--hill-d)}
 .note{font-size:14px;color:var(--ink2)}
 .btn.explore{font-size:14px;padding:0 14px}
@@ -174,6 +172,7 @@ details a{overflow-wrap:anywhere}
 .card[hidden]{display:none}
 .sheet td button{appearance:none;border:0;background:none;padding:6px 0;font:600 13px var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-align:left;width:100%;cursor:pointer}
 .sheet tr.pickable{cursor:pointer}
+.sheet tr.pickable td{vertical-align:middle}
 .ribbon.many .stop,.ribbon.many .lab{display:none!important}
 .hubbox .back{margin-top:18px;width:100%}
 .hubbox .back+.close{margin-top:8px}
@@ -183,9 +182,12 @@ details a{overflow-wrap:anywhere}
 .hubbox .close{margin-top:18px;width:100%}
 @media (min-width:900px){.hub{align-items:center}.hubbox{border-radius:16px}}
 .controls[hidden],.ribbon[hidden]{display:none}
-.foot:empty{display:none}
-.foot{font-size:11px;color:var(--ink);flex:0 0 auto;text-align:center;background:rgba(251,252,250,.8);border-radius:999px;padding:1px 10px;align-self:center}
-.foot .linkbtn{font-size:11px;padding:6px 2px}
+.foot{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:8px;min-width:0}
+.pill{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:0;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:rgba(251,252,250,.9);color:var(--ink);font:400 13px var(--body);text-decoration:none;white-space:nowrap}
+a.pill,button.pill{cursor:pointer;position:relative}
+a.pill::after,button.pill::after{content:"";position:absolute;inset:-6px 0}
+span.pill{display:block;line-height:34px;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.pill[hidden]{display:none}
 
 /* the opening: a satellite view that falls from far above Ireland to the townland, then lifts away */
 #intro{position:fixed;inset:0;z-index:3000;background:#0e2a36;overflow:hidden}
@@ -207,7 +209,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
 .iname.on{opacity:1}
 .iskip,.ibtn{background:rgba(14,42,54,.7);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;min-height:48px;padding:0 24px;font:500 15px var(--body);cursor:pointer}
 .iskip{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1300}
-/* when the zoom has finished the title holds and the two choices appear: Return zooms back out, Play starts the story */
+/* when the zoom has finished the title holds and the two choices appear: Map zooms back out, Start opens the story */
 .iact{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:1300;display:flex;justify-content:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .8s}
 .iact.on{opacity:1;pointer-events:auto}
 .ibtn:hover{background:rgba(14,42,54,.92)}
@@ -216,14 +218,13 @@ body.mapfull .app,body.mapfull .hub{display:none}
 
 /* desktop: the window beside the cards, both over the same landscape */
 @media (min-width:900px){
-  .app{display:grid;grid-template-columns:1fr minmax(380px,460px);grid-template-rows:auto 1fr auto auto auto;gap:12px 16px;padding:16px 18px}
-  .top{grid-column:1 / 3}
-  .stage{grid-column:1;grid-row:2 / 6;flex-basis:auto}
+  .app{display:grid;grid-template-columns:1fr minmax(380px,460px);grid-template-rows:1fr auto auto auto;gap:12px 16px;padding:16px 18px}
+  .stage{grid-column:1;grid-row:1 / 5;flex-basis:auto}
   .app.hero .stage{display:none}
-  .cards{grid-column:2;grid-row:2}
-  .ribbon{grid-column:2;grid-row:3}
-  .controls{grid-column:2;grid-row:4}
-  .foot{grid-column:2;grid-row:5}
+  .cards{grid-column:2;grid-row:1}
+  .ribbon{grid-column:2;grid-row:2}
+  .controls{grid-column:2;grid-row:3}
+  .foot{grid-column:2;grid-row:4}
   .card{flex-basis:min(400px,100%)}
   .card .when{font-size:44px}
   .card .caption{font-size:26px}
@@ -241,7 +242,6 @@ body.mapfull .app,body.mapfull .hub{display:none}
 <body>
 <a class="skip" href="#live">Skip to the story</a>
 <div class="app hero" id="app">
-  <div class="top"><a id="home" href="./">Donegal Townlands</a><span id="place"></span><button class="replay" id="replay" type="button" hidden>Replay opening</button></div>
   <section class="stage" aria-label="Photographs and people">
     <div class="dots" id="dots" aria-hidden="true"><div class="dotnum" id="dotnum"></div><div class="dotgrid" id="dotgrid"></div><div class="dotrow" id="dotrow"></div></div>
     <div class="sheet" id="sheet" aria-hidden="true"></div>
@@ -262,11 +262,10 @@ body.mapfull .app,body.mapfull .hub{display:none}
   </div>
   <div class="controls">
     <button class="btn" id="prev" type="button" aria-label="Previous">&#8592;</button>
-    <button class="btn main" id="play" type="button">Play</button>
-    <button class="btn" id="next" type="button" aria-label="Next">&#8594;</button>
+    <button class="btn main" id="next" type="button" aria-label="Next">&#8594;</button>
     <button class="btn explore" id="explore" type="button" hidden>Explore</button>
   </div>
-  <p class="foot" id="foot"><button class="linkbtn" id="footbtn" type="button">Credits and licences</button></p>
+  <nav class="foot" id="foot" aria-label="Page"><a class="pill" id="home" href="./" aria-label="Back to the map">&#8592; Map</a><span class="pill" id="place"></span><button class="pill" id="footbtn" type="button" aria-label="Credits and licences">Credits</button></nav>
   <p class="sr" id="live" aria-live="polite" tabindex="-1"></p>
 </div>
 <div class="hub" id="hub" role="dialog" aria-modal="true" aria-labelledby="hubtitle" hidden>
@@ -290,7 +289,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
   <div class="zscroll" id="zscroll" tabindex="0"><img id="zimg" alt=""></div>
 </div>
 <div class="bg" id="bg" aria-hidden="true"></div>
-<div id="intro" hidden aria-hidden="true"><div id="imap"></div><div class="iname" id="iname"></div><button class="iskip" id="iskip" type="button">Skip</button><button class="btn mapx close" id="mapclose" type="button">Close map</button><p class="mapx note" id="mapnote"></p><div class="iact" id="iact"><button class="ibtn" id="iback" type="button">Return</button><button class="ibtn main" id="iplay" type="button">Play</button></div></div>
+<div id="intro" hidden aria-hidden="true"><div id="imap"></div><div class="iname" id="iname"></div><button class="iskip" id="iskip" type="button">Skip</button><button class="btn mapx close" id="mapclose" type="button">Close map</button><p class="mapx note" id="mapnote"></p><div class="iact" id="iact"><button class="ibtn" id="iback" type="button" aria-label="Back to the map">&#8592; Map</button><button class="ibtn main" id="istart" type="button">Start</button></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!--STORY_DATA-->
 <script>
@@ -303,7 +302,7 @@ function boot(D,BASE){
   D.chapters.forEach(function(c){chapters[c.id]=c.title; c.beats.forEach(function(b){beats.push(b)})});
   var N=beats.length;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var i=0, playing=false, timer=null, started=0, remaining=0, raf=0, cur=null;
+  var i=0, cur=null;
 
   function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e}
   function year(b){return parseInt(b.time.sort.slice(0,4),10)}
@@ -312,7 +311,6 @@ function boot(D,BASE){
   /* the landscape: the first beat's photograph, full bleed behind everything */
   var first=beats[0]&&beats[0].media&&beats[0].media[0], here=beats[0].place||{}, ll0=[here.lat,here.lon], hasMap=!!(window.L&&ll0[0]);
   if(!hasMap){
-    $('foot').hidden=true;
     if(first){$('bg').classList.add('photo'); $('bg').style.setProperty('--photo','url("'+BASE+'media/'+first.replace(/"/g,'%22')+'")')}
   }
 
@@ -371,7 +369,9 @@ function boot(D,BASE){
   var cardEls=[];
   beats.forEach(function(b,k){
     var c=el('article','card'); c.setAttribute('aria-hidden','true');
-    if((chapters[b.chapter]||'')!==(b.time.label||D.title)) c.append(el('div','ch',chapters[b.chapter]||'')); c.append(el('h2','when',b.time.label||D.title),el('p','caption',b.caption));
+    if((chapters[b.chapter]||'')!==(b.time.label||D.title)) c.append(el('div','ch',chapters[b.chapter]||''));
+    if(!/\d{4}/.test(b.time.label||'')) c.append(el('h2','when',b.time.label||D.title));   /* a year is on the timeline and in the words */
+    c.append(el('p','caption',b.caption));
     if(b.kind==='title'&&D.note) c.append(el('p','note',D.note));   /* a case with no story says so, and offers nothing else */
     /* the records behind a beat: the named sources, as links where the source has a page of its own. Nothing about how we
        linked or checked them appears here. */
@@ -442,8 +442,8 @@ function boot(D,BASE){
     var z=HAND?HAND.zoom:HOME_ZOOM;
     return Math.max(5,Math.min(z,14));
   }
-  function intro(asked){
-    if(!hasMap||(reduce&&!asked)) return;
+  function intro(){
+    if(!hasMap) return;
     var m=backdrop(), box=$('intro'), me=++run, over=false, settled=false, gone=false;
     var fv=finalView(m), z0=Math.min(startZoom(),fv.z), secs=Math.max(3,Math.min(6,2+(fv.z-z0)*0.6));
     var from=HAND?L.latLng(HAND.lat,HAND.lng):ll0;
@@ -456,15 +456,15 @@ function boot(D,BASE){
       if(over||settled||me!==run) return; settled=true;
       try{m.stop()}catch(e){} m.setView(fv.c,fv.z,{animate:false});
       $('iname').classList.add('on'); $('iskip').hidden=true; $('iact').classList.add('on');
-      $('iplay').focus({preventScroll:true});
+      $('istart').focus({preventScroll:true});
     }
-    /* Play: the story starts */
+    /* Start: the story opens */
     function end(){
       if(over||me!==run) return; over=true;
       try{m.stop()}catch(e){} m.setView(fv.c,fv.z,{animate:false});
       box.classList.add('bgmode'); document.body.classList.remove('introing');
     }
-    /* Return: zoom back out to where the view began, then to the map */
+    /* Map: zoom back out to where the view began, then to the map */
     function back(){
       if(over||gone||me!==run) return; gone=true;
       $('iact').classList.remove('on'); $('iname').classList.remove('on');
@@ -477,10 +477,11 @@ function boot(D,BASE){
       m.flyTo(from,z0,{duration:1.6}); m.once('moveend',function(){ setTimeout(home,150) });
       setTimeout(home,2600);
     }
+    box.onclick=null; $('iskip').onclick=settle; $('istart').onclick=end; $('iback').onclick=back;
+    if(reduce){ settle(); return }   /* no zoom: the townland is there at once */
     setTimeout(function(){ if(me!==run||settled) return; m.flyTo(fv.c,fv.z,{duration:secs}); m.once('moveend',function(){setTimeout(settle,300)}) },250);
     setTimeout(function(){ if(me===run&&!gone) $('iname').classList.add('on')},Math.round((secs-1.2)*1000));
     setTimeout(settle,Math.round((secs+2)*1000));
-    box.onclick=null; $('iskip').onclick=settle; $('iplay').onclick=end; $('iback').onclick=back;
   }
 
   /* an image's address: a shared one (the parish register cover) names its own url, the rest sit in media/ */
@@ -501,7 +502,7 @@ function boot(D,BASE){
     shownPhoto=f;
   }
   /* a census moment with form images has the dots as its first page (pageIdx -1) and the forms after it */
-  var dual=false, flipTimer=null, lists=[], nL=0;
+  var dual=false, lists=[], nL=0;
   function np(){return nL+curFiles.length}
   function pips(){
     var box=$('pips'), n=np()+(dual?1:0);
@@ -511,15 +512,15 @@ function boot(D,BASE){
   function showPage(n){
     var lo=dual?-1:0; pageIdx=Math.max(lo,Math.min(np()-1,n));
     /* the pages: the people (-1), then a list for each return, then each form image */
-    if(pageIdx<nL){ $('photo').classList.remove('on'); sheetShow(pageIdx>=0?lists[pageIdx]:null,(beats[i].duration_ms||8000)*.7/Math.max(1,np())) }
+    if(pageIdx<nL){ $('photo').classList.remove('on'); sheetShow(pageIdx>=0?lists[pageIdx]:null) }
     else { sheetShow(null); fillPhoto(curFiles[pageIdx-nL]); $('photo').classList.add('on') }
     pips();
   }
-  function setPage(n){ pause(); showPage(n) }
+  function setPage(n){ showPage(n) }
   function openZoom(){
     var f=curFiles[pageIdx-nL]||shownPhoto, m=(D.media||{})[f]||{};
     if(!m.focus) return;
-    pause(); zoomFrom=document.activeElement;
+    zoomFrom=document.activeElement;
     var img=$('zimg'), p=m.focus.split(','), fx=parseFloat(p[0]), fy=parseFloat(p[1]);
     var aim=function(){var s=$('zscroll'); s.scrollLeft=Math.max(0,fx*img.offsetWidth-s.clientWidth/2); s.scrollTop=Math.max(0,fy*img.offsetHeight-s.clientHeight/2)};
     img.alt=m.alt||m.caption||''; $('zcap').textContent=m.caption||'';
@@ -528,7 +529,7 @@ function boot(D,BASE){
   }
   function closeZoom(){ $('zoom').hidden=true; if(zoomFrom&&zoomFrom.focus) zoomFrom.focus() }
   function openCredits(){
-    pause(); credFrom=document.activeElement;
+    credFrom=document.activeElement;
     /* the credit for any drawing laid over the map (the 1825 sketch), once for each */
     $('credlist').querySelectorAll('.ovc').forEach(function(n){n.remove()});
     var seen={}; beats.forEach(function(b){ var c=b.overlay&&b.overlay.credit; if(c&&!seen[c]){seen[c]=1; var p=el('p','credit',c); p.classList.add('ovc'); $('credlist').append(p)} }); $('credits').hidden=false; $('credclose').focus() }
@@ -542,7 +543,7 @@ function boot(D,BASE){
       a.href=c.link; a.target='_blank'; a.rel='noopener';
       p.append(c.text+' ',a,'. '+(c.modified||'')); box.append(p);
     });
-    if(!box.childNodes.length){ $('foot').hidden=true }
+    if(!box.childNodes.length){ $('footbtn').hidden=true }
     $('footbtn').addEventListener('click',openCredits); $('pcredbtn').addEventListener('click',openCredits);
     $('credclose').addEventListener('click',closeCredits);
     $('credits').addEventListener('click',function(e){ if(e.target===$('credits')) closeCredits() });
@@ -564,7 +565,7 @@ function boot(D,BASE){
   var swapTimer=null;
   function photo(b){
     var p=$('photo'), f=b.media&&b.media[0];
-    clearTimeout(swapTimer); clearTimeout(flipTimer);
+    clearTimeout(swapTimer);
     curFiles=b.media||[]; pageIdx=0; lists=b.lists||[]; nL=lists.length;
     /* a moment with the people and either lists or forms opens on the people; those are the pages after them */
     dual=!!((f||nL)&&!isHero(b)&&b.counts&&b.counts.returns);
@@ -603,7 +604,8 @@ function boot(D,BASE){
         });
         g.addEventListener('click',function(e){
           var hh=e.target.closest&&e.target.closest('.hh'); if(!hh) return;
-          pause();
+          var at=returns.indexOf(r), list=lists[at], row=list&&list.rows[Array.prototype.indexOf.call(g.children,hh)];
+          if(row&&row.people){ showPage(at); household(list,row); return }
           var was=hh.classList.contains('sel');
           Array.prototype.forEach.call(g.querySelectorAll('.hh.sel'),function(x){x.classList.remove('sel')});
           g.classList.toggle('pick',!was); hh.classList.toggle('sel',!was);
@@ -636,12 +638,22 @@ function boot(D,BASE){
   }
 
   /* sheet: the transcription of an estate sheet or rental, names and rents as written */
-  function sheet(b){ if(!dual) sheetShow(b.transcript,(b.duration_ms||8000)*.75) }
-  function sheetShow(t,ms){
+  function sheet(b){ if(!dual) sheetShow(b.transcript) }
+  /* a household opened from the list of heads: its members, and the way back to the same place in the list */
+  function household(list,row){
+    var at=$('sheet').querySelector('.sscroll'), top=at?at.scrollTop:0;
+    sheetShow({title:'Household '+row.ref+', '+list.year+', '+D.townland, refhead:'Relation to head', renthead:'Age', credit:list.credit,
+      rows:row.people.map(function(m){return {ref:m.r, name:m.name, rent:m.age}}),
+      back:function(){ sheetShow(list); var sc=$('sheet').querySelector('.sscroll'); sc.scrollTop=top;
+        var again=sc.querySelector('[data-ref="'+row.ref+'"] button'); if(again) again.focus({preventScroll:true}) }});
+    $('sheet').querySelector('.sback').focus({preventScroll:true});
+  }
+  function sheetShow(t){
     var el=$('sheet');
-    el.textContent=''; clearInterval(sheetTimer);
+    el.textContent=''; el.setAttribute('aria-hidden','true');
     if(!t||!t.rows||!t.rows.length){el.classList.remove('on'); return}
     var box=document.createElement('div'); box.className='sbox';
+    if(t.back){var bk=document.createElement('button'); bk.type='button'; bk.className='sback'; bk.textContent='\u2190 Back to heads'; bk.addEventListener('click',t.back); box.append(bk)}
     var h=document.createElement('h3'); h.textContent=t.title; box.append(h);
     var sc=document.createElement('div'); sc.className='sscroll';
     var tb=document.createElement('table'), hd=document.createElement('tr');
@@ -651,9 +663,9 @@ function boot(D,BASE){
       var tr=document.createElement('tr'), a=document.createElement('td'), n=document.createElement('td');
       if(r.group){n.className='g'; n.colSpan=t.renthead?3:2; n.textContent=r.name; tr.append(n); tb.append(tr); return}
       a.className='r'; a.textContent=r.ref; n.textContent=r.name; tr.append(a,n);
-      if(r.to){   /* a list to choose from: the row opens its moment */
+      if(r.to||r.people){   /* a list to choose from: the row opens its moment, or its household */
         var pick=document.createElement('button'); pick.type='button'; pick.textContent=r.name; n.textContent=''; n.append(pick);
-        tr.className='pickable'; tr.addEventListener('click',function(){go(byId[r.to])});
+        tr.className='pickable'; tr.dataset.ref=r.ref; tr.addEventListener('click',function(){ if(r.people) household(t,r); else go(byId[r.to]) });
       }
       if(t.renthead){var m=document.createElement('td'); m.className='r'; m.textContent=r.rent; tr.append(m)}
       tb.append(tr);
@@ -661,14 +673,8 @@ function boot(D,BASE){
     sc.append(tb); box.append(sc);
     var c=document.createElement('p'); c.className='scredit'; c.textContent=t.credit; box.append(c);
     el.append(box); el.classList.add('on');
-    /* the page reads itself: scroll slowly down the lines over most of the moment (not with reduced motion) */
-    clearInterval(sheetTimer); sc.scrollTop=0;
-    if(!reduce&&!t.rows.some(function(r){return r.to})&&sc.scrollHeight>sc.clientHeight+4){
-      var span=Math.max(3000,ms), t0=Date.now();
-      sheetTimer=setInterval(function(){var k=Math.min(1,(Date.now()-t0-1200)/span); if(k>0)sc.scrollTop=k*(sc.scrollHeight-sc.clientHeight); if(k>=1)clearInterval(sheetTimer)},60);
-    }
+    if(t.back||t.rows.some(function(r){return r.people||r.to})) el.removeAttribute('aria-hidden');
   }
-  var sheetTimer=null;
 
   /* overlay: a drawing laid over the map (the 1825 map of the townland), faded in on its own moment and removed on the next */
   var ovLayer=null, ovFile='', ovTimers=[], shadeLayer=null, full=false;
@@ -683,8 +689,8 @@ function boot(D,BASE){
     if(!bmap||full) return;
     bmap.invalidateSize({animate:false});
     var sz=bmap.getSize(), mt=$('imap').getBoundingClientRect().top, R=function(e){return e?e.getBoundingClientRect():null};
-    var topbar=R(document.querySelector('.top')), card=R(cardEls[i]), ribbon=R($('ribbon'));
-    var t0=(topbar?topbar.bottom:56)-mt+6;
+    var card=R(cardEls[i]), ribbon=R($('ribbon'));
+    var t0=8-mt;
     var above=card?[t0,card.top-mt-8]:[t0,sz.y*.5];
     var below=card?[card.bottom-mt+8,(ribbon&&ribbon.height?ribbon.top-mt:sz.y)-8]:above;
     var gap=(below[1]-below[0])>(above[1]-above[0])?below:above, top=gap[0], bot=Math.max(top+60,gap[1]);
@@ -728,7 +734,6 @@ function boot(D,BASE){
   }
   function openFull(){
     var o=beats[cur]&&beats[cur].overlay; if(!o||!bmap||!ovLayer) return;
-    if(playing) pause();
     full=true; document.body.classList.add('mapfull'); $('intro').classList.add('full'); $('intro').setAttribute('aria-hidden','false');
     ['dragging','touchZoom','scrollWheelZoom','doubleClickZoom','boxZoom'].forEach(function(h){ bmap[h].enable() });
     zoomCtl=L.control.zoom({position:'topright'}).addTo(bmap);
@@ -774,65 +779,16 @@ function boot(D,BASE){
     try{history.replaceState(null,'',h)}catch(e){}
   }
 
-  function setMode(){
-    $('play').textContent=reduce?'Step through':(playing?'Pause':(isEnd(i)&&remaining<=0?'Play again':(started?'Resume':'Play')));
-    $('play').setAttribute('aria-pressed',playing?'true':'false');
-  }
-
-  /* the clock: stay on a moment for most of its time, then let the years run on to the next one */
-  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-  function tick(){
-    var after=view[view.indexOf(i)+1];
-    if(after!==undefined&&!isEnd(i)){
-      var left=remaining-(Date.now()-started), p=1-left/beats[i].duration_ms;
-      var q=p<.6?0:ease(Math.min(1,(p-.6)/.4));
-      setHead(pos[i]+(pos[after]-pos[i])*q, year(beats[i])+(year(beats[after])-year(beats[i]))*q);
-    }
-    if(playing) raf=requestAnimationFrame(tick);
-  }
-  /* a run ends at the last moment of its view: the closing card, or the end of the destination */
-  function isEnd(k){return view.indexOf(k)===view.length-1}
-  function schedule(){
-    clearTimeout(timer); cancelAnimationFrame(raf);
-    started=Date.now();
-    clearTimeout(flipTimer);
-    /* a play-through turns from the people to the first form for the last part of the moment */
-    if(dual&&pageIdx<np()-1){
-      /* the last 70% of the moment turns through the pages in turn: each list, then each form */
-      var left=np()-1-pageIdx, win=Math.min(remaining,beats[i].duration_ms*.7), gap=win/left, at=i;
-      var flip=function(wait){flipTimer=setTimeout(function(){ if(at!==i) return; showPage(pageIdx+1); if(pageIdx<np()-1) flip(gap) },wait)};
-      flip(Math.max(0,remaining-win));
-    }
-    timer=setTimeout(function(){
-      if(isEnd(i)){playing=false; remaining=0; setMode(); if($('hub').hidden&&hasHub) openHub(); return}
-      show(view[view.indexOf(i)+1]); remaining=beats[i].duration_ms; schedule();
-    },remaining);
-    raf=requestAnimationFrame(tick); setMode();
-  }
-  function play(){
-    if(reduce) return;
-    if(isEnd(i)&&remaining<=0){show(view[0])}
-    if(!remaining||remaining>beats[i].duration_ms) remaining=beats[i].duration_ms;
-    playing=true; schedule();
-  }
-  function pause(){
-    if(!playing) return;
-    playing=false; clearTimeout(timer); clearTimeout(flipTimer); cancelAnimationFrame(raf);
-    remaining=Math.max(0,remaining-(Date.now()-started)); setMode();
-    setHead(pos[i],year(beats[i]));
-  }
-  function go(n){ /* any move by hand is Explore: stop, then stay where the viewer chose */
-    pause(); show(n); remaining=beats[i].duration_ms; setMode();
-  }
+  /* the reader moves the story: nothing advances by itself */
+  function go(n){ show(n) }
   /* one step within the view; past its last moment is the hub */
   function step(by){
     var j=view.indexOf(i)+by;
     if(j>=view.length){ if(hasHub) openHub() } else if(j>=0) go(view[j]);
   }
   function open(d){
-    closeHub(true); pause(); dest=d; view=[];
+    closeHub(true); dest=d; view=[];
     go(byId[d.beats[0]]); place(true);
-    if(d.play&&!reduce) play();
     $('live').focus({preventScroll:true});
   }
   function drawHub(){
@@ -849,7 +805,7 @@ function boot(D,BASE){
       $('hubgroups').append(box);
     });
   }
-  function openHub(){ pause(); if($('hub').hidden) hubFrom=document.activeElement; $('hub').hidden=false; address(); $('hubclose').focus({preventScroll:true}); $('hub').firstElementChild.scrollTop=0 }   /* open at the top, on the introduction */
+  function openHub(){ if($('hub').hidden) hubFrom=document.activeElement; $('hub').hidden=false; address(); $('hubclose').focus({preventScroll:true}); $('hub').firstElementChild.scrollTop=0 }   /* open at the top, on the introduction */
   function closeHub(quiet){ if($('hub').hidden) return; $('hub').hidden=true; address(); if(!quiet&&hubFrom&&hubFrom.focus) hubFrom.focus() }
   if(hasHub){
     drawHub();
@@ -858,20 +814,16 @@ function boot(D,BASE){
     $('hubhome').addEventListener('click',function(){closeHub(true); dest=null; view=[]; go(0); place(true); $('live').focus({preventScroll:true})});
     $('hub').addEventListener('click',function(e){ if(e.target===$('hub')) closeHub() });
   }
-  $('play').addEventListener('click',function(){playing?pause():play()});
   $('next').addEventListener('click',function(){step(1)});
   $('prev').addEventListener('click',function(){step(-1)});
   document.addEventListener('keydown',function(e){
-    var t=e.target&&e.target.tagName;
     if(full){ if(e.key==='Escape') closeFull(); return }
     if(!$('zoom').hidden||!$('credits').hidden){   /* a dialog is open: Escape closes it, nothing else moves the story */
       if(e.key==='Escape'){ if(!$('zoom').hidden) closeZoom(); else closeCredits() }
       return;
     }
     if(!$('hub').hidden){ if(e.key==='Escape') closeHub(); return }
-    if(e.key===' '&&t!=='BUTTON'&&t!=='SUMMARY'){e.preventDefault(); playing?pause():play()}
-    else if(e.key==='ArrowRight'){step(1)} else if(e.key==='ArrowLeft'){step(-1)}
-    else if(e.key==='Escape'){ pause() }
+    if(e.key==='ArrowRight'){step(1)} else if(e.key==='ArrowLeft'){step(-1)}
   });
   /* swipe the cards */
   (function(){var x0=null; var c=$('track').parentNode;
@@ -880,14 +832,12 @@ function boot(D,BASE){
   })();
 
   if(N<2){$('ribbon').hidden=true; document.querySelector('.controls').hidden=true}   /* nothing to play: the opening, the title card and the note */
-  if(reduce){$('play').disabled=true; $('play').textContent='Step through'}
   var start=0, hash=location.hash||'', m=/#beat=([^&]+)/.exec(hash), within=/&in=([^&]+)/.exec(hash), reopen=/&hub\b/.test(hash);
   if(m){var id=decodeURIComponent(m[1]); if(byId[id]!==undefined) start=byId[id]}
   if(within){var d0=destById(decodeURIComponent(within[1])); if(d0&&members(d0).indexOf(start)>=0){dest=d0; view=members(d0); cardEls.forEach(function(c,k){c.hidden=view.indexOf(k)<0}); view=[]}}
-  show(start,true); remaining=beats[start].duration_ms; setMode();
+  show(start,true);
   if(reopen&&hasHub) openHub();
   window.addEventListener('resize',function(){place(true)});
-  if(hasMap){$('replay').hidden=false; $('replay').addEventListener('click',function(){go(0); intro(true)})}
   backdrop();
   if(start===0&&!reopen) intro();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){place(true)});

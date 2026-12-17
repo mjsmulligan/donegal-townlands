@@ -71,9 +71,13 @@ Privacy: baptisms must be 100 or more years old; census returns to 1926 are publ
 
 ## Player
 
-- Play advances beat by beat; any move by hand pauses. Explore opens the hub.
-- `#beat=<id>` opens that moment. Space, arrows, swipe and Escape work.
-- Reduced motion removes auto-play. Without the map library the story still works.
+- The reader moves the story: nothing advances by itself. Playback may be revisited later (17 December 2026). Explore opens the hub.
+- The opening shows the townland with no caption, with "Map" and "Start".
+- There is no header. "Map", the townland name and "Credits" sit at the bottom.
+- A caption card has no year title. A family's name and the townland's name remain.
+- A head of household, or a group of census dots, opens that household: relation to head, name and age.
+- `#beat=<id>` opens that moment. Arrows, swipe and Escape work.
+- Reduced motion removes the zoom. Without the map library the story still works.
 - Phones first: usable at 360 px with no horizontal scroll and 48 px controls; map beside cards on desktop.
 - Photographs are shown whole, never cropped, and images have alt text.
 - A photograph with no event is placed only if its date is a four figure year.
