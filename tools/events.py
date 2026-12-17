@@ -547,7 +547,9 @@ def census_events(base, name, spellings):
         for hid in sizes:
             members = [p for p in people if p.get('h') == hid]
             head = next((p for p in members if str(p.get('r', '')).lower().startswith('head')), members[0])
-            heads.append({'h': hid, 'f': str(head.get('f', '')).strip(), 's': str(head.get('s', '')).strip(), 'a': head.get('a', '')})
+            heads.append({'h': hid, 'f': str(head.get('f', '')).strip(), 's': str(head.get('s', '')).strip(), 'a': head.get('a', ''),
+                          'members': [{'r': str(p.get('r', '')).strip(), 'f': str(p.get('f', '')).strip(),
+                                       's': str(p.get('s', '')).strip(), 'a': p.get('a', '')} for p in members]})
         spelled = spellings.get(year, name)
         out.append({
             'id': f'{name.lower()}:census:{year}',

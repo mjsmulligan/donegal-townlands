@@ -9,6 +9,7 @@ repository file is read or written."""
 import datetime
 import json
 import pathlib
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -575,8 +576,8 @@ class PhoneRegressionTests(unittest.TestCase):
             pg.goto((folder / 'story.html').as_uri())
             pg.wait_for_timeout(300)
             pg.evaluate('window.scrollTo(200, 0)')
-            seen = {'scrollX': pg.evaluate('window.scrollX'), 'play': pg.locator('#play').inner_text(),
-                    'disabled': pg.locator('#play').is_disabled()}
+            seen = {'scrollX': pg.evaluate('window.scrollX'), 'play': pg.locator('#play').count(),
+                    'year_titles': pg.locator('.card .when').filter(has_text=re.compile(r'\d{4}')).count()}
             browser.close()
         return seen
 
@@ -585,9 +586,10 @@ class PhoneRegressionTests(unittest.TestCase):
         for width in (360, 375, 1440):
             self.assertEqual(self.load(doc, width=width)['scrollX'], 0, width)
 
-    def test_reduced_motion_keeps_the_step_through_label(self):
-        seen = self.load(build(FULL)[0], reduced=True)
-        self.assertEqual((seen['play'], seen['disabled']), ('Step through', True))
+    def test_there_is_no_playback_and_no_year_title(self):
+        for reduced in (False, True):
+            seen = self.load(build(FULL)[0], reduced=reduced)
+            self.assertEqual((seen['play'], seen['year_titles']), (0, 0))
 
 
 CENSUS_ROWS = [
@@ -702,6 +704,33 @@ class CensusFormPlayerTests(unittest.TestCase):
         self.assertFalse(s['back'])
         self.assertTrue(s['button'] and not s['prev'])
         self.assertEqual(s['picked'], 1)
+
+    def test_a_head_of_household_or_its_dots_open_the_household(self):
+        def people(*names):
+            return [{'r': 'Head of Family' if n == 0 else 'Son', 'f': f, 's': 'Kelly', 'a': 40 - n} for n, f in enumerate(names)]
+        def heads(*homes):
+            return [{'h': h, 'f': m[0]['f'], 's': 'Kelly', 'a': 40, 'members': m} for h, m in enumerate(homes, 1)]
+        events = [dict(census(1901, 3, 2), household_sizes=[2, 1], heads=heads(people('Hugh', 'John'), people('Owen'))),
+                  dict(census(1911, 2, 2), household_sizes=[1, 1], heads=heads(people('Neil'), people('Con')))]
+
+        def script(pg):
+            names = lambda: pg.locator('#sheet tr td:nth-child(2)').all_inner_texts()
+            pg.locator('.hh i').first.click()
+            seen = {'from_dots': names()}
+            pg.click('.sback')
+            seen['heads'] = names()
+            pg.locator('#sheet tr.pickable').nth(1).click()
+            seen['from_list'] = names()
+            return seen
+        fam_tests = FamilyThreadTests()
+        events.append(fam_tests.fam_event(1))
+        fam = {'names': {'families': 5, 'census': {}}, 'threads': [fam_tests.thread(1, 'Kelly', [1901, 1911])],
+               'highlights': ['cullionboy:family:01']}
+        for width in (360, 1440):
+            s = self.run_page(width, script, events, fam)
+            self.assertEqual(s['from_dots'], ['Hugh Kelly', 'John Kelly'])
+            self.assertEqual(s['heads'], ['Hugh Kelly', 'Owen Kelly'])
+            self.assertEqual(s['from_list'], ['Owen Kelly'])
 
     def test_pages_zoom_and_credits_work_and_the_page_never_scrolls_sideways(self):
         def script(pg):
