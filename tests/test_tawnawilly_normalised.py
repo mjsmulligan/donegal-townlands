@@ -124,3 +124,13 @@ class OpenPoints(unittest.TestCase):
         r = self.raw(self.ONE, self.ONE.replace("13", "15"))
         r["status"] = "agreed"
         self.assertEqual(bn.open_points(r, self.rules), [])
+
+
+class TownBaptisms(unittest.TestCase):
+    def test_baptisms_written_as_the_town_carry_the_town_id_not_the_townland(self):
+        """A place read as Donegal Town takes the Logainm town ID 1414072 from a settlement rule; the townland Donegal
+        (14030) is a different place and is never used for them."""
+        town = [r for r in rows(NORM / "tawnawilly_baptisms_normalised.csv") if r["townland"] == "Donegal Town"]
+        assert len(town) >= 56
+        assert {r["logainm_id"] for r in town} == {"1414072"}
+        assert not any(r["logainm_id"] == "14030" and r["townland"] == "Donegal Town" for r in town)

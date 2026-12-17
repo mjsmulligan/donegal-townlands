@@ -88,7 +88,8 @@ def parse_date(text: str) -> str:
 class Rules:
     def __init__(self, rows: list[dict]):
         self.held, self.aliases = place_match.townlands(), place_match.aliases()
-        self.maps: dict[str, dict[str, dict]] = {"forename": {}, "townland": {}}
+        self.maps: dict[str, dict[str, dict]] = {"forename": {}, "townland": {}, "settlement": {}}
+        self.towns = {r["logainm_id"] for r in place_match.read_csv(place_match.PLACES) if r.get("place_type") == "town"}
         self.parish = place_match.townland_ids(civil_parish_id=place_match.REGISTER_PARISH["tawnawilly"])
         for r in rows:
             self.maps[r["kind"]][r["as_written"]] = r
@@ -125,6 +126,10 @@ class Rules:
             new, status = name, "dictionary" if how == "exact" else "verified"
         else:
             new, status = text, row["status"] if row else "unmapped"
+        if not lid and new in self.maps["settlement"]:
+            # a town or village with records of its own (settlements/<slug>/): its Logainm town ID, from rules.csv
+            town = self.maps["settlement"][new]["normalised"]
+            lid = town if town in self.towns else ""
         if new != text:
             used.append(f"townland: {text} > {new}")
         return new, status, lid

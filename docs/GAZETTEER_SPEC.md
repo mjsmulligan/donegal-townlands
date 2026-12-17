@@ -45,7 +45,7 @@ Census spellings also have a review file, `data/processed/places/census_spelling
 
 ## Towns and streets
 
-Status: agreed 16 December 2026 (DECISIONS.MD, sections 1 and 3). Implemented for Donegal Town. The map and story pages for a settlement are not built yet.
+Status: agreed 16 December 2026 (DECISIONS.MD, sections 1 and 3). Implemented for Donegal Town: its census returns, a map point and a story. Tawnawilly baptisms read as the town take its Logainm ID from a `settlement` rule in the register's rules.csv. A town's households are counted within each street, because house numbers restart on every street. The town is a point on the map, with no outline (no Logainm or Tailte layer gives one by Logainm ID).
 
 The townland stays the default unit (DECISIONS.MD, section 1). A town is a different kind of place, and some census returns are organised by street, not by townland. In the Donegal DED returns, 3,407 of 7,792 records (1901, 1911 and 1926 together) are filed under a street or an urban label. The matcher cannot place them, and they must not be forced onto a townland.
 
