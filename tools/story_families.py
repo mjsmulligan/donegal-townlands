@@ -91,8 +91,7 @@ def _griffiths_rows(base):
 
 
 def _census(base):
-    path = base / 'records' / 'census.json'
-    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+    return bt.read_census(base)
 
 
 def _top(counter, n=3):
@@ -336,7 +335,7 @@ def add_register_years(thread, years):
 def register_event(name, today, display=None):
     """The parish register as one milestone: how many baptisms and marriages it holds for the townland. A
     townland belongs to one parish, so the first register that holds something for it speaks for it."""
-    place_id = bt.case_logainm_id(build.ROOT / 'townlands' / name)
+    place_id = bt.case_logainm_id(build.case_dir(name, build.ROOT))
     for key, cfg in bt.REGISTERS.items():
         found = _register_milestone(key, cfg, name, today, display, place_id)
         if found:

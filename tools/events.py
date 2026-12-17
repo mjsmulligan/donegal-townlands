@@ -512,11 +512,26 @@ def family_events(base, name):
     return out
 
 
+def read_census(base):
+    """records/census.json of a case, by year. A town's returns number households within each street (the written
+    label in `st`), so the same number recurs; the numbers are made unique within the year here, in order of first
+    appearance, so that a household is one thing wherever the pipeline groups by it. The file itself is untouched."""
+    path = base / 'records' / 'census.json'
+    census = json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+    for rows in census.values():
+        if not any('st' in p for p in rows):
+            continue
+        seen = {}
+        for p in rows:
+            p['h'] = seen.setdefault((p.get('st', ''), p.get('h')), len(seen) + 1)
+    return census
+
+
 def census_events(base, name, spellings):
     path = base / 'records' / 'census.json'
     if not path.is_file():
         return []
-    census = json.loads(path.read_text(encoding='utf-8'))
+    census = read_census(base)
     out = []
     for year in sorted(census):
         people = census[year]
@@ -561,7 +576,7 @@ def media_items(name):
     column holding an event id. A photograph with no event is not attached to any event in the feed (an
     undated photograph is never placed), and is listed in `unplaced` so it is not lost silently."""
     found = build.media_for(name)
-    sheet = ROOT / 'townlands' / name / 'media' / 'media.csv'
+    sheet = build.case_dir(name, ROOT) / 'media' / 'media.csv'
     event_of = {}
     if sheet.is_file():
         with sheet.open(encoding='utf-8-sig', newline='') as h:
@@ -588,13 +603,14 @@ def case_identity(base):
     if authored.is_file():
         return json.loads(authored.read_text(encoding='utf-8'))
     place = json.loads((base / 'place.json').read_text(encoding='utf-8'))
-    return {'name': place['name_en'], 'census_spelling': {}}
+    name = place['name_en'] + ' Town' if place.get('place_type') == 'town' else place['name_en']   # a town is not the townland of the same name
+    return {'name': name, 'census_spelling': {}}
 
 
 def events_for(name, today=None):
     """The event feed for one case: {'events': [...], 'skipped': [...], 'town': {...}}"""
     today = today or datetime.date.today()
-    base = ROOT / 'townlands' / name
+    base = build.case_dir(name, ROOT)
     town = case_identity(base)
     spell = town.get('census_spelling', {})
     display = town.get('name', name.title())

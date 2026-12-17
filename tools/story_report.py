@@ -56,7 +56,7 @@ def tier(row):
 
 def survey_case(name, today):
     """One row for one case. Never raises."""
-    base = ROOT / 'townlands' / name
+    base = bt.build.case_dir(name, ROOT)
     row = {f: '' for f in FIELDS}
     row.update(townland=name, name=name.title(), refused='', note='')
     try:

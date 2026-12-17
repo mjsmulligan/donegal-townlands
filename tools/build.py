@@ -41,6 +41,14 @@ def q(t): return htmllib.escape(str(t), quote=True)
 
 
 
+def case_dir(name, root=None):
+    """The folder of one case: a townland's (townlands/<name>) or a settlement's (settlements/<name>). The two never
+    share a slug (tests/test_settlements.py)."""
+    root = root or ROOT
+    s = root / 'settlements' / name
+    return s if (s / 'place.json').is_file() and not (root / 'townlands' / name).is_dir() else root / 'townlands' / name
+
+
 def case_state(base):
     """Return (state, missing_files) for a case folder."""
     missing = [f for f in NEEDED if not (base / f).is_file()]
@@ -82,7 +90,7 @@ CENSUS_URLS = {
 
 def media_for(name):
     """The case's checked media (tools/media.py) plus the repo's CDN base address."""
-    base = ROOT / 'townlands' / name
+    base = case_dir(name)
     base_url, config_errors = media.read_config(ROOT / 'townlands')
     found = media.load_case(base, base_url, media.family_names(base))
     found['errors'] = config_errors + found['errors']
@@ -95,7 +103,7 @@ def copy_media(name, found):
     when a CDN base address is set, and nothing is ever deleted."""
     if found['base_url']:
         return 0
-    src, dest = ROOT / 'townlands' / name / 'media', ROOT / 'docs' / name / 'media'
+    src, dest = case_dir(name) / 'media', ROOT / 'docs' / name / 'media'
     copied = 0
     for file in sorted({r['file'] for r in found['rows']}):
         target = dest / file

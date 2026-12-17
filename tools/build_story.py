@@ -236,7 +236,7 @@ def overlay_beat(ev, place, ov):
 
 
 def load_overlay(slug):
-    path = ROOT / 'townlands' / slug / 'overlay' / 'overlay.json'
+    path = bt.build.case_dir(slug, ROOT) / 'overlay' / 'overlay.json'
     if not path.is_file():
         return None
     ov = json.loads(path.read_text(encoding='utf-8'))
@@ -247,7 +247,7 @@ def load_shading(slug):
     """For each family on the page that the researcher's 1825 plot sheet names: the outlines of its plots on the 1825 map
     (overlay/plots.json from tools/lough_overlay.py, mapped by overlay/family_plots.json). {family label: [[[lat, lng]...]...]}.
     A plot with no outline (the map has none for it) is left out. Shown on the family's own beat, never on the general map beat."""
-    base = ROOT / 'townlands' / slug / 'overlay'
+    base = bt.build.case_dir(slug, ROOT) / 'overlay'
     sheet = ROOT / 'data' / 'source' / 'estate_records' / 'arran_donegal' / 'raw' / f'lough_1825_{slug}_plots_user_sheet.csv'
     if not all(f.is_file() for f in (base / 'plots.json', base / 'family_plots.json', sheet)):
         return {}
@@ -1172,7 +1172,7 @@ def copy_player():
 def write_page(name, doc, found, events=None):
     """Write one townland's story data to docs/data/<name>.js, which the shared player (docs/story.html, copied
     from engine/story.html) loads for story.html?t=<name>, and copy the media. Returns the data file written."""
-    place_file = ROOT / 'townlands' / name / 'place.json'
+    place_file = bt.build.case_dir(name, ROOT) / 'place.json'
     place = json.loads(place_file.read_text(encoding='utf-8')) if place_file.is_file() else {}
     outline = bt.build.load_outlines().get(str(place.get('logainm_id', '')))
     copy_player()
@@ -1182,7 +1182,7 @@ def write_page(name, doc, found, events=None):
     bt.build.copy_media(name, found)
     ov = load_overlay(name)
     if ov:
-        src = ROOT / 'townlands' / name / 'overlay' / ov['file']
+        src = bt.build.case_dir(name, ROOT) / 'overlay' / ov['file']
         target = ROOT / 'docs' / name / 'overlay' / ov['file']
         if not (target.is_file() and target.read_bytes() == src.read_bytes()):
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -1247,7 +1247,7 @@ def join_civil(threads, civil_events, labels=None, slug=None):
 def threads_with_register(name, today=None):
     """The case's family threads as the build makes them: from the records, then the register's families.
     Returns (threads, how many families the register added)."""
-    base = ROOT / 'townlands' / name
+    base = bt.build.case_dir(name, ROOT)
     found = sf.threads(base, name)
     added = 0
     if found and all(x.get('auto') for x in found):
@@ -1274,14 +1274,13 @@ def census_files_by_year(rows):
 
 def census_rows(base):
     """The people of each return as attached to the case (records/census.json), by year. Read only."""
-    path = base / 'records' / 'census.json'
-    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+    return bt.read_census(base)
 
 
 def source_events(name, today=None, events=None):
     """The household events a case's census explorations cite."""
     events = bt.events_for(name, today)['events'] if events is None else events
-    rows = census_rows(ROOT / 'townlands' / name)
+    rows = census_rows(bt.build.case_dir(name, ROOT))
     return [h for e in events if e['type'] == 'census' and e['date']['label'] in sd.CENSUS_EXPLORATIONS
             for h in sd.household_events(name, e, rows.get(e['date']['label']))]
 
@@ -1290,7 +1289,7 @@ def collect(name, today):
     """Gather everything `generate` needs for one case, reading files and writing none.
     Returns (inputs, problems). `inputs` is None when the case cannot be built, and `problems` says why.
     The survey in tools/story_report.py uses this too, so it predicts exactly what a build does."""
-    base = ROOT / 'townlands' / name
+    base = bt.build.case_dir(name, ROOT)
     if not ((base / 'townland.json').is_file() or (base / 'place.json').is_file()):
         return None, [name + ': no townland.json or place.json, not built.']
     found, _background, by_event, unplaced = bt.media_items(name)
@@ -1326,7 +1325,7 @@ def build_story(name, today=None, only_story=False, written=None):
 
 
 def _build(name, today, only_story, written):
-    base = ROOT / 'townlands' / name
+    base = bt.build.case_dir(name, ROOT)
     inputs, problems = collect(name, today)
     if inputs is None:
         print('\n'.join(problems))
@@ -1419,13 +1418,13 @@ def check_repo(today=None):
     """Called by tools/validate.py: check every committed story.json."""
     today = today or datetime.date.today()
     problems = []
-    for path in sorted((ROOT / 'townlands').glob('*/records/story.json')):
+    for path in sorted(list((ROOT / 'townlands').glob('*/records/story.json')) + list((ROOT / 'settlements').glob('*/records/story.json'))):
         name = path.parent.parent.name
         try:
             doc = json.loads(path.read_text(encoding='utf-8'))
             events = bt.events_for(name, today)['events']
             events = events + thread_events(name, today) + source_events(name, today, events)
-            families = sf.names(ROOT / 'townlands' / name)['families'] + threads_with_register(name, today)[1]
+            families = sf.names(bt.build.case_dir(name, ROOT))['families'] + threads_with_register(name, today)[1]
         except (ValueError, OSError) as e:
             problems.append(f'{name}: story.json cannot be checked: {e}')
             continue
@@ -1434,7 +1433,7 @@ def check_repo(today=None):
 
 
 def all_cases():
-    return sorted(p.name for p in (ROOT / 'townlands').iterdir()
+    return sorted(p.name for p in list((ROOT / 'townlands').iterdir()) + (list((ROOT / 'settlements').iterdir()) if (ROOT / 'settlements').is_dir() else [])
                   if p.is_dir() and ((p / 'townland.json').is_file() or (p / 'place.json').is_file()))
 
 

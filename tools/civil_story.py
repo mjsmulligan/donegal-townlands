@@ -132,7 +132,7 @@ def civil_transcript(row_ids):
 
 
 def logainm_id(name):
-    path = ROOT / 'townlands' / name / 'place.json'
+    path = bt.build.case_dir(name, ROOT) / 'place.json'
     if path.is_file():
         return str(json.loads(path.read_text(encoding='utf-8')).get('logainm_id', ''))
     return ''

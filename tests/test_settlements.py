@@ -178,7 +178,7 @@ def test_settlement_is_on_the_map_index():
     entries = {e['slug']: e for e in build.index_entries()}
     town = entries['donegal-town']
     assert town['name'] == 'Donegal Town' and town['settlement'] and town['outline'] is None
-    assert town['lat'] and town['lng'] and not town['doc']
+    assert town['lat'] and town['lng'] and town['doc']
     assert all(k != 'Parish register' for k, _ in town['summary'])
     assert entries['donegal']['name'] == 'Donegal' and not entries['donegal'].get('settlement')
     page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
@@ -193,3 +193,31 @@ def test_town_point_is_the_middle_of_its_streets_and_drawn_on_top():
     assert abs(float(town['lat']) - 54.6548) < 0.001 and abs(float(town['lng']) + 8.1091) < 0.001
     page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
     assert '"settlement": true' in page and 'towns.forEach' in page
+
+
+def test_settlement_story_is_built_from_its_census_and_town_baptisms():
+    """The Donegal Town story exists, counts households within each street (house numbers repeat from street to
+    street) and carries the 56 baptisms filed under the town; the card links to it."""
+    import json
+    from tools import build
+    doc = json.loads((build.ROOT / 'settlements' / 'donegal-town' / 'records' / 'story.json').read_text(encoding='utf-8'))
+    beats = [b for c in doc['chapters'] for b in c['beats']]
+    assert sum(1 for b in beats if b['kind'] == 'baptism') == 56
+    census = next(b for b in beats if b['kind'] == 'census')
+    assert '232' in census['caption'] and '246' in census['caption']
+    assert (build.ROOT / 'docs' / 'data' / 'donegal-town.js').is_file()
+    page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
+    assert 'Zoom to town' in page
+
+
+def test_read_census_makes_household_numbers_unique_across_streets():
+    from tools import events
+    import pathlib, tempfile, json
+    with tempfile.TemporaryDirectory() as d:
+        base = pathlib.Path(d)
+        (base / 'records').mkdir()
+        (base / 'records' / 'census.json').write_text(json.dumps({'1901': [
+            {'h': 1, 'st': 'Main Street'}, {'h': 1, 'st': 'Main Street'}, {'h': 1, 'st': 'Quay Street'}]}))
+        assert [p['h'] for p in events.read_census(base)['1901']] == [1, 1, 2]
+        (base / 'records' / 'census.json').write_text(json.dumps({'1901': [{'h': 1}, {'h': 1}, {'h': 2}]}))
+        assert [p['h'] for p in events.read_census(base)['1901']] == [1, 1, 2]     # a townland's own numbers are left alone
