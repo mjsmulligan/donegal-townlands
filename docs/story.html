@@ -359,7 +359,7 @@ function boot(D,BASE){
     if(d===dest&&view.length) return false;
     dest=d; view=members(d);
     cardEls.forEach(function(c,k){c.hidden=view.indexOf(k)<0});
-    stopEls.forEach(function(s,k){s.hidden=view.indexOf(k)<0; if(labEls[k]) labEls[k].hidden=view.indexOf(k)<0});
+    stopEls.forEach(function(s,k){var off=view.indexOf(k)<0||(hasHub&&beats[k].kind==='closing'&&!beats[k].thread); s.hidden=off; if(labEls[k]) labEls[k].hidden=off});
     $('ribbon').classList.toggle('many',view.length>20);
     return true;
   }
@@ -750,6 +750,11 @@ function boot(D,BASE){
   window.addEventListener('resize',function(){ if(full){ fitFull(false); return } var b=beats[cur]; if(b&&b.overlay&&ovLayer) frameOverlay(b.overlay,false) });
 
   function show(n,fromHash){
+    /* the townland story has no closing card: arriving at its end opens the Explore panel over the last moment */
+    if(hasHub&&beats[n]&&beats[n].kind==='closing'&&!beats[n].thread){
+      var vv=members(null), jj=vv.indexOf(n);
+      if(jj>0){ show(vv[jj-1],fromHash); openHub(); return }
+    }
     i=Math.max(0,Math.min(N-1,n)); cur=i;
     var moved=enter(i);
     var b=beats[i];
