@@ -136,6 +136,11 @@ class NavigationTests(unittest.TestCase):
             page.click('#next')
         self.fail('the townland story never reached the hub')
 
+    def open_hub(self, page):
+        # no Explore button: the hub is reached by stepping past the last moment of the arc (or its Explore more card)
+        if not page.is_visible('#hub'):
+            self.to_hub(page)
+
     def current(self, page):
         return page.locator('.card.cur').inner_text()
 
@@ -146,7 +151,7 @@ class NavigationTests(unittest.TestCase):
             self.assertEqual(page.locator('#hubgroups .chip[data-type="family"]').count(), 2)
             page.set_viewport_size({'width': page.viewport_size['width'], 'height': 360})
             page.click('#hubclose')
-            page.click('#explore')                          # a long hub opens at its introduction
+            self.open_hub(page)                             # a long hub opens at its introduction
             self.assertEqual(page.eval_on_selector('.hubbox', 'e => e.scrollTop'), 0)
         for width in (390, 1280):
             self.run_page(check, width)
@@ -154,23 +159,21 @@ class NavigationTests(unittest.TestCase):
     def test_switching_families_and_returning(self):
         def check(page):
             for n, name in ((0, 'Kelly'), (1, 'Sweeny')):
-                page.click('#explore')
+                self.open_hub(page)
                 page.locator('#hubgroups .chip[data-type="family"]').nth(n).click()
                 self.assertIn(name, self.current(page))
-                self.assertEqual(page.inner_text('#explore'), 'Back to explore')
                 self.assertTrue(page.is_disabled('#prev'))
                 page.click('#next')                        # the header, then the 1901 household
                 page.click('#next')                        # past its last moment is the hub
                 self.assertTrue(page.is_visible('#hub'))
                 page.click('#hubclose')
-            page.click('#explore')
+            self.open_hub(page)
             page.click('#hubhome')
-            self.assertEqual(page.inner_text('#explore'), 'Explore')
         self.run_page(check)
 
     def test_a_household_is_chosen_from_the_1901_list_and_survives_a_refresh(self):
         def check(page):
-            page.click('#explore')
+            self.open_hub(page)
             page.click('#hubgroups .chip[data-type="census"]')
             page.locator('.sheet tr.pickable').nth(1).click()
             self.assertIn('1901', self.current(page))
@@ -178,7 +181,7 @@ class NavigationTests(unittest.TestCase):
             page.reload()
             page.wait_for_timeout(300)
             self.assertEqual((self.current(page), page.evaluate('location.hash')), (before, address))
-            page.click('#explore')
+            self.open_hub(page)
             page.reload()
             page.wait_for_timeout(300)
             self.assertTrue(page.is_visible('#hub'))
@@ -189,7 +192,6 @@ class NavigationTests(unittest.TestCase):
             page.evaluate("location.hash='#beat=gone'")
             page.reload()
             page.wait_for_timeout(300)
-            self.assertEqual(page.inner_text('#explore'), 'Explore')
         self.run_page(check)
 
 

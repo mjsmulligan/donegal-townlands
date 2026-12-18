@@ -71,8 +71,9 @@ Privacy: baptisms must be 100 or more years old; census returns to 1926 are publ
 
 ## Player
 
-- The reader moves the story: nothing advances by itself. Playback may be revisited later (17 December 2026). Explore opens the hub.
-- The opening shows the townland with no caption, with "Map" and "Start".
+- The reader moves the story: nothing advances by itself. Playback may be revisited later (17 December 2026). Explore opens the hub from the opening view, and "Explore more" from the last card of every arc.
+- The opening shows the townland with no caption, with "Map", "Explore" and "Start".
+- The back and forward arrows sit at the two ends of the timeline.
 - There is no header. "Map", the townland name and "Credits" sit at the bottom.
 - A caption card has no year title. A family's name and the townland's name remain.
 - A head of household, or a group of census dots, opens that household: relation to head, name and age.

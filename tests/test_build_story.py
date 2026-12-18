@@ -779,7 +779,7 @@ class ThinPlayerTests(unittest.TestCase):
             pg.goto(f.as_uri())
             pg.wait_for_timeout(300)
             seen = {'note': pg.locator('.card.cur .note').count(), 'caption': pg.locator('.card.cur .caption').inner_text(),
-                    'controls': pg.locator('.controls').is_visible(), 'ribbon': pg.locator('#ribbon').is_visible()}
+                    'controls': pg.locator('#next').is_visible(), 'ribbon': pg.locator('#ribbon').is_visible()}
             browser.close()
         return seen, errors
 
@@ -967,14 +967,24 @@ class ExplorePlayerTests(unittest.TestCase):
             page = browser.new_page(viewport={'width': 390, 'height': 800}, reduced_motion='reduce')
             page.goto('file://' + str(f))
             page.wait_for_timeout(300)
-            self.assertTrue(page.is_visible('#explore'))
+            self.assertEqual(page.locator('#explore, .controls').count(), 0)   # no button row under the timeline
+            self.assertEqual(page.locator('.timebar > #prev, .timebar > #next').count(), 2)
             self.assertEqual(page.locator('#mode').count(), 0)         # no Paused or Playing label (DECISIONS.md, 2026-12-01)
             self.assertFalse(page.is_visible('#head'))                 # no year pill on the timeline, the year is on the card
-            page.click('#explore')
+            for _ in range(40):
+                if page.is_visible('#hub'):
+                    break
+                page.keyboard.press('ArrowRight')
             self.assertTrue(page.is_visible('#hub'))
             page.locator('#hubgroups .chip[data-type="family"]').nth(1).click()
             self.assertFalse(page.is_visible('#hub'))
             self.assertIn('familyhead%3A02', page.evaluate('location.hash'))
+            for _ in range(10):                                        # to the end of the family's arc
+                if page.locator('.card.cur .explore-more').is_visible():
+                    break
+                page.keyboard.press('ArrowRight')
+            page.locator('.card.cur .explore-more').click()
+            self.assertTrue(page.is_visible('#hub'))
             browser.close()
 
     def test_a_story_with_only_census_returns_still_has_a_records_hub(self):
@@ -986,8 +996,10 @@ class ExplorePlayerTests(unittest.TestCase):
             page = browser.new_page(viewport={'width': 390, 'height': 800}, reduced_motion='reduce')
             page.goto('file://' + str(f))
             page.wait_for_timeout(300)
-            self.assertTrue(page.is_visible('#explore'))
-            page.click('#explore')
+            for _ in range(40):
+                if page.is_visible('#hub'):
+                    break
+                page.keyboard.press('ArrowRight')
             self.assertEqual(page.locator('#hubgroups .chip[data-type="family"]').count(), 0)
             self.assertEqual(page.locator('#hubgroups .chip').all_inner_texts(), ['Census returns together'])
             browser.close()

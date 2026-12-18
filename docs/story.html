@@ -137,7 +137,7 @@ summary{cursor:pointer;padding:6px 0;min-height:32px}
 details p{margin:4px 0;overflow-wrap:anywhere}
 
 /* the ribbon is the clock: a year that runs forward between moments, and every moment a stop along it */
-.ribbon{position:relative;flex:0 0 auto;height:54px;margin:0 6px;touch-action:pan-y}
+.ribbon{position:relative;flex:0 0 auto;height:54px;margin:0 2px;touch-action:pan-y}
 .ribbon .line{position:absolute;left:0;right:0;top:14px;height:3px;background:rgba(83,104,109,.35);border-radius:2px}
 .ribbon .done{position:absolute;left:0;top:14px;height:3px;background:var(--hill-d);border-radius:2px;width:0}
 .stop[hidden],.lab[hidden]{display:none!important}
@@ -150,21 +150,23 @@ details p{margin:4px 0;overflow-wrap:anywhere}
 .head{display:none;position:absolute;top:0;transform:translateX(-50%);font:300 26px/1 var(--display);background:rgba(251,252,250,.92);border:1px solid var(--rule);border-radius:999px;padding:3px 14px 4px;pointer-events:none;font-variant-numeric:tabular-nums}
 .head:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:8px;background:var(--ink);transform:translateX(-50%)}
 
-.controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .btn{appearance:none;border:1px solid var(--ink);background:rgba(251,252,250,.92);color:var(--ink);font:500 15px var(--body);min-height:48px;min-width:48px;padding:0 16px;border-radius:999px;cursor:pointer}
-.controls .btn{min-height:40px;min-width:44px;padding:0 14px;border-radius:12px}
 .btn:hover{background:var(--ink);color:#fff}
 .btn[disabled]{opacity:.35;cursor:default}
-.btn.main{background:var(--ink);color:#fff}
-#prev,#next{flex:1}
-.btn.main:hover{background:var(--hill-d);border-color:var(--hill-d)}
+/* the arrows sit at the two ends of the timeline, level with its line */
+.timebar{display:flex;align-items:flex-start;gap:4px;flex:0 0 auto}
+.timebar[hidden]{display:none}
+.timebar .ribbon{flex:1 1 auto;min-width:0}
+.arrow{position:relative;flex:0 0 auto;width:40px;min-width:40px;min-height:40px;height:40px;padding:0;margin-top:-4px}
+.arrow::after{content:"";position:absolute;inset:-4px}
 .note{font-size:14px;color:var(--ink2)}
-.btn.explore{font-size:14px;padding:0 14px}
 .card .more{margin-top:12px;min-height:44px}
+.card .more[hidden]{display:none}
 details a{overflow-wrap:anywhere}
 /* the exploration hub: where the townland's story ends and the viewer chooses what to look at next */
 .hub{position:fixed;inset:0;z-index:2500;background:rgba(29,47,51,.42);display:flex;align-items:flex-end;justify-content:center;padding:0}
 .hub[hidden]{display:none}
+#hub{z-index:3100}   /* it can be opened over the opening view */
 .hubbox{width:min(560px,100%);max-height:86dvh;overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
 .hubbox h2{font:300 30px/1.1 var(--display);margin-bottom:4px}
 .hubbox h3{font:500 12px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:16px 0 8px}
@@ -181,7 +183,6 @@ details a{overflow-wrap:anywhere}
 .chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .hubbox .close{margin-top:18px;width:100%}
 @media (min-width:900px){.hub{align-items:center}.hubbox{border-radius:16px}}
-.controls[hidden],.ribbon[hidden]{display:none}
 .foot{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:8px;min-width:0}
 .pill{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:0;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:rgba(251,252,250,.9);color:var(--ink);font:400 13px var(--body);text-decoration:none;white-space:nowrap}
 a.pill,button.pill{cursor:pointer;position:relative}
@@ -218,13 +219,12 @@ body.mapfull .app,body.mapfull .hub{display:none}
 
 /* desktop: the window beside the cards, both over the same landscape */
 @media (min-width:900px){
-  .app{display:grid;grid-template-columns:1fr minmax(380px,460px);grid-template-rows:1fr auto auto auto;gap:12px 16px;padding:16px 18px}
-  .stage{grid-column:1;grid-row:1 / 5;flex-basis:auto}
+  .app{display:grid;grid-template-columns:1fr minmax(380px,460px);grid-template-rows:1fr auto auto;gap:12px 16px;padding:16px 18px}
+  .stage{grid-column:1;grid-row:1 / 4;flex-basis:auto}
   .app.hero .stage{display:none}
   .cards{grid-column:2;grid-row:1}
-  .ribbon{grid-column:2;grid-row:2}
-  .controls{grid-column:2;grid-row:3}
-  .foot{grid-column:2;grid-row:4}
+  .timebar{grid-column:2;grid-row:2}
+  .foot{grid-column:2;grid-row:3}
   .card{flex-basis:min(400px,100%)}
   .card .when{font-size:44px}
   .card .caption{font-size:26px}
@@ -232,7 +232,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
 /* in the opening and the closing the landscape is the whole picture and the card floats over it */
 @media (min-width:900px){
   .app.hero{grid-template-columns:1fr}
-  .app.hero .cards,.app.hero .ribbon,.app.hero .controls,.app.hero .foot{grid-column:1;justify-self:center;width:min(560px,100%)}
+  .app.hero .cards,.app.hero .timebar,.app.hero .foot{grid-column:1;justify-self:center;width:min(560px,100%)}
 }
 @media (prefers-reduced-motion:reduce){
   .bg{animation:none}.track,.card,.card.cur,.stage,.stop,.photo,.photo figure>*,.dots,.dotgrid i,#intro,.iname,.app,.bg{transition:none}.bg.photo::before,#intro.bgmode #imap{animation:none}
@@ -257,13 +257,12 @@ body.mapfull .app,body.mapfull .hub{display:none}
     </figure></div>
   </section>
   <section class="cards" aria-label="The story, in order"><div class="track" id="track"></div></section>
+  <div class="timebar" id="timebar">
+  <button class="btn arrow" id="prev" type="button" aria-label="Previous">&#8592;</button>
   <div class="ribbon" id="ribbon" role="group" aria-label="Time, from the first moment to the last">
     <div class="line"></div><div class="done" id="done"></div><div id="stops"></div><div class="head" id="head"></div>
   </div>
-  <div class="controls">
-    <button class="btn" id="prev" type="button" aria-label="Previous">&#8592;</button>
-    <button class="btn main" id="next" type="button" aria-label="Next">&#8594;</button>
-    <button class="btn explore" id="explore" type="button" hidden>Explore</button>
+  <button class="btn arrow" id="next" type="button" aria-label="Next">&#8594;</button>
   </div>
   <nav class="foot" id="foot" aria-label="Page"><a class="pill" id="home" href="./" aria-label="Back to the map">&#8592; Map</a><span class="pill" id="place"></span><button class="pill" id="footbtn" type="button" aria-label="Credits and licences">Credits</button></nav>
   <p class="sr" id="live" aria-live="polite" tabindex="-1"></p>
@@ -289,7 +288,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
   <div class="zscroll" id="zscroll" tabindex="0"><img id="zimg" alt=""></div>
 </div>
 <div class="bg" id="bg" aria-hidden="true"></div>
-<div id="intro" hidden aria-hidden="true"><div id="imap"></div><div class="iname" id="iname"></div><button class="iskip" id="iskip" type="button">Skip</button><button class="btn mapx close" id="mapclose" type="button">Close map</button><p class="mapx note" id="mapnote"></p><div class="iact" id="iact"><button class="ibtn" id="iback" type="button" aria-label="Back to the map">&#8592; Map</button><button class="ibtn main" id="istart" type="button">Start</button></div></div>
+<div id="intro" hidden aria-hidden="true"><div id="imap"></div><div class="iname" id="iname"></div><button class="iskip" id="iskip" type="button">Skip</button><button class="btn mapx close" id="mapclose" type="button">Close map</button><p class="mapx note" id="mapnote"></p><div class="iact" id="iact"><button class="ibtn" id="iback" type="button" aria-label="Back to the map">&#8592; Map</button><button class="ibtn" id="iexplore" type="button" hidden>Explore</button><button class="ibtn main" id="istart" type="button">Start</button></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!--STORY_DATA-->
 <script>
@@ -333,7 +332,7 @@ function boot(D,BASE){
   });
   /* year labels, only where there is room, a track at a time */
   (function(){
-    var w=Math.max(280,Math.min(window.innerWidth-32,440));
+    var w=Math.max(280,Math.min(window.innerWidth-120,440));
     beats.forEach(function(b,k){labEls.push(null)});
     Object.keys(tracks).forEach(function(t){
       var last=-99;
@@ -362,7 +361,6 @@ function boot(D,BASE){
     cardEls.forEach(function(c,k){c.hidden=view.indexOf(k)<0});
     stopEls.forEach(function(s,k){s.hidden=view.indexOf(k)<0; if(labEls[k]) labEls[k].hidden=view.indexOf(k)<0});
     $('ribbon').classList.toggle('many',view.length>20);
-    $('explore').textContent=dest?'Back to explore':'Explore';
     return true;
   }
   /* cards */
@@ -387,7 +385,7 @@ function boot(D,BASE){
       if(b.evidence.certainty==='possible') d.append(el('p',null,'This link is possible rather than certain.'));
       c.append(d);
     }
-    if(b.kind==='closing'&&hasHub){var mb=el('button','btn more','Explore more'); mb.type='button'; mb.addEventListener('click',function(e){e.stopPropagation(); openHub()}); c.append(mb)}
+    if(hasHub){var mb=el('button','btn more explore-more','Explore more'); mb.hidden=true; mb.type='button'; mb.addEventListener('click',function(e){e.stopPropagation(); openHub()}); c.append(mb)}
     if(b.overlay){var eb=el('button','btn more','Enlarge the map'); eb.type='button'; eb.addEventListener('click',function(e){e.stopPropagation(); if(k===i) openFull(); else go(k)}); c.append(eb)}
     c.addEventListener('click',function(){ if(k!==i) go(k) });
     c.hidden=!!b.thread;
@@ -404,7 +402,7 @@ function boot(D,BASE){
   /* the backdrop and the opening are one map. It sits behind the story, full bleed. On a fresh visit it first
      falls from far above Ireland to the townland, then settles as the backdrop. Without Leaflet, or with reduced
      motion, or on a link to a later moment, it simply starts settled. */
-  var bmap=null, run=0;
+  var bmap=null, run=0, leaveOpening=null;
   function backdrop(){
     if(bmap||!hasMap) return bmap;
     var box=$('intro'); box.hidden=false; box.classList.add('bgmode');
@@ -460,7 +458,7 @@ function boot(D,BASE){
     }
     /* Start: the story opens */
     function end(){
-      if(over||me!==run) return; over=true;
+      if(over||me!==run) return; over=true; leaveOpening=null;
       try{m.stop()}catch(e){} m.setView(fv.c,fv.z,{animate:false});
       box.classList.add('bgmode'); document.body.classList.remove('introing');
     }
@@ -477,7 +475,7 @@ function boot(D,BASE){
       m.flyTo(from,z0,{duration:1.6}); m.once('moveend',function(){ setTimeout(home,150) });
       setTimeout(home,2600);
     }
-    box.onclick=null; $('iskip').onclick=settle; $('istart').onclick=end; $('iback').onclick=back;
+    leaveOpening=end; box.onclick=null; $('iskip').onclick=settle; $('istart').onclick=end; $('iback').onclick=back;
     if(reduce){ settle(); return }   /* no zoom: the townland is there at once */
     setTimeout(function(){ if(me!==run||settled) return; m.flyTo(fv.c,fv.z,{duration:secs}); m.once('moveend',function(){setTimeout(settle,300)}) },250);
     setTimeout(function(){ if(me===run&&!gone) $('iname').classList.add('on')},Math.round((secs-1.2)*1000));
@@ -762,6 +760,8 @@ function boot(D,BASE){
     cardEls.forEach(function(c,k){c.classList.toggle('cur',k===i); c.setAttribute('aria-hidden',k===i?'false':'true')});
     var at=view.indexOf(i);
     stopEls.forEach(function(s,k){var j=view.indexOf(k); s.classList.toggle('cur',k===i); s.classList.toggle('past',j>=0&&j<at)});
+    /* every arc ends with the way on: the last card of the view in hand offers the hub */
+    var more=cardEls[i].querySelector('.explore-more'); if(more) more.hidden=at!==view.length-1;
     place(fromHash||moved);
     setHead(pos[i],year(b));
     $('live').textContent=(b.time.label?b.time.label+'. ':'')+b.caption;
@@ -787,7 +787,7 @@ function boot(D,BASE){
     if(j>=view.length){ if(hasHub) openHub() } else if(j>=0) go(view[j]);
   }
   function open(d){
-    closeHub(true); dest=d; view=[];
+    closeHub(true); if(leaveOpening) leaveOpening(); dest=d; view=[];
     go(byId[d.beats[0]]); place(true);
     $('live').focus({preventScroll:true});
   }
@@ -809,9 +809,9 @@ function boot(D,BASE){
   function closeHub(quiet){ if($('hub').hidden) return; $('hub').hidden=true; address(); if(!quiet&&hubFrom&&hubFrom.focus) hubFrom.focus() }
   if(hasHub){
     drawHub();
-    $('explore').hidden=false; $('explore').addEventListener('click',openHub);
+    $('iexplore').hidden=false; $('iexplore').addEventListener('click',openHub);
     $('hubclose').addEventListener('click',function(){closeHub()});
-    $('hubhome').addEventListener('click',function(){closeHub(true); dest=null; view=[]; go(0); place(true); $('live').focus({preventScroll:true})});
+    $('hubhome').addEventListener('click',function(){closeHub(true); if(leaveOpening) leaveOpening(); dest=null; view=[]; go(0); place(true); $('live').focus({preventScroll:true})});
     $('hub').addEventListener('click',function(e){ if(e.target===$('hub')) closeHub() });
   }
   $('next').addEventListener('click',function(){step(1)});
@@ -831,7 +831,7 @@ function boot(D,BASE){
     c.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>50) step(dx<0?1:-1) },{passive:true});
   })();
 
-  if(N<2){$('ribbon').hidden=true; document.querySelector('.controls').hidden=true}   /* nothing to play: the opening, the title card and the note */
+  if(N<2){$('timebar').hidden=true}   /* nothing to play: the opening, the title card and the note */
   var start=0, hash=location.hash||'', m=/#beat=([^&]+)/.exec(hash), within=/&in=([^&]+)/.exec(hash), reopen=/&hub\b/.test(hash);
   if(m){var id=decodeURIComponent(m[1]); if(byId[id]!==undefined) start=byId[id]}
   if(within){var d0=destById(decodeURIComponent(within[1])); if(d0&&members(d0).indexOf(start)>=0){dest=d0; view=members(d0); cardEls.forEach(function(c,k){c.hidden=view.indexOf(k)<0}); view=[]}}
