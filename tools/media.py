@@ -1,12 +1,14 @@
 """Media files for townland pages: read, check and describe them.
 
-Specified in docs/MEDIA_SPEC.md. Each townland keeps its images and a mapping file in
+Specified in docs/MEDIA_SPEC.md. Published images live once, in the library docs/media/, filed by
+subject or provenance (townlands/<name>/, parishes/<name>/, sources/<collection>/). Nothing is copied.
 
-    townlands/<name>/media/media.csv      one row per image
-    townlands/<name>/media/<image files>  as supplied, never resized
+    docs/media/<folder>/<image>           the canonical asset, as supplied, never resized
+    townlands/<name>/media/media.csv      one row per use: `file` is the image's path inside docs/media/,
+                                          the other columns are that use's caption, slot, family and so on
 
 An optional townlands/media_config.json holds {"base_url": "https://..."}. When it is set
-the page loads images from that address and nothing is copied.
+the page loads images from that address instead of docs/media/.
 
 This module has no dependencies outside the standard library. It reads files and never
 writes them. Used by tools/validate.py (checks) and tools/build.py (page data).
@@ -16,6 +18,8 @@ import json
 import pathlib
 import struct
 from urllib.parse import quote
+
+LIBRARY = pathlib.Path('docs') / 'media'     # relative to the repository root
 
 try:
     from tools import credits
@@ -65,29 +69,38 @@ def family_names(case_dir):
     return [f['name'] for f in data.get('families', []) if isinstance(f, dict) and f.get('name')]
 
 
-def image_files(media_dir):
-    """Names of image files present in a media folder."""
-    media_dir = pathlib.Path(media_dir)
-    if not media_dir.is_dir():
+def library_dir(case_dir):
+    """The published library for a case at <root>/townlands/<name>."""
+    return pathlib.Path(case_dir).parent.parent / LIBRARY
+
+
+def image_files(folder):
+    """Paths (with /) of the image files under a folder, relative to that folder."""
+    folder = pathlib.Path(folder)
+    if not folder.is_dir():
         return []
-    return sorted(p.name for p in media_dir.iterdir() if p.is_file() and p.suffix.lower() in ALLOWED)
+    return sorted(p.relative_to(folder).as_posix() for p in folder.rglob('*')
+                  if p.is_file() and p.suffix.lower() in ALLOWED)
 
 
-def load_case(case_dir, base_url='', families=()):
-    """Read and check one townland's media.
+def load_case(case_dir, base_url='', families=(), library=None):
+    """Read and check one townland's media rows.
 
-    Returns a dict: rows (checked, normalised, in file order), errors, warnings, files
-    (image files present) and bytes (their total size). Nothing is raised for bad data;
-    problems are listed in errors so every one is reported at once."""
+    Each row's `file` is a path inside the library (docs/media/). Returns a dict: rows (checked,
+    normalised, in file order), errors, warnings, files (images in the townland's own library
+    folder, docs/media/townlands/<name>/) and bytes (their total size). Nothing is raised for bad
+    data; problems are listed in errors so every one is reported at once."""
     case_dir = pathlib.Path(case_dir)
-    media_dir = case_dir / 'media'
+    media_dir = pathlib.Path(library) if library else library_dir(case_dir)
     label = case_dir.name
-    out = {'rows': [], 'errors': [], 'warnings': [], 'files': image_files(media_dir), 'bytes': 0}
+    own = media_dir / 'townlands' / label
+    out = {'rows': [], 'errors': [], 'warnings': [], 'bytes': 0,
+           'files': ['townlands/' + label + '/' + f for f in image_files(own)]}
     out['bytes'] = sum((media_dir / f).stat().st_size for f in out['files'])
-    sheet = media_dir / 'media.csv'
+    sheet = case_dir / 'media' / 'media.csv'
     if not sheet.is_file():
         if out['files']:
-            out['warnings'].append(label + ': media folder has images but no media.csv. They are not shown.')
+            out['warnings'].append(label + ': docs/media/townlands/' + label + '/ has images but there is no media.csv. They are not shown.')
         return out
 
     def bad(row_no, text):
@@ -117,14 +130,14 @@ def load_case(case_dir, base_url='', families=()):
                     bad(row_no, col + ' is required')
                     ok = False
             if name:
-                if '/' in name or '\\' in name or name.startswith('.'):
-                    bad(row_no, 'file must be a plain file name inside the media folder, not a path: ' + name)
+                if '\\' in name or name.startswith(('.', '/')) or '..' in name.split('/'):
+                    bad(row_no, 'file must be a path inside docs/media/, with / between folders: ' + name)
                     ok = False
                 elif pathlib.PurePath(name).suffix.lower() not in ALLOWED:
                     bad(row_no, 'file type not allowed (use ' + ', '.join(ALLOWED) + '): ' + name)
                     ok = False
                 elif not base_url and not (media_dir / name).is_file():
-                    bad(row_no, 'file not found in the media folder: ' + name)
+                    bad(row_no, 'file not found in docs/media/: ' + name)
                     ok = False
                 elif (media_dir / name).is_file() and (media_dir / name).stat().st_size > WARN_FILE_BYTES:
                     out['warnings'].append(label + ' media.csv row ' + str(row_no) + ': ' + name + ' is over '
@@ -204,23 +217,23 @@ def load_case(case_dir, base_url='', families=()):
             })
     for name in out['files']:
         if name not in used and not any(label + ' media.csv row' in e and name in e for e in out['errors']):
-            out['warnings'].append(label + ': ' + name + ' is not used by any row in media.csv')
+            out['warnings'].append(label + ': docs/media/' + name + ' is not used by any row in media.csv')
     return out
 
 
-def describe(rows, case_dir, base_url=''):
+def describe(rows, case_dir, base_url='', library=None):
     """Page data for checked rows, or None when there are none.
 
     {'header': [... by slot], 'families': {name: [... in file order]}}. Each image has url
     (relative to the page, or under base_url) and w and h in pixels when the file can be read."""
     if not rows:
         return None
-    media_dir = pathlib.Path(case_dir) / 'media'
+    media_dir = pathlib.Path(library) if library else library_dir(case_dir)
 
     def item(row):
         local = media_dir / row['file']
         size = image_size(local) if local.is_file() else None
-        url = (base_url or 'media/') + quote(row['file'])
+        url = (base_url or 'media/') + quote(row['file'], safe='/')
         out = {'url': url, 'w': size[0] if size else None, 'h': size[1] if size else None,
                'caption': row['caption'], 'alt': row['alt'], 'source': row['source']}
         for key in ('reference', 'date', 'people', 'link'):
@@ -336,14 +349,15 @@ def check_repo(root):
     towns = root / 'townlands'
     base_url, errors = read_config(towns)
     warnings = []
-    files = total = 0
     if towns.is_dir():
         for case in sorted(p for p in towns.iterdir() if p.is_dir()):
             res = load_case(case, base_url, family_names(case))
             errors += res['errors']
             warnings += res['warnings']
-            files += len(res['files'])
-            total += res['bytes']
+    lib = root / LIBRARY
+    present = image_files(lib)
+    files = len(present)
+    total = sum((lib / f).stat().st_size for f in present)
     if total > WARN_TOTAL_BYTES:
         warnings.append('media totals ' + format(total / MB, '.0f') + ' MB, over ' + str(WARN_TOTAL_BYTES // MB)
                         + ' MB. Consider a CDN (docs/MEDIA_SPEC.md, MP8).')

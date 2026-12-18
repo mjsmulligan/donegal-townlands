@@ -15,6 +15,7 @@ carry the single word "possibly". The generator checks every beat before writing
 fails, naming the beat.
 """
 import csv, datetime, hashlib, json, pathlib, re, shutil, sys
+from urllib.parse import quote
 
 try:
     from tools import events as bt, story_families as sf, credits, civil_story as cs, story_destinations as sd
@@ -32,12 +33,12 @@ KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyhead': 1, 'family'
 CERTAINTY = ('stated', 'accepted', 'possible')
 CAMERAS = ('parish', 'townland', 'household')
 
-# The cover of the Tawnawilly parish register, one image for the whole parish. It is not in any townland's media
-# folder: the one web image lives in shared_media/ and is copied once to docs/shared/, and every register beat
-# points at it (docs/MEDIA_SPEC.md section 3.5). The original is in data/source/nli_parish/tawnawilly/images/.
-COVER_FILE = 'shared/tawnawilly-register-cover.jpg'
+# The cover of the Tawnawilly parish register, one image for the whole parish. It belongs to the parish, not to
+# any townland: it has one place in the media library, docs/media/parishes/tawnawilly/, and every register beat
+# points at it (docs/MEDIA_SPEC.md sections 4 and 5). The original is in data/source/nli_parish/tawnawilly/images/.
+COVER_FILE = 'parishes/tawnawilly/register-cover.jpg'
 COVER_MEDIA = {
-    'url': 'shared/tawnawilly-register-cover.jpg',
+    'url': 'media/parishes/tawnawilly/register-cover.jpg',
     'caption': 'The cover of the Tawnawilly parish register, Diocese of Raphoe. Baptisms run from 18 December 1872 '
                'to 30 December 1880 and marriages from 9 January 1873 to 2 October 1880.',
     'alt': 'The handwritten label on the cover of the parish register: Diocese of Raphoe, Parish Tawnawilly, '
@@ -1125,6 +1126,8 @@ def _payload(doc, found, outline=None, events=None):
     for r in found['rows']:
         media[r['file']] = {'caption': r.get('caption', ''), 'alt': r.get('alt', ''),
                             'source': r.get('source', ''), 'lat': r.get('lat', ''), 'lon': r.get('lon', '')}
+        if found.get('base_url'):
+            media[r['file']]['url'] = found['base_url'] + quote(r['file'], safe='/')
         for key in ('credit', 'focus', 'reference', 'date'):
             if r.get(key):
                 media[r['file']][key] = r[key]
@@ -1172,7 +1175,7 @@ def copy_player():
 
 def write_page(name, doc, found, events=None):
     """Write one townland's story data to docs/data/<name>.js, which the shared player (docs/story.html, copied
-    from engine/story.html) loads for story.html?t=<name>, and copy the media. Returns the data file written."""
+    from engine/story.html) loads for story.html?t=<name>, and the overlay. Media is never copied: the page reads it from docs/media/. Returns the data file written."""
     place_file = bt.build.case_dir(name, ROOT) / 'place.json'
     place = json.loads(place_file.read_text(encoding='utf-8')) if place_file.is_file() else {}
     outline = bt.build.load_outlines().get(str(place.get('logainm_id', '')))
@@ -1180,7 +1183,6 @@ def write_page(name, doc, found, events=None):
     dest = ROOT / 'docs' / 'data' / (name + '.js')
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text('window.STORY_DATA=' + render_data(doc, found, outline, events) + ';\n', encoding='utf-8')
-    bt.build.copy_media(name, found)
     ov = load_overlay(name)
     if ov:
         src = bt.build.case_dir(name, ROOT) / 'overlay' / ov['file']
@@ -1188,19 +1190,7 @@ def write_page(name, doc, found, events=None):
         if not (target.is_file() and target.read_bytes() == src.read_bytes()):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, target)
-    if COVER_FILE in {f for c in doc['chapters'] for b in c['beats'] for f in b.get('media', [])}:
-        copy_shared(COVER_FILE)
     return dest
-
-
-def copy_shared(file):
-    """Copy one shared image, unchanged, from shared_media/ to docs/shared/ (once, whatever the number of pages)."""
-    src, target = ROOT / "shared_media" / pathlib.Path(file).name, ROOT / 'docs' / file
-    if target.is_file() and target.read_bytes() == src.read_bytes():
-        return False
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(src, target)
-    return True
 
 
 def family_inputs(base, name, today=None, display=None):

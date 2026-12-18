@@ -10,9 +10,11 @@ supplied (the file name is kept, the bytes are never changed) and records each o
 with its SHA-256 and the archive reference. The pdfs are taken in page order. REF is the archive reference printed
 on the form, with {page} where the page number goes, for example STAT/1/8/36/DRUMININ/B/{page}.
 
-`build` makes one web image per page (1600 px wide JPEG) in townlands/<townland>/media/ and adds or updates its row
-in that folder's media.csv (scope `census`). The converted images are derived files: they can always be made
-again from the originals. They are converted and resized, never cropped. Needs PyMuPDF (pip install pymupdf).
+`build` makes one web image per page (1600 px wide JPEG) in the media library, docs/media/sources/census-<year>/, and
+adds or updates its row in townlands/<townland>/media/media.csv (scope `census`, `file` is the library path). It is a
+deliberate, one-off step: review the images, then commit them. A normal site build never runs it, and it never
+replaces an image that is already there unless you pass --force. The converted images are derived files: they can
+always be made again from the originals. They are converted and resized, never cropped. Needs PyMuPDF (pip install pymupdf).
 
 `check` verifies every original against its SHA-256 and that every manifest row has its web image.
 
@@ -30,6 +32,7 @@ SOURCE = ROOT / 'data' / 'source' / 'census_images'
 MANIFEST = SOURCE / 'manifest.csv'
 MANIFEST_COLUMNS = ['file', 'townland', 'census_year', 'form', 'page', 'archive_ref', 'form_date', 'origin',
                     'date_acquired', 'licence_note', 'sha256']
+LIBRARY = ROOT / 'docs' / 'media'
 MEDIA_COLUMNS = ['file', 'scope', 'slot', 'family', 'caption', 'alt', 'source', 'reference', 'date', 'people_shown',
                  'link', 'lat', 'lon', 'year', 'credit', 'focus']
 WIDTH = 1600
@@ -71,6 +74,11 @@ def write_manifest(rows):
 
 def image_name(row):
     return f"census-{row['census_year']}-form-{row['form'].lower()}-p{row['page']}.jpg"
+
+
+def library_path(row):
+    """Where the web image lives in the media library: docs/media/sources/census-<year>/<image>."""
+    return f'sources/census-{row["census_year"]}/' + image_name(row)
 
 
 def display_name(townland):
@@ -140,9 +148,9 @@ def build(townland, force=False):
     rows = [r for r in read_manifest() if r['townland'] == townland]
     if not rows:
         sys.exit(f'Nothing in {MANIFEST.relative_to(ROOT)} for {townland}. Run the add command first.')
-    media_dir = ROOT / 'townlands' / townland / 'media'
-    media_dir.mkdir(parents=True, exist_ok=True)
-    sheet = media_dir / 'media.csv'
+    sheet_dir = ROOT / 'townlands' / townland / 'media'
+    sheet_dir.mkdir(parents=True, exist_ok=True)
+    sheet = sheet_dir / 'media.csv'
     header, existing = read_media(sheet)
     header = header + [c for c in MEDIA_COLUMNS if c not in header]
     by_file = {r['file']: r for r in existing}
@@ -157,9 +165,11 @@ def build(townland, force=False):
             pdf = SOURCE / r['file']
             if not pdf.is_file() or sha256(pdf) != r['sha256']:
                 sys.exit(f'{r["file"]} is missing or does not match its SHA-256 in the manifest.')
-            name = image_name(r)
-            if force or not (media_dir / name).is_file():
-                render(pdf, media_dir / name)
+            name = library_path(r)
+            target = LIBRARY / name
+            if force or not target.is_file():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                render(pdf, target)
                 made += 1
             caption = f'{town}, {year} census, {FORMS[form]}, page {r["page"]} of {len(pages)}'
             by_file[name] = dict(by_file.get(name, {}), file=name, scope='census', caption=caption, alt=caption,
@@ -183,8 +193,8 @@ def check():
             problems.append(f'{r["file"]}: original missing')
         elif sha256(pdf) != r['sha256']:
             problems.append(f'{r["file"]}: SHA-256 differs from the manifest')
-        if not (ROOT / 'townlands' / r['townland'] / 'media' / image_name(r)).is_file():
-            problems.append(f'{r["file"]}: no web image {image_name(r)} (run build {r["townland"]})')
+        if not (LIBRARY / library_path(r)).is_file():
+            problems.append(f'{r["file"]}: no web image {library_path(r)} (run build {r["townland"]})')
     listed = {r['file'] for r in read_manifest()}
     for p in sorted(SOURCE.rglob('*.pdf')):
         if str(p.relative_to(SOURCE)).replace('\\', '/') not in listed:

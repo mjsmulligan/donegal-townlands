@@ -310,7 +310,7 @@ function boot(D,BASE){
   /* the landscape: the first beat's photograph, full bleed behind everything */
   var first=beats[0]&&beats[0].media&&beats[0].media[0], here=beats[0].place||{}, ll0=[here.lat,here.lon], hasMap=!!(window.L&&ll0[0]);
   if(!hasMap){
-    if(first){$('bg').classList.add('photo'); $('bg').style.setProperty('--photo','url("'+BASE+'media/'+first.replace(/"/g,'%22')+'")')}
+    if(first){$('bg').classList.add('photo'); $('bg').style.setProperty('--photo','url("media/'+first.replace(/"/g,'%22')+'")')}
   }
 
   /* the ribbon: one track for the townland and one for each family. A family rewinds the clock to its own first year,
@@ -482,8 +482,8 @@ function boot(D,BASE){
     setTimeout(settle,Math.round((secs+2)*1000));
   }
 
-  /* an image's address: a shared one (the parish register cover) names its own url, the rest sit in media/ */
-  function mpath(f){ var m=(D.media||{})[f]; return (m&&m.url)||BASE+'media/'+f }
+  /* an image's address: a CDN address when the data names one, otherwise its place in the library, docs/media/ (the page is docs/story.html) */
+  function mpath(f){ var m=(D.media||{})[f]; return (m&&m.url)||'media/'+f }
   var shownPhoto=null, curFiles=[], pageIdx=0, zoomFrom=null, credFrom=null;
   function fillPhoto(f){
     var m=(D.media||{})[f]||{}, a=$('photolink'), multi=curFiles.length>1, cr=m.credit&&D.credits&&D.credits[m.credit];

@@ -112,50 +112,49 @@ class BuildTests(unittest.TestCase):
         self.run_main()
         self.assertEqual(sorted((p.name, p.stat().st_size) for p in base.rglob("*")), before)
 
-    # ---- media shared with the story pages (docs/MEDIA_SPEC.md)
+    # ---- media in the library (docs/MEDIA_SPEC.md)
 
     SHEET = ("file,scope,slot,family,caption,alt,source,reference,date,people_shown,link\n"
-             "wide.jpg,townland,1,,A wide view,,Family collection,,,,\n"
-             "tall photo.png,family,,The Harveys,A tall one,,Family collection,Ref 1,c. 1930s,,https://example.org/o\n")
+             "townlands/alpha/wide.jpg,townland,1,,A wide view,,Family collection,,,,\n"
+             "townlands/alpha/tall photo.png,family,,The Harveys,A tall one,,Family collection,Ref 1,c. 1930s,,https://example.org/o\n")
 
     def media_case(self):
         base = self.authored()
         folder = base / "media"
         folder.mkdir()
-        (folder / "wide.jpg").write_bytes(jpeg(1600, 900))
-        (folder / "tall photo.png").write_bytes(png(500, 800))
+        lib = self.root / "docs" / "media" / "townlands" / "alpha"
+        lib.mkdir(parents=True)
+        (lib / "wide.jpg").write_bytes(jpeg(1600, 900))
+        (lib / "tall photo.png").write_bytes(png(500, 800))
         (folder / "media.csv").write_text(self.SHEET, encoding="utf-8")
         return base
 
-    def test_images_are_copied_unchanged_and_nothing_is_copied_twice(self):
-        base = self.media_case()
+    def test_the_build_no_longer_copies_media(self):
+        self.assertFalse(hasattr(build, "copy_media"))
+
+    def test_media_is_read_from_the_library_and_the_case_folder_holds_only_the_sheet(self):
+        self.media_case()
         found = build.media_for("alpha")
         self.assertEqual(found["errors"], [])
-        self.assertEqual(build.copy_media("alpha", found), 2)
-        for name in ("wide.jpg", "tall photo.png"):
-            self.assertEqual((self.root / "docs" / "alpha" / "media" / name).read_bytes(), (base / "media" / name).read_bytes())
-        self.assertEqual(build.copy_media("alpha", build.media_for("alpha")), 0)
+        self.assertEqual([r["file"] for r in found["rows"]], ["townlands/alpha/wide.jpg", "townlands/alpha/tall photo.png"])
+        self.assertEqual(sorted(p.name for p in (self.root / "townlands" / "alpha" / "media").iterdir()), ["media.csv"])
 
-    def test_a_cdn_base_address_means_nothing_is_copied(self):
+    def test_a_cdn_base_address_is_passed_on(self):
         self.media_case()
         (self.root / "townlands" / "media_config.json").write_text('{"base_url": "https://cdn.example.org/m"}', encoding="utf-8")
-        found = build.media_for("alpha")
-        self.assertEqual(found["base_url"], "https://cdn.example.org/m/")
-        self.assertEqual(build.copy_media("alpha", found), 0)
-        self.assertFalse((self.root / "docs" / "alpha" / "media").exists())
+        self.assertEqual(build.media_for("alpha")["base_url"], "https://cdn.example.org/m/")
 
-    def test_old_media_copies_are_never_deleted(self):
+    def test_a_build_leaves_library_images_untouched(self):
         self.media_case()
-        stale = self.root / "docs" / "alpha" / "media" / "old.jpg"
-        stale.parent.mkdir(parents=True)
-        stale.write_bytes(b"old")
-        build.copy_media("alpha", build.media_for("alpha"))
-        self.assertEqual(stale.read_bytes(), b"old")
+        lib = self.root / "docs" / "media"
+        before = sorted((p.relative_to(lib).as_posix(), p.read_bytes()) for p in lib.rglob("*") if p.is_file())
+        self.run_main()
+        self.assertEqual(sorted((p.relative_to(lib).as_posix(), p.read_bytes()) for p in lib.rglob("*") if p.is_file()), before)
 
     def test_media_problems_are_reported_for_that_case(self):
         base = self.media_case()
         (base / "media" / "media.csv").write_text(
-            "file,scope,slot,family,caption,source\nwide.jpg,family,,The Smiths,Cap,Src\n", encoding="utf-8")
+            "file,scope,slot,family,caption,source\ntownlands/alpha/wide.jpg,family,,The Smiths,Cap,Src\n", encoding="utf-8")
         found = build.media_for("alpha")
         self.assertTrue(any("unknown family The Smiths" in e for e in found["errors"]))
 

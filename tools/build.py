@@ -98,25 +98,6 @@ def media_for(name):
     return found
 
 
-def copy_media(name, found):
-    """Copy the images the page uses, unchanged, to docs/<name>/media/. Nothing is copied
-    when a CDN base address is set, and nothing is ever deleted."""
-    if found['base_url']:
-        return 0
-    src, dest = case_dir(name) / 'media', ROOT / 'docs' / name / 'media'
-    copied = 0
-    for file in sorted({r['file'] for r in found['rows']}):
-        target = dest / file
-        if target.is_file() and target.read_bytes() == (src / file).read_bytes():
-            continue
-        dest.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src / file, target)
-        copied += 1
-    return copied
-
-
-
-
 INDEX_TAGS = {'ready': 'Records Held', 'partial': 'Records Held', 'empty': 'Townland Record'}
 INDEX_FOOTER = 'Placename data sourced from Logainm (Government of Ireland) & historical cartographic surveys. ' + LOGAINM_CREDIT
 BOUNDARY_FILE = ROOT / 'data' / 'processed' / 'places' / 'townland_boundaries.geojson'

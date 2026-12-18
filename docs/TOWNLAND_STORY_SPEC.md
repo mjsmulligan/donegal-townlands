@@ -6,7 +6,7 @@ The only public townland presentation: a generated, playable account of one town
 
 | File | Role |
 |---|---|
-| `tools/build_story.py <name>` or `--all` | Writes `townlands/<name>/records/story.json` and `docs/data/<name>.js`, copies media |
+| `tools/build_story.py <name>` or `--all` | Writes `townlands/<name>/records/story.json` and `docs/data/<name>.js`. Media is not copied: pages read it from `docs/media/` |
 | `engine/story.html` | The one player, copied to `docs/story.html?t=<name>` |
 | `tools/build.py` | Writes the map index `docs/index.html` from `engine/index.html` |
 

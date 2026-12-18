@@ -8,7 +8,7 @@ Page: `docs/story.html?t=cullionboy`, the shared Story player. Story data: `reco
 - townlands.ie for area and neighbours (Clogher is to the south)
 
 ## Media
-- `media/media.csv` lists two photographs, both from the user's personal photos: the header panorama (caption "Cullionboy") and a family photograph on The Kellys plate (caption "Bella, Rose & Mary Kate Kelly").
+- `media/media.csv` lists four uses of images held in `docs/media/` (two personal photographs, the church and the Griffith's page). The two personal photographs are the header panorama (caption "Cullionboy") and a family photograph on The Kellys plate (caption "Bella, Rose & Mary Kate Kelly").
 - In the story the header shows on the title moment and the family photograph has its own moment at 1954 (docs/MEDIA_SPEC.md section 4).
 - Caption spelling is the user's. The 1926 census records the daughters as Mary Katie (13) and Rose Anne (12) in Bella Kelly's household (form 0002). Kept as captioned, noted here and not resolved.
 - Which woman is which is not recorded, so `people_shown` is left blank.

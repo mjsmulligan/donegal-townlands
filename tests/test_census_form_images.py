@@ -34,11 +34,12 @@ class CensusFormImageTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        old = (cfi.ROOT, cfi.SOURCE, cfi.MANIFEST)
+        old = (cfi.ROOT, cfi.SOURCE, cfi.MANIFEST, cfi.LIBRARY)
         cfi.ROOT = self.root
+        cfi.LIBRARY = self.root / 'docs' / 'media'
         cfi.SOURCE = self.root / 'data' / 'source' / 'census_images'
         cfi.MANIFEST = cfi.SOURCE / 'manifest.csv'
-        self.addCleanup(lambda: (setattr(cfi, 'ROOT', old[0]), setattr(cfi, 'SOURCE', old[1]), setattr(cfi, 'MANIFEST', old[2])))
+        self.addCleanup(lambda: (setattr(cfi, 'ROOT', old[0]), setattr(cfi, 'SOURCE', old[1]), setattr(cfi, 'MANIFEST', old[2]), setattr(cfi, 'LIBRARY', old[3])))
         self.case = self.root / 'townlands' / 'druminnin'
         self.case.mkdir(parents=True)
         (self.case / 'place.json').write_text(json.dumps({'name_en': 'Druminnin'}), encoding='utf-8')
@@ -65,10 +66,11 @@ class CensusFormImageTests(unittest.TestCase):
         self.add()
         cfi.build('druminnin')
         media = self.case / 'media'
-        self.assertTrue((media / 'census-1926-form-b-p1.jpg').is_file())
+        self.assertTrue((cfi.LIBRARY / 'sources' / 'census-1926' / 'census-1926-form-b-p1.jpg').is_file())
+        self.assertFalse((media / 'census-1926-form-b-p1.jpg').exists())
         with (media / 'media.csv').open(encoding='utf-8', newline='') as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual([r['file'] for r in rows], ['census-1926-form-b-p1.jpg', 'census-1926-form-b-p2.jpg'])
+        self.assertEqual([r['file'] for r in rows], ['sources/census-1926/census-1926-form-b-p1.jpg', 'sources/census-1926/census-1926-form-b-p2.jpg'])
         first = rows[0]
         self.assertEqual((first['scope'], first['year'], first['credit'], first['focus']), ('census', '1926', 'nai1926', '0.7,0.5'))
         self.assertEqual(first['reference'], 'STAT/1/8/36/DRUMININ/B/1')
@@ -92,7 +94,7 @@ class CensusFormImageTests(unittest.TestCase):
         cfi.build('druminnin')
         with pymupdf.open(str(cfi.SOURCE / '1926' / 'druminnin' / self.pdfs[0].name)) as doc:
             self.assertEqual(doc.page_count, 1)
-        pix = pymupdf.Pixmap(str(self.case / 'media' / 'census-1926-form-b-p1.jpg'))
+        pix = pymupdf.Pixmap(str(cfi.LIBRARY / 'sources' / 'census-1926' / 'census-1926-form-b-p1.jpg'))
         self.assertEqual(pix.width, cfi.WIDTH)
 
     def test_check_finds_a_changed_original_and_a_missing_image(self):

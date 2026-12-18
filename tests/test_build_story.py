@@ -1282,7 +1282,10 @@ class RegisterCoverTests(unittest.TestCase):
 
     def test_cover_files_and_credit_exist(self):
         root = bd.ROOT
-        self.assertTrue((root / 'shared_media' / 'tawnawilly-register-cover.jpg').is_file())
+        self.assertTrue((root / 'docs' / 'media' / bd.COVER_FILE).is_file())
+        self.assertEqual(bd.COVER_MEDIA['url'], 'media/' + bd.COVER_FILE)
+        self.assertFalse((root / 'shared_media').exists())
+        self.assertFalse((root / 'docs' / 'shared').exists())
         self.assertIn(bd.COVER_MEDIA['credit'], bd.credits.CREDITS)
         import csv, hashlib
         rows = list(csv.DictReader((root / 'data/source/nli_parish/tawnawilly/images/manifest.csv').open(encoding='utf-8')))
