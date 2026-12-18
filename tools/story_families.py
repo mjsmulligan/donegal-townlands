@@ -75,6 +75,15 @@ def _estate_rows(base):
     return [r for r in _read(path) if (r.get('source_date') or '').strip().isdigit()] if path.is_file() else []
 
 
+def _occupier(occ):
+    """Split a transcribed occupier such as 'Edward McCool (Long)' into surname and forename. A bracketed byname
+    ((Long), (Wee), (Lough Cull)) tells namesakes apart on the page; it is not part of the surname, so it is
+    taken off before the last word is read and kept as 'byname'."""
+    byname = ' '.join(b.strip() for b in re.findall(r'\(([^)]*)\)', occ))
+    words = re.sub(r'\([^)]*\)', ' ', occ).split()
+    return {'surname': words[-1], 'forename': ' '.join(words[:-1]), 'byname': byname, 'role': 'occupier'}
+
+
 def _griffiths_rows(base):
     """The occupiers of Griffith's, as {'surname', 'forename'}. The printed page transcribed in content.json is
     the count the story uses (see events.valuation_event); the askaboutireland index is the fallback."""
@@ -82,8 +91,7 @@ def _griffiths_rows(base):
     if content.is_file():
         rows = (json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}).get('rows', [])
         if bt.printed_plots(rows):
-            return [{'surname': r['occ'].split()[-1], 'forename': ' '.join(r['occ'].split()[:-1]), 'role': 'occupier'}
-                    for r in rows if (r.get('occ') or '').strip() and not r.get('nofamily')]
+            return [_occupier(r['occ']) for r in rows if (r.get('occ') or '').strip() and not r.get('nofamily')]
     path = base / 'records' / 'griffiths_index.json'
     if not path.is_file():
         return []
