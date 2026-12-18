@@ -7,6 +7,16 @@ subject or provenance (townlands/<name>/, parishes/<name>/, sources/<collection>
     townlands/<name>/media/media.csv      one row per use: `file` is the image's path inside docs/media/,
                                           the other columns are that use's caption, slot, family and so on
 
+Images that belong to a source (a Griffith's page, a census form) sit in a collection folder,
+docs/media/sources/<collection>/, which carries its own facts:
+
+    source.json   what the collection is: scope, source text, credit key, and optionally a filename
+                  pattern and caption templates, so the scan (tools/media_scan.py) can describe a new image
+    media.csv     one row per image: file (name inside the folder), caption, reference and so on, and
+                  `townlands`, the slugs of the townlands that show it, separated by ;
+
+A townland's page picks up the rows that name it. One page of a book serves several townlands with one row.
+
 An optional townlands/media_config.json holds {"base_url": "https://..."}. When it is set
 the page loads images from that address instead of docs/media/.
 
@@ -16,6 +26,7 @@ writes them. Used by tools/validate.py (checks) and tools/build.py (page data).
 import csv
 import json
 import pathlib
+import re
 import struct
 from urllib.parse import quote
 
@@ -83,6 +94,77 @@ def image_files(folder):
                   if p.is_file() and p.suffix.lower() in ALLOWED)
 
 
+def collections(library):
+    """The source collections: [(name, folder)] for every docs/media/sources/<name>/ that has a source.json."""
+    root = pathlib.Path(library) / 'sources'
+    if not root.is_dir():
+        return []
+    return [(p.name, p) for p in sorted(root.iterdir()) if p.is_dir() and (p / 'source.json').is_file()]
+
+
+def read_profile(folder):
+    """(profile, errors) for a collection folder. The profile needs a scope and a source text."""
+    path = pathlib.Path(folder) / 'source.json'
+    label = 'sources/' + pathlib.Path(folder).name + '/source.json'
+    try:
+        data = json.loads(path.read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError) as exc:
+        return {}, [label + ' is not valid JSON: ' + str(exc)]
+    if not isinstance(data, dict):
+        return {}, [label + ' must hold one JSON object']
+    errors = []
+    if data.get('scope') not in SCOPES:
+        errors.append(label + ": scope must be one of " + ', '.join(SCOPES))
+    if not isinstance(data.get('source'), str) or not data.get('source', '').strip():
+        errors.append(label + ': source is required')
+    if data.get('credit') and data['credit'] not in credits.CREDITS:
+        errors.append(label + ': unknown credit ' + str(data['credit']) + '. Valid keys: ' + ', '.join(sorted(credits.CREDITS)))
+    if data.get('filename'):
+        try:
+            re.compile(data['filename'])
+        except re.error as exc:
+            errors.append(label + ': filename is not a valid pattern: ' + str(exc))
+    return data, errors
+
+
+def read_sheet(sheet):
+    """(header, [(row_no, row)]) of a media.csv, keys and values trimmed, blank rows left out."""
+    with pathlib.Path(sheet).open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        header = [(h or '').strip().lower() for h in (reader.fieldnames or [])]
+        rows = []
+        for row_no, raw in enumerate(reader, start=2):
+            row = {(k or '').strip().lower(): (v or '').strip() for k, v in raw.items() if k is not None}
+            if any(row.values()):
+                rows.append((row_no, row))
+    return header, rows
+
+
+def collection_entries(library, label, errors):
+    """Rows of every collection sheet that name townland `label`, ready for checking:
+    [(where, row_no, row)]. The row takes its scope, source and credit from the collection's source.json
+    unless it states its own, and its file becomes a path inside the library."""
+    out = []
+    for name, folder in collections(library):
+        profile, problems = read_profile(folder)
+        sheet = folder / 'media.csv'
+        if problems or not sheet.is_file():
+            continue            # reported once by check_repo, not once per townland
+        _, rows = read_sheet(sheet)
+        for row_no, row in rows:
+            if label not in [t.strip() for t in row.get('townlands', '').split(';')]:
+                continue
+            row = dict(row)
+            if row.get('file'):
+                row['file'] = 'sources/' + name + '/' + row['file']
+            row['scope'] = row.get('scope') or profile['scope']
+            row['source'] = row.get('source') or profile['source']
+            row['credit'] = row.get('credit') or profile.get('credit', '')
+            row['year'] = row.get('year') or profile.get('year', '')
+            out.append(('sources/' + name + ' media.csv', row_no, row))
+    return out
+
+
 def load_case(case_dir, base_url='', families=(), library=None):
     """Read and check one townland's media rows.
 
@@ -98,125 +180,126 @@ def load_case(case_dir, base_url='', families=(), library=None):
            'files': ['townlands/' + label + '/' + f for f in image_files(own)]}
     out['bytes'] = sum((media_dir / f).stat().st_size for f in out['files'])
     sheet = case_dir / 'media' / 'media.csv'
-    if not sheet.is_file():
-        if out['files']:
-            out['warnings'].append(label + ': docs/media/townlands/' + label + '/ has images but there is no media.csv. They are not shown.')
-        return out
-
-    def bad(row_no, text):
-        out['errors'].append(label + ' media.csv row ' + str(row_no) + ': ' + text)
-
-    with sheet.open(encoding='utf-8-sig', newline='') as stream:
-        reader = csv.DictReader(stream)
-        header = [(h or '').strip().lower() for h in (reader.fieldnames or [])]
+    entries = []
+    if sheet.is_file():
+        header, rows = read_sheet(sheet)
         missing = [c for c in REQUIRED if c not in header]
         if missing:
             out['errors'].append(label + ' media.csv has no column ' + ', '.join(missing))
             return out
-        slots = {}
-        used = set()
-        for row_no, raw in enumerate(reader, start=2):
-            row = {(k or '').strip().lower(): (v or '').strip() for k, v in raw.items() if k is not None}
-            if not any(row.values()):
-                continue
-            ok = True
-            for col, value in row.items():
-                if EM_DASH in value:
-                    bad(row_no, col + ' contains an em dash. Use a comma, colon or full stop.')
-                    ok = False
-            name, scope = row.get('file', ''), row.get('scope', '').lower()
-            for col in REQUIRED:
-                if not row.get(col):
-                    bad(row_no, col + ' is required')
-                    ok = False
-            if name:
-                if '\\' in name or name.startswith(('.', '/')) or '..' in name.split('/'):
-                    bad(row_no, 'file must be a path inside docs/media/, with / between folders: ' + name)
-                    ok = False
-                elif pathlib.PurePath(name).suffix.lower() not in ALLOWED:
-                    bad(row_no, 'file type not allowed (use ' + ', '.join(ALLOWED) + '): ' + name)
-                    ok = False
-                elif not base_url and not (media_dir / name).is_file():
-                    bad(row_no, 'file not found in docs/media/: ' + name)
-                    ok = False
-                elif (media_dir / name).is_file() and (media_dir / name).stat().st_size > WARN_FILE_BYTES:
-                    out['warnings'].append(label + ' media.csv row ' + str(row_no) + ': ' + name + ' is over '
-                                           + str(WARN_FILE_BYTES // MB) + ' MB')
-                if ok and (media_dir / name).is_file() and image_size(media_dir / name) is None:
-                    out['warnings'].append(label + ' media.csv row ' + str(row_no) + ': could not read the size of '
-                                           + name + ', so it will show at its natural size')
-            if scope and scope not in SCOPES:
-                bad(row_no, "scope must be 'townland', 'family', 'parish', 'griffiths' or 'census', not '" + row.get('scope', '') + "'")
+        entries = [(label + ' media.csv', n, r) for n, r in rows]
+    elif out['files']:
+        out['warnings'].append(label + ': docs/media/townlands/' + label + '/ has images but there is no media.csv. They are not shown.')
+    entries += collection_entries(media_dir, label, out['errors'])
+    if not entries:
+        return out
+
+    where = ''
+
+    def bad(row_no, text):
+        out['errors'].append(where + ' row ' + str(row_no) + ': ' + text)
+
+    slots = {}
+    used = set()
+    for where, row_no, row in entries:
+        ok = True
+        for col, value in row.items():
+            if EM_DASH in value:
+                bad(row_no, col + ' contains an em dash. Use a comma, colon or full stop.')
                 ok = False
-            slot = None
-            if scope == 'townland' and name and (media_dir / name).is_file():
-                size = image_size(media_dir / name)
-                if size and size[0] <= size[1]:
-                    out['warnings'].append(label + ' media.csv row ' + str(row_no) + ': ' + name
-                                           + ' is not landscape. Header photographs should be wider than tall.')
-            if scope == 'townland':
+        name, scope = row.get('file', ''), row.get('scope', '').lower()
+        for col in REQUIRED:
+            if not row.get(col):
+                bad(row_no, col + ' is required')
+                ok = False
+        if name:
+            if '\\' in name or name.startswith(('.', '/')) or '..' in name.split('/'):
+                bad(row_no, 'file must be a path inside docs/media/, with / between folders: ' + name)
+                ok = False
+            elif pathlib.PurePath(name).suffix.lower() not in ALLOWED:
+                bad(row_no, 'file type not allowed (use ' + ', '.join(ALLOWED) + '): ' + name)
+                ok = False
+            elif not base_url and not (media_dir / name).is_file():
+                bad(row_no, 'file not found in docs/media/: ' + name)
+                ok = False
+            elif (media_dir / name).is_file() and (media_dir / name).stat().st_size > WARN_FILE_BYTES:
+                out['warnings'].append(where + ' row ' + str(row_no) + ': ' + name + ' is over '
+                                       + str(WARN_FILE_BYTES // MB) + ' MB')
+            if ok and (media_dir / name).is_file() and image_size(media_dir / name) is None:
+                out['warnings'].append(where + ' row ' + str(row_no) + ': could not read the size of '
+                                       + name + ', so it will show at its natural size')
+        if scope and scope not in SCOPES:
+            bad(row_no, "scope must be 'townland', 'family', 'parish', 'griffiths' or 'census', not '" + row.get('scope', '') + "'")
+            ok = False
+        slot = None
+        if scope == 'townland' and name and (media_dir / name).is_file():
+            size = image_size(media_dir / name)
+            if size and size[0] <= size[1]:
+                out['warnings'].append(where + ' row ' + str(row_no) + ': ' + name
+                                       + ' is not landscape. Header photographs should be wider than tall.')
+        if scope == 'townland':
+            try:
+                slot = int(row.get('slot', ''))
+            except ValueError:
+                slot = 0
+            if not 1 <= slot <= MAX_SLOTS:
+                bad(row_no, 'a townland row needs slot 1, 2 or 3 (at most ' + str(MAX_SLOTS) + ' header images)')
+                ok, slot = False, None
+            elif slot in slots:
+                bad(row_no, 'slot ' + str(slot) + ' is already used by row ' + str(slots[slot]))
+                ok = False
+            else:
+                slots[slot] = row_no
+        names = []
+        if scope == 'family':
+            names = [n.strip() for n in row.get('family', '').split(';') if n.strip()]
+            if not names:
+                bad(row_no, 'a family row needs a family name')
+                ok = False
+            unknown = [n for n in names if n not in families]
+            if unknown:
+                valid = ', '.join(families) if families else 'none (content.json has no families)'
+                bad(row_no, 'unknown family ' + '; '.join(unknown) + '. Valid names: ' + valid)
+                ok = False
+        for col, lim in (('lat', 90), ('lon', 180)):
+            if row.get(col):
                 try:
-                    slot = int(row.get('slot', ''))
-                except ValueError:
-                    slot = 0
-                if not 1 <= slot <= MAX_SLOTS:
-                    bad(row_no, 'a townland row needs slot 1, 2 or 3 (at most ' + str(MAX_SLOTS) + ' header images)')
-                    ok, slot = False, None
-                elif slot in slots:
-                    bad(row_no, 'slot ' + str(slot) + ' is already used by row ' + str(slots[slot]))
-                    ok = False
-                else:
-                    slots[slot] = row_no
-            names = []
-            if scope == 'family':
-                names = [n.strip() for n in row.get('family', '').split(';') if n.strip()]
-                if not names:
-                    bad(row_no, 'a family row needs a family name')
-                    ok = False
-                unknown = [n for n in names if n not in families]
-                if unknown:
-                    valid = ', '.join(families) if families else 'none (content.json has no families)'
-                    bad(row_no, 'unknown family ' + '; '.join(unknown) + '. Valid names: ' + valid)
-                    ok = False
-            for col, lim in (('lat', 90), ('lon', 180)):
-                if row.get(col):
-                    try:
-                        if abs(float(row[col])) > lim:
-                            raise ValueError
-                    except ValueError:
-                        bad(row_no, col + ' must be a number in degrees')
-                        ok = False
-            if scope == 'census' and row.get('year', '') not in CENSUS_YEARS:
-                bad(row_no, 'a census row needs year ' + ', '.join(CENSUS_YEARS) + ", not '" + row.get('year', '') + "'")
-                ok = False
-            if row.get('credit') and row['credit'] not in credits.CREDITS:
-                bad(row_no, 'unknown credit ' + row['credit'] + '. Valid keys: ' + ', '.join(sorted(credits.CREDITS)))
-                ok = False
-            focus = row.get('focus', '')
-            if focus:
-                try:
-                    fx, fy = (float(v) for v in focus.split(','))
-                    if not (0 <= fx <= 1 and 0 <= fy <= 1):
+                    if abs(float(row[col])) > lim:
                         raise ValueError
                 except ValueError:
-                    bad(row_no, "focus must be two fractions from 0 to 1, for example '0.7,0.5' (across, down)")
+                    bad(row_no, col + ' must be a number in degrees')
                     ok = False
-            link = row.get('link', '')
-            if link and not link.startswith(('http://', 'https://')):
-                bad(row_no, 'link must start with http:// or https://')
+        if scope == 'census' and row.get('year', '') not in CENSUS_YEARS:
+            bad(row_no, 'a census row needs year ' + ', '.join(CENSUS_YEARS) + ", not '" + row.get('year', '') + "'")
+            ok = False
+        if row.get('credit') and row['credit'] not in credits.CREDITS:
+            bad(row_no, 'unknown credit ' + row['credit'] + '. Valid keys: ' + ', '.join(sorted(credits.CREDITS)))
+            ok = False
+        focus = row.get('focus', '')
+        if focus:
+            try:
+                fx, fy = (float(v) for v in focus.split(','))
+                if not (0 <= fx <= 1 and 0 <= fy <= 1):
+                    raise ValueError
+            except ValueError:
+                bad(row_no, "focus must be two fractions from 0 to 1, for example '0.7,0.5' (across, down)")
                 ok = False
-            if not ok:
-                continue
-            used.add(name)
-            out['rows'].append({
-                'file': name, 'scope': scope, 'slot': slot, 'families': names,
-                'caption': row['caption'], 'alt': row.get('alt') or row['caption'], 'source': row['source'],
-                'reference': row.get('reference', ''), 'date': row.get('date', ''),
-                'people': row.get('people_shown', ''), 'link': link, 'lat': row.get('lat', ''), 'lon': row.get('lon', ''),
-                'year': row.get('year', ''), 'credit': row.get('credit', ''), 'focus': focus,
-            })
+        link = row.get('link', '')
+        if link and not link.startswith(('http://', 'https://')):
+            bad(row_no, 'link must start with http:// or https://')
+            ok = False
+        if not ok:
+            continue
+        used.add(name)
+        out['rows'].append({
+            'file': name, 'scope': scope, 'slot': slot, 'families': names,
+            'caption': row['caption'], 'alt': row.get('alt') or row['caption'], 'source': row['source'],
+            'reference': row.get('reference', ''), 'date': row.get('date', ''),
+            'people': row.get('people_shown', ''), 'link': link, 'lat': row.get('lat', ''), 'lon': row.get('lon', ''),
+            'year': row.get('year', ''), 'credit': row.get('credit', ''), 'focus': focus,
+        })
     for name in out['files']:
-        if name not in used and not any(label + ' media.csv row' in e and name in e for e in out['errors']):
+        if name not in used and not any(' media.csv row' in e and name in e for e in out['errors']):
             out['warnings'].append(label + ': docs/media/' + name + ' is not used by any row in media.csv')
     return out
 
@@ -343,6 +426,50 @@ def _webp_size(head):
     return (w, h) if w and h else None
 
 
+COLLECTION_REQUIRED = ('file', 'caption', 'townlands')
+
+
+def check_collections(root):
+    """Check every source collection on its own: its source.json, its sheet's columns, that each row's file exists,
+    that each named townland exists, and that every image in the folder has a row. Returns (errors, warnings)."""
+    root = pathlib.Path(root)
+    lib = root / LIBRARY
+    errors, warnings = [], []
+    for name, folder in collections(lib):
+        where = 'sources/' + name
+        profile, problems = read_profile(folder)
+        errors += problems
+        sheet = folder / 'media.csv'
+        listed = set()
+        if sheet.is_file():
+            header, rows = read_sheet(sheet)
+            missing = [c for c in COLLECTION_REQUIRED if c not in header]
+            if missing:
+                errors.append(where + ' media.csv has no column ' + ', '.join(missing))
+                continue
+            for row_no, row in rows:
+                here = where + ' media.csv row ' + str(row_no) + ': '
+                for col in COLLECTION_REQUIRED:
+                    if not row.get(col):
+                        errors.append(here + col + ' is required')
+                file = row.get('file', '')
+                if file in listed:
+                    errors.append(here + 'file is listed twice: ' + file)
+                listed.add(file)
+                if file and not (folder / file).is_file():
+                    errors.append(here + 'file not found in docs/media/' + where + '/: ' + file)
+                for slug in [t.strip() for t in row.get('townlands', '').split(';') if t.strip()]:
+                    if not (root / 'townlands' / slug).is_dir():
+                        errors.append(here + 'unknown townland ' + slug)
+                for col, value in row.items():
+                    if EM_DASH in value:
+                        errors.append(here + col + ' contains an em dash. Use a comma, colon or full stop.')
+        for file in image_files(folder):
+            if file not in listed:
+                warnings.append(where + ': ' + file + ' has no row. Run python tools/media_scan.py to add it.')
+    return errors, warnings
+
+
 def check_repo(root):
     """Check every townland's media. Returns (errors, warnings, summary_line)."""
     root = pathlib.Path(root)
@@ -354,6 +481,9 @@ def check_repo(root):
             res = load_case(case, base_url, family_names(case))
             errors += res['errors']
             warnings += res['warnings']
+    coll_errors, coll_warnings = check_collections(root)
+    errors += coll_errors
+    warnings += coll_warnings
     lib = root / LIBRARY
     present = image_files(lib)
     files = len(present)

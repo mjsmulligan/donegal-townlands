@@ -11,7 +11,7 @@ with its SHA-256 and the archive reference. The pdfs are taken in page order. RE
 on the form, with {page} where the page number goes, for example STAT/1/8/36/DRUMININ/B/{page}.
 
 `build` makes one web image per page (1600 px wide JPEG) in the media library, docs/media/sources/census-<year>/, and
-adds or updates its row in townlands/<townland>/media/media.csv (scope `census`, `file` is the library path). It is a
+adds or updates its row in that collection's own sheet, docs/media/sources/census-<year>/media.csv, naming the townland in its `townlands` column. The folder's source.json holds the scope, source text and credit. It is a
 deliberate, one-off step: review the images, then commit them. A normal site build never runs it, and it never
 replaces an image that is already there unless you pass --force. The converted images are derived files: they can
 always be made again from the originals. They are converted and resized, never cropped. Needs PyMuPDF (pip install pymupdf).
@@ -33,8 +33,7 @@ MANIFEST = SOURCE / 'manifest.csv'
 MANIFEST_COLUMNS = ['file', 'townland', 'census_year', 'form', 'page', 'archive_ref', 'form_date', 'origin',
                     'date_acquired', 'licence_note', 'sha256']
 LIBRARY = ROOT / 'docs' / 'media'
-MEDIA_COLUMNS = ['file', 'scope', 'slot', 'family', 'caption', 'alt', 'source', 'reference', 'date', 'people_shown',
-                 'link', 'lat', 'lon', 'year', 'credit', 'focus']
+MEDIA_COLUMNS = ['file', 'caption', 'alt', 'reference', 'date', 'year', 'focus', 'townlands']
 WIDTH = 1600
 JPEG_QUALITY = 82
 # year -> (credit key in tools/credits.py, source text, licence note)
@@ -148,40 +147,46 @@ def build(townland, force=False):
     rows = [r for r in read_manifest() if r['townland'] == townland]
     if not rows:
         sys.exit(f'Nothing in {MANIFEST.relative_to(ROOT)} for {townland}. Run the add command first.')
-    sheet_dir = ROOT / 'townlands' / townland / 'media'
-    sheet_dir.mkdir(parents=True, exist_ok=True)
-    sheet = sheet_dir / 'media.csv'
-    header, existing = read_media(sheet)
-    header = header + [c for c in MEDIA_COLUMNS if c not in header]
-    by_file = {r['file']: r for r in existing}
     town = display_name(townland)
     groups = {}
     for r in rows:
         groups.setdefault((r['census_year'], r['form']), []).append(r)
     made = 0
+    total = 0
     for (year, form), pages in sorted(groups.items()):
         credit, source, _ = YEARS[year]
+        folder = LIBRARY / 'sources' / f'census-{year}'
+        sheet = folder / 'media.csv'
+        profile = folder / 'source.json'
+        if not profile.is_file():
+            folder.mkdir(parents=True, exist_ok=True)
+            profile.write_text(json.dumps({'scope': 'census', 'source': source, 'credit': credit, 'year': year},
+                                          indent=2) + '\n', encoding='utf-8')
+        header, existing = read_media(sheet)
+        header = header + [c for c in MEDIA_COLUMNS if c not in header]
+        by_file = {r['file']: r for r in existing}
         for r in sorted(pages, key=lambda x: int(x['page'])):
             pdf = SOURCE / r['file']
             if not pdf.is_file() or sha256(pdf) != r['sha256']:
                 sys.exit(f'{r["file"]} is missing or does not match its SHA-256 in the manifest.')
-            name = library_path(r)
-            target = LIBRARY / name
+            name = image_name(r)
+            target = folder / name
             if force or not target.is_file():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 render(pdf, target)
                 made += 1
             caption = f'{town}, {year} census, {FORMS[form]}, page {r["page"]} of {len(pages)}'
-            by_file[name] = dict(by_file.get(name, {}), file=name, scope='census', caption=caption, alt=caption,
-                                 source=source, reference=r['archive_ref'], date=r['form_date'], year=year,
-                                 credit=credit, focus=FOCUS.get((year, form), ''))
-    order = [r['file'] for r in existing] + [n for n in by_file if n not in {r['file'] for r in existing}]
-    with sheet.open('w', encoding='utf-8', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=header, lineterminator='\n', extrasaction='ignore', restval='')
-        w.writeheader()
-        for n in order:
-            w.writerow(by_file[n])
-    print(f'{townland}: {made} web images made, media.csv has {len(order)} rows.')
+            by_file[name] = dict(by_file.get(name, {}), file=name, caption=caption, alt=caption,
+                                 reference=r['archive_ref'], date=r['form_date'], year=year,
+                                 focus=FOCUS.get((year, form), ''), townlands=townland)
+        order = [r['file'] for r in existing] + [n for n in by_file if n not in {r['file'] for r in existing}]
+        with sheet.open('w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=header, lineterminator='\n', extrasaction='ignore', restval='')
+            w.writeheader()
+            for n in order:
+                w.writerow(by_file[n])
+        total += len(order)
+    print(f'{townland}: {made} web images made, {total} rows in the census collection sheets.')
     return 0
 
 

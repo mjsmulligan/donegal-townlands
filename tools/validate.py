@@ -4,7 +4,7 @@
 3. Census files stay at 1926 or earlier.
 4. Preserved census source files match data/source/manifest.csv.
 5. Surname variant reference: data/reference/surname_variants.csv (DECISIONS.md, 2026-11-05).
-6. Media: townlands/<name>/media/media.csv rows against the library docs/media/ (docs/MEDIA_SPEC.md). Warnings
+6. Media: townlands/<name>/media/media.csv rows against the library docs/media/, and the source collections in docs/media/sources/ (docs/MEDIA_SPEC.md). Warnings
    are printed but do not fail. No 100/75/50 test is applied to media (DECISIONS.md, 2026-11-03).
 7. Stories: every committed townlands/<name>/records/story.json is checked for schema, unique
    ids, evidence ids, dashes, hedge words and numbers (docs/TOWNLAND_STORY_SPEC.md).

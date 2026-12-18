@@ -1,6 +1,6 @@
 Donegal Townlands: Media Specification
 
-Status: Agreed principles; library and referencing implemented 2026-12-18. Metadata and CDN decisions remain open.
+Status: Agreed principles; library, referencing and source collections implemented 2026-12-18. Other metadata and CDN decisions remain open.
 Date: 2026-12-12
 Parent documents: "CLAUDE.md", "docs/ASSISTANT_GUIDE.md", "docs/DATA_ARCHITECTURE.md"
 
@@ -113,6 +113,23 @@ Whatever metadata arrangement is used, source provenance and applicable rights, 
 - "tools/media.py" (run by "tools/validate.py") checks that each row's file exists in the library, warns about images in "docs/media/townlands/<name>/" that no row uses, and reports the library's size.
 - The 1926 census form images are made once by "tools/census_form_images.py build" into "docs/media/sources/census-1926/" and committed. The build only references them, and the tool does not replace an existing image without "--force".
 - Not changed: the optional CDN address in "townlands/media_config.json" still replaces "media/" in page addresses, and the Druminnin Lough overlay is still copied from "townlands/druminnin/overlay/" to "docs/druminnin/overlay/" by the story build. Moving it into the library is a separate decision.
+
+9.1 Source collections
+
+Images that belong to a source are described by the folder they are filed in. Each folder "docs/media/sources/<collection>/" holds:
+
+- "source.json": what the collection is. It gives the scope ("griffiths", "census"), the source text, an optional credit key from "tools/credits.py", an optional default year, and optionally a "filename" pattern with "caption", "alt" and "reference" templates.
+- "media.csv": one row per image. "file" is the name inside the folder, "townlands" lists the townland slugs that show it, separated by ";", and the other columns (caption, alt, reference, date, year, focus) describe the image. A row may state its own scope, source or credit to override the folder's.
+
+A townland page shows the rows that name it. One page of a book therefore serves several townlands with one row. A source image no longer has a row in any townland's own "media.csv".
+
+Adding a source image:
+
+1. Put the image in its collection folder. For a pattern-based collection, name it so the pattern fits, for example "griffiths-donegal-p096-ballydevitt+cullionboy.jpg" (parish, page, then the townlands joined by +).
+2. Run "python tools/media_scan.py" (or with "--dry-run" first). It appends a row for each new image with the caption, alt text and reference filled from the templates, and prints which stories to rebuild.
+3. Rebuild those stories with "python tools/build_story.py <townland>".
+
+The scan reports an image whose name does not fit the pattern or names no existing townland, and leaves it alone. It only appends rows. Census forms have no filename pattern: "tools/census_form_images.py" makes their images and rows from the preserved originals. "tools/validate.py" checks each collection (profile, row files, townland slugs, duplicates) and warns about an image with no row.
 
 9a. Scope and deferred decisions
 
