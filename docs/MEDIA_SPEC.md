@@ -1,6 +1,6 @@
 Donegal Townlands: Media Specification
 
-Status: Agreed principles; implementation details remain open.
+Status: Agreed principles; library and referencing implemented 2026-12-18. Metadata and CDN decisions remain open.
 Date: 2026-12-12
 Parent documents: "CLAUDE.md", "docs/ASSISTANT_GUIDE.md", "docs/DATA_ARCHITECTURE.md"
 
@@ -105,7 +105,16 @@ Whatever metadata arrangement is used, source provenance and applicable rights, 
 - Asset additions, replacements, moves and removals are deliberate content changes.
 - Any generated data that refers to media must use the stable published paths.
 
-9. Scope and deferred decisions
+9. Implementation (2026-12-18)
+
+- Published images are in "docs/media/", filed by subject or provenance: "townlands/<name>/" for photographs of a townland or its families, "parishes/<name>/" (the Tawnawilly register cover, St. Agatha's Church), "sources/griffiths/" and "sources/census-1926/".
+- A use of an image is a row in "townlands/<name>/media/media.csv". Its "file" column is the image's path inside "docs/media/", for example "parishes/donegal/st-agathas-church-donegal.jpg". The other columns (slot, family, caption, alt, date and so on) are that use's presentation context. The asset and the use are separate, so the same path can appear in the sheets of several townlands.
+- The story player reads "media/<path>" next to "docs/story.html". Nothing is copied. "tools/build.py" and "tools/build_story.py" no longer write media, and "shared_media/" and "docs/shared/" are gone.
+- "tools/media.py" (run by "tools/validate.py") checks that each row's file exists in the library, warns about images in "docs/media/townlands/<name>/" that no row uses, and reports the library's size.
+- The 1926 census form images are made once by "tools/census_form_images.py build" into "docs/media/sources/census-1926/" and committed. The build only references them, and the tool does not replace an existing image without "--force".
+- Not changed: the optional CDN address in "townlands/media_config.json" still replaces "media/" in page addresses, and the Druminnin Lough overlay is still copied from "townlands/druminnin/overlay/" to "docs/druminnin/overlay/" by the story build. Moving it into the library is a separate decision.
+
+9a. Scope and deferred decisions
 
 This specification does not define:
 

@@ -10,7 +10,7 @@ Page: `docs/story.html?t=clogher`, the shared Story player. Story data: `records
 
 ## Baptisms and photograph (first recorded 2026-11-18)
 - 7 register baptisms whose place is written Clogher (1873-75). TAW-B-p015-r180 was resolved by the user on 2026-11-18 (26 Jan 1875, father Patrick Bresland, a rarer variant of Breslin) and is now included. "Cloghan" (TAW-B-p013-r164) is a different place name on the page and is not included.
-- `media/clogher-landscape.jpg` (the user's personal photo, 2026-11-18) is the header photograph, shown on the story's title moment.
+- `docs/media/townlands/clogher/clogher-landscape.jpg` (the user's personal photo, 2026-11-18) is the header photograph, shown on the story's title moment.
 
 ## Missing
 - Tithe Applotment, valuation revision books, civil BMD from 1864, parish register entries.

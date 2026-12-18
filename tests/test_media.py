@@ -91,7 +91,10 @@ class CaseTests(unittest.TestCase):
             json.dumps({'families': [{'name': n} for n in self.families]}), encoding='utf-8')
 
     def image(self, name, data=None):
-        (self.case / 'media' / name).write_bytes(data or jpeg(100, 200))
+        """A library image: `name` is its path inside docs/media/."""
+        path = self.root / 'docs' / 'media' / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data or jpeg(100, 200))
 
     def sheet(self, *rows, header=HEADER, bom=False):
         text = header + ''.join(r + '\n' for r in rows)
@@ -215,22 +218,36 @@ class CaseTests(unittest.TestCase):
         self.sheet(*['%s,family,,The Dunnions,Cap,,Src,,,,' % n for n in ('A.JPEG', 'b.PNG', 'c.webp')])
         self.assertEqual(self.load()['errors'], [])
 
-    def test_file_must_be_a_plain_name(self):
+    def test_file_must_be_a_path_inside_the_library(self):
         self.sheet('../x.jpg,family,,The Dunnions,Cap,,Src,,,,')
-        self.assertIn('plain file name', self.only_error(self.load()))
+        self.assertIn('path inside docs/media/', self.only_error(self.load()))
+        self.sheet('/x.jpg,family,,The Dunnions,Cap,,Src,,,,')
+        self.assertIn('path inside docs/media/', self.only_error(self.load()))
+
+    def test_a_row_can_use_an_image_filed_anywhere_in_the_library(self):
+        self.image('parishes/donegal/church.jpg')
+        self.sheet('parishes/donegal/church.jpg,parish,,,Church,,Src,,,,')
+        res = self.load()
+        self.assertEqual((res['errors'], res['warnings']), ([], []))
+        self.assertEqual(res['rows'][0]['file'], 'parishes/donegal/church.jpg')
 
     # ---- MED-06, MED-07 warnings
 
     def test_unused_image_is_a_warning_not_an_error(self):
-        self.image('a.jpg'); self.image('unused.jpg')
-        self.sheet('a.jpg,family,,The Dunnions,Cap,,Src,,,,')
+        self.image('townlands/cullionboy/a.jpg'); self.image('townlands/cullionboy/unused.jpg')
+        self.sheet('townlands/cullionboy/a.jpg,family,,The Dunnions,Cap,,Src,,,,')
         res = self.load()
         self.assertEqual(res['errors'], [])
         self.assertEqual(len(res['warnings']), 1)
         self.assertIn('unused.jpg is not used', res['warnings'][0])
 
+    def test_an_image_filed_in_another_folder_is_not_reported_as_unused(self):
+        self.image('sources/griffiths/p1.jpg')
+        self.assertEqual(self.load()['warnings'], [])
+
     def test_images_with_no_sheet_warn_once(self):
-        self.image('a.jpg'); self.image('b.jpg')
+        (self.case / 'media' / 'media.csv').unlink(missing_ok=True)
+        self.image('townlands/cullionboy/a.jpg'); self.image('townlands/cullionboy/b.jpg')
         res = self.load()
         self.assertEqual(res['errors'], [])
         self.assertEqual(len(res['warnings']), 1)
@@ -351,8 +368,10 @@ class RepoTests(unittest.TestCase):
     def test_totals_and_the_size_warning(self):
         mdir = self.root / 'townlands' / 'clogher' / 'media'
         mdir.mkdir()
-        (mdir / 'a.jpg').write_bytes(jpeg(3, 2) + b'x' * 3000)
-        (mdir / 'media.csv').write_text(HEADER + 'a.jpg,townland,1,,Cap,,Src,,,,\n', encoding='utf-8')
+        lib = self.root / 'docs' / 'media' / 'townlands' / 'clogher'
+        lib.mkdir(parents=True)
+        (lib / 'a.jpg').write_bytes(jpeg(3, 2) + b'x' * 3000)
+        (mdir / 'media.csv').write_text(HEADER + 'townlands/clogher/a.jpg,townland,1,,Cap,,Src,,,,\n', encoding='utf-8')
         errors, warnings, summary = media.check_repo(self.root)
         self.assertEqual((errors, warnings), ([], []))
         self.assertIn('1 image files', summary)

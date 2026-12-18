@@ -47,3 +47,9 @@ See "docs/DATA_ARCHITECTURE.md" and "docs/TOWNLAND_STORY_SPEC.md".
 - Presentation should make the history accessible while keeping the underlying evidence available for readers who want to examine it.
 
 See "docs/TOWNLAND_STORY_SPEC.md" and the relevant source specifications.
+
+6. Media
+
+- Published media has one canonical place, the library "docs/media/", filed by subject or provenance. Stories reference it by path and never copy it. The build must not create, replace or delete media. Generated images, such as the census form pages, are made once by their own tool, reviewed and committed (18 December 2026).
+
+See "docs/MEDIA_SPEC.md".
