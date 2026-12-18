@@ -65,29 +65,31 @@ class CensusFormImageTests(unittest.TestCase):
     def test_build_makes_web_images_and_media_rows(self):
         self.add()
         cfi.build('druminnin')
-        media = self.case / 'media'
-        self.assertTrue((cfi.LIBRARY / 'sources' / 'census-1926' / 'census-1926-form-b-p1.jpg').is_file())
-        self.assertFalse((media / 'census-1926-form-b-p1.jpg').exists())
-        with (media / 'media.csv').open(encoding='utf-8', newline='') as f:
+        folder = cfi.LIBRARY / 'sources' / 'census-1926'
+        self.assertTrue((folder / 'census-1926-form-b-p1.jpg').is_file())
+        self.assertFalse((self.case / 'media').exists())
+        with (folder / 'media.csv').open(encoding='utf-8', newline='') as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual([r['file'] for r in rows], ['sources/census-1926/census-1926-form-b-p1.jpg', 'sources/census-1926/census-1926-form-b-p2.jpg'])
+        self.assertEqual([r['file'] for r in rows], ['census-1926-form-b-p1.jpg', 'census-1926-form-b-p2.jpg'])
         first = rows[0]
-        self.assertEqual((first['scope'], first['year'], first['credit'], first['focus']), ('census', '1926', 'nai1926', '0.7,0.5'))
+        self.assertEqual((first['townlands'], first['year'], first['focus']), ('druminnin', '1926', '0.7,0.5'))
+        profile = json.loads((folder / 'source.json').read_text(encoding='utf-8'))
+        self.assertEqual((profile['scope'], profile['credit']), ('census', 'nai1926'))
         self.assertEqual(first['reference'], 'STAT/1/8/36/DRUMININ/B/1')
         self.assertIn('page 1 of 2', first['caption'])
         self.assertIn('Druminnin', first['caption'])
 
     def test_build_twice_changes_nothing_and_keeps_other_rows(self):
-        media = self.case / 'media'
-        media.mkdir()
-        (media / 'media.csv').write_text('file,scope,slot,family,caption,alt,source,reference,date,people_shown,link\n'
-                                         'a.jpg,townland,1,,A header,,Personal photo,,,,\n', encoding='utf-8')
+        folder = cfi.LIBRARY / 'sources' / 'census-1926'
+        folder.mkdir(parents=True)
+        (folder / 'media.csv').write_text('file,caption,alt,reference,date,year,focus,townlands\n'
+                                          'other.jpg,Another place,,REF,1926,1926,,elsewhere\n', encoding='utf-8')
         self.add()
         cfi.build('druminnin')
-        first = (media / 'media.csv').read_text(encoding='utf-8')
+        first = (folder / 'media.csv').read_text(encoding='utf-8')
         cfi.build('druminnin')
-        self.assertEqual((media / 'media.csv').read_text(encoding='utf-8'), first)
-        self.assertTrue(first.splitlines()[1].startswith('a.jpg,townland,1,,A header'))
+        self.assertEqual((folder / 'media.csv').read_text(encoding='utf-8'), first)
+        self.assertTrue(first.splitlines()[1].startswith('other.jpg,Another place'))
 
     def test_the_web_image_is_1600_wide_and_the_original_is_untouched(self):
         self.add()

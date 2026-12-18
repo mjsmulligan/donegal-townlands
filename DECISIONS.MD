@@ -51,5 +51,6 @@ See "docs/TOWNLAND_STORY_SPEC.md" and the relevant source specifications.
 6. Media
 
 - Published media has one canonical place, the library "docs/media/", filed by subject or provenance. Stories reference it by path and never copy it. The build must not create, replace or delete media. Generated images, such as the census form pages, are made once by their own tool, reviewed and committed (18 December 2026).
+- A source image is described by its collection folder, docs/media/sources/<collection>/ (source.json and media.csv), not by a townland's sheet. Townlands name the images they show, and a scan command, tools/media_scan.py, adds rows for new images from their file names (18 December 2026).
 
 See "docs/MEDIA_SPEC.md".
