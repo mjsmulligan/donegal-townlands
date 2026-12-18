@@ -151,13 +151,13 @@ details p{margin:4px 0;overflow-wrap:anywhere}
 .head:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:8px;background:var(--ink);transform:translateX(-50%)}
 
 .btn{appearance:none;border:1px solid var(--ink);background:rgba(251,252,250,.92);color:var(--ink);font:500 15px var(--body);min-height:48px;min-width:48px;padding:0 16px;border-radius:999px;cursor:pointer}
-.btn:hover{background:var(--ink);color:#fff}
+@media (hover:hover){.btn:hover{background:var(--ink);color:#fff}}
 .btn[disabled]{opacity:.35;cursor:default}
 /* the arrows sit at the two ends of the timeline, level with its line */
 .timebar{display:flex;align-items:flex-start;gap:4px;flex:0 0 auto}
 .timebar[hidden]{display:none}
 .timebar .ribbon{flex:1 1 auto;min-width:0}
-.arrow{position:relative;flex:0 0 auto;width:40px;min-width:40px;min-height:40px;height:40px;padding:0;margin-top:-4px}
+.arrow{display:inline-flex;align-items:center;justify-content:center;position:relative;flex:0 0 auto;width:40px;min-width:40px;min-height:40px;height:40px;padding:0;margin-top:-4px}
 .arrow::after{content:"";position:absolute;inset:-4px}
 .note{font-size:14px;color:var(--ink2)}
 .card .more{margin-top:12px;min-height:44px}
@@ -258,11 +258,11 @@ body.mapfull .app,body.mapfull .hub{display:none}
   </section>
   <section class="cards" aria-label="The story, in order"><div class="track" id="track"></div></section>
   <div class="timebar" id="timebar">
-  <button class="btn arrow" id="prev" type="button" aria-label="Previous">&#8592;</button>
+  <button class="btn arrow" id="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="ribbon" id="ribbon" role="group" aria-label="Time, from the first moment to the last">
     <div class="line"></div><div class="done" id="done"></div><div id="stops"></div><div class="head" id="head"></div>
   </div>
-  <button class="btn arrow" id="next" type="button" aria-label="Next">&#8594;</button>
+  <button class="btn arrow" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <nav class="foot" id="foot" aria-label="Page"><a class="pill" id="home" href="./" aria-label="Back to the map">&#8592; Map</a><span class="pill" id="place"></span><button class="pill" id="footbtn" type="button" aria-label="Credits and licences">Credits</button></nav>
   <p class="sr" id="live" aria-live="polite" tabindex="-1"></p>
