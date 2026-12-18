@@ -106,6 +106,12 @@ def _top(counter, n=3):
     return [k for k, _ in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0].casefold()))[:n]]
 
 
+def _named(label):
+    """False for a blank surname (a religious Sister returned by her name in religion, say) and for the
+    placeholder 'unresolved': neither is a family, so neither is counted or listed."""
+    return bool(str(label).strip()) and str(label).strip().lower() != 'unresolved'
+
+
 def names(base):
     """{'labels': Labels, 'estate': {year: [label]}, 'valuation': [label], 'census': {year: [label]},
     'families': int}. The lists are the most common family names in each source, for the milestone captions.
@@ -116,6 +122,8 @@ def names(base):
     out = {'labels': labels, 'estate': {}, 'valuation': [], 'census': {}}
     by_year = {}
     for r in estate:
+        if not _named(r.get('interpreted_surname', '')):
+            continue
         by_year.setdefault(r['source_date'].strip(), {}).setdefault(labels(r.get('interpreted_surname', '')), 0)
         by_year[r['source_date'].strip()][labels(r.get('interpreted_surname', ''))] += 1
     for year, c in by_year.items():
@@ -123,6 +131,8 @@ def names(base):
         every |= set(c)
     c = {}
     for r in grif:
+        if not _named(r.get('surname', '')):
+            continue
         lab = labels(r.get('surname', ''))
         c[lab] = c.get(lab, 0) + 1
     out['valuation'] = _top(c)
@@ -130,7 +140,7 @@ def names(base):
     for year, people in census.items():
         c = {}
         for p in people:
-            if _head(p):
+            if _head(p) and _named(p.get('s', '')):
                 lab = labels(p.get('s', ''))
                 c[lab] = c.get(lab, 0) + 1
         out['census'][year] = _top(c)
@@ -283,7 +293,33 @@ def threads(base, name):
         if any(status.get(f) != 'accepted' for f in fams):
             continue
         out.append(_thread(name, i, fams, row['caption'], row['sort'], census, estate, grif, labels, covers))
+    return out + uncovered_threads(name, out, len(_read(beats_file)), census, estate, grif, labels)
+
+
+def uncovered_threads(name, told, rows, census, estate, grif, labels):
+    """The user's accepted family beats are the families they chose to write. Every other family the records
+    hold is still told, by the records alone (`auto`), so the data is surfaced as far as it goes: a surname
+    no authored thread stands for gets a thread of its own, numbered after the rows of the family beats file
+    so a row accepted later keeps its number."""
+    have = set()
+    for t in told:
+        have |= set(t.get('spellings', ()))
+    extra = []
+    for t in auto_threads(name, census, estate, grif, labels):
+        if not set(t['spellings']) & have:
+            extra.append(t)
+    out = []
+    for n, t in enumerate(extra, start=rows + 1):
+        t = dict(t, id=f'{name.lower()}:family:{n:02d}')
+        out.append(_renumber(t, name, n, census, estate, grif, labels))
     return out
+
+
+def _renumber(t, name, n, census, estate, grif, labels):
+    """The same auto thread, rebuilt under its new number so every id inside it agrees."""
+    fresh = _thread(name, n, t['labels'], '', '0000-01-01', census, estate, grif, labels)
+    fresh['auto'] = True
+    return fresh
 
 
 def auto_threads(name, census, estate, grif, labels):
@@ -300,7 +336,7 @@ def auto_threads(name, census, estate, grif, labels):
             if _head(p):
                 found.setdefault(labels(p.get('s', '')), None)
     out = []
-    for i, label in enumerate(sorted((x for x in found if x.strip()), key=str.casefold), start=1):
+    for i, label in enumerate(sorted((x for x in found if _named(x)), key=str.casefold), start=1):
         t = _thread(name, i, [label], '', '0000-01-01', census, estate, grif, labels)
         t['auto'] = True
         out.append(t)
