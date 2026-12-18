@@ -971,10 +971,17 @@ class ExplorePlayerTests(unittest.TestCase):
             self.assertEqual(page.locator('.timebar > #prev, .timebar > #next').count(), 2)
             self.assertEqual(page.locator('#mode').count(), 0)         # no Paused or Playing label (DECISIONS.md, 2026-12-01)
             self.assertFalse(page.is_visible('#head'))                 # no year pill on the timeline, the year is on the card
+            shown = set()
             for _ in range(40):
                 if page.is_visible('#hub'):
                     break
+                shown.add(page.evaluate("document.querySelector('.card.cur').textContent"))
                 page.keyboard.press('ArrowRight')
+            self.assertTrue(page.is_visible('#hub'))
+            self.assertFalse(any('The story reaches' in x for x in shown))   # no closing card: the panel opens at the end
+            page.keyboard.press('Escape')
+            self.assertFalse('The story reaches' in page.evaluate("document.querySelector('.card.cur').textContent"))
+            page.keyboard.press('ArrowRight')
             self.assertTrue(page.is_visible('#hub'))
             page.locator('#hubgroups .chip[data-type="family"]').nth(1).click()
             self.assertFalse(page.is_visible('#hub'))

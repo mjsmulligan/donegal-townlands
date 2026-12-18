@@ -71,7 +71,7 @@ Privacy: baptisms must be 100 or more years old; census returns to 1926 are publ
 
 ## Player
 
-- The reader moves the story: nothing advances by itself. Playback may be revisited later (17 December 2026). Explore opens the hub from the opening view, and "Explore more" from the last card of every arc.
+- The reader moves the story: nothing advances by itself. Playback may be revisited later (17 December 2026). Explore opens the hub from the opening view, and "Explore more" from the last card of a family or record arc. The townland story has no closing card: stepping past its last moment, or following an old link to the closing card, opens the hub over that last moment.
 - The opening shows the townland with no caption, with "Map", "Explore" and "Start".
 - The back and forward arrows sit at the two ends of the timeline.
 - There is no header. "Map", the townland name and "Credits" sit at the bottom.
