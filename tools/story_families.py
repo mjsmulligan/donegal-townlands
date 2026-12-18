@@ -293,7 +293,33 @@ def threads(base, name):
         if any(status.get(f) != 'accepted' for f in fams):
             continue
         out.append(_thread(name, i, fams, row['caption'], row['sort'], census, estate, grif, labels, covers))
+    return out + uncovered_threads(name, out, len(_read(beats_file)), census, estate, grif, labels)
+
+
+def uncovered_threads(name, told, rows, census, estate, grif, labels):
+    """The user's accepted family beats are the families they chose to write. Every other family the records
+    hold is still told, by the records alone (`auto`), so the data is surfaced as far as it goes: a surname
+    no authored thread stands for gets a thread of its own, numbered after the rows of the family beats file
+    so a row accepted later keeps its number."""
+    have = set()
+    for t in told:
+        have |= set(t.get('spellings', ()))
+    extra = []
+    for t in auto_threads(name, census, estate, grif, labels):
+        if not set(t['spellings']) & have:
+            extra.append(t)
+    out = []
+    for n, t in enumerate(extra, start=rows + 1):
+        t = dict(t, id=f'{name.lower()}:family:{n:02d}')
+        out.append(_renumber(t, name, n, census, estate, grif, labels))
     return out
+
+
+def _renumber(t, name, n, census, estate, grif, labels):
+    """The same auto thread, rebuilt under its new number so every id inside it agrees."""
+    fresh = _thread(name, n, t['labels'], '', '0000-01-01', census, estate, grif, labels)
+    fresh['auto'] = True
+    return fresh
 
 
 def auto_threads(name, census, estate, grif, labels):
@@ -310,7 +336,7 @@ def auto_threads(name, census, estate, grif, labels):
             if _head(p):
                 found.setdefault(labels(p.get('s', '')), None)
     out = []
-    for i, label in enumerate(sorted((x for x in found if x.strip()), key=str.casefold), start=1):
+    for i, label in enumerate(sorted((x for x in found if _named(x)), key=str.casefold), start=1):
         t = _thread(name, i, [label], '', '0000-01-01', census, estate, grif, labels)
         t['auto'] = True
         out.append(t)

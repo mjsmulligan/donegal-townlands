@@ -616,6 +616,8 @@ def register_families(threads, baps, labels, slug):
         sur = father.split()[-1]
         k = vr_key(sur)
         t = by_key.get(k)
+        if t is not None and not t.get('auto'):
+            continue            # a family the user wrote is left as they wrote it
         if t is None:
             label = labels(sur) if labels else sur.title()
             spell = labels.spellings_of(label) if labels else {k}
@@ -895,7 +897,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
     for t in threads:
         t['key'] = 'family-' + t['id'].rsplit(':', 1)[1]
     parish, barony = place_names(place_record)
-    if threads and all(x.get('auto') for x in threads):
+    if threads and any(x.get('auto') for x in threads):
         added = register_families(threads, [e for e in events if e['type'] in ('baptism', 'marriage')], nm.get('labels'), slug)
         for x in threads:
             x.setdefault('key', 'family-' + x['id'].rsplit(':', 1)[1])
@@ -906,6 +908,8 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         refused = refused + left
         if civil_added:
             nm = dict(nm, families=nm.get('families', 0) + civil_added)
+    if any(x.get('auto') for x in threads) and any(not x.get('auto') for x in threads):   # the user's family beats stand for several surnames at times
+        nm = dict(nm, families=len(threads))          # so the title counts the families told, not the surnames
     civil_years = sorted({e['civil']['year'] for t in threads for e in t.get('civil', [])})
     a0 = span_label(events[0]) if events else ''
     z0 = later['date']['label'] if later else (span_label(events[-1]) if events else '')
@@ -957,7 +961,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
             if e['type'] == 'marriage':
                 father = parent_name(e)
             else:
-                father = parent_name(e) if all(x.get('auto') for x in threads) else next((p['name'] for p in e['people'] if p['role'] == 'father'), '')
+                father = parent_name(e) if any(x.get('auto') for x in threads) else next((p['name'] for p in e['people'] if p['role'] == 'father'), '')
             home = next((t for t in threads if t['id'] in tbeats and father and
                          vr_key(father.split()[-1]) in set(t.get('spellings', ()))), None)
             if home:
@@ -1241,10 +1245,12 @@ def threads_with_register(name, today=None):
     base = bt.build.case_dir(name, ROOT)
     found = sf.threads(base, name)
     added = 0
-    if found and all(x.get('auto') for x in found):
+    if found and any(x.get('auto') for x in found):
         baps = [e for e in bt.events_for(name, today or datetime.date.today())['events'] if e['type'] in ('baptism', 'marriage')]
         added = register_families(found, baps, sf.names(base)['labels'], name)
     added += join_civil(found, cs.events_for(name, today or datetime.date.today()), sf.names(base)['labels'], name)[1]
+    if any(x.get('auto') for x in found) and any(not x.get('auto') for x in found):
+        added = len(found) - sf.names(base)['families']     # as in generate: the title counts the families told
     return found, added
 
 

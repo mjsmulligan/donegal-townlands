@@ -1414,8 +1414,12 @@ class AuthoredCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'no 1911 census evidence for the Zzbeta family'):
             self.threads(covers='1911', families='Zzalpha;Zzbeta')
 
-    def test_an_unaccepted_row_gives_no_family(self):
-        self.assertEqual(self.threads(covers='1901', status='proposed'), [])
+    def test_an_unaccepted_row_gives_no_authored_family_but_the_surname_is_still_told_by_the_records(self):
+        found = self.threads(covers='1901', status='proposed')
+        self.assertEqual([t for t in found if not t.get('auto')], [])
+        self.assertIn('Zzalpha', [t['label'] for t in found])
+        self.assertTrue(all(t['auto'] for t in found))
+        self.assertEqual(found[0]['id'], 'alpha:family:02')       # numbered after the rows of the family beats file
 
 
 class CensusClaimTests(unittest.TestCase):
@@ -1609,5 +1613,5 @@ class BlankAndPlaceholderSurnamesAreNotFamilies(unittest.TestCase):
 
     def test_blank_surname_is_not_counted_in_donegal_or_unresolved_in_druminnin(self):
         from tools import story_families as sf, build
-        for slug, count in (('donegal', 8), ('druminnin', 21)):
+        for slug, count in (('donegal', 8), ('druminnin', 19)):
             self.assertEqual(sf.names(build.case_dir(slug, build.ROOT))['families'], count)
