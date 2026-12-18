@@ -1593,3 +1593,21 @@ class MarriageBeatTests(unittest.TestCase):
         cap = self.caption(via=['groom'], unclear=["bride's name"])
         self.assertTrue(cap.startswith('Joannes Connolly and Isabella Kelly were married on 2 January 1873.'))
         self.assertTrue(cap.endswith("The page is unclear on the bride's name."))
+
+
+class BlankAndPlaceholderSurnamesAreNotFamilies(unittest.TestCase):
+    """A blank surname (a Sister returned by her name in religion) and the estate placeholder 'unresolved' are
+    not families: they are not counted in the title and not listed in a milestone caption."""
+
+    def test_named(self):
+        from tools import story_families as sf
+        self.assertFalse(sf._named(''))
+        self.assertFalse(sf._named('  '))
+        self.assertFalse(sf._named('unresolved'))
+        self.assertFalse(sf._named('Unresolved'))
+        self.assertTrue(sf._named('Gildea'))
+
+    def test_blank_surname_is_not_counted_in_donegal_or_unresolved_in_druminnin(self):
+        from tools import story_families as sf, build
+        for slug, count in (('donegal', 8), ('druminnin', 21)):
+            self.assertEqual(sf.names(build.case_dir(slug, build.ROOT))['families'], count)
