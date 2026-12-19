@@ -7,7 +7,7 @@ number is used for the right thing. This module checks the quantity as well, onl
   familycensus      households headed by each surname, and the heads named, against the event's `groups`
   householdindex    the number of households listed
   household         the number of people in the household
-  valuation         plots, occupiers (the askaboutireland index) or transcription entries, whichever was counted
+  valuation         plots, occupiers (the Libraries Ireland index) or transcription entries, whichever was counted
 
 It reads nothing and writes nothing. Authored family captions are free prose, so nothing in them is judged by rule:
 `review_flags` lists those that make census or valuation claims, with the held counts, for a person to read."""
@@ -148,7 +148,7 @@ def _households(b, events):
 
 # what a valuation event counted (tools/events.py, valuation_event), and the noun a caption may use for it
 _VALUATION = (('plots are numbered', 'plots?', 'plots on the printed page'),
-              ('occupiers are named', 'occupiers?', 'occupiers in the askaboutireland index'),
+              ('occupiers are named', 'occupiers?', 'occupiers in the Libraries Ireland index'),
               ('entries name an occupier', 'entries|entry', 'transcription entries naming an occupier'))
 _VALUATION_NOUNS = ('plots?', 'occupiers?', 'entries|entry', 'holdings?', 'households?', 'people|person')
 

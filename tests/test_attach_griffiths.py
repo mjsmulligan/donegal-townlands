@@ -70,7 +70,7 @@ class AttachTests(unittest.TestCase):
         self.assertEqual([r["role"] for r in d["rows"]], ["occupier"] * 3 + ["title_entry", "blank_entry"])
         self.assertTrue(all(r["tier"] == 1 for r in d["rows"]))
         self.assertNotIn("mysession", json.dumps(d))
-        self.assertEqual(d["rows"][0]["listing_url"], ag.listing_url(1, 5, 0))
+        self.assertEqual(d["rows"][0]["listing_url"], ag.listing_url(1))
         self.assertNotIn("image_url", d["rows"][0])
         self.assertNotIn("details_url", d["rows"][0])
         self.assertEqual(d["parish_master_entries"], 5)
@@ -81,14 +81,14 @@ class AttachTests(unittest.TestCase):
         self.run_it()
         self.assertEqual([r["record_id"] for r in self.index()["rows"]], [20, 21, 22])
 
-    def test_listing_link_has_no_session_and_pages_run_in_twenties(self):
+    def test_record_and_place_links_have_no_session_and_no_paging(self):
         rows = [idx_row(100 + i, i + 1, "S%d" % i, "F") for i in range(45)]
         self.write_index(rows, 45)
         self.run_it()
         d = self.index()["rows"]
-        self.assertEqual([d[i]["listing_page"] for i in (0, 19, 20, 39, 40, 44)], [1, 1, 2, 2, 3, 3])
-        self.assertIn("offset=20&", d[20]["listing_url"])
-        self.assertIn("totalrows=45&PlaceID=1&", d[20]["listing_url"])
+        self.assertEqual(d[20]["listing_url"], "https://griffiths.librariesireland.ie/place/1")
+        self.assertEqual(d[20]["record_url"], "https://griffiths.librariesireland.ie/record/120")
+        self.assertTrue(all("listing_page" not in r for r in d))
         self.assertNotIn("mysession", json.dumps(d))
 
     def test_status_columns_set_the_tier(self):
@@ -201,7 +201,9 @@ class RawPageTests(unittest.TestCase):
         self.assertEqual(name, "Mullanalamphry")
         self.assertEqual([r["askaboutireland_record_id"] for r in rows], [31, 32])
         self.assertEqual(rows[0]["askaboutireland_place_id"], 1489546)
-        self.assertTrue(rows[0]["original_page_url"].startswith("https://www.askaboutireland.ie/griffith-valuation/details.xml"))
+        self.assertEqual(rows[0]["original_page_url"], "https://griffiths.librariesireland.ie/record/31")
+        self.assertTrue(rows[0]["map_url"].startswith("https://griffiths.librariesireland.ie/map?"))
+        self.assertNotIn("mysession", rows[0]["map_url"])
         self.assertNotIn("width=", rows[0]["original_page_url"])
 
     def test_unknown_placename_stops_the_run(self):
