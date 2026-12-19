@@ -1076,8 +1076,8 @@ def _num(v):
 
 def page_sources(doc, events):
     """What the footnotes name: for each event a beat cites, the third-party sources behind it, as
-    {label, url}. Internal process (association basis, crosswalk status, event ids) is never shown.
-    A family beat is built from our own crosswalk, so it names the records the crosswalk joins: the estate
+    {label, url}. Internal process (association basis, event ids) is never shown.
+    A family beat is built from our own family holdings, so it names the records they join: the estate
     records and Griffith's, and a census year only where the caption speaks of it."""
     by_id = {e['id']: e for e in events}
 

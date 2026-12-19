@@ -55,7 +55,7 @@ Certainty depends on the research question, not the provenance:
 
 ### Authored family captions
 
-`data/research/associations/<slug>_family_beats.csv` (`crosswalk_families`, `sort`, `caption`, `covers_census_years`) is used only when every crosswalk family on the row is accepted. A caption replaces a generated census beat only for years listed in `covers_census_years`, added after the user has compared the two. Mentioning a year in the text replaces nothing.
+`data/research/associations/<slug>_family_beats.csv` (`families`, `sort`, `caption`, `covers_census_years`) holds the authored family captions. Every row is published; there is no approval step. A caption replaces a generated census beat only for years listed in `covers_census_years`, added after the user has compared the two. Mentioning a year in the text replaces nothing.
 
 ## Checks
 
@@ -67,7 +67,7 @@ Privacy: baptisms must be 100 or more years old; census returns to 1926 are publ
 
 ## Records panel
 
-"The records behind this" names the third-party sources for a beat, with links where they exist. It never shows IDs, certainty bands or crosswalk status; a possible link gets one plain sentence.
+"The records behind this" names the third-party sources for a beat, with links where they exist. It never shows IDs or certainty bands; a possible link gets one plain sentence.
 
 ## Player
 

@@ -482,18 +482,14 @@ def estate_events(base, name):
 
 def family_events(base, name):
     """Family beats for the story, from `<slug>_family_beats.csv` in data/research/associations. Each row
-    names the crosswalk families it draws on, and is used only when every one of those crosswalk rows is
-    `accepted` by the user (`<slug>_holdings_crosswalk.csv`). Captions are authored in plain voice."""
+    names the families it tells (surnames, separated by semicolons) and carries a caption authored in plain
+    voice. Every row is published; there is no approval step (DECISIONS.md, 2026-12-19)."""
     beats = ASSOC_DIR / (base.name + '_family_beats.csv')
-    cross = ASSOC_DIR / (base.name + '_holdings_crosswalk.csv')
-    if not (beats.is_file() and cross.is_file()):
+    if not beats.is_file():
         return []
-    status = {r['family']: r['status'] for r in read_rows(cross)}
     out = []
     for i, row in enumerate(read_rows(beats), start=1):
-        fams = [f.strip() for f in row['crosswalk_families'].split(';')]
-        if any(status.get(f) != 'accepted' for f in fams):
-            continue
+        fams = [f.strip() for f in row['families'].split(';')]
         out.append({
             'id': f'{name.lower()}:family:{i:02d}',
             'type': 'family',
@@ -505,8 +501,8 @@ def family_events(base, name):
             'text': row['caption'],
             'people': [],
             'media': [],
-            'association': {'basis': 'accepted_crosswalk', 'label': 'A holdings link the user has accepted.'},
-            'source': {'label': 'Estate records and Griffith\'s Valuation, holdings crosswalk',
+            'association': {'basis': 'authored_family_beat', 'label': 'A family told from the estate records and Griffith\'s Valuation.'},
+            'source': {'label': 'Estate records and Griffith\'s Valuation, family holdings',
                        'url': '', 'reference': beats.name},
         })
     return out

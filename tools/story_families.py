@@ -273,34 +273,29 @@ def _thread(name, i, fams, caption, sort, census, estate, grif, labels, covers=(
 
 
 def threads(base, name):
-    """One thread for each told family, in file order. Where the user has accepted family beats (a family beats
-    file and its crosswalk) those are the families, as they have always been. Otherwise every family the
+    """One thread for each told family, in file order. Where the case has a family beats file, its rows are the
+    authored families. Every other family the records hold is told by the records alone, and where there is no file every family the
     records hold is a thread, a family being a surname (DECISIONS.md, 2026-11-25 and 2026-11-27).
     {'id', 'label', 'labels', 'start_sort', 'years', 'sources', 'households', 'events'} where `events` are
     the census households of the family, one event for each census year it appears in."""
     beats_file = bt.ASSOC_DIR / (base.name + '_family_beats.csv')
-    cross = bt.ASSOC_DIR / (base.name + '_holdings_crosswalk.csv')
     census, estate, grif = _census(base), _estate_rows(base), _griffiths_rows(base)
     labels = Labels([r.get('interpreted_surname', '') for r in estate] + [p.get('s', '') for y in census for p in census[y]])
-    if not (beats_file.is_file() and cross.is_file()):
+    if not beats_file.is_file():
         return auto_threads(name, census, estate, grif, labels)
-    status = {r['family']: r['status'] for r in _read(cross)}
     out = []
     for i, row in enumerate(_read(beats_file), start=1):
-        fams = [f.strip() for f in row['crosswalk_families'].split(';')]
-        # every row's declaration is checked, so a bad one is found before its crosswalk row is accepted
+        fams = [f.strip() for f in row['families'].split(';')]
         covers = coverage(row.get(COVERS), fams, census_facts(fams, census, labels), f'{beats_file.name} row {i}')
-        if any(status.get(f) != 'accepted' for f in fams):
-            continue
         out.append(_thread(name, i, fams, row['caption'], row['sort'], census, estate, grif, labels, covers))
     return out + uncovered_threads(name, out, len(_read(beats_file)), census, estate, grif, labels)
 
 
 def uncovered_threads(name, told, rows, census, estate, grif, labels):
-    """The user's accepted family beats are the families they chose to write. Every other family the records
+    """The authored family beats are the families the user chose to write. Every other family the records
     hold is still told, by the records alone (`auto`), so the data is surfaced as far as it goes: a surname
     no authored thread stands for gets a thread of its own, numbered after the rows of the family beats file
-    so a row accepted later keeps its number."""
+    so a row added later keeps its number."""
     have = set()
     for t in told:
         have |= set(t.get('spellings', ()))

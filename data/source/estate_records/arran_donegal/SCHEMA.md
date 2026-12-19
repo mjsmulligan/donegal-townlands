@@ -47,7 +47,7 @@ Source layer. Names and numbers are as written, with no expansion and no correct
 
 ## Links across sources
 
-`data/research/associations/druminnin_holdings_crosswalk.csv` holds proposed links by family: the holders in 1825, 1831 and the Griffith's map holdings, how far the forenames carry over, and a link strength. Every row is `proposed`. The user decides.
+`data/research/associations/druminnin_holdings_crosswalk.csv` holds research notes on links by family: the holders in 1825, 1831 and the Griffith's map holdings, how far the forenames carry over, and a link strength. No tool reads it, and its `status` column no longer decides anything.
 
 ## Open items
 
