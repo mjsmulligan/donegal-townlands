@@ -390,7 +390,7 @@ def valuation_event(base, name):
         count = len(rows)
         if rows:
             label, url = "Griffith's Valuation, Libraries Ireland index", rows[0].get('listing_url', '')
-            ref = f"index place {data.get('askaboutireland_place_id', '')}"
+            ref = f"index place {data.get('griffiths_place_id', '')}"
     elif content.is_file():
         g = json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}
         count = len([r for r in g.get('rows', []) if (r.get('occ') or '').strip()])

@@ -87,7 +87,7 @@ def read_index(path, place_id=None):
             surname = (r.get('occupier_surname_as_indexed') or '').strip()
             forename = (r.get('occupier_forename_as_indexed') or '').strip()
             role, why = role_of(surname, forename)
-            rid = int(r['askaboutireland_record_id'])
+            rid = int(r['griffiths_record_id'])
             pos = int(r['original_page_position_rs'])
             out.append({
                 'record_id': rid, 'position': pos,
@@ -150,12 +150,12 @@ def run(src=SRC, root=ROOT, say=print):
         folder = root / 'townlands' / slug(townland)
         if not folder.is_dir():
             say('%s: no case folder townlands/%s, skipped' % (townland, slug(townland))); problems_total += 1; continue
-        rows = read_index(path, int(first['askaboutireland_place_id']))
+        rows = read_index(path, int(first['griffiths_place_id']))
         m = master.get(townland, {})
         index = {
             'source': 'Libraries Ireland Griffith\'s Valuation index',
             'townland': townland, 'civil_parish': first.get('civil_parish', ''), 'barony': first.get('barony', ''),
-            'askaboutireland_place_id': int(first['askaboutireland_place_id']),
+            'griffiths_place_id': int(first['griffiths_place_id']),
             'parish_master_entries': int(m['number_of_entries']) if m.get('number_of_entries') else None,
             'rows': rows,
         }

@@ -16,7 +16,7 @@ from pathlib import Path
 
 from tools import attach_griffiths as ag
 
-FIELDS = ["townland", "civil_parish", "county", "barony", "askaboutireland_place_id", "askaboutireland_record_id",
+FIELDS = ["townland", "civil_parish", "county", "barony", "griffiths_place_id", "griffiths_record_id",
           "occupier_surname_as_indexed", "occupier_forename_as_indexed", "original_page_position_rs",
           "valuation_sheet_reference", "details_url", "original_page_url", "map_url",
           "website_transcription_status", "image_transcription_status", "notes"]
@@ -26,7 +26,7 @@ MASTER = ["logainm_id", "townland", "number_of_entries"]
 def idx_row(rid, pos, sur, fore, **kw):
     r = {k: "" for k in FIELDS}
     r.update(townland="Testland", civil_parish="Donegal", county="Donegal", barony="Tirhugh",
-             askaboutireland_place_id="1", askaboutireland_record_id=str(rid), original_page_position_rs=str(pos),
+             griffiths_place_id="1", griffiths_record_id=str(rid), original_page_position_rs=str(pos),
              valuation_sheet_reference="1,2", details_url="https://x/?mysession=999&ID=%s" % rid,
              website_transcription_status="not yet captured", image_transcription_status="not yet transcribed")
     r.update(occupier_surname_as_indexed=sur, occupier_forename_as_indexed=fore)
@@ -157,7 +157,7 @@ class ParsePagesTests(unittest.TestCase):
         say = []
         name, rows = pg.build([self.A, self.B], {"77": "Testland"}, say.append)
         self.assertEqual(name, "Testland")
-        self.assertEqual([r["askaboutireland_record_id"] for r in rows], [12, 13, 15, 16])
+        self.assertEqual([r["griffiths_record_id"] for r in rows], [12, 13, 15, 16])
         self.assertEqual(rows[0]["original_page_position_rs"], 35)
         self.assertNotIn("width=", rows[0]["original_page_url"])
         self.assertEqual(rows[0]["barony"], "Tirhugh")
@@ -199,8 +199,8 @@ class RawPageTests(unittest.TestCase):
     def test_raw_page_rows_and_townland_from_the_placename(self):
         name, rows = pg.build([self.RAW], {}, lambda s: None, self.NAMES)
         self.assertEqual(name, "Mullanalamphry")
-        self.assertEqual([r["askaboutireland_record_id"] for r in rows], [31, 32])
-        self.assertEqual(rows[0]["askaboutireland_place_id"], 1489546)
+        self.assertEqual([r["griffiths_record_id"] for r in rows], [31, 32])
+        self.assertEqual(rows[0]["griffiths_place_id"], 1489546)
         self.assertEqual(rows[0]["original_page_url"], "https://griffiths.librariesireland.ie/record/31")
         self.assertTrue(rows[0]["map_url"].startswith("https://griffiths.librariesireland.ie/map?"))
         self.assertNotIn("mysession", rows[0]["map_url"])
@@ -216,4 +216,4 @@ class SpaceInPlacenameTests(unittest.TestCase):
         raw = RawPageTests.RAW.replace("placename=MULLANALAMPHRY", "placename=CARNBEAGH, NORTH")
         names = {"CARNBEAGH, NORTH": [(1489379, "Carnbeagh North")]}
         name, rows = pg.build([raw], {}, lambda s: None, names)
-        self.assertEqual((name, rows[0]["askaboutireland_place_id"]), ("Carnbeagh North", 1489379))
+        self.assertEqual((name, rows[0]["griffiths_place_id"]), ("Carnbeagh North", 1489379))

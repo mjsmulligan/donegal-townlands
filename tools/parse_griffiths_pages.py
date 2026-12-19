@@ -39,7 +39,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.askaboutireland.ie/griffith-valuation/'   # only to make the old relative links absolute
 NEW = 'https://griffiths.librariesireland.ie'
 SRC = ROOT / 'data' / 'source' / 'griffiths'
-FIELDS = ['townland', 'civil_parish', 'county', 'barony', 'askaboutireland_place_id', 'askaboutireland_record_id',
+FIELDS = ['townland', 'civil_parish', 'county', 'barony', 'griffiths_place_id', 'griffiths_record_id',
           'occupier_surname_as_indexed', 'occupier_forename_as_indexed', 'original_page_position_rs',
           'valuation_sheet_reference', 'details_url', 'original_page_url', 'map_url',
           'website_transcription_status', 'image_transcription_status', 'notes']
@@ -97,7 +97,7 @@ def load_master(src=SRC):
     if p.is_file():
         with p.open(encoding='utf-8-sig', newline='') as h:
             for r in csv.DictReader(h):
-                out[r['askaboutireland_place_id']] = r['townland']
+                out[r['griffiths_place_id']] = r['townland']
     return out
 
 
@@ -108,8 +108,8 @@ def load_names(src=SRC):
     if p.is_file():
         with p.open(encoding='utf-8-sig', newline='') as h:
             for r in csv.DictReader(h):
-                out.setdefault((r.get('askaboutireland_placename') or r['townland']).upper(), []).append(
-                    (int(r['askaboutireland_place_id']), r['townland']))
+                out.setdefault((r.get('griffiths_placename') or r['townland']).upper(), []).append(
+                    (int(r['griffiths_place_id']), r['townland']))
     return out
 
 
@@ -152,8 +152,8 @@ def build(pages, master, say=print, names=None):
     for r in rows:
         blank = not r['surname'] and not r['forename']
         out.append({'townland': townland, 'civil_parish': r['parish'].title(), 'county': r['county'].title(),
-                    'barony': r['barony'].title(), 'askaboutireland_place_id': pid,
-                    'askaboutireland_record_id': r['record_id'], 'occupier_surname_as_indexed': r['surname'],
+                    'barony': r['barony'].title(), 'griffiths_place_id': pid,
+                    'griffiths_record_id': r['record_id'], 'occupier_surname_as_indexed': r['surname'],
                     'occupier_forename_as_indexed': r['forename'], 'original_page_position_rs': r['rs'],
                     'valuation_sheet_reference': r['sheet'], 'details_url': '%s/record/%s' % (NEW, r['record_id']),
                     'original_page_url': '%s/record/%s' % (NEW, r['record_id']),

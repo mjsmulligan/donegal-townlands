@@ -175,10 +175,10 @@ class Evidence:
         place_ids = {}
         if master.is_file():
             for r in csv.DictReader(open(master, encoding="utf-8-sig", newline="")):
-                place_ids[r["askaboutireland_place_id"]] = r["logainm_id"]
+                place_ids[r["griffiths_place_id"]] = r["logainm_id"]
         for path in sorted(GRIFFITHS.glob("*_griffiths_individuals.csv")):
             for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
-                tid = place_ids.get(r.get("askaboutireland_place_id", ""))
+                tid = place_ids.get(r.get("griffiths_place_id", ""))
                 ded_id = self.by_id[tid]["ded_id"] if tid in self.by_id else ""
                 self._add(r.get("occupier_surname_as_indexed", ""), tid, ded_id, "Griffith's")
 
