@@ -32,7 +32,8 @@ Gaps in the run of record ids are reported, not hidden: they may be entries the 
 does not show, and they are left for the user to look at. Rows are written in record id order.
 The old session ids are not written: details_url and original_page_url are both the permanent
 Libraries Ireland record address, and map_url is the Libraries Ireland map address. The printed
-page address (/page/<page id>?record=<id>) needs a page id that the old pages do not give."""
+page address (/page/<page id>?record=<id>) needs a page id that the old pages do not give; it is
+added by hand from the record page on Libraries Ireland (original_page_url)."""
 import csv, html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

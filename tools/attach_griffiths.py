@@ -30,6 +30,7 @@ Rules.
   ids are the same as on the old site. Each row carries its record address
   (https://griffiths.librariesireland.ie/record/<id>) and the townland's place address
   (https://griffiths.librariesireland.ie/place/<id>), which lists every entry on one page.
+  The printed page address (/page/<page id>?record=<id>) is kept as page_url when the CSV holds one.
   Old askaboutireland.ie addresses redirect to the new ones. The new addresses were checked for
   Cullionboy (place 1489652, record 1489654) on 2026-12-19; the user to spot-check others.
 - Index entries that are not occupiers are kept and labelled as a proposed reading for
@@ -96,6 +97,8 @@ def read_index(path, place_id=None):
                 'sheet': r.get('valuation_sheet_reference', ''),
                 'tier': tier_of(r), 'note': (r.get('notes') or '').strip(),
             })
+            if '/page/' in (r.get('original_page_url') or ''):
+                out[-1]['page_url'] = r['original_page_url'].strip()
     out.sort(key=lambda x: x['record_id'])
     for r in out:
         r['record_url'] = record_url(r['record_id'])
