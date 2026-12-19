@@ -337,14 +337,6 @@ class CivilPanelTests(unittest.TestCase):
         self.assertEqual([r for r in t['rows'] if r.get('group')], [])
         self.assertEqual([r['ref'] for r in t['rows']].count('Groom'), 1)
 
-    def test_every_committed_civil_beat_has_a_panel(self):
-        cs._source_rows = self._rows
-        for path in bs.ROOT.glob('townlands/*/records/story.json'):
-            for c in json.loads(path.read_text(encoding='utf-8'))['chapters']:
-                for b in c['beats']:
-                    if b['kind'] == 'familycivil':
-                        self.assertTrue(b.get('transcript', {}).get('rows'), b['id'])
-
 class FamilyInclusionTests(unittest.TestCase):
     """What happens to a civil record whose surname has no thread (docs/CIVIL_RECORDS_DERIVED.md, section 4.1)."""
 

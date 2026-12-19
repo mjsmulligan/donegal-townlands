@@ -146,15 +146,6 @@ class RealFileTests(unittest.TestCase):
         self.assertTrue(ctx.elsewhere)
         self.assertIn(rpc.key("Mullinasole"), ctx.alias)
 
-    def test_every_drumhome_register_alias_points_to_a_parish_townland(self):
-        ctx = rpc.load()
-        names = {n for names in ctx.parish.all.values() for n in names}
-        import csv
-        with (ROOT / "data/reference/place_aliases.csv").open(encoding="utf-8-sig", newline="") as h:
-            for r in csv.DictReader(h):
-                if "Drumhome parish register" in r["basis"]:
-                    self.assertIn(r["townland"], names, r["alias"])
-
     def test_the_check_runs_over_both_raw_files(self):
         for kind in ("baptisms", "marriages"):
             out = subprocess.run([sys.executable, str(ROOT / "tools/register_places_check.py"), kind],

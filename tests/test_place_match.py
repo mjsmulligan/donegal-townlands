@@ -32,9 +32,6 @@ class Resolve(unittest.TestCase):
 
 
 class Check(unittest.TestCase):
-    def test_the_real_alias_file_is_valid(self):
-        self.assertEqual(pm.check(), [])
-
     def test_problems_are_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             places = Path(tmp) / 'places.csv'

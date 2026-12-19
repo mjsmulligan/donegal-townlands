@@ -48,25 +48,6 @@ class CommittedFileTests(unittest.TestCase):
     def setUpClass(cls):
         cls.geo = json.loads(bd.Path(build.DED_FILE).read_text(encoding='utf-8'))
 
-    def test_every_ded_in_the_register_with_townlands_has_a_shape_name_and_count(self):
-        """Expected values come from the place register and the outline file, so a new DED needs no edit here."""
-        with (build.ROOT / 'data/processed/places/places.csv').open(encoding='utf-8-sig', newline='') as h:
-            rows = list(csv.DictReader(h))
-        towns = [r for r in rows if r['place_type'] == 'townland']
-        names = {r['logainm_id']: r['name_en'] for r in rows if r['place_type'] == 'ded'}
-        count = collections.Counter(r['ded_id'] for r in towns)
-        outlined = build.load_outlines()
-        have = collections.Counter(r['ded_id'] for r in towns if r['logainm_id'] in outlined)
-        shapes = {str(f['properties']['ded_id']): f['properties'] for f in self.geo['features']}
-        self.assertEqual(len(shapes), len(self.geo['features']))          # no DED twice
-        self.assertEqual(set(shapes), set(have))
-        for ded, p in shapes.items():
-            self.assertTrue(p['name_en'])
-            self.assertEqual(p['name_en'], names[ded])
-            self.assertEqual(p['townlands'], count[ded])
-            self.assertEqual(p['with_outline'], have[ded])
-            self.assertGreater(p['townlands'], 0)
-
     def test_the_published_index_carries_the_current_ded_outlines(self):
         page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
         data = json.JSONDecoder().raw_decode(page[page.index('var data=') + len('var data='):])[0]

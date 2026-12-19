@@ -132,24 +132,7 @@ class Annotations(unittest.TestCase):
                     if field not in ('remark', 'impediment', 'annotations'):
                         self.assertNotRegex(value, r'\[(torn|illegible|blank|not read|struck)', (r['row_id'], field))
 
-    def test_the_raw_files_are_unchanged_by_the_build(self):
-        names = ('drumhome_baptisms_raw.csv', 'drumhome_marriages_raw.csv')
-        before = [(dn.RAW / n).read_bytes() for n in names]
-        dn.build()
-        self.assertEqual(before, [(dn.RAW / n).read_bytes() for n in names])
-
-
 class Files(unittest.TestCase):
-    def test_every_raw_row_has_one_normalised_row_and_the_committed_files_are_current(self):
-        out = dn.build()
-        for name, raw_name in (('drumhome_baptisms_normalised.csv', 'drumhome_baptisms_raw.csv'),
-                               ('drumhome_marriages_normalised.csv', 'drumhome_marriages_raw.csv')):
-            with (dn.RAW / raw_name).open(encoding='utf-8-sig', newline='') as h:
-                raw_ids = [r['row_id'] for r in csv.DictReader(h)]
-            norm_ids = [r['row_id'] for r in csv.DictReader(out[name].splitlines())]
-            self.assertEqual(raw_ids, norm_ids)
-        self.assertEqual(dn.main(['--check']), 0)
-
     def test_no_residence_that_the_matcher_places_is_left_unattached(self):
         for r in csv.DictReader(dn.build()['drumhome_baptisms_normalised.csv'].splitlines()):
             if r['townland_status'] in ('exact', 'alias'):

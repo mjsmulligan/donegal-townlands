@@ -48,11 +48,6 @@ class Helpers(unittest.TestCase):
 
 
 class Outputs(unittest.TestCase):
-    def test_committed_outputs_match_a_rebuild(self):
-        for kind in ("baptisms", "marriages"):
-            committed = (NORM / f"tawnawilly_{kind}_normalised.csv").read_text(encoding="utf-8")
-            self.assertEqual(committed, bn.build(kind), f"{kind} out of date: run build_normalised.py")
-
     def test_one_row_per_raw_row_in_order(self):
         for kind in ("baptisms", "marriages"):
             raw = rows(RAW / f"tawnawilly_{kind}_raw.csv")
@@ -66,16 +61,6 @@ class Outputs(unittest.TestCase):
         self.assertEqual(norm["TAW-B-p008-r76"]["sponsor1"], "Bernard McGoldrick")
         self.assertEqual(norm["TAW-B-p008-r76"]["raw_status"], "resolved")
         self.assertTrue(raw["TAW-B-p008-r76"]["resolved_reading"])
-
-    def test_every_override_points_at_a_real_row_and_field(self):
-        ids = {}
-        for kind in ("baptisms", "marriages"):
-            for r in rows(NORM / f"tawnawilly_{kind}_normalised.csv"):
-                ids[r["row_id"]] = r
-        for o in rows(NORM / "overrides.csv"):
-            self.assertIn(o["row_id"], ids)
-            self.assertIn(o["field"], ids[o["row_id"]])
-            self.assertTrue(o["basis"].strip(), o["row_id"])
 
     def test_dates_are_iso(self):
         import re

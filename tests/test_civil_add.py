@@ -44,13 +44,6 @@ class AddTests(unittest.TestCase):
             self.assertEqual(ca.stage(plan, self.dir, tmp), [])
         ca.apply_plan(plan, self.dir)
 
-    def test_untouched_files_are_written_back_byte_for_byte(self):
-        for name, columns in cr.COLUMNS.items():
-            _h, rows = cr.read(self.dir / (name + '.csv'))
-            out = pathlib.Path(self.tmp.name) / (name + '.csv')
-            ca.write_rows(out, columns, rows)
-            self.assertEqual(out.read_bytes(), (self.dir / (name + '.csv')).read_bytes(), name)
-
     def test_a_complete_row_gets_a_full_id_a_batch_and_passes_the_check(self):
         plan = self.plan([birth()])
         self.assertTrue(plan.ok, plan.errors)

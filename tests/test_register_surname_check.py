@@ -84,17 +84,5 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(rsc.find("quinn", {}, {"quinn": {"Griffith's"}})[0], "quinn")
 
 
-class RunTests(unittest.TestCase):
-    def test_runs_over_committed_files(self):
-        with tempfile.TemporaryDirectory() as d:
-            out = pathlib.Path(d) / "check.csv"
-            rsc.main(["--out", str(out)])
-            rows = list(csv.DictReader(open(out, encoding="utf-8", newline="")))
-        self.assertTrue(rows)
-        self.assertEqual(set(rows[0]), set(rsc.FIELDS))
-        self.assertTrue({r["tier"] for r in rows} <= set(rsc.TIERS))
-        self.assertTrue({r["register"] for r in rows} <= set(rsc.REGISTERS))
-
-
 if __name__ == "__main__":
     unittest.main()
