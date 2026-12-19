@@ -105,5 +105,3 @@ See "docs/DATA_ARCHITECTURE.md" for the wider relationship between source, proce
 The census returns are evidence of the information recorded by the enumerator and supplied by NAI. They do not, by themselves, establish that every name, age, relationship, occupation or place spelling is correct.
 
 The three census years have different source schemas. They should not be forced into one uniform source format. Project processing can derive a common representation where useful, while retaining the differences in the original records.
-
-Census identity links across years are a separate, optional research activity. They are not part of acquisition or townland attachment. See "docs/CENSUS_LINKS.md".
