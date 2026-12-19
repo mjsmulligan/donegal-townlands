@@ -3,7 +3,7 @@ Not run on its own. It collects the source events that genuinely name or belong 
 per source record, and nothing is attributed to the townland unless the source says so.
 
 Events collected:
-  valuation   Griffith's Valuation, from the askaboutireland index (an approximate date, the 1850s)
+  valuation   Griffith's Valuation, from the Libraries Ireland index (an approximate date, the 1850s)
   estate      the 1825 and 1831 estate records, counts only
   census      the 1901, 1911 and 1926 returns for the townland, from records/census.json
   baptism     a register baptism whose own place field reads exactly the townland name and whose
@@ -363,7 +363,7 @@ def printed_plots(rows):
 
 
 def valuation_event(base, name):
-    """Griffith's as one milestone. Taken from the askaboutireland index when the case has one,
+    """Griffith's as one milestone. Taken from the Libraries Ireland index when the case has one,
     otherwise from the authored transcription in content.json."""
     label, url, ref, count, noun = "Griffith's Valuation", '', '', 0, 'occupiers are named for the townland'
     idx = base / 'records' / 'griffiths_index.json'
@@ -383,14 +383,14 @@ def valuation_event(base, name):
             idata = json.loads(idx.read_text(encoding='utf-8'))
             irows = [r for r in idata.get('rows', []) if r.get('role') == 'occupier']
             if irows:
-                label, url = label + ', and the askaboutireland.ie index', irows[0].get('listing_url', '')
+                label, url = label + ', and the Libraries Ireland index', irows[0].get('listing_url', '')
     elif idx.is_file():
         data = json.loads(idx.read_text(encoding='utf-8'))
         rows = [r for r in data.get('rows', []) if r.get('role') == 'occupier']
         count = len(rows)
         if rows:
-            label, url = "Griffith's Valuation, askaboutireland.ie index", rows[0].get('listing_url', '')
-            ref = f"index place {data.get('askaboutireland_place_id', '')}"
+            label, url = "Griffith's Valuation, Libraries Ireland index", rows[0].get('listing_url', '')
+            ref = f"index place {data.get('griffiths_place_id', '')}"
     elif content.is_file():
         g = json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}
         count = len([r for r in g.get('rows', []) if (r.get('occ') or '').strip()])
@@ -426,7 +426,7 @@ def _title_name(s):
 
 def griffiths_names(base, plots):
     """The occupiers' names for the story's names panel: the authored printed page (lot and occupier) where the
-    case has one, otherwise the askaboutireland index (position and name). Names as written; none are joined."""
+    case has one, otherwise the Libraries Ireland index (position and name). Names as written; none are joined."""
     content, idx = base / 'content.json', base / 'records' / 'griffiths_index.json'
     if plots:
         rows = (json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}).get('rows', [])
@@ -436,7 +436,7 @@ def griffiths_names(base, plots):
     if idx.is_file():
         rows = [r for r in json.loads(idx.read_text(encoding='utf-8')).get('rows', []) if r.get('role') == 'occupier']
         out = [{'ref': str(r.get('position', '')), 'name': _title_name(f"{r.get('forename', '')} {r.get('surname', '')}")} for r in rows]
-        return {'refhead': 'Index', 'rows': out, 'credit': "From the askaboutireland.ie Griffith's Valuation index."} if out else None
+        return {'refhead': 'Index', 'rows': out, 'credit': "From the Libraries Ireland Griffith's Valuation index."} if out else None
     return None
 
 

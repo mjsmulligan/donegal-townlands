@@ -1,6 +1,6 @@
 # Griffith's Valuation printed pages: our transcriptions
 
-One CSV per townland and printed page, read from an image of the page under `docs/methods/source-profiles/griffiths-printed-valuation.md`. The askaboutireland index files in the folder above are custodian data and are not changed by anything here.
+One CSV per townland and printed page, read from an image of the page under `docs/methods/source-profiles/griffiths-printed-valuation.md`. The Libraries Ireland index files in the folder above are custodian data and are not changed by anything here.
 
 File name: `<townland>_valuation_page<printed page, 3 digits>.csv`. The images are not held in the repository.
 

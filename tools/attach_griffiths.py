@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Attach the askaboutireland Griffith's index to townland cases.
+Attach the Griffith's Valuation index (Libraries Ireland) to townland cases.
 
 Usage:
     python tools/attach_griffiths.py
 
 Inputs (kept exactly as retrieved, never edited):
     data/source/griffiths/donegal_griffiths_parish_master_complete.csv
-        the parish master: one row per townland with its askaboutireland place id
+        the parish master: one row per townland with its Griffith's place id
     data/source/griffiths/<townland>_griffiths_individuals.csv
         one row per index entry for one townland
 
@@ -25,19 +25,20 @@ A row's tier comes from its two status columns. A row matched to the authored
 transcription in content.json counts as tier 3 whatever the status columns say.
 
 Rules.
-- The CSVs carry session ids in their URLs. These expire, and askaboutireland's record and
-  page-image links do not work without a live session (the user tried them, 2026-11-05: "your
-  session has timed out"). So no per-record link is made. Each row instead carries the
-  address of the townland's results list, at the offset of the page it is on, and the
-  reader opens the details or page icon from there. Only the record id is kept for a row.
-  These listing addresses are copied from the form of the saved pages and have not been
-  opened from the build environment (network access is restricted). The user to spot-check.
+- Griffith's Valuation moved from askaboutireland.ie to Libraries Ireland in 2026. Record and
+  place addresses on the new site hold no session id and are permanent, and the record and place
+  ids are the same as on the old site. Each row carries its record address
+  (https://griffiths.librariesireland.ie/record/<id>) and the townland's place address
+  (https://griffiths.librariesireland.ie/place/<id>), which lists every entry on one page.
+  The printed page address (/page/<page id>?record=<id>) is kept as page_url when the CSV holds one.
+  Old askaboutireland.ie addresses redirect to the new ones. The new addresses were checked for
+  Cullionboy (place 1489652, record 1489654) on 2026-12-19; the user to spot-check others.
 - Index entries that are not occupiers are kept and labelled as a proposed reading for
   The user to confirm: "blank_entry" (no name) or "title_entry" (a title such as EARL OF ARRAN
   in the forename field). They are never counted as households. Corrected 2026-11-04: the
   Earl is second to last in Cullionboy but fourth to last in Druminnin, so he is not
   assumed to be a foot-of-page line.
-- Rows are ordered by record id, which is the order askaboutireland lists them. The page
+- Rows are ordered by record id, which is the order the index lists them. The page
   position (rs) is not monotonic within a townland: Druminnin runs 35 to 38 and then 1 to 34.
 - Matching to a transcription is by page order, then checked name by name. A mismatch
   is reported and recorded, never silently resolved.
@@ -46,7 +47,7 @@ import csv, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'data' / 'source' / 'griffiths'
-BASE = 'https://www.askaboutireland.ie/griffith-valuation/'
+BASE = 'https://griffiths.librariesireland.ie/'
 FOOT_TITLES = ('EARL OF', 'MARQUIS OF', 'MARQUESS OF', 'VISCOUNT', 'LORD', 'LADY', 'DUKE OF', 'COUNTESS OF')
 
 
@@ -54,15 +55,14 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text.casefold()).strip('-')
 
 
-PAGE = 20     # entries per results page on askaboutireland
+def listing_url(place_id):
+    """The townland's place page, which lists every entry on one page. No session id."""
+    return BASE + 'place/%s' % place_id
 
 
-def listing_url(place_id, total, offset):
-    """The townland's results list, in the form of the address askaboutireland shows for it.
-    The address holds no session id, so it opens on its own. The record and page-image links
-    inside the list need a live session and cannot be linked to directly (DECISIONS.md, 2026-11-05)."""
-    return (BASE + 'index.xml?action=doNameSearch&familyname=&firstname=&offset=%d&countyname=&parishname='
-            '&unionname=&baronyname=&totalrows=%d&PlaceID=%s&wildcard=' % (offset, total, place_id))
+def record_url(record_id):
+    """The permanent address of one index entry. No session id."""
+    return BASE + 'record/%s' % record_id
 
 
 def tier_of(row):
@@ -88,7 +88,7 @@ def read_index(path, place_id=None):
             surname = (r.get('occupier_surname_as_indexed') or '').strip()
             forename = (r.get('occupier_forename_as_indexed') or '').strip()
             role, why = role_of(surname, forename)
-            rid = int(r['askaboutireland_record_id'])
+            rid = int(r['griffiths_record_id'])
             pos = int(r['original_page_position_rs'])
             out.append({
                 'record_id': rid, 'position': pos,
@@ -97,10 +97,12 @@ def read_index(path, place_id=None):
                 'sheet': r.get('valuation_sheet_reference', ''),
                 'tier': tier_of(r), 'note': (r.get('notes') or '').strip(),
             })
+            if '/page/' in (r.get('original_page_url') or ''):
+                out[-1]['page_url'] = r['original_page_url'].strip()
     out.sort(key=lambda x: x['record_id'])
-    for i, r in enumerate(out):
-        r['listing_url'] = listing_url(place_id, len(out), i // PAGE * PAGE)
-        r['listing_page'] = i // PAGE + 1
+    for r in out:
+        r['record_url'] = record_url(r['record_id'])
+        r['listing_url'] = listing_url(place_id)
     return out
 
 
@@ -151,12 +153,12 @@ def run(src=SRC, root=ROOT, say=print):
         folder = root / 'townlands' / slug(townland)
         if not folder.is_dir():
             say('%s: no case folder townlands/%s, skipped' % (townland, slug(townland))); problems_total += 1; continue
-        rows = read_index(path, int(first['askaboutireland_place_id']))
+        rows = read_index(path, int(first['griffiths_place_id']))
         m = master.get(townland, {})
         index = {
-            'source': 'askaboutireland.ie Griffith\'s Valuation index',
+            'source': 'Libraries Ireland Griffith\'s Valuation index',
             'townland': townland, 'civil_parish': first.get('civil_parish', ''), 'barony': first.get('barony', ''),
-            'askaboutireland_place_id': int(first['askaboutireland_place_id']),
+            'griffiths_place_id': int(first['griffiths_place_id']),
             'parish_master_entries': int(m['number_of_entries']) if m.get('number_of_entries') else None,
             'rows': rows,
         }

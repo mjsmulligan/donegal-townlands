@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """
-Turn saved askaboutireland Griffith's search-result pages into a townland individuals CSV.
+Turn saved askaboutireland.ie Griffith's search-result pages into a townland individuals CSV.
+
+The site moved to Libraries Ireland (https://griffiths.librariesireland.ie/) in 2026. This reader
+only understands the old askaboutireland.ie pages, which are kept in data/source/griffiths/raw/.
+The addresses it writes are in the new Libraries Ireland form. A new capture from the new site
+needs a new reader, not yet written.
 
 Usage:
     python tools/parse_griffiths_pages.py PAGE.html [PAGE2.html ...]
 
-How the pages are made (by hand, in a browser): open the askaboutireland.ie Griffith's
+How the pages are made (by hand, in a browser): open the old askaboutireland.ie Griffith's
 Valuation search for one townland (the search URL is in the parish master), then use
 Save Page As for each results page ("Results 1 to 20 of 38", then the [next] link, and so
 on). Keep the saved .html files as retrieved in data/source/griffiths/raw/<townland>/.
@@ -25,14 +30,17 @@ Checks, all reported on screen and any failure stops the run:
 - a record id appears once
 Gaps in the run of record ids are reported, not hidden: they may be entries the search
 does not show, and they are left for the user to look at. Rows are written in record id order.
-The session id in the saved links expires. It is kept in this CSV only because the file is
-a record of what was retrieved. attach_griffiths.py never uses it."""
+The old session ids are not written: details_url and original_page_url are both the permanent
+Libraries Ireland record address, and map_url is the Libraries Ireland map address. The printed
+page address (/page/<page id>?record=<id>) needs a page id that the old pages do not give; it is
+added by hand from the record page on Libraries Ireland (original_page_url)."""
 import csv, html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = 'https://www.askaboutireland.ie/griffith-valuation/'
+SITE = 'https://www.askaboutireland.ie/griffith-valuation/'   # only to make the old relative links absolute
+NEW = 'https://griffiths.librariesireland.ie'
 SRC = ROOT / 'data' / 'source' / 'griffiths'
-FIELDS = ['townland', 'civil_parish', 'county', 'barony', 'askaboutireland_place_id', 'askaboutireland_record_id',
+FIELDS = ['townland', 'civil_parish', 'county', 'barony', 'griffiths_place_id', 'griffiths_record_id',
           'occupier_surname_as_indexed', 'occupier_forename_as_indexed', 'original_page_position_rs',
           'valuation_sheet_reference', 'details_url', 'original_page_url', 'map_url',
           'website_transcription_status', 'image_transcription_status', 'notes']
@@ -40,6 +48,15 @@ FIELDS = ['townland', 'civil_parish', 'county', 'barony', 'askaboutireland_place
 
 def absolute(url):
     return url if url.startswith('http') else SITE + url.lstrip('./')
+
+
+def new_map_url(old, pid):
+    from urllib.parse import urlparse, parse_qs, urlencode, quote
+    q = {k: v[0] for k, v in parse_qs(urlparse(html.unescape(old)).query, keep_blank_values=True).items()}
+    params = [('county', q.get('county', '')), ('sheet', q.get('sheet', '')), ('placename', q.get('placename', '')),
+              ('townland', q.get('townland', '')), ('parish', q.get('parish', '')), ('barony', q.get('barony', '')),
+              ('place', str(pid))]
+    return NEW + '/map?' + urlencode([(k, v) for k, v in params if v], quote_via=quote)
 
 
 def parse_page(text):
@@ -81,7 +98,7 @@ def load_master(src=SRC):
     if p.is_file():
         with p.open(encoding='utf-8-sig', newline='') as h:
             for r in csv.DictReader(h):
-                out[r['askaboutireland_place_id']] = r['townland']
+                out[r['griffiths_place_id']] = r['townland']
     return out
 
 
@@ -92,8 +109,8 @@ def load_names(src=SRC):
     if p.is_file():
         with p.open(encoding='utf-8-sig', newline='') as h:
             for r in csv.DictReader(h):
-                out.setdefault((r.get('askaboutireland_placename') or r['townland']).upper(), []).append(
-                    (int(r['askaboutireland_place_id']), r['townland']))
+                out.setdefault((r.get('griffiths_placename') or r['townland']).upper(), []).append(
+                    (int(r['griffiths_place_id']), r['townland']))
     return out
 
 
@@ -136,11 +153,12 @@ def build(pages, master, say=print, names=None):
     for r in rows:
         blank = not r['surname'] and not r['forename']
         out.append({'townland': townland, 'civil_parish': r['parish'].title(), 'county': r['county'].title(),
-                    'barony': r['barony'].title(), 'askaboutireland_place_id': pid,
-                    'askaboutireland_record_id': r['record_id'], 'occupier_surname_as_indexed': r['surname'],
+                    'barony': r['barony'].title(), 'griffiths_place_id': pid,
+                    'griffiths_record_id': r['record_id'], 'occupier_surname_as_indexed': r['surname'],
                     'occupier_forename_as_indexed': r['forename'], 'original_page_position_rs': r['rs'],
-                    'valuation_sheet_reference': r['sheet'], 'details_url': r['details'], 'original_page_url': r['image'],
-                    'map_url': r['map'], 'website_transcription_status': 'not yet captured',
+                    'valuation_sheet_reference': r['sheet'], 'details_url': '%s/record/%s' % (NEW, r['record_id']),
+                    'original_page_url': '%s/record/%s' % (NEW, r['record_id']),
+                    'map_url': new_map_url(r['map'], pid), 'website_transcription_status': 'not yet captured',
                     'image_transcription_status': 'not yet transcribed',
                     'notes': 'Blank occupier name in source index; retain as an entry' if blank else ''})
     return townland, out

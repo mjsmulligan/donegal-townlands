@@ -99,13 +99,13 @@ class Index:
 
     def _griffiths(self):
         master = rsc.GRIFFITHS / "donegal_griffiths_parish_master_complete.csv"
-        ids = {r["askaboutireland_place_id"]: r["logainm_id"] for r in rows_of(master)}
+        ids = {r["griffiths_place_id"]: r["logainm_id"] for r in rows_of(master)}
         # The printed-page transcriptions repeat these holdings, so only the index is counted.
         for path in sorted(rsc.GRIFFITHS.glob("*_griffiths_individuals.csv")):
             for row in rows_of(path):
                 self.add("Griffith's", row.get("occupier_surname_as_indexed", ""),
-                         ids.get(row.get("askaboutireland_place_id", ""), ""),
-                         "GRV-" + row.get("askaboutireland_record_id", ""))
+                         ids.get(row.get("griffiths_place_id", ""), ""),
+                         "GRV-" + row.get("griffiths_record_id", ""))
 
     def _registers(self):
         for register, cfg in rsc.REGISTERS.items():
