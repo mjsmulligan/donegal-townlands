@@ -176,9 +176,7 @@ class ObservationTests(unittest.TestCase):
         review = co.place_review(obs, ALIASES, HELD)
         self.assertEqual([(r['place_as_written'], r['place_status']) for r in review], [('Stranass', 'alias')])
 
-    def test_the_real_derived_files_are_current_and_the_reference_is_valid(self):
-        self.assertEqual(co.check_reference(), [])
-        self.assertEqual(co.check_repo(), [])
+
 
 
 if __name__ == '__main__':

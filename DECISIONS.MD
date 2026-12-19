@@ -36,6 +36,7 @@ See "docs/GAZETTEER_SPEC.md", "docs/methods/cross-source-surname-evidence.md", "
 
 - Surname is the practical grouping used for family threads in townland stories.
 - Grouping people under a surname does not establish that they are related, or that records refer to the same individual.
+- Authored family captions (a family beats file) are published as written. There is no proposed or accepted step: uncertainty belongs in the caption, and a surname with no authored caption is still told by the records alone (19 December 2026).
 - The project does not depend on a GEDCOM or a comprehensive family tree. A GEDCOM acquisition method may be developed separately if useful.
 
 See "docs/DATA_ARCHITECTURE.md" and "docs/TOWNLAND_STORY_SPEC.md".

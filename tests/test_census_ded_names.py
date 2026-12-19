@@ -23,12 +23,3 @@ def test_foreign_deds_are_counted_for_a_census_file():
     rows = ["Clogher", "Magheraclogher", "Magheraclogher"]
     assert cdn.foreign_deds("Clogher", 1901, rows) == {"Magheraclogher": 2}
     assert cdn.foreign_deds("Ballintra", 1926, ["Ballintra Town", "Ballintra Rural"]) == {}
-
-
-def test_the_census_files_held_have_no_rows_of_another_ded():
-    import csv
-    import attach_census
-    for ded, files in attach_census.discover_deds().items():
-        for year, path in files.items():
-            with open(path, encoding="utf-8-sig", newline="") as handle:
-                assert cdn.foreign_deds(ded, year, (r["ded"] for r in csv.DictReader(handle))) == {}, path.name

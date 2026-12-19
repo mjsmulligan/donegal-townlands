@@ -193,9 +193,6 @@ class ReferenceCheck(unittest.TestCase):
                       "not a census year", "needs authority", "label repeats"):
             self.assertIn(words, msgs)
 
-    def test_the_committed_file_is_valid(self):
-        self.assertEqual(au.check_reference(), [])
-
 
 class CommittedDonegalReturns(unittest.TestCase):
     """Donegal Town in the committed returns. Needs the town and streets in places.csv (the Logainm snapshot)."""

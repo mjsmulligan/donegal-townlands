@@ -58,7 +58,7 @@ def family(n, text='Patrick Gildea held land in 1825 and in 1831.'):
     return {'id': f'cullionboy:family:{n:02d}', 'type': 'family', 'milestone': True,
             'date': {'kind': 'range', 'label': 'From 1825', 'iso': ''}, 'sort': f'1855-07-0{n + 1}',
             'approximate_sort': True, 'title': 'The Gildea family', 'text': text,
-            'people': [], 'media': [], 'association': {'basis': 'accepted_crosswalk', 'label': ''},
+            'people': [], 'media': [], 'association': {'basis': 'authored_family_beat', 'label': ''},
             'source': {'label': 'Crosswalk', 'url': '', 'reference': ''}}
 
 
@@ -71,7 +71,7 @@ def told(*labels):
                 'date': {'kind': 'range', 'label': '1825 to 1911', 'iso': '1825'}, 'sort': '1825-01-01',
                 'approximate_sort': True, 'title': f'The {label} family', 'text': 'In the records from 1825 to 1911.',
                 'people': [], 'media': [], 'first': 1825, 'last': 1911,
-                'association': {'basis': 'accepted_crosswalk', 'label': ''}}
+                'association': {'basis': 'authored_family_beat', 'label': ''}}
         threads.append({'id': fid, 'label': label, 'labels': [label], 'presence': pres, 'start_sort': '1825-01-01',
                         'span': 86, 'sources': 2, 'households': 0, 'events': []})
     return {'names': {'families': len(labels)}, 'threads': threads, 'highlights': [], 'register': None}
@@ -882,9 +882,9 @@ class OverlayBeatTests(unittest.TestCase):
 
 
 class FamilyBeatTests(unittest.TestCase):
-    """Family beats come from accepted crosswalk rows only (the user, 2026-11-24)."""
+    """Family beats are the rows of the authored family beats file. There is no approval step (the user, 2026-12-19)."""
 
-    def test_family_beats_follow_the_valuation_and_are_accepted(self):
+    def test_family_beats_follow_the_valuation(self):
         doc, _ = build([estate(1825, 17, 22), family(1), family(2, 'The Thomas family held ground in 1825.')] + FULL)
         beats = beats_of(doc)
         fams = [b for b in beats if b['kind'] == 'family']
@@ -895,14 +895,16 @@ class FamilyBeatTests(unittest.TestCase):
         self.assertEqual(doc['chapters'][[c['id'] for c in doc['chapters']].index('cullionboy:ch:families')]['title'],
                          'The families of Cullionboy')
 
-    def test_only_accepted_crosswalk_rows_make_events(self):
+    def test_every_family_beats_row_makes_an_event(self):
+        import csv
         from tools import events as bt
         evs = bt.family_events(bt.ROOT / 'townlands' / 'druminnin', 'Druminnin')
-        self.assertEqual(len(evs), 10)
-        self.assertNotIn('Harraghy', ' '.join(e['title'] for e in evs))
-        self.assertNotIn('Gillespie', ' '.join(e['title'] for e in evs))
+        with open(bt.ASSOC_DIR / 'druminnin_family_beats.csv', encoding='utf-8-sig', newline='') as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertEqual(len(evs), len(rows))
+        self.assertGreater(len(evs), 0)
 
-    def test_a_case_without_a_crosswalk_has_none(self):
+    def test_a_case_without_a_family_beats_file_has_none(self):
         from tools import events as bt
         self.assertEqual(bt.family_events(bt.ROOT / 'townlands' / 'cullionboy', 'Cullionboy'), [])
 
@@ -1019,7 +1021,7 @@ class FamilyThreadTests(unittest.TestCase):
         return {'id': f'cullionboy:family:{n:02d}', 'type': 'family', 'milestone': False,
                 'date': {'kind': 'year', 'label': str(year), 'iso': str(year)}, 'sort': f'{year}-01-01',
                 'approximate_sort': True, 'title': 'The Kelly family', 'text': 'The Kellys held land in 1825.',
-                'people': [], 'media': [], 'association': {'basis': 'accepted_crosswalk', 'label': ''}}
+                'people': [], 'media': [], 'association': {'basis': 'authored_family_beat', 'label': ''}}
 
     def thread(self, n, label, years):
         fid = f'cullionboy:family:{n:02d}'
@@ -1374,18 +1376,16 @@ class AuthoredCoverageTests(unittest.TestCase):
               '1911': [head_row('Zzalpha', 'John', 1)]}
     CAPTION = 'The Zzalphas were there in 1901 and 1911.'
 
-    def threads(self, covers=None, families='Zzalpha', status='accepted'):
+    def threads(self, covers=None, families='Zzalpha'):
         from tools import events as bt, story_families as sf
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp) / 'alpha'
             (base / 'records').mkdir(parents=True)
             (base / 'records' / 'census.json').write_text(json.dumps(self.CENSUS), encoding='utf-8')
-            head, row = 'crosswalk_families,sort,caption', f'{families},1855-07-02,{self.CAPTION}'
+            head, row = 'families,sort,caption', f'{families},1855-07-02,{self.CAPTION}'
             if covers is not None:
                 head, row = head + ',covers_census_years', row + ',' + covers
             (Path(tmp) / 'alpha_family_beats.csv').write_text(head + '\n' + row + '\n', encoding='utf-8')
-            cross = 'family,status\n' + ''.join(f'{f},{status}\n' for f in families.split(';'))
-            (Path(tmp) / 'alpha_holdings_crosswalk.csv').write_text(cross, encoding='utf-8')
             with mock.patch.object(bt, 'ASSOC_DIR', Path(tmp)):
                 return sf.threads(base, 'alpha')
 
@@ -1414,12 +1414,19 @@ class AuthoredCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'no 1911 census evidence for the Zzbeta family'):
             self.threads(covers='1911', families='Zzalpha;Zzbeta')
 
-    def test_an_unaccepted_row_gives_no_authored_family_but_the_surname_is_still_told_by_the_records(self):
-        found = self.threads(covers='1901', status='proposed')
-        self.assertEqual([t for t in found if not t.get('auto')], [])
-        self.assertIn('Zzalpha', [t['label'] for t in found])
-        self.assertTrue(all(t['auto'] for t in found))
-        self.assertEqual(found[0]['id'], 'alpha:family:02')       # numbered after the rows of the family beats file
+    def test_a_surname_with_no_authored_row_is_still_told_by_the_records(self):
+        from tools import events as bt, story_families as sf
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / 'alpha'
+            (base / 'records').mkdir(parents=True)
+            (base / 'records' / 'census.json').write_text(json.dumps(self.CENSUS), encoding='utf-8')
+            (Path(tmp) / 'alpha_family_beats.csv').write_text(
+                f'families,sort,caption\nZzalpha,1855-07-02,{self.CAPTION}\n', encoding='utf-8')
+            with mock.patch.object(bt, 'ASSOC_DIR', Path(tmp)):
+                found = sf.threads(base, 'alpha')
+        self.assertEqual([t['label'] for t in found if not t.get('auto')], ['Zzalpha'])
+        self.assertEqual([t['label'] for t in found if t.get('auto')], ['Zzbeta'])
+        self.assertEqual(found[1]['id'], 'alpha:family:02')       # numbered after the rows of the family beats file
 
 
 class CensusClaimTests(unittest.TestCase):
