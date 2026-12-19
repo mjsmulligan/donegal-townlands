@@ -897,10 +897,22 @@ class FamilyBeatTests(unittest.TestCase):
 
     def test_only_accepted_crosswalk_rows_make_events(self):
         from tools import events as bt
+        import csv
         evs = bt.family_events(bt.ROOT / 'townlands' / 'druminnin', 'Druminnin')
-        self.assertEqual(len(evs), 10)
-        self.assertNotIn('Harraghy', ' '.join(e['title'] for e in evs))
-        self.assertNotIn('Gillespie', ' '.join(e['title'] for e in evs))
+        # The expected count comes from the research files, so adding or splitting an accepted family does not
+        # break this test. It still checks the rule: a beat is made only when every family it names is accepted.
+        assoc = bt.ASSOC_DIR
+        with open(assoc / 'druminnin_holdings_crosswalk.csv', encoding='utf-8-sig', newline='') as fh:
+            status = {r['family']: r['status'] for r in csv.DictReader(fh)}
+        with open(assoc / 'druminnin_family_beats.csv', encoding='utf-8-sig', newline='') as fh:
+            beats = list(csv.DictReader(fh))
+        wanted = [r for r in beats if all(status.get(f.strip()) == 'accepted' for f in r['crosswalk_families'].split(';'))]
+        self.assertEqual(len(evs), len(wanted))
+        self.assertGreater(len(evs), 0)
+        titles = ' '.join(e['title'] for e in evs)
+        for fam, st in status.items():
+            if st != 'accepted':
+                self.assertNotIn(fam, titles)
 
     def test_a_case_without_a_crosswalk_has_none(self):
         from tools import events as bt
