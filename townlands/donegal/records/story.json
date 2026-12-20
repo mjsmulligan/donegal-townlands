@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Donegal, in Irish Dún na nGall, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Donegal and its ten families, from 1868 to 1926.",
+     "caption": "Donegal, in Irish Dún na nGall, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Donegal and its fourteen families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -88,6 +88,47 @@
       "certainty": "stated"
      },
      "duration_ms": 5600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "donegal:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "donegal:ch:civil",
+     "time": {
+      "label": "1879 to 1910",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Donegal in two marriages, between 1879 and 1910.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null
     }
    ]
@@ -2257,6 +2298,288 @@
    ]
   },
   {
+   "id": "donegal:ch:family-11",
+   "title": "The Farrell family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-11",
+     "time": {
+      "label": "The Farrell family",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:11"
+     },
+     "caption": "The Farrell family appear in the records in 1879. The civil registers add one marriage, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:11",
+       "donegal:civil:CIV-M-donegal-1879-078:groom"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:11",
+      "label": "Farrell"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:11-1879-marriage-civ-m-donegal-1879-078-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-11",
+     "time": {
+      "label": "February 1879",
+      "iso": "1879-02",
+      "sort": "1879-02-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-M-donegal-1879-078:groom"
+     },
+     "caption": "James Farrell married in February 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-M-donegal-1879-078:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1879, entry 78",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "Twentieth day of February 1879",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Clarcam",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "James Farrell, age 33, Bachelor, Policeman, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "James Farrell, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Margaret Gillespie, age 24, Spinster, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "William Gillespie, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "John Doherty P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Thomas Doherty and Winifred Doherty",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:11",
+      "label": "Farrell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-12",
+   "title": "The Gillespie family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:12",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-12",
+     "time": {
+      "label": "The Gillespie family",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:12"
+     },
+     "caption": "The Gillespie family appear in the records in 1879. The civil registers add one marriage, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:12",
+       "donegal:civil:CIV-M-donegal-1879-078:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:12",
+      "label": "Gillespie"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:12-1879-marriage-civ-m-donegal-1879-078-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-12",
+     "time": {
+      "label": "February 1879",
+      "iso": "1879-02",
+      "sort": "1879-02-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-M-donegal-1879-078:bride"
+     },
+     "caption": "Margaret Gillespie married in February 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-M-donegal-1879-078:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1879, entry 78",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "Twentieth day of February 1879",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Clarcam",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "James Farrell, age 33, Bachelor, Policeman, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "James Farrell, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Margaret Gillespie, age 24, Spinster, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "William Gillespie, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "John Doherty P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Thomas Doherty and Winifred Doherty",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:12",
+      "label": "Gillespie"
+     }
+    }
+   ]
+  },
+  {
    "id": "donegal:ch:family-01",
    "title": "The Coleman family",
    "beats": [
@@ -2490,6 +2813,288 @@
      "thread": {
       "id": "donegal:family:07",
       "label": "McFadden"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-13",
+   "title": "The McDaid family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-13",
+     "time": {
+      "label": "The McDaid family",
+      "iso": "1910",
+      "sort": "1910-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:13"
+     },
+     "caption": "The McDaid family appear in the records in 1910. The civil registers add one marriage, in 1910.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:13",
+       "donegal:civil:CIV-M-donegal-1910-220:groom"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:13",
+      "label": "McDaid"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:13-1910-marriage-civ-m-donegal-1910-220-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-13",
+     "time": {
+      "label": "January 1910",
+      "iso": "1910-01",
+      "sort": "1910-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-M-donegal-1910-220:groom"
+     },
+     "caption": "Michael McDaid married in January 1910.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-M-donegal-1910-220:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1910, entry 220",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "January 24th 1910",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Church of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Michael McDaid, age 33, Widower, Tailor, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "John McDaid (Dead), Mason",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary Anne Sharkey, age full, Spinster, ditto mark, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Neil Sharkey (Dead), Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "James McShane C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Francis Sharkey and Susan Sharkey",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:13",
+      "label": "McDaid"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-14",
+   "title": "The Sharkey family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:14",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-14",
+     "time": {
+      "label": "The Sharkey family",
+      "iso": "1910",
+      "sort": "1910-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:14"
+     },
+     "caption": "The Sharkey family appear in the records in 1910. The civil registers add one marriage, in 1910.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:14",
+       "donegal:civil:CIV-M-donegal-1910-220:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:14",
+      "label": "Sharkey"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:14-1910-marriage-civ-m-donegal-1910-220-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-14",
+     "time": {
+      "label": "January 1910",
+      "iso": "1910-01",
+      "sort": "1910-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-M-donegal-1910-220:bride"
+     },
+     "caption": "Mary Anne Sharkey married in January 1910.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-M-donegal-1910-220:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1910, entry 220",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "January 24th 1910",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Church of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Michael McDaid, age 33, Widower, Tailor, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "John McDaid (Dead), Mason",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary Anne Sharkey, age full, Spinster, ditto mark, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Neil Sharkey (Dead), Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "James McShane C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Francis Sharkey and Susan Sharkey",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:14",
+      "label": "Sharkey"
      }
     }
    ]
