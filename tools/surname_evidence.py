@@ -167,6 +167,30 @@ def summarise(index, records, surname, townland):
     }
 
 
+def evidence_line(index, surname, townland_ids=(), exclude=()):
+    """One line of local evidence for a surname, for a review that does not block (the civil intake dry run).
+
+    With the townlands a row places the person in, it gives the townland and parish counts. Without one, it gives
+    how many records hold the surname and in which townlands. Counts are records, as in `lookup`."""
+    records = index.usable(exclude)
+    key = rsc.skey(surname)
+    mine = [r for r in records if index.same(key, r.key)]
+    parts = []
+    for tid in sorted(set(townland_ids)):
+        if tid in index.townlands:
+            e = summarise(index, records, surname, tid)
+            parts.append(f"{index.townlands[tid]['name_en']}: townland {show(e['townland'])}, parish {show(e['parish'])}")
+    if not parts:
+        if not mine:
+            return "no record held in any source"
+        placed = collections.Counter(index.townlands[r.townland]["name_en"] for r in mine if r.townland)
+        top = ", ".join(f"{n} {c}" for n, c in placed.most_common(3))
+        by_source = collections.Counter(r.source for r in mine)
+        parts.append("residence not matched to a townland; held in " + ", ".join(f"{s} {by_source[s]}" for s in SOURCES if s in by_source)
+                     + (f"; most in {top}" if top else ""))
+    return "; ".join(parts)
+
+
 def show(counts):
     return f"{sum(counts.values())} (" + ", ".join(f"{s} {n}" for s, n in counts.items()) + ")" if counts else "none"
 

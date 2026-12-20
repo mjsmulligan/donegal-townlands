@@ -165,7 +165,7 @@ def observations(directory=None, places=None, alias_rows=None, family_rows=None,
                 pr = place_role if role in ('groom', 'bride') or kind != 'marriages' else ''
                 if kind == 'deaths' and role == 'informant':
                     pr = 'residence'
-                lid, town, pstatus = pm.resolve(place, held, alias_rows)
+                lid, town, pstatus = pm.resolve(place, held, alias_rows, first_segment=True)
                 prev = (r.get('previous_row_id') or '').strip()
                 out.append({
                     'obs_id': f"civil:{r['row_id']}:{role}", 'previous_obs_id': f'civil:{prev}:{role}' if prev else '',
