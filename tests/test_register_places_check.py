@@ -185,11 +185,3 @@ class ExternalAndVillagePlaceTests(unittest.TestCase):
         self.assertEqual(len(rows), 8)
         for r in rows:
             self.assertTrue(r["written"] and r["identification"] and r["region"] and r["status"] == "verified")
-
-    def test_the_written_name_is_kept_beside_the_townland(self):
-        import csv
-        path = ROOT / "data/source/nli_parish/drumhome/normalised/drumhome_baptisms_normalised.csv"
-        with path.open(encoding="utf-8-sig", newline="") as h:
-            rows = {r["row_id"]: r for r in csv.DictReader(h)}
-        row = rows["DRH-B-p004-r11"]
-        self.assertEqual((row["residence_as_written"], row["townland"]), ("Bridgetown", "Drumaneel"))

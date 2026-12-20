@@ -112,6 +112,11 @@ class AttachTests(unittest.TestCase):
 
 
 class BeatTests(unittest.TestCase):
+    def setUp(self):
+        patch = mock.patch.object(cs, '_source_rows', return_value={})      # panels come from rows a test supplies, never the files
+        patch.start()
+        self.addCleanup(patch.stop)
+
     def beats(self, rows, questions=None, **tkw):
         t = thread(**tkw)
         cs.attach([t], events(rows, questions=questions))
@@ -221,32 +226,18 @@ class SummaryTests(unittest.TestCase):
         self.assertIsNone(cs.summary_event('aghlem', [], 'Aghlem'))
 
 
-class CommittedStoryTests(unittest.TestCase):
-    """The Aghlem and Straness stories as built from the committed civil files."""
-
-    def story(self, name):
-        path = bs.ROOT / 'townlands' / name / 'records' / 'story.json'
-        return json.loads(path.read_text(encoding='utf-8'))
-
-    def test_no_committed_civil_beat_is_qualified_without_an_unresolved_question(self):
-        for name in ('aghlem', 'straness', 'tully', 'greaghs', 'leghawny'):
-            beats = [b for c in self.story(name)['chapters'] for b in c['beats'] if b['kind'] == 'familycivil']
-            self.assertTrue(beats, name)
-            for b in beats:
-                self.assertEqual(b['evidence']['certainty'], 'stated', b['caption'])
-                self.assertNotIn('possibly', b['caption'])
-
-    def test_civ_m_prov_011_states_the_marriage_without_possibly(self):
-        """Regression: a study_note marriage at Stranass (a verified alias) was captioned 'possibly living'."""
-        beats = [b for c in self.story('straness')['chapters'] for b in c['beats']
-                 if any('CIV-M-prov-011' in e for e in b['evidence']['events']) and b['kind'] == 'familycivil']
+class VerifiedAliasTests(unittest.TestCase):
+    def test_a_study_note_marriage_at_a_verified_alias_is_stated_without_possibly(self):
+        """Regression: a study_note marriage whose residence is a verified alias was captioned 'possibly living'."""
+        rows = marriage(11, 'Margaret McCadden', 'Bernard Trower', '1885-01-25', place_status='alias')
+        evs = events(rows)
+        self.assertFalse(evs[0]['civil']['doubt'])
+        t = thread()
+        cs.attach([t], evs)
+        with mock.patch.object(cs, '_source_rows', return_value={}):
+            beats = bs.civil_beats(t, PLACE)
         self.assertEqual([b['caption'] for b in beats], ['Margaret McCadden married Bernard Trower on 25 January 1885.'])
         self.assertEqual(beats[0]['evidence']['certainty'], 'stated')
-        ev = [e for e in cs.events_for('straness', TODAY) if e['civil']['row_id'] == 'CIV-M-prov-011']
-        self.assertFalse(ev[0]['civil']['doubt'])
-        obs_row = [o for o in cs.co.observations() if o['obs_id'] == 'civil:CIV-M-prov-011:bride'][0]
-        self.assertIn('residence of the McCadden party, an assumption', obs_row['source_comment'])
-
 
 
 class WorkflowRefinementTests(unittest.TestCase):

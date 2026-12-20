@@ -170,44 +170,57 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def _town_root(d, street_points=()):
+    """A made-up repository root holding one settlement, 'zzton', and a places table with its streets."""
+    import json
+    root = pathlib.Path(d)
+    base = root / 'settlements' / 'zzton'
+    (base / 'records').mkdir(parents=True)
+    (base / 'place.json').write_text(json.dumps({'name_en': 'Zzton', 'place_type': 'town', 'logainm_id': 7,
+                                                 'latitude': '54.0', 'longitude': '-8.0'}), encoding='utf-8')
+    (root / 'data' / 'processed' / 'places').mkdir(parents=True)
+    lines = ['id,parent_id,latitude,longitude'] + [f'{i},7,{la},{lo}' for i, (la, lo) in enumerate(street_points, 100)]
+    (root / 'data' / 'processed' / 'places' / 'places.csv').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    return root
+
+
 def test_settlement_is_on_the_map_index():
-    """Donegal Town appears as its own card tagged Town, as a point, and the townland Donegal is untouched."""
-    import json
-    import re
+    """A town appears as its own card tagged as a settlement, as a point with no outline, named '<name> Town'."""
+    from unittest import mock
     from tools import build
-    entries = {e['slug']: e for e in build.index_entries()}
-    town = entries['donegal-town']
-    assert town['name'] == 'Donegal Town' and town['settlement'] and town['outline'] is None
-    assert town['lat'] and town['lng'] and town['doc']
+    with tempfile.TemporaryDirectory() as d:
+        root = _town_root(d)
+        with mock.patch.object(build, 'ROOT', root):
+            town = {e['slug']: e for e in build.settlement_entries()}['zzton']
+    assert town['name'] == 'Zzton Town' and town['settlement'] and town['outline'] is None
+    assert town['lat'] and town['lng']
     assert all(k != 'Parish register' for k, _ in town['summary'])
-    assert entries['donegal']['name'] == 'Donegal' and not entries['donegal'].get('settlement')
-    page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
-    assert re.search(r'data-slug="donegal-town".*?<span class="card-tag">Town</span>', page, re.S)
-    assert '"slug": "donegal-town"' in page
 
 
-def test_town_point_is_the_middle_of_its_streets_and_drawn_on_top():
-    """The map point is the median of the streets' points, not Logainm's town point, which is at the edge of Donegal."""
+def test_town_point_is_the_middle_of_its_streets():
+    """The map point is the median of the streets' points, not Logainm's own town point (which can sit at the edge)."""
+    from unittest import mock
     from tools import build
-    town = {e['slug']: e for e in build.index_entries()}['donegal-town']
-    assert abs(float(town['lat']) - 54.6548) < 0.001 and abs(float(town['lng']) + 8.1091) < 0.001
-    page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
-    assert '"settlement": true' in page and 'towns.forEach' in page
+    with tempfile.TemporaryDirectory() as d:
+        root = _town_root(d, [(54.10, -8.10), (54.20, -8.20), (54.90, -8.90)])
+        with mock.patch.object(build, 'ROOT', root):
+            town = build.settlement_entries()[0]
+    assert abs(float(town['lat']) - 54.20) < 1e-9 and abs(float(town['lng']) + 8.20) < 1e-9
 
 
-def test_settlement_story_is_built_from_its_census_and_town_baptisms():
-    """The Donegal Town story exists, counts households within each street (house numbers repeat from street to
-    street) and carries the 56 baptisms filed under the town; the card links to it."""
+def test_settlement_census_counts_households_within_each_street():
+    """House numbers repeat from street to street, so the census beat counts a household once per street."""
     import json
-    from tools import build
-    doc = json.loads((build.ROOT / 'settlements' / 'donegal-town' / 'records' / 'story.json').read_text(encoding='utf-8'))
-    beats = [b for c in doc['chapters'] for b in c['beats']]
-    assert sum(1 for b in beats if b['kind'] == 'baptism') == 56
-    census = next(b for b in beats if b['kind'] == 'census')
-    assert '232' in census['caption'] and '246' in census['caption']
-    assert (build.ROOT / 'docs' / 'data' / 'donegal-town.js').is_file()
-    page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
-    assert 'Zoom to town' in page
+    from tools import events
+    with tempfile.TemporaryDirectory() as d:
+        base = pathlib.Path(d)
+        (base / 'records').mkdir()
+        people = [{'h': 1, 'st': 'Main Street', 's': 'Zzalpha', 'f': 'A', 'a': 30, 'r': 'Head'},
+                  {'h': 1, 'st': 'Main Street', 's': 'Zzalpha', 'f': 'B', 'a': 5, 'r': 'Son'},
+                  {'h': 1, 'st': 'Quay Street', 's': 'Zzbeta', 'f': 'C', 'a': 50, 'r': 'Head'}]
+        (base / 'records' / 'census.json').write_text(json.dumps({'1901': people}), encoding='utf-8')
+        ev = events.census_events(base, 'Zzton Town', {})[0]
+    assert '3 people in 2 households' in ev['text']
 
 
 def test_read_census_makes_household_numbers_unique_across_streets():

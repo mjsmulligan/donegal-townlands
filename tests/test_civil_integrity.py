@@ -1,6 +1,6 @@
 """WP1, civil records workflow integrity: acceptance by provenance and unresolved associations."""
 import datetime
-import shutil
+import pathlib
 import tempfile
 import unittest
 
@@ -26,7 +26,10 @@ class Base(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = self.tmp.name + '/src'
-        shutil.copytree(cr.DIR, self.dir)
+        pathlib.Path(self.dir).mkdir()
+        for kind, columns in cr.COLUMNS.items():       # an empty set of source files: the real records are never read
+            (pathlib.Path(self.dir) / (kind + '.csv')).write_text(','.join(columns) + '\n', encoding='utf-8')
+        (pathlib.Path(self.dir) / 'batches.csv').write_text(','.join(cr.BATCH_COLUMNS) + '\n', encoding='utf-8')
 
     def plan(self, rows, method):
         return ca.plan_add(rows, self.dir, method, 'one record', today=TODAY)

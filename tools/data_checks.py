@@ -13,7 +13,7 @@ import tempfile
 
 try:
     from tools import (attach_census, build, build_ded_boundaries, civil_add, civil_records, logainm,
-                       register_places_check)
+                       parishes, register_places_check)
 except ImportError:                  # run from tools/: python tools/validate.py
     import attach_census
     import build
@@ -21,6 +21,7 @@ except ImportError:                  # run from tools/: python tools/validate.py
     import civil_add
     import civil_records
     import logainm
+    import parishes
     import register_places_check
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -161,6 +162,27 @@ def place_table():
     return problems
 
 
+def catholic_parishes():
+    """Every townland in a listed civil parish has a Catholic parish on the map index, and the layers hold only
+    the three parishes the project studies."""
+    problems = []
+    places = parishes.rows(parishes.PLACES / 'places.csv')
+    cases = {r['logainm_id']: r['case_path'].split('/')[-1] for r in parishes.rows(parishes.PLACES / 'townland_cases.csv')}
+    listed = {r['civil_parish_id'] for r in parishes.rows(parishes.ROOT / 'data/reference/civil_parishes.csv')}
+    outlines = build.load_outlines()
+    entries = [{'slug': cases[p['logainm_id']], 'outline': outlines.get(p['logainm_id'])}
+               for p in places if p['place_type'] == 'townland' and p['logainm_id'] in cases]
+    out = parishes.load(entries)
+    for p in places:
+        slug = cases.get(p['logainm_id'])
+        if slug and p['civil_parish_id'] in listed and not out['townlands'][slug]['catholic']:
+            problems.append(f'parishes: {slug} is in a listed civil parish but has no Catholic parish')
+    civil = {f['properties']['name'] for f in out['civil']}
+    if not civil <= {'Donegal', 'Drumhome', 'Killymard'}:
+        problems.append(f'parishes: unexpected civil parish layers {sorted(civil)}')
+    return problems
+
+
 def drumhome_register_aliases():
     """Every Drumhome register alias points to a townland of the parish."""
     problems = []
@@ -215,13 +237,17 @@ def tawnawilly_normalised():
             problems.append(f"tawnawilly: override {o['row_id']} names a field that does not exist: {o['field']}")
         elif not o['basis'].strip():
             problems.append(f"tawnawilly: override {o['row_id']} has no basis")
+    for r in _rows(norm / 'tawnawilly_baptisms_normalised.csv', 'utf-8'):
+        # a place read as the town takes the Logainm town ID, never the townland Donegal (14030)
+        if r['townland'] == 'Donegal Town' and r['logainm_id'] != '1414072':
+            problems.append(f"tawnawilly: {r['row_id']} is written as the town but carries id {r['logainm_id']}")
     return problems
 
 
 def check_all():
     problems = []
     for check in (ballintra, civil_files_round_trip, civil_beats_have_panels, ded_outlines, townland_outlines,
-                  place_table, drumhome_register_aliases, drumhome_normalised, tawnawilly_normalised):
+                  place_table, catholic_parishes, drumhome_register_aliases, drumhome_normalised, tawnawilly_normalised):
         try:
             problems += check()
         except Exception as exc:   # a check that cannot run is a failure, named

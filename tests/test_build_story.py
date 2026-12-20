@@ -809,20 +809,40 @@ class ThinPlayerTests(unittest.TestCase):
 class EstateEventTests(unittest.TestCase):
     """events.estate_events reads the normalised estate observations for a case."""
 
-    def test_druminnin_has_the_1825_and_1831_events(self):
+    def write_estate(self, tmp):
+        """A made-up estate file: two dated sources for the case 'alpha' (1825 with no rents, 1831 with rents)."""
+        import csv
+        cols = ['source_date', 'source', 'holding_id', 'forename_as_written', 'surname_as_written',
+                'yearly_rent', 'notes', 'interpreted_surname']
+        rows = [('1825', 'Map', '1', 'Anna', 'Zzalpha', '', '', 'Zzalpha'),
+                ('1825', 'Map', '1', 'Brid', 'Zzbeta', '', '', 'Zzbeta'),
+                ('1825', 'Map', '2', 'Cian', 'Zzgamma', '', 'part', 'Zzgamma'),
+                ('1831', 'Rental', '1', 'Anna', 'Zzalpha', '6 18 0', '', 'Zzalpha'),
+                ('1831', 'Rental', '2', 'Cian', 'Zzgamma', '1 2 0', '', 'Zzgamma')]
+        with open(Path(tmp) / 'alpha_holdings_observations.csv', 'w', encoding='utf-8', newline='') as fh:
+            w = csv.writer(fh)
+            w.writerow(cols)
+            w.writerows(rows)
+
+    def test_estate_events_are_one_per_dated_source_with_their_rows(self):
         from tools import events as bt
-        evs = bt.estate_events(bt.ROOT / 'townlands' / 'druminnin', 'Druminnin')
+        with tempfile.TemporaryDirectory() as tmp:
+            self.write_estate(tmp)
+            with mock.patch.object(bt, 'ESTATE_DIR', Path(tmp)):
+                evs = bt.estate_events(Path(tmp) / 'alpha', 'Alpha')
         self.assertEqual([e['date']['label'] for e in evs], ['1825', '1831'])
-        for ev, h in zip(evs, (17, 22)):
-            self.assertEqual((ev['estate']['holdings'], ev['estate']['tenants']), (h, 22))
-            self.assertEqual(len(ev['estate']['rows']), 22)
-        self.assertEqual(evs[0]['estate']['rows'][0]['name'], 'Connel McNamee')
+        self.assertEqual((evs[0]['estate']['holdings'], evs[0]['estate']['tenants']), (2, 3))
+        self.assertEqual((evs[1]['estate']['holdings'], evs[1]['estate']['tenants']), (2, 2))
+        self.assertEqual(evs[0]['estate']['rows'][0]['name'], 'Anna Zzalpha')
         self.assertEqual(evs[1]['estate']['rows'][0]['rent'], '6 18 0')
 
     def test_estate_beats_carry_the_transcription(self):
         from tools import events as bt
         import tools.build_story as bs
-        evs = bt.estate_events(bt.ROOT / 'townlands' / 'druminnin', 'Druminnin')
+        with tempfile.TemporaryDirectory() as tmp:
+            self.write_estate(tmp)
+            with mock.patch.object(bt, 'ESTATE_DIR', Path(tmp)):
+                evs = bt.estate_events(Path(tmp) / 'alpha', 'Alpha')
         t = bs.estate_transcript(evs[0])
         self.assertEqual(t['refhead'], 'Holding')
         self.assertEqual(t['renthead'], '')
@@ -830,24 +850,26 @@ class EstateEventTests(unittest.TestCase):
         self.assertEqual(t2['renthead'], 'Yearly rent')
 
     def test_griffiths_and_family_census_beats_carry_a_names_panel(self):
-        import json
-        from tools import events as bt
-        s = json.loads((bt.ROOT / 'townlands' / 'druminnin' / 'records' / 'story.json').read_text(encoding='utf-8'))
-        beats = [b for ch in s['chapters'] for b in ch.get('beats', [])]
-        val = next(b for b in beats if b['kind'] == 'valuation')
-        self.assertTrue(val['transcript']['rows'])
+        import tools.build_story as bs
+        place = {'townland': 'alpha', 'name': 'Alpha'}
+        ev = dict(valuation(), griffiths_rows={'refhead': 'Plot', 'credit': 'A made-up credit.', 'rows': [{'ref': '1', 'name': 'Zzalpha'}]})
+        val = bs.valuation_beat(ev, place)
+        self.assertEqual([r['name'] for r in val['transcript']['rows']], ['Zzalpha'])
         self.assertEqual(val['transcript']['renthead'], '')
-        cen = [b for b in beats if b['kind'] == 'familycensus']
-        self.assertTrue(cen)
-        for b in cen:
-            self.assertEqual(b['transcript']['renthead'], 'Age')
-            self.assertTrue(any(r['ref'].startswith('Head') for r in b['transcript']['rows']))
+        cen = dict(census(1901, 3, 1), households=[[{'r': 'Head', 'f': 'Pat', 's': 'Zzalpha', 'a': 40}]])
+        thread = {'id': 'alpha:family:01', 'key': 'zzalpha', 'label': 'Zzalpha'}
+        cen['id'] = 'alpha:familycensus:zzalpha:1901'
+        cen['groups'] = [('one', ['Pat Zzalpha'])]
+        b = bs.family_census_beat(cen, place, thread)
+        self.assertEqual(b['transcript']['renthead'], 'Age')
+        self.assertTrue(any(r['ref'].startswith('Head') for r in b['transcript']['rows']))
 
     def test_census_overview_lists_the_heads_of_household_for_each_return(self):
-        import json
-        from tools import events as bt
-        s = json.loads((bt.ROOT / 'townlands' / 'druminnin' / 'records' / 'story.json').read_text(encoding='utf-8'))
-        b = next(b for ch in s['chapters'] for b in ch.get('beats', []) if b['id'].endswith('census:returns'))
+        def head(n, sur):
+            return {'f': 'Pat', 's': sur, 'a': 40, 'members': []}
+        e1 = dict(census(1901, 5, 2), heads=[head(1, 'Zzalpha'), head(2, 'Zzbeta')])
+        e2 = dict(census(1911, 3, 1), heads=[head(1, 'Zzalpha')])
+        b = bd.census_returns_beat([e1, e2], {'townland': 'alpha', 'name': 'Alpha'})
         self.assertEqual(len(b['lists']), len(b['counts']['returns']))
         for lst, r in zip(b['lists'], b['counts']['returns']):
             self.assertEqual(len(lst['rows']), r['households'])
@@ -860,19 +882,15 @@ class EstateEventTests(unittest.TestCase):
 class OverlayBeatTests(unittest.TestCase):
     """The 1825 map sketch laid over the modern outline (tools/lough_overlay.py) is a beat of its own."""
 
-    def test_druminnin_has_the_overlay_beat_after_the_1825_beat(self):
+    def test_an_estate_beat_with_a_sketch_makes_an_overlay_beat(self):
         import tools.build_story as bs
-        from tools import events as bt
-        ov = bs.load_overlay('druminnin')
-        self.assertIsNotNone(ov)
-        evs = bt.estate_events(bt.ROOT / 'townlands' / 'druminnin', 'Druminnin')
-        place = {'townland': 'druminnin', 'name': 'Druminnin'}
-        b = bs.overlay_beat(evs[0], place, ov)
-        self.assertEqual(b['id'], 'druminnin:beat:estate:1825-map')
-        self.assertEqual(b['overlay']['file'], 'lough-1825-overlay.png')
-        s, w = b['overlay']['bounds'][0]
-        n, e = b['overlay']['bounds'][1]
-        self.assertTrue(s < 54.6823 < n and w < -8.0183 < e)       # the townland lies inside the picture
+        ov = {'year': '1825', 'file': 'sketch-overlay.png', 'credit': 'A made-up credit.',
+              'bounds': {'south': 54.67, 'west': -8.03, 'north': 54.69, 'east': -8.01}}
+        place = {'townland': 'alpha', 'name': 'Alpha'}
+        b = bs.overlay_beat(estate(1825, 17, 22), place, ov)
+        self.assertEqual(b['id'], 'alpha:beat:estate:1825-map')
+        self.assertEqual(b['overlay']['file'], 'sketch-overlay.png')
+        self.assertEqual(b['overlay']['bounds'], [[54.67, -8.03], [54.69, -8.01]])
         self.assertEqual(b['media'], [])
         self.assertNotIn('\u2014', b['caption'])
 
@@ -896,13 +914,17 @@ class FamilyBeatTests(unittest.TestCase):
                          'The families of Cullionboy')
 
     def test_every_family_beats_row_makes_an_event(self):
-        import csv
         from tools import events as bt
-        evs = bt.family_events(bt.ROOT / 'townlands' / 'druminnin', 'Druminnin')
-        with open(bt.ASSOC_DIR / 'druminnin_family_beats.csv', encoding='utf-8-sig', newline='') as fh:
-            rows = list(csv.DictReader(fh))
-        self.assertEqual(len(evs), len(rows))
-        self.assertGreater(len(evs), 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'alpha_family_beats.csv').write_text(
+                'sort,families,caption\n'
+                '1855-01-01,Zzalpha,The Zzalpha family held land.\n'
+                '1855-01-02,Zzbeta;Zzgamma,Two families shared a holding.\n', encoding='utf-8')
+            with mock.patch.object(bt, 'ASSOC_DIR', Path(tmp)):
+                evs = bt.family_events(Path(tmp) / 'alpha', 'Alpha')
+        self.assertEqual([e['id'] for e in evs], ['alpha:family:01', 'alpha:family:02'])
+        self.assertEqual(evs[1]['title'], 'The Zzbeta and Zzgamma families')
+        self.assertEqual(evs[0]['text'], 'The Zzalpha family held land.')
 
     def test_a_case_without_a_family_beats_file_has_none(self):
         from tools import events as bt
@@ -1618,7 +1640,22 @@ class BlankAndPlaceholderSurnamesAreNotFamilies(unittest.TestCase):
         self.assertFalse(sf._named('Unresolved'))
         self.assertTrue(sf._named('Gildea'))
 
-    def test_blank_surname_is_not_counted_in_donegal_or_unresolved_in_druminnin(self):
-        from tools import story_families as sf, build
-        for slug, count in (('donegal', 8), ('druminnin', 19)):
-            self.assertEqual(sf.names(build.case_dir(slug, build.ROOT))['families'], count)
+    def test_blank_and_unresolved_surnames_are_not_counted(self):
+        import csv
+        from tools import events as bt, story_families as sf
+        cols = ['source_date', 'source', 'holding_id', 'forename_as_written', 'surname_as_written',
+                'yearly_rent', 'notes', 'interpreted_surname']
+        rows = [('1825', 'Map', '1', 'A', 'Zzalpha', '', '', 'Zzalpha'),
+                ('1825', 'Map', '2', 'B', 'x', '', '', 'unresolved'),
+                ('1825', 'Map', '3', 'C', 'x', '', '', '')]
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(Path(tmp) / 'alpha_holdings_observations.csv', 'w', encoding='utf-8', newline='') as fh:
+                w = csv.writer(fh)
+                w.writerow(cols)
+                w.writerows(rows)
+            base = Path(tmp) / 'alpha'
+            (base / 'records').mkdir(parents=True)
+            head = lambda sur: {'h': 1, 's': sur, 'f': 'X', 'a': 40, 'x': 'M', 'r': 'Head', 'm': '', 'o': '', 'i': 0, 'ref': 'r'}
+            (base / 'records' / 'census.json').write_text(json.dumps({'1901': [head('Zzbeta'), head('')]}), encoding='utf-8')
+            with mock.patch.object(bt, 'ESTATE_DIR', Path(tmp)):
+                self.assertEqual(sf.names(base)['families'], 2)     # Zzalpha and Zzbeta only

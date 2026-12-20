@@ -1,21 +1,53 @@
-"""The record summary shown on index cards (tools/build.py case_summary)."""
+"""The record summary shown on index cards (tools/build.py case_summary).
+Every case here is a small made-up folder in a temporary directory, so no real research file is read."""
 import datetime
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools import build
+from tools import events as bt
 
 TODAY = datetime.date(2026, 11, 23)
+KEY = next(iter(bt.REGISTERS))
+
+
+def person(n):
+    return {'h': n, 's': 'Zzalpha', 'f': 'P', 'a': 30, 'r': 'Head'}
 
 
 class CaseSummaryTests(unittest.TestCase):
-    def summary(self, slug, label):
-        return dict(build.case_summary(build.ROOT / 'townlands' / slug, label, TODAY))
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name) / 'alpha'
+        (self.base / 'records').mkdir(parents=True)
+
+    def census(self, years):
+        (self.base / 'records' / 'census.json').write_text(
+            json.dumps({y: [person(i) for i in range(n)] for y, n in years.items()}), encoding='utf-8')
+
+    def transcribed(self, n=3):
+        (self.base / 'content.json').write_text(
+            json.dumps({'griffiths': {'rows': [{'occ': 'Zzalpha'}] * n}}), encoding='utf-8')
+
+    def index_only(self, n=2):
+        (self.base / 'records' / 'griffiths_index.json').write_text(
+            json.dumps({'rows': [{'role': 'occupier'}] * n}), encoding='utf-8')
+
+    def summary(self, baptisms=(), marriages=()):
+        with mock.patch.object(bt, 'baptism_events', return_value=(list(baptisms), [])), \
+             mock.patch.object(bt, 'marriage_events', return_value=(list(marriages), [])):
+            return dict(build.case_summary(self.base, 'Alpha', TODAY))
 
     def test_a_studied_case_lists_every_source_it_holds(self):
-        s = self.summary('cullionboy', 'Cullionboy')
+        self.census({'1901': 4, '1911': 3, '1926': 2})
+        self.transcribed()
+        (self.base / 'media').mkdir()
+        (self.base / 'media' / 'media.csv').write_text('file,scope\na.jpg,\n', encoding='utf-8')
+        s = self.summary(baptisms=[{'register': KEY}])
         self.assertEqual(list(s), ['Census', "Griffith's Valuation", 'Parish register', 'Images'])
         self.assertTrue(s['Census'].startswith('1901 ('))
         self.assertIn('1911', s['Census'])
@@ -23,33 +55,32 @@ class CaseSummaryTests(unittest.TestCase):
         self.assertIn('transcribed', s["Griffith's Valuation"])
 
     def test_census_counts_match_the_returns(self):
-        census = json.loads((build.ROOT / 'townlands' / 'aghlem' / 'records' / 'census.json').read_text(encoding='utf-8'))
-        s = self.summary('aghlem', 'Aghlem')
-        self.assertIn('1901 (%d people)' % len(census['1901']), s['Census'])
-        self.assertIn('1926 (%d)' % len(census['1926']), s['Census'])
+        self.census({'1901': 4, '1926': 2})
+        s = self.summary()
+        self.assertEqual(s['Census'], '1901 (4 people), 1926 (2)')
 
     def test_a_case_with_only_an_index_says_index_not_transcribed(self):
-        self.assertIn('in the index', self.summary('carnbeagh-north', 'Carnbeagh North')["Griffith's Valuation"])
+        self.index_only()
+        self.assertIn('in the index', self.summary()["Griffith's Valuation"])
 
     def test_a_transcribed_case_does_not_say_index(self):
-        self.assertNotIn('in the index', self.summary('druminnin', 'Druminnin')["Griffith's Valuation"])
+        self.transcribed()
+        self.index_only()
+        self.assertNotIn('in the index', self.summary()["Griffith's Valuation"])
 
     def test_baptisms_are_the_published_ones(self):
-        from tools import events as bt
-        n = len(bt.baptism_events('Cullionboy', TODAY)[0])
-        self.assertEqual(self.summary('cullionboy', 'Cullionboy')['Parish register'], '%d baptisms, Tawnawilly (NLI)' % n)
+        s = self.summary(baptisms=[{'register': KEY}, {'register': KEY}])
+        self.assertEqual(s['Parish register'], '2 baptisms, %s (NLI)' % bt.REGISTERS[KEY]['parish'])
 
     def test_a_place_record_alone_has_no_lines(self):
-        with tempfile.TemporaryDirectory() as d:
-            base = Path(d) / 'nowhere'
-            base.mkdir()
-            (base / 'place.json').write_text('{"name_en": "Nowhere"}', encoding='utf-8')
-            self.assertEqual(build.case_summary(base, 'Nowhere', TODAY), [])
+        (self.base / 'place.json').write_text('{"name_en": "Nowhere"}', encoding='utf-8')
+        self.assertEqual(self.summary(), {})
 
     def test_no_em_dashes(self):
-        for slug in ('cullionboy', 'clogher', 'aghlem'):
-            for k, v in self.summary(slug, slug.title()).items():
-                self.assertNotIn(chr(0x2014), k + v)
+        self.census({'1901': 4, '1911': 3})
+        self.transcribed()
+        for k, v in self.summary(baptisms=[{'register': KEY}]).items():
+            self.assertNotIn(chr(0x2014), k + v)
 
 
 if __name__ == '__main__':
