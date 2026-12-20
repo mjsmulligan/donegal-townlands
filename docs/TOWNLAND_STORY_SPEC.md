@@ -14,7 +14,7 @@ Change templates and inputs, never built output. `--all` writes only cases that 
 
 ## Story shape
 
-A beat is one moment with a caption, a time, a place, evidence and a certainty (`stated`, `accepted` or `possible`). Beats are generated from records; none is written by hand except the authored captions below.
+A beat is one moment with a caption, a time, a place, evidence and a certainty (`stated` or `possible`). Beats are generated from records; none is written by hand except the authored captions below.
 
 1. The townland: title, then the estate, valuation, parish register and census milestones that have evidence, and dated photographs.
 2. Closing card, where the exploration hub opens.
@@ -49,7 +49,7 @@ The teller is a local seanchaí: unhurried, warm, speaking to people who know no
 
 Certainty depends on the research question, not the provenance:
 
-- `stated` or `accepted`: tell it plainly.
+- `stated`: tell it plainly.
 - `possible`: say "possibly" exactly once, at the point of the link. No other hedge is allowed.
 - Where two readings or households fit equally, build no link. A disputed register reading is told with the uncertain detail named in plain words.
 

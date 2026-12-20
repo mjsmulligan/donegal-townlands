@@ -907,7 +907,7 @@ class FamilyBeatTests(unittest.TestCase):
         beats = beats_of(doc)
         fams = [b for b in beats if b['kind'] == 'family']
         self.assertEqual(len(fams), 2)
-        self.assertTrue(all(b['evidence']['certainty'] == 'accepted' for b in fams))
+        self.assertTrue(all(b['evidence']['certainty'] == 'stated' for b in fams))
         kinds = [b['kind'] for b in beats]
         self.assertLess(kinds.index('valuation'), kinds.index('family'))
         self.assertEqual(doc['chapters'][[c['id'] for c in doc['chapters']].index('cullionboy:ch:families')]['title'],
