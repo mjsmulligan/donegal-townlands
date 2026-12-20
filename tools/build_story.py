@@ -30,7 +30,7 @@ SCHEMA = 1
 BAPTISM_MIN_AGE = bt.BAPTISM_MIN_AGE
 MARRIAGE_MIN_AGE = bt.MARRIAGE_MIN_AGE
 KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyhead': 1, 'family': 2, 'baptism': 2, 'marriage': 2, 'familycivil': 2, 'civil': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'householdindex': 3, 'household': 4, 'photo': 5, 'closing': 9}
-CERTAINTY = ('stated', 'accepted', 'possible')
+CERTAINTY = ('stated', 'possible')
 CAMERAS = ('parish', 'townland', 'household')
 
 # The cover of the Tawnawilly parish register, one image for the whole parish. It belongs to the parish, not to
@@ -279,7 +279,7 @@ def estate_transcript(ev):
 
 def family_beat(ev, place):
     key = ev['id'].rsplit(':', 1)[1]
-    return beat('family', key, f"{place['townland']}:ch:families", ev, ev['text'], place, certainty='accepted',
+    return beat('family', key, f"{place['townland']}:ch:families", ev, ev['text'], place, certainty='stated',
                 basis=ev['association']['basis'], events=[ev['id']])
 
 
@@ -658,7 +658,7 @@ def family_head_beat(t, place):
     span = f'from {first} to {last}' if first != last else f'in {first}'
     cap = f"The {t['label']} family appear in the records {span}." + civil_sentence(t)
     b = beat('familyhead', t['id'].rsplit(':', 1)[1], f"{place['townland']}:ch:{t['key']}", pe,
-             cap, place, certainty='accepted',
+             cap, place, certainty='stated',
              basis='census_surname', events=[pe['id']] + [e['id'] for e in t.get('civil', []) if not e['civil']['doubt']])
     b['time']['label'] = f"The {t['label']} family"
     return b
@@ -675,7 +675,7 @@ def family_census_beat(ev, place, thread):
     named = [f for f in groups[0][1] if f] if len(groups) == 1 and not ev.get('unclear_heads') else []
     cap += f', headed by {sf._heads_phrase(named)}.' if named else '.'
     key = ev['id'].split(':familycensus:')[1].replace(':', '-')
-    b = beat('familycensus', key, f"{place['townland']}:ch:{thread['key']}", ev, cap, place, certainty='accepted',
+    b = beat('familycensus', key, f"{place['townland']}:ch:{thread['key']}", ev, cap, place, certainty='stated',
              basis=ev['association']['basis'], events=[ev['id']])
     if tr := census_household_transcript(ev, town):
         b['transcript'] = tr         # the household as returned, names scrolling above the caption; no image
