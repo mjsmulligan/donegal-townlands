@@ -319,7 +319,7 @@ def surname_evidence(obs):
         found_leads = se.place_leads(index, place, surname)
         if found_leads:
             lines.append(f'place lead for {place!r} ({surname}, {", ".join(sorted(set(rows)))}): ' + '; '.join(
-                f'{n} (spelling {r:.2f}, {surname} held there in {h} records)' if h else f'{n} (spelling {r:.2f}, {surname} not held there)'
+                f'{n} (score {r:.2f}, {surname} held there in {h} records)' if h else f'{n} (score {r:.2f}, {surname} not held there)'
                 for n, r, h in found_leads))
     return lines
 

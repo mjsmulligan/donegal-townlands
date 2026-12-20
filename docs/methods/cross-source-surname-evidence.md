@@ -124,7 +124,7 @@ Not yet covered:
 - Neighbouring townlands, estate and school records.
 - A difference is listed only where two other sources agree for the same townland, and by spelling likeness, not letter shapes.
 
-`tools/civil_add.py` prints `evidence_line` for each new surname no dictionary row holds, at the dry run.
+`tools/civil_add.py` prints `evidence_line` for each new surname no dictionary row holds, and `place_leads` (candidate townlands for a residence that matches none, ranked by the person's surname held there) at the dry run.
 
 `tools/register_surname_check.py` (method section 4A) still screens whole registers. Both tools leave out census rows of another DED, such as Magheraclogher in the Clogher files, using `attach_census.row_in_ded`.
 

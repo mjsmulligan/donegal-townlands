@@ -37,7 +37,13 @@ All four provenance values are accepted. No row has to be checked against an ori
    first comma when the whole text matches nothing; the cell is kept as written. The dry run also prints a line of local
    evidence for each surname no dictionary row holds (`tools/surname_evidence.py`, `docs/methods/cross-source-surname-evidence.md`):
    how many census, Griffith's, register and civil records hold it, for the row's townland and parish, or, where the
-   residence is not matched, which townlands hold it most. The evidence informs the review and never blocks a row. A place
+   residence is not matched, which townlands hold it most. The evidence informs the review and never blocks a row.
+   The townland list covers the townlands around the three parishes, so a residence that matches none is most likely a
+   misreading or a spelling by ear, and the dry run prints candidate townlands for it ("place lead"): held names and
+   aliases scored by spelling or by a rough sound key, ranked first by whether the person's surname is held there. A lead
+   is never applied. Re-read the cell on the image with the candidates in hand, as an expert transcriber would, and put
+   what was seen and what was inferred in `comment` (a reading that context settled is context-assisted). A spelling the
+   user agrees goes to `data/reference/place_aliases.csv`. A place
    spelling (`data/reference/place_aliases.csv`) or a surname variant (`data/reference/surname_variants.csv`) is
    added only after it has been discussed with the user and agreed.
 6. **Apply**: the same command with `--apply`. It writes the rows, logs the batch in `batches.csv` and rebuilds

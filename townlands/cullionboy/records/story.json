@@ -97,6 +97,47 @@
    ]
   },
   {
+   "id": "cullionboy:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "cullionboy:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "cullionboy:ch:civil",
+     "time": {
+      "label": "1864 to 1949",
+      "iso": "1864",
+      "sort": "1864-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cullionboy",
+      "name": "Cullionboy",
+      "logainm_id": "13967",
+      "lat": 54.685502,
+      "lon": -7.975892,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cullionboy:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Cullionboy in four marriages, between 1864 and 1949.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cullionboy:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "cullionboy:ch:register",
    "title": "The parish register",
    "beats": [
@@ -135,47 +176,6 @@
       "certainty": "stated"
      },
      "duration_ms": 11000,
-     "audio": null
-    }
-   ]
-  },
-  {
-   "id": "cullionboy:ch:civil",
-   "title": "Civil records",
-   "beats": [
-    {
-     "id": "cullionboy:beat:civil:summary",
-     "kind": "civil",
-     "chapter": "cullionboy:ch:civil",
-     "time": {
-      "label": "1880 to 1949",
-      "iso": "1880",
-      "sort": "1880-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "cullionboy",
-      "name": "Cullionboy",
-      "logainm_id": "13967",
-      "lat": 54.685502,
-      "lon": -7.975892,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "cullionboy:civil:summary"
-     },
-     "caption": "The civil records gathered so far name Cullionboy in three marriages, between 1880 and 1949.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "cullionboy:civil:summary"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 6000,
      "audio": null
     }
    ]
@@ -4119,12 +4119,13 @@
       "stage": "map",
       "open_card": "cullionboy:familypresence:12"
      },
-     "caption": "The Kelly family appear in the records from 1855 to 1949. The civil registers add two marriages, from 1910 to 1949.",
+     "caption": "The Kelly family appear in the records from 1855 to 1949. The civil registers add three marriages, from 1864 to 1949.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "cullionboy:familypresence:12",
+       "cullionboy:civil:CIV-M-donegal-1864-004:groom",
        "cullionboy:civil:CIV-M-donegal-1910-221:groom",
        "cullionboy:civil:CIV-M-donegal-1949-081:bride"
       ],
@@ -4133,6 +4134,101 @@
      },
      "duration_ms": 8400,
      "audio": null,
+     "thread": {
+      "id": "cullionboy:family:12",
+      "label": "Kelly"
+     }
+    },
+    {
+     "id": "cullionboy:beat:familycivil:12-1864-marriage-civ-m-donegal-1864-004-stated",
+     "kind": "familycivil",
+     "chapter": "cullionboy:ch:family-12",
+     "time": {
+      "label": "7 February 1864",
+      "iso": "1864-02-07",
+      "sort": "1864-02-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "cullionboy",
+      "name": "Cullionboy",
+      "logainm_id": "13967",
+      "lat": 54.685502,
+      "lon": -7.975892,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cullionboy:civil:CIV-M-donegal-1864-004:groom"
+     },
+     "caption": "Thomas Kelly married Margaret Carr on 7 February 1864.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cullionboy:civil:CIV-M-donegal-1864-004:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1864, entry 4",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "7th February 1864",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Killymard",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Thomas Kelly, age 24, Bachelor, Farmer, Cullinboy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "John Kelly, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Margaret Carr, age 24, Spinster, Friary",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Patrick Carr, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Thomas Daly C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Mick Keeran and Daniel Murray",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "cullionboy:family:12",
       "label": "Kelly"
