@@ -191,6 +191,35 @@ def evidence_line(index, surname, townland_ids=(), exclude=()):
     return "; ".join(parts)
 
 
+def place_leads(index, place, surname, limit=3, cutoff=0.6, exclude=()):
+    """Townlands a residence as written may stand for, as leads for the user (never applied).
+
+    Candidates are held townland names and aliases whose spelling is close to the part before the first comma, ranked
+    first by whether the person's own surname is held there (records, as in `lookup`) and then by spelling closeness.
+    Returns [(townland name, spelling ratio, records of the surname there)]. The image decides which readings are
+    possible, so a lead with no surname support is still a lead."""
+    head = pm.key((place or '').split(',', 1)[0])
+    if not head:
+        return []
+    records = index.usable(exclude)
+    key = rsc.skey(surname or '')
+    names = {tid: pm.key(r['name_en']) for tid, r in index.townlands.items()}
+    best = {}
+    for tid, k in names.items():
+        best[tid] = difflib.SequenceMatcher(None, head, k).ratio()
+    for a in pm.aliases().values():
+        if a['logainm_id'] in index.townlands:
+            r = difflib.SequenceMatcher(None, head, pm.key(a['alias'])).ratio()
+            best[a['logainm_id']] = max(best.get(a['logainm_id'], 0), r)
+    out = []
+    for tid, ratio in best.items():
+        if ratio >= cutoff:
+            held = len({(r.source, r.ref) for r in records if r.townland == tid and index.same(key, r.key)}) if key else 0
+            out.append((index.townlands[tid]['name_en'], round(ratio, 2), held))
+    out.sort(key=lambda x: (x[2] == 0, -x[1], -x[2]))
+    return out[:limit]
+
+
 def show(counts):
     return f"{sum(counts.values())} (" + ", ".join(f"{s} {n}" for s, n in counts.items()) + ")" if counts else "none"
 

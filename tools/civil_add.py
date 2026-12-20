@@ -310,7 +310,18 @@ def surname_evidence(obs):
             ids = found.setdefault(s, set())
             if o['logainm_id'] and o['role'] in ('groom', 'bride'):
                 ids.add(o['logainm_id'])
-    return [f'{s}: ' + se.evidence_line(index, s, ids) for s, ids in sorted(found.items(), key=lambda kv: kv[0].casefold())]
+    lines = [f'{s}: ' + se.evidence_line(index, s, ids) for s, ids in sorted(found.items(), key=lambda kv: kv[0].casefold())]
+    leads = {}
+    for o in obs:
+        if o['role'] in ('groom', 'bride') and o['place_as_written'] and o['place_status'] == 'unmatched':
+            leads.setdefault((o['place_as_written'], o['surname_as_recorded']), []).append(o['row_id'])
+    for (place, surname), rows in sorted(leads.items(), key=lambda kv: kv[0][0].casefold()):
+        found_leads = se.place_leads(index, place, surname)
+        if found_leads:
+            lines.append(f'place lead for {place!r} ({surname}, {", ".join(sorted(set(rows)))}): ' + '; '.join(
+                f'{n} (spelling {r:.2f}, {surname} held there in {h} records)' if h else f'{n} (spelling {r:.2f}, {surname} not held there)'
+                for n, r, h in found_leads))
+    return lines
 
 
 def apply_plan(plan, directory):
