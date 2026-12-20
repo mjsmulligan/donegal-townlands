@@ -49,15 +49,36 @@ class SurveyTests(unittest.TestCase):
         self.assertEqual(r['tier'], 'error')
         self.assertIn('not built', r['note'])
 
-    def test_cullionboy_is_a_full_case_with_a_story(self):
-        r = dr.survey_case('cullionboy', TODAY)
+    def survey(self, events, authored=False, census_rows=None):
+        """survey_case over a made-up case 'alpha': the collected inputs are supplied, nothing real is read."""
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from tests.test_build_story import PLACE
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / 'townlands' / 'alpha'
+            (base / 'records').mkdir(parents=True)
+            if authored:
+                (base / 'content.json').write_text('{}', encoding='utf-8')
+            if census_rows:
+                (base / 'records' / 'census.json').write_text(json.dumps(census_rows), encoding='utf-8')
+            inputs = {'place': PLACE, 'feed': {'events': events, 'skipped': []}, 'display': 'Alpha',
+                      'found': {'rows': []}, 'args': ('Alpha', 'alpha', PLACE, events)}
+            with mock.patch.object(dr, 'ROOT', Path(tmp)), mock.patch.object(dr.bd, 'collect', return_value=(inputs, [])):
+                return dr.survey_case('alpha', TODAY)
+
+    def test_a_full_case_has_a_story(self):
+        from tests.test_build_story import FULL, baptism
+        events = FULL + [baptism(2, '1860-01-01', 'Pat')]
+        r = self.survey(events, authored=True)
         self.assertEqual(r['tier'], 'A full')
         self.assertTrue(r['has_story'])
-        self.assertGreater(r['beats'], 5)
+        self.assertGreater(r['beats'], 3)
         self.assertEqual(r['beats'], sum(r['beats_' + k] for k in dr.KINDS))
 
-    def test_a_logainm_only_case_has_no_story(self):
-        r = dr.survey_case('meenabrock', TODAY)
+    def test_a_place_only_case_has_no_story(self):
+        r = self.survey([])
         self.assertEqual(r['tier'], 'F thin')
         self.assertFalse(r['has_story'])
         self.assertEqual(r['beats'], 1)

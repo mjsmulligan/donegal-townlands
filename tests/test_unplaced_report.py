@@ -70,10 +70,23 @@ class Report(unittest.TestCase):
         self.assertTrue(r['example_rows'].endswith('(and 2 more)'))
 
 
-class RealData(unittest.TestCase):
-    def test_drumhome_residences_are_checked_with_the_parish_check(self):
-        rows = ur.drumhome_rows()
-        self.assertTrue(rows)
+class DrumhomeResidences(unittest.TestCase):
+    """The Drumhome rows list every residence the parish check does not place. The files and the check are made up."""
+
+    def test_only_residences_the_parish_check_does_not_place_are_listed(self):
+        with tempfile.TemporaryDirectory() as d:
+            raw = Path(d)
+            write(raw / 'drumhome_baptisms_raw.csv', ['row_id', 'reading_1'],
+                  [['B1', 'a | b | c | d | e | Zzplaced'], ['B2', 'a | b | c | d | e | Zzmissing'],
+                   ['B3', 'a | b | c | d | e | Zzmissing']])
+            write(raw / 'drumhome_marriages_raw.csv', ['row_id', 'reading_1'],
+                  [['M1', 'R: Zzambiguous'], ['M2', 'R: Zzexternal']])
+            verdicts = {'Zzplaced': ('in_parish', '', 1.0), 'Zzexternal': ('external', '', 1.0),
+                        'Zzmissing': ('unmatched', 'Zzmissin', 0.9), 'Zzambiguous': ('ambiguous', '', 0.5)}
+            with mock.patch.object(ur, 'DRH_RAW', raw), mock.patch.object(ur.rpc, 'load', return_value={}), \
+                    mock.patch.object(ur.rpc, 'classify', side_effect=lambda value, ctx: verdicts[value]):
+                rows = ur.drumhome_rows()
+        self.assertEqual({r['place_as_written']: r['count'] for r in rows}, {'Zzmissing': 2, 'Zzambiguous': 1})
         self.assertTrue(all(r['source'].startswith('Drumhome') for r in rows))
         self.assertNotIn('in_parish', {r['reason'] for r in rows})
 

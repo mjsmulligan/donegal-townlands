@@ -48,11 +48,6 @@ class Helpers(unittest.TestCase):
 
 
 class Outputs(unittest.TestCase):
-    def test_committed_outputs_match_a_rebuild(self):
-        for kind in ("baptisms", "marriages"):
-            committed = (NORM / f"tawnawilly_{kind}_normalised.csv").read_text(encoding="utf-8")
-            self.assertEqual(committed, bn.build(kind), f"{kind} out of date: run build_normalised.py")
-
     def test_one_row_per_raw_row_in_order(self):
         for kind in ("baptisms", "marriages"):
             raw = rows(RAW / f"tawnawilly_{kind}_raw.csv")
@@ -66,16 +61,6 @@ class Outputs(unittest.TestCase):
         self.assertEqual(norm["TAW-B-p008-r76"]["sponsor1"], "Bernard McGoldrick")
         self.assertEqual(norm["TAW-B-p008-r76"]["raw_status"], "resolved")
         self.assertTrue(raw["TAW-B-p008-r76"]["resolved_reading"])
-
-    def test_every_override_points_at_a_real_row_and_field(self):
-        ids = {}
-        for kind in ("baptisms", "marriages"):
-            for r in rows(NORM / f"tawnawilly_{kind}_normalised.csv"):
-                ids[r["row_id"]] = r
-        for o in rows(NORM / "overrides.csv"):
-            self.assertIn(o["row_id"], ids)
-            self.assertIn(o["field"], ids[o["row_id"]])
-            self.assertTrue(o["basis"].strip(), o["row_id"])
 
     def test_dates_are_iso(self):
         import re
@@ -124,13 +109,3 @@ class OpenPoints(unittest.TestCase):
         r = self.raw(self.ONE, self.ONE.replace("13", "15"))
         r["status"] = "agreed"
         self.assertEqual(bn.open_points(r, self.rules), [])
-
-
-class TownBaptisms(unittest.TestCase):
-    def test_baptisms_written_as_the_town_carry_the_town_id_not_the_townland(self):
-        """A place read as Donegal Town takes the Logainm town ID 1414072 from a settlement rule; the townland Donegal
-        (14030) is a different place and is never used for them."""
-        town = [r for r in rows(NORM / "tawnawilly_baptisms_normalised.csv") if r["townland"] == "Donegal Town"]
-        assert len(town) >= 56
-        assert {r["logainm_id"] for r in town} == {"1414072"}
-        assert not any(r["logainm_id"] == "14030" and r["townland"] == "Donegal Town" for r in town)

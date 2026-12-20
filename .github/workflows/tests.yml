@@ -21,14 +21,15 @@ jobs:
         run: python -m pytest -q tests
       - name: Validate the repository
         run: python tools/validate.py
-      - name: Check the generated story files are up to date
+      - name: Check the generated story files and index page are up to date
         run: |
           python tools/build_story.py --all > /dev/null
+          python tools/build.py > /dev/null
           if [ -n "$(git status --porcelain)" ]; then
             echo "These generated files are out of date:"
             git status --porcelain
             echo
-            echo "Run: python tools/build_story.py --all   and commit the result."
+            echo "Run: python tools/build_story.py --all and python tools/build.py, then commit the result."
             echo "If a merge conflicted in one of them, do not edit it by hand. Take either side, run the command, commit."
             exit 1
           fi

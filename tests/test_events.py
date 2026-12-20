@@ -208,8 +208,33 @@ class NormalisedBaptismTests(unittest.TestCase):
 
 
 class RealCaseTests(unittest.TestCase):
-    def test_cullionboy_feed_is_ordered_and_needs_no_links(self):
-        feed = bt.events_for('cullionboy', TODAY)
+    """events_for over made-up cases in a temporary folder (the Clogher tests below still read the real files)."""
+
+    def feed(self, slug, census=(), valuation=False):
+        import json
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            base = root / 'townlands' / slug
+            (base / 'records').mkdir(parents=True)
+            (base / 'place.json').write_text(json.dumps({'name_en': slug.title()}), encoding='utf-8')
+            if census:
+                people = [{'h': 1, 's': 'Zzalpha', 'f': 'Pat', 'a': 40, 'r': 'Head'}]
+                (base / 'records' / 'census.json').write_text(json.dumps({y: people for y in census}), encoding='utf-8')
+            if valuation:
+                (base / 'records' / 'griffiths_index.json').write_text(
+                    json.dumps({'rows': [{'role': 'occupier', 'listing_url': ''}], 'griffiths_place_id': '1'}), encoding='utf-8')
+            bap = {'id': f'{slug}:baptism:1', 'type': 'baptism', 'date': {'kind': 'exact', 'label': '1 May 1860', 'iso': '1860-05-01'},
+                   'sort': '1860-05-01', 'title': 'Baptism of Pat', 'text': '', 'people': [], 'media': [],
+                   'association': {'basis': 'page_place', 'label': 'Written as ' + slug.title() + '.'},
+                   'source': {'label': 'Register', 'url': '', 'reference': '1'}, 'register': 'tawnawilly'}
+            with mock.patch.object(bt, 'ROOT', root), \
+                    mock.patch.object(bt, 'baptism_events', return_value=([bap], [])), \
+                    mock.patch.object(bt, 'marriage_events', return_value=([], [])):
+                return bt.events_for(slug, TODAY)
+
+    def test_a_feed_is_ordered_and_needs_no_links(self):
+        feed = self.feed('alpha', census=('1901', '1911'), valuation=True)
         keys = [(e['sort']) for e in feed['events']]
         self.assertEqual(keys, sorted(keys))
         types = {e['type'] for e in feed['events']}
@@ -219,8 +244,8 @@ class RealCaseTests(unittest.TestCase):
             self.assertNotIn('person_id', e)
             self.assertNotIn('family', e)
 
-    def test_every_real_event_has_a_media_field_and_nothing_undated(self):
-        feed = bt.events_for('cullionboy', TODAY)
+    def test_every_event_has_a_media_field_and_nothing_undated(self):
+        feed = self.feed('alpha', census=('1901',), valuation=True)
         for e in feed['events']:
             self.assertIn('media', e)
             self.assertTrue(e['date']['label'])
@@ -239,19 +264,16 @@ class RealCaseTests(unittest.TestCase):
             self.assertIn('Clogher.', e['association']['label'])
             self.assertTrue(e['title'].startswith('Baptism of '))
 
-    def test_goladoo_is_a_place_only_case_with_no_valuation_and_no_photo(self):
-        feed = bt.events_for('goladoo', TODAY)
+    def test_a_place_only_case_has_no_valuation(self):
+        feed = self.feed('beta', census=('1901', '1911', '1926'))
         types = [e['type'] for e in feed['events']]
-        self.assertEqual(feed['town']['name'], 'Goladoo')
+        self.assertEqual(feed['town']['name'], 'Beta')
         self.assertNotIn('valuation', types)
         self.assertEqual(types.count('census'), 3)
-        self.assertEqual(types.count('baptism'), 11)     
-        for e in feed['events']:
-            if e['type'] == 'baptism':
-                self.assertIn('Goladoo.', e['association']['label'])
+        self.assertEqual(types.count('baptism'), 1)
 
     def test_valuation_is_approximate(self):
-        feed = bt.events_for('cullionboy', TODAY)
+        feed = self.feed('alpha', valuation=True)
         val = [e for e in feed['events'] if e['type'] == 'valuation'][0]
         self.assertEqual(val['date']['label'], 'The 1850s')
         self.assertTrue(val['approximate_sort'])

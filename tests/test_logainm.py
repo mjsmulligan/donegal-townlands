@@ -160,16 +160,5 @@ class LogainmTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 logainm.read_corrections(path)
 
-    def test_committed_place_table_carries_every_verified_correction(self):
-        rows = {str(r["logainm_id"]): r for r in logainm.read_places()}
-        for c in logainm.read_corrections():
-            self.assertEqual(rows[c["logainm_id"]][c["field"]], c["corrected_value"], c["name_en"])
-
-    def test_committed_place_table_has_a_row_for_every_ded_a_townland_names(self):
-        rows = logainm.read_places()
-        self.assertEqual(logainm.missing_parents(rows), [],
-                         "re-run the Logainm snapshot workflow with these DED ids so their rows are added")
-
-
 if __name__ == "__main__":
     unittest.main()

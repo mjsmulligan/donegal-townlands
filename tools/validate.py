@@ -10,6 +10,8 @@
    ids, evidence ids, dashes, hedge words and numbers (docs/TOWNLAND_STORY_SPEC.md).
 8. Civil records: data/source/civil_records (tools/civil_records.py, WP24), and the derived
    data/processed/civil_records files against a fresh build (tools/civil_observations.py).
+9. Place aliases, and committed data with no tool of its own: Ballintra labels, civil file format and beat panels,
+   DED and townland outlines, the place table, register aliases and the normalised register files (tools/data_checks.py).
 Exit code 1 on any failure.
 """
 import csv
@@ -28,6 +30,8 @@ import build_story
 import civil_records
 import civil_observations
 import attach_urban
+import place_match
+import data_checks
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 THIS = datetime.date.today().year
@@ -88,6 +92,11 @@ bad += build_story.check_repo()
 bad += civil_records.check_repo()
 # Stage 2: the derived observation files equal a fresh build, and the place and batch reference files are well formed.
 bad += civil_observations.check_repo()
+bad += civil_observations.check_questions()
+
+# Place aliases, and the committed data checks that have no tool of their own (tools/data_checks.py).
+bad += place_match.check()
+bad += data_checks.check_all()
 
 media_errors, media_warnings, media_summary = media.check_repo(ROOT)
 bad += media_errors

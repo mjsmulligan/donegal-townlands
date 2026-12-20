@@ -1,7 +1,7 @@
 """Tests for tools/parishes.py, the civil and Catholic parish layers of the map index.
 
 The places, cases and outlines are invented: unit squares side by side, so the merged shapes and label
-points can be checked by hand. The last test runs over the committed files.
+points can be checked by hand. The committed files are checked by tools/data_checks.py (run by validate.py).
 """
 import pathlib
 import sys
@@ -94,26 +94,6 @@ class ParishLayerTests(unittest.TestCase):
         self.assertNotIn("beta", out["townlands"])
         donegal = [f for f in out["civil"] if f["properties"]["name"] == "Donegal"][0]
         self.assertEqual(donegal["properties"]["count"], "1 of 73 townlands")
-
-
-class CommittedFileTests(unittest.TestCase):
-    def test_every_townland_in_a_listed_parish_has_a_catholic_parish(self):
-        import build
-        places = parishes.rows(parishes.PLACES / "places.csv")
-        cases = {r["logainm_id"]: r["case_path"].split("/")[-1] for r in parishes.rows(parishes.PLACES / "townland_cases.csv")}
-        listed = {r["civil_parish_id"] for r in parishes.rows(parishes.ROOT / "data/reference/civil_parishes.csv")}
-        outlines = build.load_outlines()
-        entries = [{"slug": cases[p["logainm_id"]], "outline": outlines.get(p["logainm_id"])}
-                   for p in places if p["place_type"] == "townland" and p["logainm_id"] in cases]
-        out = parishes.load(entries)
-        for p in places:
-            slug = cases.get(p["logainm_id"])
-            if slug and p["civil_parish_id"] in listed:
-                self.assertTrue(out["townlands"][slug]["catholic"], slug)
-        civil = {f["properties"]["name"] for f in out["civil"]}
-        self.assertLessEqual(civil, {"Donegal", "Drumhome", "Killymard"})
-        self.assertIn("Drumhome", civil)
-        self.assertIn("Drumhome", {f["properties"]["name"] for f in out["catholic"]})
 
 
 if __name__ == "__main__":

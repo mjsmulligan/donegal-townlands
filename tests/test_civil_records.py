@@ -154,9 +154,5 @@ class CivilRecordsTests(unittest.TestCase):
         self.assertEqual(cr.parse_id('CIV-D-prov-012'), ('D', 'prov', None, 12))
         self.assertIsNone(cr.parse_id('CIV-X-prov-1'))
 
-    def test_the_real_files_pass(self):
-        self.assertEqual(cr.check(), [])
-
-
 if __name__ == '__main__':
     unittest.main()

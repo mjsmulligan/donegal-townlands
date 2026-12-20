@@ -46,11 +46,6 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(self.features(build.index_page([E2], TEMPLATE)), [])
         self.assertIsNone(self.features(build.index_page([dict(E2, outline=self.OUTLINE)], TEMPLATE))[0]['geometry'])
 
-    def test_every_case_with_known_geography_is_on_the_published_map(self):
-        page = (build.ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
-        want = {e['slug'] for e in build.index_entries() if (e['lat'] and e['lng']) or e['outline']}
-        self.assertEqual({f['properties']['slug'] for f in self.features(page)}, want)
-
     def test_no_placeholder_left_and_credit_present(self):
         p = self.page()
         for ph in ('__MARK__', '__COUNT__', '__FOOTER__', '__GEOJSON__', '__CARDS__'):
@@ -139,12 +134,6 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(build.load_outlines(), {})
         finally:
             build.BOUNDARY_FILE = saved
-
-    def test_committed_outlines_are_keyed_by_logainm_id(self):
-        o = build.load_outlines()
-        self.assertIn('13967', o)                                # Cullionboy
-        self.assertIn(o['13967']['type'], ('Polygon', 'MultiPolygon'))
-
 
 if __name__ == '__main__':
     unittest.main()
