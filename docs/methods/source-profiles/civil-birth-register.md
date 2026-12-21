@@ -66,7 +66,7 @@ A cell holds the printed column as written. Where one printed column holds sever
 
 ## 4. Transcription conventions
 
-These are the same as for marriages (the marriage profile's section 4): as written, no inline doubt markers, blanks and dashes left empty, ditto as `do` or `ditto mark`, struck words in `comment`, margin notes in `comment`. In addition:
+These are the same as for marriages (the marriage profile's section 4): as written, no inline doubt markers, blanks and dashes left empty, ditto as `do` or `ditto mark` (meaning the same as the previous answer in the record, see the marriage profile), struck words in `comment`, margin notes in `comment`. In addition:
 
 - **A struck and rewritten name.** The cell holds the reading that stands and `comment` records the struck word and where it sits ("Patrick struck out and written Anthony").
 - **A name added in the margin or an annotation** ("declaration received", a second signatory) goes in `comment`.
