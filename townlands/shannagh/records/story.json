@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Shannagh, in Irish Seanach. Here is the story of Shannagh and its 21 families, from August 1866 to 1926.",
+     "caption": "Shannagh, in Irish Seanach. Here is the story of Shannagh and its 22 families, from August 1866 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -88,6 +88,47 @@
       "certainty": "stated"
      },
      "duration_ms": 6800,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "shannagh:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "shannagh:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "shannagh:ch:civil",
+     "time": {
+      "label": "1888 to 1919",
+      "iso": "1888",
+      "sort": "1888-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "shannagh",
+      "name": "Shannagh",
+      "logainm_id": "13915",
+      "lat": 54.591727,
+      "lon": -8.044509,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "shannagh:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Shannagh in three births and one marriage, between 1888 and 1919.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "shannagh:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
      "audio": null
     }
    ]
@@ -3024,47 +3065,6 @@
    ]
   },
   {
-   "id": "shannagh:ch:civil",
-   "title": "Civil records",
-   "beats": [
-    {
-     "id": "shannagh:beat:civil:summary",
-     "kind": "civil",
-     "chapter": "shannagh:ch:civil",
-     "time": {
-      "label": "1910 to 1919",
-      "iso": "1910",
-      "sort": "1910-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "shannagh",
-      "name": "Shannagh",
-      "logainm_id": "13915",
-      "lat": 54.591727,
-      "lon": -8.044509,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "shannagh:civil:summary"
-     },
-     "caption": "The civil records gathered so far name Shannagh in three births, between 1910 and 1919.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "shannagh:civil:summary"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 6000,
-     "audio": null
-    }
-   ]
-  },
-  {
    "id": "shannagh:ch:1926",
    "title": "1926",
    "beats": [
@@ -3115,8 +3115,8 @@
      "chapter": "shannagh:ch:family-05",
      "time": {
       "label": "The Gallagher family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1888",
+      "sort": "1888-01-01",
       "approximate": true
      },
      "place": {
@@ -3131,18 +3131,114 @@
       "stage": "map",
       "open_card": "shannagh:familypresence:05"
      },
-     "caption": "The Gallagher family appear in the records from 1901 to 1926.",
+     "caption": "The Gallagher family appear in the records from 1888 to 1926. The civil registers add one marriage, in 1888.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "shannagh:familypresence:05"
+       "shannagh:familypresence:05",
+       "shannagh:civil:CIV-M-laghey-1888-016:groom"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "shannagh:family:05",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "shannagh:beat:familycivil:05-1888-marriage-civ-m-laghey-1888-016-stated",
+     "kind": "familycivil",
+     "chapter": "shannagh:ch:family-05",
+     "time": {
+      "label": "5 May 1888",
+      "iso": "1888-05-05",
+      "sort": "1888-05-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "shannagh",
+      "name": "Shannagh",
+      "logainm_id": "13915",
+      "lat": 54.591727,
+      "lon": -8.044509,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "shannagh:civil:CIV-M-laghey-1888-016:groom"
+     },
+     "caption": "Denis Gallagher married Mary McCafferty on 5 May 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "shannagh:civil:CIV-M-laghey-1888-016:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Laghey district, 1888, entry 16",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "5th May 1888",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of St Bridget",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Denis Gallagher, age full, Widower, Farmer, Shanagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Denis Gallagher, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary McCafferty, age full, Spinster, Servant, Shanagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "George McCafferty, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Patrick Daly P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Patrick Gallagher and Margaret Mullen",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "shannagh:family:05",
       "label": "Gallagher"
@@ -7814,6 +7910,147 @@
      "thread": {
       "id": "shannagh:family:15",
       "label": "McMullin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "shannagh:ch:family-22",
+   "title": "The McCaffrey family",
+   "beats": [
+    {
+     "id": "shannagh:beat:familyhead:22",
+     "kind": "familyhead",
+     "chapter": "shannagh:ch:family-22",
+     "time": {
+      "label": "The McCaffrey family",
+      "iso": "1888",
+      "sort": "1888-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "shannagh",
+      "name": "Shannagh",
+      "logainm_id": "13915",
+      "lat": 54.591727,
+      "lon": -8.044509,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "shannagh:familypresence:22"
+     },
+     "caption": "The McCaffrey family appear in the records in 1888. The civil registers add one marriage, in 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "shannagh:familypresence:22",
+       "shannagh:civil:CIV-M-laghey-1888-016:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "shannagh:family:22",
+      "label": "McCaffrey"
+     }
+    },
+    {
+     "id": "shannagh:beat:familycivil:22-1888-marriage-civ-m-laghey-1888-016-stated",
+     "kind": "familycivil",
+     "chapter": "shannagh:ch:family-22",
+     "time": {
+      "label": "5 May 1888",
+      "iso": "1888-05-05",
+      "sort": "1888-05-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "shannagh",
+      "name": "Shannagh",
+      "logainm_id": "13915",
+      "lat": 54.591727,
+      "lon": -8.044509,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "shannagh:civil:CIV-M-laghey-1888-016:bride"
+     },
+     "caption": "Mary McCafferty married Denis Gallagher on 5 May 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "shannagh:civil:CIV-M-laghey-1888-016:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Laghey district, 1888, entry 16",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "5th May 1888",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of St Bridget",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Denis Gallagher, age full, Widower, Farmer, Shanagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Denis Gallagher, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary McCafferty, age full, Spinster, Servant, Shanagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "George McCafferty, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Patrick Daly P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Patrick Gallagher and Margaret Mullen",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "shannagh:family:22",
+      "label": "McCaffrey"
      }
     }
    ]

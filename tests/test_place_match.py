@@ -30,6 +30,18 @@ class Resolve(unittest.TestCase):
         self.assertEqual(r('Nowhere'), ('', '', 'unmatched'))
         self.assertEqual(r(''), ('', '', ''))
 
+    def test_first_segment_is_opt_in_and_follows_the_same_rules(self):
+        plain = lambda t: pm.resolve(t, HELD, ALIASES)
+        seg = lambda t, **k: pm.resolve(t, HELD, ALIASES, first_segment=True, **k)
+        self.assertEqual(plain('Straness, Donegal'), ('', '', 'unmatched'))
+        self.assertEqual(seg('Straness, Donegal'), ('14300', 'Straness', 'exact'))
+        self.assertEqual(seg('Stranass, Barnesmore'), ('14300', 'Straness', 'alias'))
+        self.assertEqual(seg('Straness'), ('14300', 'Straness', 'exact'))
+        self.assertEqual(seg('Nowhere, Donegal'), ('', '', 'unmatched'))
+        self.assertEqual(seg(', Donegal'), ('', '', 'unmatched'))
+        self.assertEqual(seg('Tully, Donegal'), ('', '', 'ambiguous'))
+        self.assertEqual(seg('Tully, Donegal', prefer={'2'}), ('2', 'Tully', 'exact'))
+
 
 class Check(unittest.TestCase):
     def test_problems_are_reported(self):

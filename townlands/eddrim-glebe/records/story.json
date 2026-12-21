@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Eddrim Glebe",
  "span": {
-  "from": "1901",
+  "from": "1864",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1864-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Eddrim Glebe, in Irish Eadroim. Here is the story of Eddrim Glebe and its 33 families, from 1901 to 1926.",
+     "caption": "Eddrim Glebe, in Irish Eadroim. Here is the story of Eddrim Glebe and its 34 families, from 1864 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "eddrim glebe:census:1901",
-       "eddrim glebe:census:1926"
+       "eddrim glebe:census:1926",
+       "eddrim-glebe:civil:CIV-M-donegal-1864-003:bride"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "eddrim-glebe:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "eddrim-glebe:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "eddrim-glebe:ch:civil",
+     "time": {
+      "label": "1864",
+      "iso": "1864",
+      "sort": "1864-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "eddrim-glebe",
+      "name": "Eddrim Glebe",
+      "logainm_id": "14015",
+      "lat": 54.660401,
+      "lon": -8.169555,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "eddrim-glebe:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Eddrim Glebe in one marriage, in 1864.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "eddrim-glebe:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5600,
      "audio": null
     }
    ]
@@ -3011,6 +3053,147 @@
      "thread": {
       "id": "eddrim-glebe:family:32",
       "label": "Wilson"
+     }
+    }
+   ]
+  },
+  {
+   "id": "eddrim-glebe:ch:family-34",
+   "title": "The Keeran family",
+   "beats": [
+    {
+     "id": "eddrim-glebe:beat:familyhead:34",
+     "kind": "familyhead",
+     "chapter": "eddrim-glebe:ch:family-34",
+     "time": {
+      "label": "The Keeran family",
+      "iso": "1864",
+      "sort": "1864-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "eddrim-glebe",
+      "name": "Eddrim Glebe",
+      "logainm_id": "14015",
+      "lat": 54.660401,
+      "lon": -8.169555,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "eddrim-glebe:familypresence:34"
+     },
+     "caption": "The Keeran family appear in the records in 1864. The civil registers add one marriage, in 1864.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "eddrim-glebe:familypresence:34",
+       "eddrim-glebe:civil:CIV-M-donegal-1864-003:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "eddrim-glebe:family:34",
+      "label": "Keeran"
+     }
+    },
+    {
+     "id": "eddrim-glebe:beat:familycivil:34-1864-marriage-civ-m-donegal-1864-003-stated",
+     "kind": "familycivil",
+     "chapter": "eddrim-glebe:ch:family-34",
+     "time": {
+      "label": "6 February 1864",
+      "iso": "1864-02-06",
+      "sort": "1864-02-06",
+      "approximate": false
+     },
+     "place": {
+      "townland": "eddrim-glebe",
+      "name": "Eddrim Glebe",
+      "logainm_id": "14015",
+      "lat": 54.660401,
+      "lon": -8.169555,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "eddrim-glebe:civil:CIV-M-donegal-1864-003:bride"
+     },
+     "caption": "Ann Keeran married Patrick Meehan on 6 February 1864.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "eddrim-glebe:civil:CIV-M-donegal-1864-003:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1864, entry 3",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "6th February 1864",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Killymard",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Patrick Meehan, age 20, Bachelor, Farmer, Lettertrane",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Charles Meehan, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Ann Keeran, age 22, Spinster, Edrim Glebe",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "David Keeran, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Thomas Daly C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Edward McKelvoy and Charles Meehan",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "eddrim-glebe:family:34",
+      "label": "Keeran"
      }
     }
    ]

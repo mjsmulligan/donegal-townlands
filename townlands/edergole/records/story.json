@@ -6,7 +6,7 @@
  "title": "Edergole",
  "span": {
   "from": "1901",
-  "to": "1926"
+  "to": "1948"
  },
  "chapters": [
   {
@@ -35,13 +35,14 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Edergole, in Irish Eadargóil. Here is the story of Edergole and its four families, from 1901 to 1926.",
+     "caption": "Edergole, in Irish Eadargóil. Here is the story of Edergole and its four families, from 1901 to 1948.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "edergole:census:1901",
-       "edergole:census:1926"
+       "edergole:census:1926",
+       "edergole:civil:CIV-M-donegal-1949-079:bride"
       ],
       "basis": "place_record",
       "certainty": "stated"
@@ -860,6 +861,47 @@
    ]
   },
   {
+   "id": "edergole:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "edergole:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "edergole:ch:civil",
+     "time": {
+      "label": "1948",
+      "iso": "1948",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "edergole",
+      "name": "Edergole",
+      "logainm_id": "14166",
+      "lat": 54.761648,
+      "lon": -8.035277,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "edergole:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Edergole in one marriage, in 1948.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "edergole:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "edergole:ch:1926",
    "title": "1926",
    "beats": [
@@ -1371,17 +1413,18 @@
       "stage": "map",
       "open_card": "edergole:familypresence:04"
      },
-     "caption": "The Thomas family appear in the records from 1901 to 1926.",
+     "caption": "The Thomas family appear in the records from 1901 to 1948. The civil registers add one marriage, in 1948.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "edergole:familypresence:04"
+       "edergole:familypresence:04",
+       "edergole:civil:CIV-M-donegal-1949-079:bride"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "edergole:family:04",
@@ -1945,6 +1988,101 @@
        }
       ],
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "edergole:family:04",
+      "label": "Thomas"
+     }
+    },
+    {
+     "id": "edergole:beat:familycivil:04-1948-marriage-civ-m-donegal-1949-079-stated",
+     "kind": "familycivil",
+     "chapter": "edergole:ch:family-04",
+     "time": {
+      "label": "22 November 1948",
+      "iso": "1948-11-22",
+      "sort": "1948-11-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "edergole",
+      "name": "Edergole",
+      "logainm_id": "14166",
+      "lat": 54.761648,
+      "lon": -8.035277,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "edergole:civil:CIV-M-donegal-1949-079:bride"
+     },
+     "caption": "Catherine Thomas married John Patrick Martin on 22 November 1948.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "edergole:civil:CIV-M-donegal-1949-079:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1948, entry 79",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "22 November 1948",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Catholic Church of St Marys, Killymard",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "John Patrick Martin, age full, Bachelor, Farmer, Townawilly",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "James Martin, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Catherine Thomas, age full, Spinster, H. maid, Edrigole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "John Thomas, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "J. Canon Sweeny P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "James Edward Martin and Josephine Thomas",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
       "id": "edergole:family:04",

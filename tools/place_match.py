@@ -100,12 +100,17 @@ def townland_ids(path=PLACES, civil_parish_id=None, ded_ids=None):
     return out
 
 
-def resolve(text, held, alias_rows, scope=None, prefer=None, keyer=None):
+def resolve(text, held, alias_rows, scope=None, prefer=None, keyer=None, first_segment=False):
     """(logainm_id, townland, status) for a place as written: exact, alias, ambiguous (the name belongs to more than
     one candidate townland), unmatched, or ('', '', '') when nothing is written.
 
     `scope` limits the candidates to those IDs, for exact names and aliases alike. `prefer` only chooses between
-    townlands that share the name: when exactly one of them is in `prefer`, that one is the answer."""
+    townlands that share the name: when exactly one of them is in `prefer`, that one is the answer.
+
+    `first_segment` is for a residence written as a townland followed by a wider place ("Meenadreen, Donegal",
+    "Cullionboy, Barnesmore"). When the whole text is unmatched, the part before the first comma is tried, with the same
+    scope, prefer and keyer, and the answer is exactly what that part would give. It is off by default so that
+    sources with reviewed decisions (the census) are unchanged. The written value is never changed."""
     if not (text or '').strip():
         return '', '', ''
     k = (keyer or key)(text)
@@ -123,6 +128,10 @@ def resolve(text, held, alias_rows, scope=None, prefer=None, keyer=None):
     a = alias_rows.get(k)
     if a and (scope is None or a['logainm_id'] in scope):
         return a['logainm_id'], a['townland'], 'alias'
+    if first_segment and ',' in text:
+        head = text.split(',', 1)[0]
+        if head.strip():
+            return resolve(head, held, alias_rows, scope=scope, prefer=prefer, keyer=keyer)
     return '', '', 'unmatched'
 
 

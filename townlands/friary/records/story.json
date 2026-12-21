@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Friary",
  "span": {
-  "from": "1901",
+  "from": "1864",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1864-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Friary. Here is the story of Friary and its twenty families, from 1901 to 1926.",
+     "caption": "Friary. Here is the story of Friary and its twenty families, from 1864 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "friary:census:1901",
-       "friary:census:1926"
+       "friary:census:1926",
+       "friary:civil:CIV-M-donegal-1864-004:bride"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "friary:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "friary:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "friary:ch:civil",
+     "time": {
+      "label": "1864",
+      "iso": "1864",
+      "sort": "1864-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "friary",
+      "name": "Friary",
+      "logainm_id": "14168",
+      "lat": 54.702427,
+      "lon": -8.057781,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "friary:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Friary in one marriage, in 1864.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "friary:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -2420,6 +2462,307 @@
    ]
   },
   {
+   "id": "friary:ch:family-10",
+   "title": "The McElhar family",
+   "beats": [
+    {
+     "id": "friary:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "friary:ch:family-10",
+     "time": {
+      "label": "The McElhar family",
+      "iso": "1864",
+      "sort": "1864-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "friary",
+      "name": "Friary",
+      "logainm_id": "14168",
+      "lat": 54.702427,
+      "lon": -8.057781,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "friary:familypresence:10"
+     },
+     "caption": "The McElhar family appear in the records from 1864 to 1911. The civil registers add one marriage, in 1864.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "friary:familypresence:10",
+       "friary:civil:CIV-M-donegal-1864-004:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "friary:family:10",
+      "label": "McElhar"
+     }
+    },
+    {
+     "id": "friary:beat:familycivil:10-1864-marriage-civ-m-donegal-1864-004-stated",
+     "kind": "familycivil",
+     "chapter": "friary:ch:family-10",
+     "time": {
+      "label": "7 February 1864",
+      "iso": "1864-02-07",
+      "sort": "1864-02-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "friary",
+      "name": "Friary",
+      "logainm_id": "14168",
+      "lat": 54.702427,
+      "lon": -8.057781,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "friary:civil:CIV-M-donegal-1864-004:bride"
+     },
+     "caption": "Margaret Carr married Thomas Kelly on 7 February 1864.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "friary:civil:CIV-M-donegal-1864-004:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1864, entry 4",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "7th February 1864",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Killymard",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Thomas Kelly, age 24, Bachelor, Farmer, Cullinboy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "John Kelly, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Margaret Carr, age 24, Spinster, Friary",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Patrick Carr, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Thomas Daly C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Mick Keeran and Daniel Murray",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "friary:family:10",
+      "label": "McElhar"
+     }
+    },
+    {
+     "id": "friary:beat:familycensus:10-1901",
+     "kind": "familycensus",
+     "chapter": "friary:ch:family-10",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "friary",
+      "name": "Friary",
+      "logainm_id": "14168",
+      "lat": 54.702427,
+      "lon": -8.057781,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "friary:familycensus:10:1901"
+     },
+     "caption": "Friary had one McElhar household in 1901, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "friary:familycensus:10:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Friary",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Carr",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rosy Carr",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Carr",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Cathe Carr",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Carr",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Dennis Carr",
+        "rent": "14",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "friary:family:10",
+      "label": "McElhar"
+     }
+    },
+    {
+     "id": "friary:beat:familycensus:10-1911",
+     "kind": "familycensus",
+     "chapter": "friary:ch:family-10",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "friary",
+      "name": "Friary",
+      "logainm_id": "14168",
+      "lat": 54.702427,
+      "lon": -8.057781,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "friary:familycensus:10:1911"
+     },
+     "caption": "Friary had one McElhar household in 1911, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "friary:familycensus:10:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Friary",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Carr",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Carr",
+        "rent": "29",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Catherine Carr",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Carr",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Dennis Carr",
+        "rent": "21",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "friary:family:10",
+      "label": "McElhar"
+     }
+    }
+   ]
+  },
+  {
    "id": "friary:ch:family-03",
    "title": "The Graham family",
    "beats": [
@@ -3071,211 +3414,6 @@
      "thread": {
       "id": "friary:family:08",
       "label": "Mason"
-     }
-    }
-   ]
-  },
-  {
-   "id": "friary:ch:family-10",
-   "title": "The McElhar family",
-   "beats": [
-    {
-     "id": "friary:beat:familyhead:10",
-     "kind": "familyhead",
-     "chapter": "friary:ch:family-10",
-     "time": {
-      "label": "The McElhar family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "friary",
-      "name": "Friary",
-      "logainm_id": "14168",
-      "lat": 54.702427,
-      "lon": -8.057781,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "friary:familypresence:10"
-     },
-     "caption": "The McElhar family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "friary:familypresence:10"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "friary:family:10",
-      "label": "McElhar"
-     }
-    },
-    {
-     "id": "friary:beat:familycensus:10-1901",
-     "kind": "familycensus",
-     "chapter": "friary:ch:family-10",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "friary",
-      "name": "Friary",
-      "logainm_id": "14168",
-      "lat": 54.702427,
-      "lon": -8.057781,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "friary:familycensus:10:1901"
-     },
-     "caption": "Friary had one McElhar household in 1901, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "friary:familycensus:10:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Friary",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James Carr",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Rosy Carr",
-        "rent": "48",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Carr",
-        "rent": "21",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Cathe Carr",
-        "rent": "19",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie Carr",
-        "rent": "16",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Dennis Carr",
-        "rent": "14",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "friary:family:10",
-      "label": "McElhar"
-     }
-    },
-    {
-     "id": "friary:beat:familycensus:10-1911",
-     "kind": "familycensus",
-     "chapter": "friary:ch:family-10",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "friary",
-      "name": "Friary",
-      "logainm_id": "14168",
-      "lat": 54.702427,
-      "lon": -8.057781,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "friary:familycensus:10:1911"
-     },
-     "caption": "Friary had one McElhar household in 1911, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "friary:familycensus:10:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Friary",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James Carr",
-        "rent": "65",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Carr",
-        "rent": "29",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Catherine Carr",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie Carr",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Dennis Carr",
-        "rent": "21",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "friary:family:10",
-      "label": "McElhar"
      }
     }
    ]

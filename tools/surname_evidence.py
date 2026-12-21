@@ -167,6 +167,73 @@ def summarise(index, records, surname, townland):
     }
 
 
+def evidence_line(index, surname, townland_ids=(), exclude=()):
+    """One line of local evidence for a surname, for a review that does not block (the civil intake dry run).
+
+    With the townlands a row places the person in, it gives the townland and parish counts. Without one, it gives
+    how many records hold the surname and in which townlands. Counts are records, as in `lookup`."""
+    records = index.usable(exclude)
+    key = rsc.skey(surname)
+    mine = [r for r in records if index.same(key, r.key)]
+    parts = []
+    for tid in sorted(set(townland_ids)):
+        if tid in index.townlands:
+            e = summarise(index, records, surname, tid)
+            parts.append(f"{index.townlands[tid]['name_en']}: townland {show(e['townland'])}, parish {show(e['parish'])}")
+    if not parts:
+        if not mine:
+            return "no record held in any source"
+        placed = collections.Counter(index.townlands[r.townland]["name_en"] for r in mine if r.townland)
+        top = ", ".join(f"{n} {c}" for n, c in placed.most_common(3))
+        by_source = collections.Counter(r.source for r in mine)
+        parts.append("residence not matched to a townland; held in " + ", ".join(f"{s} {by_source[s]}" for s in SOURCES if s in by_source)
+                     + (f"; most in {top}" if top else ""))
+    return "; ".join(parts)
+
+
+def _skeleton(key):
+    """A rough sound key: the first letter, then consonants only, with doubled letters merged. A registrar who heard a
+    townland spelt it by ear, so vowels vary most."""
+    if not key:
+        return ""
+    rest = re.sub(r"[aeiouy]", "", key[1:])
+    return re.sub(r"(.)\1+", r"\1", key[0] + rest)
+
+
+def place_leads(index, place, surname, limit=3, cutoff=0.45, exclude=()):
+    """Townlands a residence as written may stand for, as leads for the user (never applied).
+
+    The townland list covers the townlands around the three parishes, so a residence that matches none is most likely a
+    misreading or a spelling by ear, and a lead is always worth giving. Candidates are held townland names and aliases,
+    scored by spelling closeness to the part before the first comma or by closeness of a rough sound key (consonants),
+    whichever is higher. They are ranked first by whether the person's own surname is held there (records, as in
+    `lookup`), then by score. Returns [(townland name, score, records of the surname there)]. The image decides which
+    readings are possible, so a lead with no surname support is still a lead."""
+    head = pm.key((place or '').split(',', 1)[0])
+    if not head:
+        return []
+    records = index.usable(exclude)
+    key = rsc.skey(surname or '')
+    sound = _skeleton(head)
+
+    def score(k):
+        spelling = difflib.SequenceMatcher(None, head, k).ratio()
+        heard = difflib.SequenceMatcher(None, sound, _skeleton(k)).ratio() * 0.9 if len(sound) > 2 else 0
+        return max(spelling, heard)
+
+    best = {tid: score(pm.key(r['name_en'])) for tid, r in index.townlands.items()}
+    for a in pm.aliases().values():
+        if a['logainm_id'] in index.townlands:
+            best[a['logainm_id']] = max(best.get(a['logainm_id'], 0), score(pm.key(a['alias'])))
+    out = []
+    for tid, ratio in best.items():
+        if ratio >= cutoff:
+            held = len({(r.source, r.ref) for r in records if r.townland == tid and index.same(key, r.key)}) if key else 0
+            out.append((index.townlands[tid]['name_en'], round(ratio, 2), held))
+    out.sort(key=lambda x: (x[2] == 0, -x[1], -x[2]))
+    return out[:limit]
+
+
 def show(counts):
     return f"{sum(counts.values())} (" + ", ".join(f"{s} {n}" for s, n in counts.items()) + ")" if counts else "none"
 

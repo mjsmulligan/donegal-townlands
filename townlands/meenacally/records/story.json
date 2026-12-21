@@ -1072,6 +1072,47 @@
    ]
   },
   {
+   "id": "meenacally:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "meenacally:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "meenacally:ch:civil",
+     "time": {
+      "label": "1910",
+      "iso": "1910",
+      "sort": "1910-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "meenacally",
+      "name": "Meenacally",
+      "logainm_id": "14018",
+      "lat": 54.681876,
+      "lon": -8.151186,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenacally:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Meenacally in one marriage, in 1910.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenacally:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "meenacally:ch:1926",
    "title": "1926",
    "beats": [
@@ -2362,17 +2403,18 @@
       "stage": "map",
       "open_card": "meenacally:familypresence:09"
      },
-     "caption": "The Meehan family appear in the records from 1901 to 1926.",
+     "caption": "The Meehan family appear in the records from 1901 to 1926. The civil registers add one marriage, in 1910.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "meenacally:familypresence:09"
+       "meenacally:familypresence:09",
+       "meenacally:civil:CIV-M-donegal-1910-219:bride"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "meenacally:family:09",
@@ -2498,6 +2540,101 @@
        }
       ],
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "meenacally:family:09",
+      "label": "Meehan"
+     }
+    },
+    {
+     "id": "meenacally:beat:familycivil:09-1910-marriage-civ-m-donegal-1910-219-stated",
+     "kind": "familycivil",
+     "chapter": "meenacally:ch:family-09",
+     "time": {
+      "label": "January 1910",
+      "iso": "1910-01",
+      "sort": "1910-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "meenacally",
+      "name": "Meenacally",
+      "logainm_id": "14018",
+      "lat": 54.681876,
+      "lon": -8.151186,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenacally:civil:CIV-M-donegal-1910-219:bride"
+     },
+     "caption": "Bridget Meehan married in January 1910.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenacally:civil:CIV-M-donegal-1910-219:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1910, entry 219",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "January 11th 1910",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Church of Killymard",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Charles Quinn, age 34, Bachelor, Farmer, Meenacally",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Owen Quinn, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Bridget Meehan, age 23, Spinster, Meenacally",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "John Meehan, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Hugh McLaren C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "John Quinn and Bella Meehan",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
       "id": "meenacally:family:09",
@@ -2932,17 +3069,18 @@
       "stage": "map",
       "open_card": "meenacally:familypresence:11"
      },
-     "caption": "The Quinn family appear in the records from 1901 to 1926.",
+     "caption": "The Quinn family appear in the records from 1901 to 1926. The civil registers add one marriage, in 1910.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "meenacally:familypresence:11"
+       "meenacally:familypresence:11",
+       "meenacally:civil:CIV-M-donegal-1910-219:groom"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "meenacally:family:11",
@@ -3026,6 +3164,101 @@
        }
       ],
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "meenacally:family:11",
+      "label": "Quinn"
+     }
+    },
+    {
+     "id": "meenacally:beat:familycivil:11-1910-marriage-civ-m-donegal-1910-219-stated",
+     "kind": "familycivil",
+     "chapter": "meenacally:ch:family-11",
+     "time": {
+      "label": "January 1910",
+      "iso": "1910-01",
+      "sort": "1910-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "meenacally",
+      "name": "Meenacally",
+      "logainm_id": "14018",
+      "lat": 54.681876,
+      "lon": -8.151186,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenacally:civil:CIV-M-donegal-1910-219:groom"
+     },
+     "caption": "Charles Quinn married in January 1910.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenacally:civil:CIV-M-donegal-1910-219:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1910, entry 219",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "January 11th 1910",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Church of Killymard",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Charles Quinn, age 34, Bachelor, Farmer, Meenacally",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Owen Quinn, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Bridget Meehan, age 23, Spinster, Meenacally",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "John Meehan, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Hugh McLaren C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "John Quinn and Bella Meehan",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
       "id": "meenacally:family:11",

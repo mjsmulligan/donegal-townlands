@@ -93,6 +93,47 @@
    ]
   },
   {
+   "id": "cormullin:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "cormullin:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "cormullin:ch:civil",
+     "time": {
+      "label": "1888",
+      "iso": "1888",
+      "sort": "1888-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cormullin",
+      "name": "Cormullin",
+      "logainm_id": "14139",
+      "lat": 54.621535,
+      "lon": -8.041536,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cormullin:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Cormullin in one marriage, in 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cormullin:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "cormullin:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -2616,17 +2657,18 @@
       "stage": "map",
       "open_card": "cormullin:familypresence:10"
      },
-     "caption": "The Gallagher family appear in the records from 1870 to 1926.",
+     "caption": "The Gallagher family appear in the records from 1870 to 1926. The civil registers add one marriage, in 1888.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "cormullin:familypresence:10"
+       "cormullin:familypresence:10",
+       "cormullin:civil:CIV-M-laghey-1888-017:bride"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "cormullin:family:10",
@@ -2667,6 +2709,101 @@
      },
      "duration_ms": 10000,
      "audio": null,
+     "thread": {
+      "id": "cormullin:family:10",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "cormullin:beat:familycivil:10-1888-marriage-civ-m-laghey-1888-017-stated",
+     "kind": "familycivil",
+     "chapter": "cormullin:ch:family-10",
+     "time": {
+      "label": "April 1888",
+      "iso": "1888-04",
+      "sort": "1888-04-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cormullin",
+      "name": "Cormullin",
+      "logainm_id": "14139",
+      "lat": 54.621535,
+      "lon": -8.041536,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cormullin:civil:CIV-M-laghey-1888-017:bride"
+     },
+     "caption": "Sarah Gallagher married in April 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cormullin:civil:CIV-M-laghey-1888-017:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Laghey district, 1888, entry 17",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "April 26th 1888",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Drumholm St Bridget",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Thomas Logue, age full, Bachelor, Farmer, Townlough, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Samuel Logue, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Sarah Gallagher, age full, Spinster, Domestic, Cornmellion, Toplands",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "James Gallagher, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Patrick Daly P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "James Logue and Samuel Gallagher",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "cormullin:family:10",
       "label": "Gallagher"

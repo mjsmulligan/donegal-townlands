@@ -275,7 +275,7 @@ def stage(plan, directory, tmp):
     return cr.check(tmp)
 
 
-def review_places(plan, tmp, today=None):
+def review_places(plan, tmp, today=None, with_evidence=False):
     """Places and surnames in the new rows that are unresolved. Reported for review; they never block a row."""
     try:
         from tools import civil_observations as co
@@ -289,7 +289,39 @@ def review_places(plan, tmp, today=None):
             places.setdefault(o['place_as_written'], (o['place_status'], []))[1].append(o['row_id'])
     surnames = sorted({f"{o['surname_as_recorded']} ({o['family_status']})" for o in obs
                        if o['surname_as_recorded'] and o['family_status'] != 'listed'})
-    return places, surnames
+    return (places, surnames, surname_evidence(obs)) if with_evidence else (places, surnames)
+
+
+def surname_evidence(obs):
+    """Local frequency evidence (tools/surname_evidence.py) for each new surname no dictionary row holds. It informs the
+    review and never blocks a row. A failure to build the evidence is reported as one line, not raised."""
+    try:
+        try:
+            from tools import surname_evidence as se
+        except ImportError:
+            import surname_evidence as se
+        index = se.Index()
+    except Exception as exc:
+        return [f'surname evidence not available: {exc}']
+    found = {}
+    for o in obs:
+        s = o['surname_as_recorded']
+        if s and o['family_status'] != 'listed':
+            ids = found.setdefault(s, set())
+            if o['logainm_id'] and o['role'] in ('groom', 'bride'):
+                ids.add(o['logainm_id'])
+    lines = [f'{s}: ' + se.evidence_line(index, s, ids) for s, ids in sorted(found.items(), key=lambda kv: kv[0].casefold())]
+    leads = {}
+    for o in obs:
+        if o['role'] in ('groom', 'bride') and o['place_as_written'] and o['place_status'] == 'unmatched':
+            leads.setdefault((o['place_as_written'], o['surname_as_recorded']), []).append(o['row_id'])
+    for (place, surname), rows in sorted(leads.items(), key=lambda kv: kv[0][0].casefold()):
+        found_leads = se.place_leads(index, place, surname)
+        if found_leads:
+            lines.append(f'place lead for {place!r} ({surname}, {", ".join(sorted(set(rows)))}): ' + '; '.join(
+                f'{n} (score {r:.2f}, {surname} held there in {h} records)' if h else f'{n} (score {r:.2f}, {surname} not held there)'
+                for n, r, h in found_leads))
+    return lines
 
 
 def apply_plan(plan, directory):
@@ -330,7 +362,7 @@ def plan_rename(old_id, directory, district, entry, year, image_id='', page_no='
     return plan
 
 
-def show(plan, places=(), surnames=()):
+def show(plan, places=(), surnames=(), evidence=()):
     out = []
     for line, what, missing in plan.questions:
         out.append(f'Ask the user (intake line {line}, {what}): ' + '; '.join(missing))
@@ -348,6 +380,8 @@ def show(plan, places=(), surnames=()):
             out.append(f'For review, does not block: place {place!r} ({status}, {", ".join(rows)})')
         if surnames:
             out.append('For review, does not block: surnames not in a dictionary row: ' + ', '.join(surnames))
+        for line in evidence:
+            out.append('Local evidence, does not block: ' + line)
     return '\n'.join(out)
 
 
@@ -378,7 +412,7 @@ def main(argv):
     else:
         print(__doc__)
         return 2
-    places, surnames = {}, []
+    places, surnames, evidence = {}, [], []
     if plan.ok:
         with tempfile.TemporaryDirectory() as tmp:
             problems = stage(plan, args.dir, tmp)
@@ -386,8 +420,8 @@ def main(argv):
                 plan.ok = False
                 plan.errors += problems
             elif args.cmd == 'add':
-                places, surnames = review_places(plan, tmp)
-    print(show(plan, places, surnames))
+                places, surnames, evidence = review_places(plan, tmp, with_evidence=True)
+    print(show(plan, places, surnames, evidence))
     if not plan.ok:
         print('Nothing written.')
         return 1
