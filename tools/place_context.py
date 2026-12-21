@@ -5,10 +5,13 @@ writes nothing to the source or reference files and creates no new place list.
 
     python tools/place_context.py Drumhome                       townlands of a civil parish, with aliases and surnames held
     python tools/place_context.py Drumhome Donegal Killymard     several parishes in one pack
+    python tools/place_context.py --district laghey              the parishes of a registrar's district
     python tools/place_context.py --near Cullionboy              the townlands nearest one, across parish boundaries
     python tools/place_context.py Drumhome --out pack.md         write the pack to a file for a companion reader
 
-A parish is given by name or Logainm id (see data/reference/civil_parishes.csv). The pack lists, for each townland, its
+A parish is given by name or Logainm id (see data/reference/civil_parishes.csv). A registrar's district is looked up in
+data/reference/registrar_districts.csv, a provisional mapping to civil parishes agreed with the user. Residences often
+lie outside the district, so use `--near` for one near its edge. The pack lists, for each townland, its
 Logainm id, the spellings verified as aliases, and the surnames most held there (records, as in surname_evidence.py
 lookup). It also lists towns and streets in the register, and the outside places already identified.
 
@@ -28,6 +31,7 @@ import surname_evidence as se  # noqa: E402
 
 PARISHES = ROOT / "data/reference/civil_parishes.csv"
 EXTERNAL = ROOT / "data/reference/external_places.csv"
+DISTRICTS = ROOT / "data/reference/registrar_districts.csv"
 
 
 def parish_ids(names, parishes):
@@ -38,6 +42,18 @@ def parish_ids(names, parishes):
         if not hit:
             sys.exit(f"{n!r} is not a known civil parish: " + ", ".join(f"{p['name_en']} ({p['civil_parish_id']})" for p in parishes))
         out.append(hit[0])
+    return out
+
+
+def district_parishes(names, rows=None):
+    """Civil parish ids for registrar's districts; exits on a district not in the mapping."""
+    rows = rows if rows is not None else pm.read_csv(DISTRICTS)
+    out = []
+    for n in names:
+        hit = [r["civil_parish_id"] for r in rows if pm.key(r["district"]) == pm.key(n)]
+        if not hit:
+            sys.exit(f"{n!r} is not in the registrar's district mapping: " + ", ".join(sorted({r["district"] for r in rows})))
+        out += [h for h in hit if h not in out]
     return out
 
 
@@ -61,7 +77,7 @@ def surnames_held(index, townland_id, exclude=(), limit=8):
     return [f"{names[k].most_common(1)[0][0]} {len(pairs[k])}" for k in top]
 
 
-def build(parishes=(), near=None, exclude=(), index=None, places=None, alias_rows=None, civil=None, outside=None):
+def build(parishes=(), near=None, exclude=(), districts=(), index=None, places=None, alias_rows=None, civil=None, outside=None):
     """The pack as lines of text."""
     index = index or se.Index()
     places = places if places is not None else index.places
@@ -83,7 +99,7 @@ def build(parishes=(), near=None, exclude=(), index=None, places=None, alias_row
         chosen = [centre] + chosen
         heading = f"Nearest townlands to {centre['name_en']} (Logainm {centre['logainm_id']}), any parish"
     else:
-        ids = parish_ids(parishes, civil)
+        ids = parish_ids(parishes, civil) + [i for i in district_parishes(districts) if i not in parishes]
         chosen = sorted((t for t in towns if t["civil_parish_id"] in ids), key=lambda t: t["name_en"])
         heading = "Townlands of " + ", ".join(p["name_en"] for p in civil if p["civil_parish_id"] in ids)
     names = {p["civil_parish_id"]: p["name_en"] for p in civil}
@@ -115,13 +131,14 @@ def build(parishes=(), near=None, exclude=(), index=None, places=None, alias_row
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("parishes", nargs="*", help="civil parish names or Logainm ids")
+    ap.add_argument("--district", action="append", default=[], metavar="NAME", help="registrar's district (repeatable)")
     ap.add_argument("--near", metavar="TOWNLAND", help="the twelve townlands nearest this one, across parishes")
     ap.add_argument("--exclude", action="append", default=[], metavar="REF")
     ap.add_argument("--out", metavar="FILE")
     args = ap.parse_args(argv)
-    if bool(args.parishes) == bool(args.near):
-        ap.error("give one or more civil parishes, or --near TOWNLAND")
-    text = "\n".join(build(args.parishes, args.near, args.exclude)) + "\n"
+    if bool(args.parishes or args.district) == bool(args.near):
+        ap.error("give civil parishes or --district, or --near TOWNLAND")
+    text = "\n".join(build(args.parishes, args.near, args.exclude, args.district)) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
         print(f"written to {args.out}")

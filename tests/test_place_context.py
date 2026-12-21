@@ -25,3 +25,11 @@ def test_near_pack_starts_with_the_townland_and_crosses_parishes():
 def test_unknown_parish_exits():
     with pytest.raises(SystemExit):
         pc.build(["Nowhere"])
+
+
+def test_district_pack_uses_the_mapping():
+    text = "\n".join(pc.build(districts=["Laghey"]))
+    assert "Townlands of Drumhome (106)" in text
+    with pytest.raises(SystemExit):
+        pc.district_parishes(["Nowhere"])
+    assert pc.district_parishes(["Donegal"]) == ["784", "801", "785"]
