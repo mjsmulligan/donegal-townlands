@@ -422,3 +422,10 @@ class CensusScopeTests(CaseTests):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_civil_scope_and_gro_credit_are_known():
+    import credits
+    import media
+    assert 'civil' in media.SCOPES
+    assert credits.credit_block('gro')['short'] == 'Image courtesy of the General Register Office'

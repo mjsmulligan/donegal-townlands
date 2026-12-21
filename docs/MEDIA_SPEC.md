@@ -118,7 +118,7 @@ Whatever metadata arrangement is used, source provenance and applicable rights, 
 
 Images that belong to a source are described by the folder they are filed in. Each folder "docs/media/sources/<collection>/" holds:
 
-- "source.json": what the collection is. It gives the scope ("griffiths", "census"), the source text, an optional credit key from "tools/credits.py", an optional default year, and optionally a "filename" pattern with "caption", "alt" and "reference" templates.
+- "source.json": what the collection is. It gives the scope ("griffiths", "census", "civil"), the source text, an optional credit key from "tools/credits.py", an optional default year, and optionally a "filename" pattern with "caption", "alt" and "reference" templates.
 - "media.csv": one row per image. "file" is the name inside the folder, "townlands" lists the townland slugs that show it, separated by ";", and the other columns (caption, alt, reference, date, year, focus) describe the image. A row may state its own scope, source or credit to override the folder's.
 
 A townland page shows the rows that name it. One page of a book therefore serves several townlands with one row. A source image no longer has a row in any townland's own "media.csv".

@@ -12,6 +12,10 @@ Keys:
               The terms give no fixed wording, so this is ours, built from what they require (credit the
               NLI, a licence notice, a link to the terms, a statement of changes, no implied endorsement).
               Terms: https://registers.nli.ie/terms_of_use_en.pdf, read 2026-11-27.
+    gro       General Register Office, civil registration images from irishgenealogy.ie. The wording is the
+              form the user gave on 2026-12-21: "Civil <Birth|Marriage|Death> Register entry for [Name], [Date],
+              [Registration District], Group Registration ID [Number]. Image courtesy of the General Register
+              Office". The credit line is the last sentence; the entry details are in each row's reference.
 """
 
 CREDITS = {
@@ -33,6 +37,13 @@ CREDITS = {
         'link_word': 'here',
         'link': 'https://registers.nli.ie/terms_of_use_en.pdf',
         'modified': 'Images converted to greyscale JPEG and resized for display.',
+    },
+    'gro': {
+        'short': 'Image courtesy of the General Register Office',
+        'text': 'Image courtesy of the General Register Office',
+        'link_word': 'irishgenealogy.ie',
+        'link': 'https://civilrecords.irishgenealogy.ie/',
+        'modified': 'Pages converted from the black and white scan to greyscale JPEG and resized for display.',
     },
 }
 

@@ -38,7 +38,7 @@ except ImportError:                  # run as a script from tools/
     import credits
 
 ALLOWED = ('.jpg', '.jpeg', '.png', '.webp')
-SCOPES = ('townland', 'family', 'parish', 'griffiths', 'census')
+SCOPES = ('townland', 'family', 'parish', 'griffiths', 'census', 'civil')
 CENSUS_YEARS = ('1901', '1911', '1926')
 MAX_SLOTS = 3
 REQUIRED = ('file', 'scope', 'caption', 'source')
@@ -229,7 +229,7 @@ def load_case(case_dir, base_url='', families=(), library=None):
                 out['warnings'].append(where + ' row ' + str(row_no) + ': could not read the size of '
                                        + name + ', so it will show at its natural size')
         if scope and scope not in SCOPES:
-            bad(row_no, "scope must be 'townland', 'family', 'parish', 'griffiths' or 'census', not '" + row.get('scope', '') + "'")
+            bad(row_no, "scope must be 'townland', 'family', 'parish', 'griffiths', 'census' or 'civil', not '" + row.get('scope', '') + "'")
             ok = False
         slot = None
         if scope == 'townland' and name and (media_dir / name).is_file():
