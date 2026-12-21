@@ -55,11 +55,11 @@ Read the head of the page, then each entry from the top.
 
 | Printed | Column in `marriages.csv` | Notes |
 |---|---|---|
-| The bold page number printed or stamped beside the heading (42, 43, 37, 16 on the reference pages) | `page_no` | "First Page", "Second Page", "Page 1" and any handwritten number go in `comment` |
+| The bold page number printed or stamped beside the heading (53, 42, 43, 37, 16 on the reference pages) | `page_no` | "First Page", "Second Page", "Page 1" and any handwritten number go in `comment` |
 | The eight digit number printed at the top of the page | `image_id` | |
 | Marriage solemnized at the ... Chapel or Church of | `church` | The printed words and the written name together ("Roman Catholic Chapel of St Agathas"). If the heading is blank and the line below names the church, use the line below and say so |
 | Registrar's District, Union, County | `registrar_district`, `union`, `county` | |
-| Superintendent Registrar's District (page head) | none | Printed on all five reference pages. Record it in `comment` until a column exists |
+| Superintendent Registrar's District (page head) | `superintendent_district` | Printed on all five reference pages, as the district name written after the printed words. Blank where the name is not written (the 1879 page) or cannot be read (the 1910 page), with the reason in `comment` |
 | Column 1, and Marriage No. in the margin | `entry_no` | Digits. A written-over number is noted |
 | Column 2, When married | `date_married` | As written |
 | Margin, Registered by me, this ... day of ... | `date_registered` | As written, with the year |
@@ -79,13 +79,13 @@ Groom and bride fields stay distinct. The groom is the first line of each column
 
 ## 4. Transcription conventions
 
-- **Values are as written.** No spelling is corrected, no date converted, no name split. Names keep abbreviations (Edwd, Thos, Jos). A prefix written with a space (Mc Adam) is written run together and the comment says so.
+- **Values are as written.** No spelling is corrected, no date converted, no name split. Names keep abbreviations (Edwd, Thos, Jos). A prefix written with a space (Mc Adam) is written run together (McAdam) and the comment says so.
 - **No inline doubt markers.** A clean value goes in the cell, and the doubt goes in `comment` as "reads X or Y" with the field. A reading that cannot be given leaves the cell empty and the comment says why.
 - **Blanks and dashes.** A blank cell, or a dash, is left empty, and a dash is noted in `comment`.
 - **Ditto.** A ditto means the same as the previous answer in the record, whatever that answer is (a word, an age, "full", a residence). The transcription keeps what is written: letters ("do", "Do") as written, and a mark with no letters as `ditto mark`. The value it stands for is read from the previous answer and held as interpretation, not typed over the cell; where it matters, say in `comment` which entry it points to. For a ditto in the bride column the previous answer is the groom's entry on the same line, and in a later row it is the entry above.
 - **Struck, overwritten and inserted words.** The cell holds the reading that stands. The struck or inserted word and where it sits go in `comment`.
 - **Marginal notes.** "Error in copy only", a registrar's initial or a date written beside an entry goes in `comment` as written.
-- **Signatures and marks.** The entry's own columns are transcribed in the cells. Where the party's signature gives another form of the name (Mary in the name column, Minnie in the signature), the cell holds the form the user has agreed and `comment` holds the other. Where no form has been agreed, the cell holds the name column and `comment` holds the signature form, and the case goes to the user.
+- **Signatures and marks.** The entry's own columns are transcribed in the cells. Where the party's signature, or a later record, gives a nickname form of the name (Mary in the name column, Minnie in the signature and in the census), the name cell holds the nickname form once it is found, and `comment` holds the other form and where each was seen. Where only the signature differs and no nickname is known, the cell holds the name column and `comment` holds the signature form.
 - **Two parties with the same name on one page** are two people until evidence shows otherwise. Say so in `comment` when two entries on a page share a name (two Bridget Gillespies, entries 75 and 77, 1879).
 
 ## 5. Place transcription, identification and normalisation

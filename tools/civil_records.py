@@ -33,7 +33,7 @@ how a row was acquired, not how certain any conclusion is.
 Columns. COLUMNS below is the authority: each file has exactly those columns in that order. COMMON is shared:
 row_id, record_type, previous_row_id, image_id, page_no (the page number printed or stamped on the page, where there
 is one), entry_no, source_url, provenance, batch_id; every file ends with `comment` (reading doubts, marks, marginal
-notes, struck words, anything odd). Births and marriages are described in their source profiles.
+notes, struck words, anything odd). Births and marriages are described in their source profiles. Marriages carry superintendent_district, as births and deaths do, after batch_id.
   deaths.csv adds, in order: superintendent_district, registrar_district, union, county, date_died (the year written
   above the day and month stays with them), place_died, name, sex, condition, age (as written, for example
   "74 years"), rank, cause (with the duration and "Certified" where written), informant, informant_qualification (for
@@ -52,10 +52,8 @@ surname spelling goes through data/reference/surname_variants.csv only after the
 
 Open items. (1) The number printed top right of an image appears to identify it (the 1930 death page prints 04332987,
 the 1878 marriage page 06058320) and is treated as image_id; the user has still to confirm it. (2) How irishgenealogy.ie
-page copies are to be loaded in bulk. (3) The marriage form prints a superintendent registrar's district at the head of
-every page seen, but marriages.csv has no column for it (births and deaths do); the profile records it in `comment` until
-a column is agreed. (4) Whether a study's "Donegal district" is the superintendent registrar's district or the union;
-held open, and no district is written on those study rows.
+page copies are to be loaded in bulk. (3) A study's "Donegal district" is provisionally taken as the union
+(agreed with the user on 2026-12-21); no district is written on those study rows.
 
 check() tests, for the files as a whole:
   1. each file has exactly the columns of COLUMNS, in that order
@@ -89,7 +87,7 @@ COLUMNS = {
     'births': COMMON + _SUP + _REG + ['date_born', 'place_born', 'child_name', 'sex', 'father_name', 'father_residence',
                                       'mother_name', 'father_rank', 'informant', 'informant_qualification',
                                       'informant_residence', 'date_registered', 'registered_by', 'baptismal_name_added', 'comment'],
-    'marriages': COMMON + ['church'] + _REG + ['date_married', 'date_registered', 'registered_by']
+    'marriages': COMMON + _SUP + ['church'] + _REG + ['date_married', 'date_registered', 'registered_by']
                  + ['groom_' + c for c in _PAIR] + ['bride_' + c for c in _PAIR]
                  + ['minister', 'witness_1', 'witness_2', 'signed_by_mark', 'comment'],
     'deaths': COMMON + _SUP + _REG + ['date_died', 'place_died', 'name', 'sex', 'condition', 'age', 'rank', 'cause', 'informant',
