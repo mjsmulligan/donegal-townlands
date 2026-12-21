@@ -44,3 +44,10 @@ def test_rows_of_another_ded_are_not_used():
     assert not ac.row_in_ded({"ded": "Magheraclogher"}, "Clogher", one, 1901)
     assert ac.row_in_ded({"ded": "Ballintra Town"}, "Ballintra", ["1", "2"], 1926)  # a shared file keeps every row
     assert ac.row_in_ded({}, "Clogher", one, 1901)
+
+
+def test_strong_place_match_is_listed_before_surname_support():
+    """Ballycolone is a near sound match to Ballykillowen, and outranks a weaker townland that holds the surname."""
+    import surname_evidence as se
+    leads = se.place_leads(se.Index(), "Ballycolone", "Gildea", limit=3)
+    assert leads[0][0] == "Ballykillowen" and leads[0][1] >= se.STRONG
