@@ -88,7 +88,7 @@ bad += given_names_reference.check()
 bad += attach_urban.check_reference()
 bad += build_story.check_repo()
 
-# Civil records (WP24): unique keys, known provenance and batch, columns as in SCHEMA.md, 100/75/50.
+# Civil records (WP24): unique keys, known provenance and batch, columns as in tools/civil_records.py, 100/75/50.
 bad += civil_records.check_repo()
 # Stage 2: the derived observation files equal a fresh build, and the place and batch reference files are well formed.
 bad += civil_observations.check_repo()

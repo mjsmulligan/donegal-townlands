@@ -1,11 +1,64 @@
-"""Civil records source files: reading and validation (WP24, data/source/civil_records/SCHEMA.md).
+"""Civil records source files: reading and validation (WP24).
 
-The source is three append only files (births.csv, marriages.csv, deaths.csv) and batches.csv, which logs every
-sourcing session. Values are kept as written. This module reads them and checks their integrity; it never changes
-them. The derived layer is tools/civil_observations.py.
+This docstring is the technical reference for the civil source files. How entries are read and transcribed is in
+docs/methods/source-profiles/civil-birth-register.md and civil-marriage-register.md, which also give the meaning of
+each birth and marriage column. Entries enter only through tools/civil_add.py.
+
+Files, in data/source/civil_records/: births.csv, marriages.csv, deaths.csv and batches.csv. They are append only
+working source files, added to a few records at a time, and every addition is logged in batches.csv. Values are kept
+as written. This module reads them and checks their integrity; it never changes them. The derived layer is
+tools/civil_observations.py (ISO dates, surname families, townlands, observation IDs), written to
+data/processed/civil_records/ and never into these files.
+
+Principles.
+  As written: no spelling is corrected, no date converted, no name split or normalised. Doubts go in `comment`.
+  Graduated provenance: every row says how far it has been checked, and can move up but is never deleted.
+  Append only: a change to a row is a correction with its reason in `comment`; a row that gains an entry number is
+  renamed and the old ID kept in `previous_row_id`.
+  A search is not a conclusion: batches.csv records what was read, and a record's absence from these files says
+  nothing about the register.
+
+Keys. row_id is CIV-<B|M|D>-<district>-<year>-<entry_no>: the district in lower case with no spaces, the year of
+registration (the year of the event where no registration date is read) and a three digit entry number, for example
+CIV-M-mountcharles-1878-006. The entry number is the number printed on the entry. It restarts each year in each
+registrar's district, so district, year and entry together identify a record. A row from a research note without an
+entry number gets CIV-<B|M|D>-prov-<serial>, and is renamed when the entry is found. IDs are never reused. image_id is
+the number printed at the top of the register image, where there is one; one image can hold several entries.
+
+Provenance (a row can only move up). study_note: a documented earlier transcription or research note, accepted as it
+stands. site_transcript: copied from a record page (irishgenealogy.ie). image_read: read from the register image by an
+assistant. image_checked: the user has confirmed the row against the image. All four are acceptable. Provenance says
+how a row was acquired, not how certain any conclusion is.
+
+Columns. COLUMNS below is the authority: each file has exactly those columns in that order. COMMON is shared:
+row_id, record_type, previous_row_id, image_id, page_no (the page number printed or stamped on the page, where there
+is one), entry_no, source_url, provenance, batch_id; every file ends with `comment` (reading doubts, marks, marginal
+notes, struck words, anything odd). Births and marriages are described in their source profiles.
+  deaths.csv adds, in order: superintendent_district, registrar_district, union, county, date_died (the year written
+  above the day and month stays with them), place_died, name, sex, condition, age (as written, for example
+  "74 years"), rank, cause (with the duration and "Certified" where written), informant, informant_qualification (for
+  example "Son of Deceased, Present at Death"), informant_residence, date_registered, registered_by. Where one printed
+  column holds several things, each gets its own column in the order written. Confirmed against a full death register
+  page (Laghey 1930, entries 324 to 333).
+batches.csv has one row for each sourcing session: batch_id (B-YYYY-MM-DD-NN), date, added_by, method (a provenance
+value), search_scope (what was searched or read), rows_added, files and note.
+
+Rules. Privacy is applied by the source (births under 100 years, marriages under 75 and deaths under 50 are
+withheld), so the repo applies no further age check to civil records. Images are not committed: image_id and
+source_url point at them and the user keeps the originals. The files are not entered in data/source/manifest.csv,
+because they change with every batch; batches.csv is their log. A study_note row that comes from a study table keeps
+each cell as the study gives it, quotes the study's own row in `comment`, and states any assumption there. A new
+surname spelling goes through data/reference/surname_variants.csv only after the user agrees it.
+
+Open items. (1) The number printed top right of an image appears to identify it (the 1930 death page prints 04332987,
+the 1878 marriage page 06058320) and is treated as image_id; the user has still to confirm it. (2) How irishgenealogy.ie
+page copies are to be loaded in bulk. (3) The marriage form prints a superintendent registrar's district at the head of
+every page seen, but marriages.csv has no column for it (births and deaths do); the profile records it in `comment` until
+a column is agreed. (4) Whether a study's "Donegal district" is the superintendent registrar's district or the union;
+held open, and no district is written on those study rows.
 
 check() tests, for the files as a whole:
-  1. each file has exactly the columns SCHEMA.md gives, in that order
+  1. each file has exactly the columns of COLUMNS, in that order
   2. every row_id has the form CIV-<B|M|D>-<district>-<year>-<entry> or CIV-<B|M|D>-prov-<serial>, the letter
      matches the file and record_type, and no row_id repeats within or across files
   3. an entry number agrees with its row_id; a provisional row has none
@@ -124,7 +177,7 @@ def check(directory=DIR):
     for name, columns in COLUMNS.items():
         header, rows = read(directory / (name + '.csv'))
         if (directory / (name + '.csv')).is_file() and header != columns:
-            errors.append(f'{name}.csv columns do not match SCHEMA.md: got {header}, expected {columns}')
+            errors.append(f'{name}.csv columns do not match COLUMNS in tools/civil_records.py: got {header}, expected {columns}')
             continue
         for i, r in enumerate(rows, 2):
             where = f'{name}.csv line {i} ({r.get("row_id") or "no row_id"})'

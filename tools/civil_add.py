@@ -1,4 +1,5 @@
-"""Add civil records to the source files, one logged batch at a time (WP24, data/source/civil_records/SCHEMA.md).
+"""Add civil records to the source files, one logged batch at a time (WP24; the file contract is tools/civil_records.py,
+the transcription instructions are docs/methods/source-profiles/civil-marriage-register.md and civil-birth-register.md).
 
 This tool is the way records are added: it refuses a row that
 lacks something the schema needs, and lists what it lacks as questions for the user. It never writes a provisional ID
