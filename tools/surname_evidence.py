@@ -34,6 +34,7 @@ OUT = ROOT / "data/processed/surname_evidence_review.csv"
 SOURCES = ("census 1901", "census 1911", "census 1926", "Griffith's", "Drumhome register",
            "Tawnawilly register", "civil records")
 NEAR = 0.8  # how alike two spellings must be to be listed as a near form
+STRONG = 0.85  # a place lead this close is listed before leads that only have the surname's support
 REVIEW_FIELDS = ["logainm_id", "townland", "source", "surname", "records", "refs", "near_form", "supported_by",
                  "similarity", "status", "note"]
 
@@ -206,8 +207,8 @@ def place_leads(index, place, surname, limit=3, cutoff=0.45, exclude=()):
     The townland list covers the townlands around the three parishes, so a residence that matches none is most likely a
     misreading or a spelling by ear, and a lead is always worth giving. Candidates are held townland names and aliases,
     scored by spelling closeness to the part before the first comma or by closeness of a rough sound key (consonants),
-    whichever is higher. They are ranked first by whether the person's own surname is held there (records, as in
-    `lookup`), then by score. Returns [(townland name, score, records of the surname there)]. The image decides which
+    whichever is higher. Those at or above STRONG come first; the rest are ranked by whether the person's own surname is held there
+    (records, as in `lookup`), then by score. Returns [(townland name, score, records of the surname there)]. The image decides which
     readings are possible, so a lead with no surname support is still a lead."""
     head = pm.key((place or '').split(',', 1)[0])
     if not head:
@@ -230,7 +231,8 @@ def place_leads(index, place, surname, limit=3, cutoff=0.45, exclude=()):
         if ratio >= cutoff:
             held = len({(r.source, r.ref) for r in records if r.townland == tid and index.same(key, r.key)}) if key else 0
             out.append((index.townlands[tid]['name_en'], round(ratio, 2), held))
-    out.sort(key=lambda x: (x[2] == 0, -x[1], -x[2]))
+    # A near match by sound or spelling comes first whoever lives there; below that, the person's own surname decides.
+    out.sort(key=lambda x: (x[1] < STRONG, x[2] == 0, -x[1], -x[2]))
     return out[:limit]
 
 
