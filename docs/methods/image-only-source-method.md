@@ -6,6 +6,8 @@ A reusable method for any source that exists only as page images: parish registe
 
 Each source gets its own profile in `docs/methods/source-profiles/`. The profile records what is unique about that source. This file holds what stays the same.
 
+The name describes the source, which exists only as images. It does not describe the reading. Reading is context-aware from the first entry: personal-name and geographical context are prepared before transcription and stay available to every reader (section 3D). There is no image-only first pass followed by a contextual check. The image is still the primary evidence for what the record says. The file keeps its name, because it describes the kind of source and many documents and tools cite it.
+
 ## 1. Core principles
 
 1. **Evidence layer first.** Capture exactly what the clerk wrote, as close to the exact characters as possible. No normalising, no parsing, no role assignment at this stage.
@@ -19,6 +21,7 @@ Each source gets its own profile in `docs/methods/source-profiles/`. The profile
 9. **Oral tradition is a lead, not proof.** It never upgrades a claim without a specific documentary source.
 10. **What is seen and what is inferred are kept apart.** A palaeographic observation (the letter forms, the pen strokes on the page), a contextual clue (the same name elsewhere in the source, the structure of the entry) and local knowledge are different kinds of evidence, and the record says which one a reading rests on.
 11. **Disagreements stay open until resolved.** A plausible suggestion, from either reader, is not an accepted reading until it has been reviewed and the reason recorded.
+12. **Context comes before reading.** Personal-name context and geographical context are prepared before transcription begins and remain available to the primary and companion readers throughout. They apply to every entry, not only difficult ones. They help recognise plausible names and places and understand what the hand supports. They never replace the image, and context-assisted readings are flagged so they cannot later count as independent confirmation (section 3D).
 
 ## 2. Standing rules
 
@@ -34,9 +37,9 @@ Each source gets its own profile in `docs/methods/source-profiles/`. The profile
 
 ## 3. Workflow
 
-1. **Scope.** Identify the source, the pages supplied and any pages missing. Fill in the source profile (section 5) before transcribing anything.
-2. **Stage 1: primary reading.** One string per entry, with a bar (`|`) between printed columns. Keep the schema simple and atomic. The primary reader marks doubt with the source's doubt markers and writes a short question for each material uncertainty where a second opinion would help (section 3B).
-3. **Companion reading, where needed.** A companion, human or model, is shown the primary reading, the image crop and the question, and gives their own judgement with reasons (section 3B). Clear entries need no companion.
+1. **Scope and context.** Identify the source, the pages supplied and any pages missing. Fill in the source profile (section 5) before transcribing anything. Prepare the personal-name and geographical context for the pages (section 3D). If it cannot be prepared, pause the affected material and record why.
+2. **Stage 1: primary reading.** Read with that context to hand. One string per entry, with a bar (`|`) between printed columns, or the profile's own record format. Keep the schema simple and atomic. The primary reader marks doubt with the source's doubt markers and writes a short question for each material uncertainty where a second opinion would help (section 3B).
+3. **Companion reading, where needed.** A companion, human or model, is shown the primary reading, the image crop, the question and the same context, and gives their own judgement with reasons (section 3B). Clear entries need no companion.
 4. **Resolution.** The primary reader reviews the companion's response and records the outcome and its basis. Rulings are applied to the raw layer only through the resolution columns, so the original reading and the reason for any change are kept. A third opinion is sought only for a material disagreement that is worth escalating.
 5. **Open-issue crops.** Keep image crops of every unresolved reading so review is quick.
 6. **Stage 2: interpretation.** Normalised surname, forename, townland and date, with basis, confidence and a comment, using the evidence hierarchy below.
@@ -54,9 +57,10 @@ What every profile's protocol covers:
 - **Enhancement allowed.** What may be done to a working copy, and that originals stay untouched and nothing is sharpened or thresholded so far that it invents strokes.
 - **Known trouble spots.** Binding shadow, tears, fading, ink bleed, marginal marks that are not the clerk's, and how to record each.
 - **Doubt markers.** The markers the source's reading strings use, and the rule that gaps are never filled from sequence or another source inside the reading.
-- **Reference check.** Where the source's names come from a finite known list (the townlands of a parish, the surnames of an area), the profile names the list and how readings are checked against it. A check flags and suggests, it never rewrites a reading, and a name that is not on the list is kept as written, since it may be a local name, an incomer or another parish.
+- **Context to prepare.** The personal-name and geographical context the profile has ready before any page is read, with the commands or files that supply it (section 3D). Both kinds are required.
+- **Reference check.** Where the source's names come from a finite known list (the townlands of a parish, the surnames of an area), the profile names the list and how readings are checked against it. The list is part of the context to hand while reading. A check flags and suggests, it never rewrites a reading, and a name that is not on the list is kept as written, since it may be a local name, an incomer or another parish.
 - **Evidence kept.** Which crops or notes are saved for doubtful readings, and where.
-- **Companion reading.** How a companion is given the crop, the primary reading and the question for this source (which crop set, what layout or hand notes they need from the profile), following section 3B.
+- **Companion reading.** How a companion is given the crop, the primary reading, the question and the context for this source (which crop set, what layout or hand notes they need from the profile), following section 3B.
 - **Source-specific checks.** Sequence and date checks that fit the source.
 - **Test result.** The page tested, the method compared, and what it showed, so the protocol is shown to earn its place.
 
@@ -70,7 +74,7 @@ Blind independent transcription, where a second reader transcribes whole pages w
 
 ### Stage 1: primary reading
 
-The primary reader reads the original high-resolution image, following the source profile's protocol, and records:
+The primary reader reads the original high-resolution image, following the source profile's protocol and with the context of section 3D to hand, and records:
 
 - the transcription, with the source's doubt markers on uncertain words, letters or dates;
 - the `row_id` (or other record key);
@@ -86,16 +90,17 @@ The companion is given:
 - the original image, or the relevant high-resolution crop;
 - the primary reading;
 - the specific question or uncertainty;
-- whatever the source profile says about the page layout, the hand and the clerk's conventions.
+- whatever the source profile says about the page layout, the hand and the clerk's conventions;
+- the personal-name and geographical context prepared for the page (section 3D), including the candidate surnames and places for the question.
 
-The companion looks at the image and gives their own judgement. They do not simply endorse the primary reading. For each question they say whether they:
+The companion looks at the image and gives their own judgement, assessing the handwriting independently. They do not simply endorse the primary reading. For each question they say whether they:
 
 - agree with the primary reading;
 - prefer another reading;
 - think more than one reading is plausible;
 - cannot settle the passage from the image.
 
-Each material judgement has a short reason, for example the visible letter forms or pen strokes, the same clerk's writing elsewhere, the spacing or structure of the entry, the same name or phrase elsewhere in the source, or a convention recorded in the source profile. Census surname evidence may be used only as section 4A allows. The companion says which parts of the reason are visible on the image and which are inferred from context (section 1, principle 10).
+Each material judgement has a short reason, for example the visible letter forms or pen strokes, the same clerk's writing elsewhere, the spacing or structure of the entry, the same name or phrase elsewhere in the source, or a convention recorded in the source profile. Context may inform the judgement as sections 3D and 4A allow, and the companion says whether it supports, weakens or does not affect the proposed reading. The companion says which parts of the reason are visible on the image and which are inferred from context (section 1, principle 10).
 
 ### Stage 3: resolution
 
@@ -131,6 +136,36 @@ Each source's `SCHEMA.md` says how companion review is held in its files. For th
 
 Tawnawilly, the first register in the repo, was read under an earlier method: a second reader (another model) transcribed every page without seeing the first reading, the two readings were compared row by row, and the disagreements were adjudicated. That record is kept as it is: the second readings in the Tawnawilly raw files are blind readings, not companion reviews, and the adjudications made on them stand. The method is described here only so that those files can be understood. It is not an option for new work. Re-reading under section 3B is how any later review of those pages is done.
 
+## 3D. Context before reading
+
+Transcription is context-aware from the first entry. A human transcriber who knows the area uses what they know about its families and places to read a hard hand, and the method gives every reader the same advantage. Context is not an aid kept for difficult entries and not a check made afterwards.
+
+**Prepare before reading.** For the pages to be read, have to hand:
+
+- Personal-name context. Surname frequency by townland and parish, and its spread across independent source types (census, Griffith's, parish registers, civil records), using `tools/surname_evidence.py` and `cross-source-surname-evidence.md`. Recognised surname and given-name variants (`data/reference/surname_variants.csv`, `data/reference/given_name_variants.csv`). Recurring families, relationships and names in the source and in neighbouring sources. Local and historical knowledge. Townland evidence is used in preference to county or parish figures wherever it exists.
+- Geographical context. The registration district or parish and the civil parishes concerned, the townlands within them from the project place register (`data/processed/places/places.csv`) and Logainm, verified aliases and historical forms (`data/reference/place_aliases.csv`, `tools/place_match.py`), neighbouring parishes and places outside the immediate area where relevant, and local knowledge of the geography. `tools/place_context.py` assembles this pack from those files (townlands of the chosen parishes or nearest a townland, aliases, surnames held, towns, streets and identified outside places). No other place reference is created.
+
+**Apply it while reading.** Context helps to recognise plausible names, to choose between candidate readings the handwriting supports, to interpret residences and to understand relationships. The safeguards stand:
+
+- A candidate must have support in the visible handwriting. The image sets the candidates and context chooses among them.
+- A familiar name or place is not imposed where the image does not support it, and an unfamiliar one is not rejected because the evidence does not hold it.
+- Absence from the records does not show a reading is wrong.
+- Evidence from a record does not confirm a reading of that record. Unreviewed material from the page or batch being read is excluded (`cross-source-surname-evidence.md`, section 5).
+
+**Place transcription, identification and normalisation** are three stages and stay apart.
+
+1. Transcription: the place as written, unchanged.
+2. Identification: which real place it is, from Logainm, the place register, the aliases and the geography. A readable name can have an unresolved identity, and the reading is kept while identification stays open.
+3. Normalisation: the link from an identified place to its canonical project identity.
+
+A residence is not always a townland. It can be a village, town, street, mountain, estate or another locality. Residents are not assumed to have lived inside the parish or district where the record was made, so places outside the immediate area remain candidates. A match is evidence for review, not a correction, and ambiguous or unmatched places are allowed to stay unresolved.
+
+**Keep the provenance of context.** Record separately what is visible in the image, what other records support, what local or historical knowledge suggests and what is inferred from them together (section 4A labels). A reading that context helped settle is flagged as context-assisted in the source's comment field, and a context-assisted reading never counts as independent confirmation of the context that helped it.
+
+**If context cannot be prepared**, because the evidence is missing, a tool is unavailable or the area is outside what is held, pause the affected material and record the limitation. Do not fall back to reading from the image alone.
+
+Each source profile says how it prepares this context and which commands and files it uses.
+
 ## 4. Evidence hierarchy for interpretation
 
 Adjust the order per source, and record in the comment which evidence was actually used.
@@ -151,7 +186,7 @@ Use the 1901, 1911 and 1926 returns held for the locality (`data/source/census/`
 
 Safeguards:
 
-- The evidence may be to hand from the start (`cross-source-surname-evidence.md`). Clear readings need no lookup. In an ambiguous one, the image sets the candidates and context chooses only among readings the letters can support.
+- The evidence is prepared before reading and stays to hand (section 3D and `cross-source-surname-evidence.md`). A clear reading is transcribed as the image shows it and needs no comparison. In an ambiguous one, the image sets the candidates and context chooses only among readings the letters can support.
 - Flag a reading that context settled as context-assisted, and do not count it as fresh support for that surname.
 - Use census occurrences to generate or assess candidate readings, not to override what the strokes show.
 - Record the census returns, locality and surname form consulted, and label this as census (contextual) evidence, separately from the visible letter forms.
@@ -213,6 +248,8 @@ Copy this table into a new file in `docs/methods/source-profiles/` for each new 
 | Corroborating sources, in order of use | |
 | Known risks (binding loss, faded ink, gaps, missing pages) | |
 | Transcription protocol (see section 3A) | |
+| Context to prepare before reading: personal-name and geographical, with commands and files (see section 3D) | |
+| Place handling: transcription, identification and normalisation, and which places can stay unresolved (see section 3D) | |
 | Key format | |
 | Schema differences from the register template | |
 | Position in the source hierarchy | |
@@ -224,6 +261,7 @@ Copy this table into a new file in `docs/methods/source-profiles/` for each new 
 - **School registers:** the unit is a pupil, not an event. Expect admission and leaving dates, age or date of birth, parent or guardian, occupation and address. Useful for placing a household in a townland between censuses. Check whether the register uses the name the family used or the formal form.
 - **Estate rentals and ledgers:** the unit is a holding or tenant. Dates often sit in the page text. Tenant names may be in an anglicised or garbled form, so variant handling matters more.
 - **Estate maps:** the unit is a parcel or a name on the map. They need spatial anchors and a comparison source such as Griffith's. Check provenance before citing.
+- **Civil registers:** the unit is an event, one entry per row, and the readings are cell values. See `civil-birth-register.md` and `civil-marriage-register.md` for worked profiles that prepare context before reading.
 - **Other likely sources:** valuation books, tithe applotments, church collection lists and similar. Start from the profile questions in section 5.
 
 ## 7. Open questions

@@ -329,7 +329,7 @@ class CivilPanelTests(unittest.TestCase):
         self.assertEqual([r['ref'] for r in t['rows']].count('Groom'), 1)
 
 class FamilyInclusionTests(unittest.TestCase):
-    """What happens to a civil record whose surname has no thread (docs/CIVIL_RECORDS_DERIVED.md, section 4.1)."""
+    """What happens to a civil record whose surname has no thread."""
 
     class Labels:
         def __call__(self, surname):

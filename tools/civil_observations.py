@@ -1,6 +1,6 @@
 """Stage 2 of the civil records (WP24): the derived observation file.
 
-The source files in data/source/civil_records are kept as written (SCHEMA.md). This module reads them and derives,
+The source files in data/source/civil_records are kept as written (tools/civil_records.py). This module reads them and derives,
 without touching them:
 
   obs_id         civil:<row_id>:<role>, so reprocessing gives the same ID. A renamed row (a provisional ID that gained
