@@ -147,7 +147,7 @@ Accepted transcriptions enter only through `tools/civil_add.py`. The existing co
 
 Accepted rows appear in the townland story where a party's residence matches the townland (`docs/TOWNLAND_STORY_SPEC.md`). A residence that is unmatched attaches nothing, and the row stays in the data.
 
-Privacy is applied by the source (marriages under 75 years are withheld), so the repo applies no further age check to civil records. Images are not committed.
+Privacy is applied by the source (marriages under 75 years are withheld), so the repo applies no further age check to civil records. The page image is published in `docs/media/sources/civil-registers/` as `civil-marriage-<image_id>.jpg` (greyscale JPEG, about 2400 px wide), with a row in that folder's `media.csv` that names the townlands on the page and the entries it holds. Credit: "Image courtesy of the General Register Office" (credit key `gro`). Add the image when the batch is added, then run `python tools/validate.py`.
 
 ## 10. Reference examples
 

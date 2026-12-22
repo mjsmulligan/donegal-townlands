@@ -44,8 +44,10 @@ batches.csv has one row for each sourcing session: batch_id (B-YYYY-MM-DD-NN), d
 value), search_scope (what was searched or read), rows_added, files and note.
 
 Rules. Privacy is applied by the source (births under 100 years, marriages under 75 and deaths under 50 are
-withheld), so the repo applies no further age check to civil records. Images are not committed: image_id and
-source_url point at them and the user keeps the originals. The files are not entered in data/source/manifest.csv,
+withheld), so the repo applies no further age check to civil records. Register page images may be published, as resized
+greyscale JPEGs named civil-marriage-<image_id>.jpg (births and deaths likewise) in
+docs/media/sources/civil-registers/, credited to the General Register Office (tools/credits.py, key gro, wording
+agreed with the user on 2026-12-21). image_id gives the file name; the user keeps the originals. The files are not entered in data/source/manifest.csv,
 because they change with every batch; batches.csv is their log. A study_note row that comes from a study table keeps
 each cell as the study gives it, quotes the study's own row in `comment`, and states any assumption there. A new
 surname spelling goes through data/reference/surname_variants.csv only after the user agrees it.
