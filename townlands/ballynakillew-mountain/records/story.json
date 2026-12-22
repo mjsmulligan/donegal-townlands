@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballynakillew Mountain, in Irish Baile na Coilleadh. Here is the story of Ballynakillew Mountain and its twelve families, from 1870 to 1911.",
+     "caption": "Ballynakillew Mountain, in Irish Baile na Coilleadh. Here is the story of Ballynakillew Mountain and its thirteen families, from 1870 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
@@ -88,6 +88,47 @@
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballynakillew-mountain:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "ballynakillew-mountain:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ballynakillew-mountain:ch:civil",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballynakillew-mountain",
+      "name": "Ballynakillew Mountain",
+      "logainm_id": "13892",
+      "lat": 54.596121,
+      "lon": -7.997413,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballynakillew-mountain:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Ballynakillew Mountain in one birth, in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballynakillew-mountain:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5600,
      "audio": null
     }
    ]
@@ -2038,6 +2079,147 @@
      "thread": {
       "id": "ballynakillew-mountain:family:11",
       "label": "Wilson"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballynakillew-mountain:ch:family-13",
+   "title": "The McKee family",
+   "beats": [
+    {
+     "id": "ballynakillew-mountain:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "ballynakillew-mountain:ch:family-13",
+     "time": {
+      "label": "The McKee family",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballynakillew-mountain",
+      "name": "Ballynakillew Mountain",
+      "logainm_id": "13892",
+      "lat": 54.596121,
+      "lon": -7.997413,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballynakillew-mountain:familypresence:13"
+     },
+     "caption": "The McKee family appear in the records in 1911. The civil registers add one birth, in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballynakillew-mountain:familypresence:13",
+       "ballynakillew-mountain:civil:CIV-B-laghey-1912-364:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "ballynakillew-mountain:family:13",
+      "label": "McKee"
+     }
+    },
+    {
+     "id": "ballynakillew-mountain:beat:familycivil:13-1911-birth-civ-b-laghey-1912-364-stated",
+     "kind": "familycivil",
+     "chapter": "ballynakillew-mountain:ch:family-13",
+     "time": {
+      "label": "4 August 1911",
+      "iso": "1911-08-04",
+      "sort": "1911-08-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballynakillew-mountain",
+      "name": "Ballynakillew Mountain",
+      "logainm_id": "13892",
+      "lat": 54.596121,
+      "lon": -7.997413,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballynakillew-mountain:civil:CIV-B-laghey-1912-364:child"
+     },
+     "caption": "Thomas James McKee was born on 4 August 1911. Samuel McKee and Cassie McKee formerly Harron were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballynakillew-mountain:civil:CIV-B-laghey-1912-364:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1911, entry 364",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "4 August 1911",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ballynakillew",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Thomas James",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Samuel McKee, Farmer, Ardeelin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Cassie McKee formerly Harron",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Samuel McKee, Father, his mark, Ardeelin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "4 January 1912",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "ballynakillew-mountain:family:13",
+      "label": "McKee"
      }
     }
    ]

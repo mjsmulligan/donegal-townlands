@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Summerhill",
  "span": {
-  "from": "1901",
+  "from": "1879",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1879-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Summerhill, in Irish Cnoc an tSamhraidh. Here is the story of Summerhill and its 23 families, from 1901 to 1926.",
+     "caption": "Summerhill, in Irish Cnoc an tSamhraidh. Here is the story of Summerhill and its 23 families, from 1879 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "summerhill:census:1901",
-       "summerhill:census:1926"
+       "summerhill:census:1926",
+       "summerhill:civil:CIV-B-donegal-1879-201:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "summerhill:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "summerhill:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "summerhill:ch:civil",
+     "time": {
+      "label": "1879",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "summerhill",
+      "name": "Summerhill",
+      "logainm_id": "14024",
+      "lat": 54.637959,
+      "lon": -8.158183,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "summerhill:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Summerhill in one birth, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "summerhill:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -2142,6 +2184,366 @@
    ]
   },
   {
+   "id": "summerhill:ch:family-13",
+   "title": "The Graham family",
+   "beats": [
+    {
+     "id": "summerhill:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "summerhill:ch:family-13",
+     "time": {
+      "label": "The Graham family",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "summerhill",
+      "name": "Summerhill",
+      "logainm_id": "14024",
+      "lat": 54.637959,
+      "lon": -8.158183,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "summerhill:familypresence:13"
+     },
+     "caption": "The Graham family appear in the records from 1879 to 1926. The civil registers add one birth, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "summerhill:familypresence:13",
+       "summerhill:civil:CIV-B-donegal-1879-201:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "summerhill:family:13",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "summerhill:beat:familycivil:13-1879-birth-civ-b-donegal-1879-201-stated",
+     "kind": "familycivil",
+     "chapter": "summerhill:ch:family-13",
+     "time": {
+      "label": "22 February 1879",
+      "iso": "1879-02-22",
+      "sort": "1879-02-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "summerhill",
+      "name": "Summerhill",
+      "logainm_id": "14024",
+      "lat": 54.637959,
+      "lon": -8.158183,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "summerhill:civil:CIV-B-donegal-1879-201:child"
+     },
+     "caption": "Fanny Graham was born on 22 February 1879. Isaac Graham and Margaret Graham formerly Morrow were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "summerhill:civil:CIV-B-donegal-1879-201:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1879, entry 201",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "22 February 1879",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Summerhill",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Fanny",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Isaac Graham, Farmer, Summerhill",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Margaret Graham formerly Morrow",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Isaac Graham, Father, Summerhill",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "4 March 1879",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "summerhill:family:13",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "summerhill:beat:familycensus:13-1901",
+     "kind": "familycensus",
+     "chapter": "summerhill:ch:family-13",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "summerhill",
+      "name": "Summerhill",
+      "logainm_id": "14024",
+      "lat": 54.637959,
+      "lon": -8.158183,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "summerhill:familycensus:13:1901"
+     },
+     "caption": "Summerhill had one Graham household in 1901, headed by Isaac.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "summerhill:familycensus:13:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Summerhill",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Isaac Graham",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margret Graham",
+        "rent": "61",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah Jane Graham",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Elisabeth Graham",
+        "rent": "19",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "summerhill:family:13",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "summerhill:beat:familycensus:13-1911",
+     "kind": "familycensus",
+     "chapter": "summerhill:ch:family-13",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "summerhill",
+      "name": "Summerhill",
+      "logainm_id": "14024",
+      "lat": 54.637959,
+      "lon": -8.158183,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "summerhill:familycensus:13:1911"
+     },
+     "caption": "Summerhill had one Graham household in 1911, headed by Thomas John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "summerhill:familycensus:13:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Summerhill",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Thomas John Graham",
+        "rent": "46",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Sarah Jane Graham",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William John Graham",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margaret E Graham",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "Sister In Law",
+        "name": "Elizabeth Graham",
+        "rent": "30",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "summerhill:family:13",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "summerhill:beat:familycensus:13-1926",
+     "kind": "familycensus",
+     "chapter": "summerhill:ch:family-13",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "summerhill",
+      "name": "Summerhill",
+      "logainm_id": "14024",
+      "lat": 54.637959,
+      "lon": -8.158183,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "summerhill:familycensus:13:1926"
+     },
+     "caption": "Summerhill had one Graham household in 1926, headed by Sarah Jane.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "summerhill:familycensus:13:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Summerhill",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Sarah Jane Graham",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William John Graham",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie E Graham",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Lillie Graham",
+        "rent": "45",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "summerhill:family:13",
+      "label": "Graham"
+     }
+    }
+   ]
+  },
+  {
    "id": "summerhill:ch:family-01",
    "title": "The Barber family",
    "beats": [
@@ -2865,270 +3267,6 @@
      "thread": {
       "id": "summerhill:family:11",
       "label": "Fleming"
-     }
-    }
-   ]
-  },
-  {
-   "id": "summerhill:ch:family-13",
-   "title": "The Graham family",
-   "beats": [
-    {
-     "id": "summerhill:beat:familyhead:13",
-     "kind": "familyhead",
-     "chapter": "summerhill:ch:family-13",
-     "time": {
-      "label": "The Graham family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "summerhill",
-      "name": "Summerhill",
-      "logainm_id": "14024",
-      "lat": 54.637959,
-      "lon": -8.158183,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "summerhill:familypresence:13"
-     },
-     "caption": "The Graham family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "summerhill:familypresence:13"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "summerhill:family:13",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "summerhill:beat:familycensus:13-1901",
-     "kind": "familycensus",
-     "chapter": "summerhill:ch:family-13",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "summerhill",
-      "name": "Summerhill",
-      "logainm_id": "14024",
-      "lat": 54.637959,
-      "lon": -8.158183,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "summerhill:familycensus:13:1901"
-     },
-     "caption": "Summerhill had one Graham household in 1901, headed by Isaac.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "summerhill:familycensus:13:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Summerhill",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Isaac Graham",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Margret Graham",
-        "rent": "61",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Sarah Jane Graham",
-        "rent": "28",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Elisabeth Graham",
-        "rent": "19",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "summerhill:family:13",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "summerhill:beat:familycensus:13-1911",
-     "kind": "familycensus",
-     "chapter": "summerhill:ch:family-13",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "summerhill",
-      "name": "Summerhill",
-      "logainm_id": "14024",
-      "lat": 54.637959,
-      "lon": -8.158183,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "summerhill:familycensus:13:1911"
-     },
-     "caption": "Summerhill had one Graham household in 1911, headed by Thomas John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "summerhill:familycensus:13:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Summerhill",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Thomas John Graham",
-        "rent": "46",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Sarah Jane Graham",
-        "rent": "40",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "William John Graham",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Margaret E Graham",
-        "rent": "2",
-        "note": ""
-       },
-       {
-        "ref": "Sister In Law",
-        "name": "Elizabeth Graham",
-        "rent": "30",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "summerhill:family:13",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "summerhill:beat:familycensus:13-1926",
-     "kind": "familycensus",
-     "chapter": "summerhill:ch:family-13",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "summerhill",
-      "name": "Summerhill",
-      "logainm_id": "14024",
-      "lat": 54.637959,
-      "lon": -8.158183,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "summerhill:familycensus:13:1926"
-     },
-     "caption": "Summerhill had one Graham household in 1926, headed by Sarah Jane.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "summerhill:familycensus:13:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Summerhill",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Sarah Jane Graham",
-        "rent": "55",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "William John Graham",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie E Graham",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Lillie Graham",
-        "rent": "45",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "summerhill:family:13",
-      "label": "Graham"
      }
     }
    ]

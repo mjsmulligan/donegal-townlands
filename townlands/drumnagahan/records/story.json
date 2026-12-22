@@ -52,6 +52,47 @@
    ]
   },
   {
+   "id": "drumnagahan:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "drumnagahan:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "drumnagahan:ch:civil",
+     "time": {
+      "label": "1875",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumnagahan",
+      "name": "Drumnagahan",
+      "logainm_id": "13970",
+      "lat": 54.674604,
+      "lon": -8.051281,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnagahan:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Drumnagahan in one birth, in 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnagahan:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "drumnagahan:ch:register",
    "title": "The parish register",
    "beats": [
@@ -1314,18 +1355,114 @@
       "stage": "map",
       "open_card": "drumnagahan:familypresence:05"
      },
-     "caption": "The Murray family appear in the records from 1875 to 1901.",
+     "caption": "The Murray family appear in the records from 1875 to 1901. The civil registers add one birth, in 1875.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumnagahan:familypresence:05"
+       "drumnagahan:familypresence:05",
+       "drumnagahan:civil:CIV-B-donegal-1875-312:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "drumnagahan:family:05",
+      "label": "Murray"
+     }
+    },
+    {
+     "id": "drumnagahan:beat:familycivil:05-1875-birth-civ-b-donegal-1875-312-stated",
+     "kind": "familycivil",
+     "chapter": "drumnagahan:ch:family-05",
+     "time": {
+      "label": "22 June 1875",
+      "iso": "1875-06-22",
+      "sort": "1875-06-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumnagahan",
+      "name": "Drumnagahan",
+      "logainm_id": "13970",
+      "lat": 54.674604,
+      "lon": -8.051281,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumnagahan:civil:CIV-B-donegal-1875-312:child"
+     },
+     "caption": "Catherine Murray was born on 22 June 1875. William Murray and Ann Murray formerly Murray were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumnagahan:civil:CIV-B-donegal-1875-312:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1875, entry 312",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "22 June 1875",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Drumnagahan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Catherine",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "William Murray, Farmer, Drumnagahan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Ann Murray formerly Murray",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "William Murray, Father, his mark, Drumnagahan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "25 June 1875",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "drumnagahan:family:05",
       "label": "Murray"

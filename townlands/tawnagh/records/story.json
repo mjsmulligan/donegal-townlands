@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Tawnagh",
  "span": {
-  "from": "1901",
+  "from": "1888",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1888-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Tawnagh, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Tawnagh and its four families, from 1901 to 1926.",
+     "caption": "Tawnagh, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Tawnagh and its four families, from 1888 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "tawnagh:census:1901",
-       "tawnagh:census:1926"
+       "tawnagh:census:1926",
+       "tawnagh:civil:CIV-M-laghey-1888-017:groom"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 10400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "tawnagh:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "tawnagh:ch:civil",
+     "time": {
+      "label": "1888 to 1909",
+      "iso": "1888",
+      "sort": "1888-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Tawnagh in one birth and two marriages, between 1888 and 1909.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
      "audio": null
     }
    ]
@@ -949,47 +991,6 @@
    ]
   },
   {
-   "id": "tawnagh:ch:civil",
-   "title": "Civil records",
-   "beats": [
-    {
-     "id": "tawnagh:beat:civil:summary",
-     "kind": "civil",
-     "chapter": "tawnagh:ch:civil",
-     "time": {
-      "label": "1909",
-      "iso": "1909",
-      "sort": "1909-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnagh",
-      "name": "Tawnagh",
-      "logainm_id": "14285",
-      "lat": 54.643841,
-      "lon": -8.05547,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnagh:civil:summary"
-     },
-     "caption": "The civil records gathered so far name Tawnagh in one marriage, in 1909.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnagh:civil:summary"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 5200,
-     "audio": null
-    }
-   ]
-  },
-  {
    "id": "tawnagh:ch:1926",
    "title": "1926",
    "beats": [
@@ -1040,8 +1041,8 @@
      "chapter": "tawnagh:ch:family-01",
      "time": {
       "label": "The Logue family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1888",
+      "sort": "1888-01-01",
       "approximate": true
      },
      "place": {
@@ -1056,19 +1057,211 @@
       "stage": "map",
       "open_card": "tawnagh:familypresence:01"
      },
-     "caption": "The Logue family appear in the records from 1901 to 1926. The civil registers add one marriage, in 1909.",
+     "caption": "The Logue family appear in the records from 1888 to 1926. The civil registers add one birth and two marriages, from 1888 to 1909.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "tawnagh:familypresence:01",
+       "tawnagh:civil:CIV-M-laghey-1888-017:groom",
+       "tawnagh:civil:CIV-B-laghey-1890-240:child",
        "tawnagh:civil:CIV-M-donegal-1910-218:bride"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "tawnagh:family:01",
+      "label": "Logue"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familycivil:01-1888-marriage-civ-m-laghey-1888-017-stated",
+     "kind": "familycivil",
+     "chapter": "tawnagh:ch:family-01",
+     "time": {
+      "label": "April 1888",
+      "iso": "1888-04",
+      "sort": "1888-04-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:civil:CIV-M-laghey-1888-017:groom"
+     },
+     "caption": "Thomas Logue married in April 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:civil:CIV-M-laghey-1888-017:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Laghey district, 1888, entry 17",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "April 26th 1888",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Drumholm St Bridget",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Thomas Logue, age full, Bachelor, Farmer, Townlough, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Samuel Logue, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Sarah Gallagher, age full, Spinster, Domestic, Cornmellion, Toplands",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "James Gallagher, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Patrick Daly P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "James Logue and Hannah Gallagher",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "tawnagh:family:01",
+      "label": "Logue"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familycivil:01-1890-birth-civ-b-laghey-1890-240-stated",
+     "kind": "familycivil",
+     "chapter": "tawnagh:ch:family-01",
+     "time": {
+      "label": "23 June 1890",
+      "iso": "1890-06-23",
+      "sort": "1890-06-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:civil:CIV-B-laghey-1890-240:child"
+     },
+     "caption": "Mary Frances Logue was born on 23 June 1890. Thomas Logue and Sarah Logue formerly Gallagher were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:civil:CIV-B-laghey-1890-240:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
      "duration_ms": 7600,
      "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1890, entry 240",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "23 June 1890",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Townlough",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Mary Frances",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Thomas Logue, Farmer, Townlough",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Sarah Logue formerly Gallagher",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Thomas Logue, Father, his mark, Townlough",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "10 July 1890",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "tawnagh:family:01",
       "label": "Logue"

@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Donegal",
  "span": {
-  "from": "1868",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1868-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Donegal, in Irish Dún na nGall, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Donegal and its fourteen families, from 1868 to 1926.",
+     "caption": "Donegal, in Irish Dún na nGall, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Donegal and its twenty families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "donegal:marriage:DRH-M-p005-r34",
-       "donegal:census:1926"
+       "donegal:census:1926",
+       "donegal:civil:CIV-B-donegal-1867-290:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 12400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "donegal:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "donegal:ch:civil",
+     "time": {
+      "label": "1867 to 1913",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Donegal in six births and two marriages, between 1867 and 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
      "audio": null
     }
    ]
@@ -88,47 +130,6 @@
       "certainty": "stated"
      },
      "duration_ms": 5600,
-     "audio": null
-    }
-   ]
-  },
-  {
-   "id": "donegal:ch:civil",
-   "title": "Civil records",
-   "beats": [
-    {
-     "id": "donegal:beat:civil:summary",
-     "kind": "civil",
-     "chapter": "donegal:ch:civil",
-     "time": {
-      "label": "1879 to 1910",
-      "iso": "1879",
-      "sort": "1879-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "donegal",
-      "name": "Donegal",
-      "logainm_id": "14030",
-      "lat": 54.65472,
-      "lon": -8.10177,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "donegal:civil:summary"
-     },
-     "caption": "The civil records gathered so far name Donegal in two marriages, between 1879 and 1910.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "donegal:civil:summary"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 6000,
      "audio": null
     }
    ]
@@ -2130,6 +2131,147 @@
    ]
   },
   {
+   "id": "donegal:ch:family-11",
+   "title": "The Wallace family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-11",
+     "time": {
+      "label": "The Wallace family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:11"
+     },
+     "caption": "The Wallace family appear in the records in 1867. The civil registers add one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:11",
+       "donegal:civil:CIV-B-donegal-1867-290:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:11",
+      "label": "Wallace"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:11-1867-birth-civ-b-donegal-1867-290-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-11",
+     "time": {
+      "label": "27 January 1867",
+      "iso": "1867-01-27",
+      "sort": "1867-01-27",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-B-donegal-1867-290:child"
+     },
+     "caption": "Charlotte Wallace was born on 27 January 1867. William Wallace and Isabella Wallace formerly Hay were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-B-donegal-1867-290:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1867, entry 290",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Twenty Seventh January 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Charlotte",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "William Wallace, Merchant, Diamond Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Isabella Wallace formerly Hay",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Wm Wallace, Father, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Eighteenth March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:11",
+      "label": "Wallace"
+     }
+    }
+   ]
+  },
+  {
    "id": "donegal:ch:family-09",
    "title": "The Gallaghan family",
    "beats": [
@@ -2298,13 +2440,295 @@
    ]
   },
   {
-   "id": "donegal:ch:family-11",
+   "id": "donegal:ch:family-12",
+   "title": "The Black family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:12",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-12",
+     "time": {
+      "label": "The Black family",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:12"
+     },
+     "caption": "The Black family appear in the records in 1875. The civil registers add one birth, in 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:12",
+       "donegal:civil:CIV-B-donegal-1875-310:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:12",
+      "label": "Black"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:12-1875-birth-civ-b-donegal-1875-310-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-12",
+     "time": {
+      "label": "14 June 1875",
+      "iso": "1875-06-14",
+      "sort": "1875-06-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-B-donegal-1875-310:child"
+     },
+     "caption": "George Black was born on 14 June 1875. Robert Black and Bridget Black formerly McNulty were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-B-donegal-1875-310:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1875, entry 310",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "14 June 1875",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "George",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Robert Black, Shoemaker, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Bridget Black formerly McNulty",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Robert Black, Father, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "22 June 1875",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:12",
+      "label": "Black"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-13",
+   "title": "The McMullin family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-13",
+     "time": {
+      "label": "The McMullin family",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:13"
+     },
+     "caption": "The McMullin family appear in the records in 1875. The civil registers add one birth, in 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:13",
+       "donegal:civil:CIV-B-donegal-1875-306:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:13",
+      "label": "McMullin"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:13-1875-birth-civ-b-donegal-1875-306-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-13",
+     "time": {
+      "label": "29 May 1875",
+      "iso": "1875-05-29",
+      "sort": "1875-05-29",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-B-donegal-1875-306:child"
+     },
+     "caption": "Hugh Mullen was born on 29 May 1875. James Mullen and Mary Mullen formerly Kennedy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-B-donegal-1875-306:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1875, entry 306",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "29 May 1875",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Hugh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "James Mullen, Mason, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Mullen formerly Kennedy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Mary Mullen, Mother, her mark, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "15 June 1875",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:13",
+      "label": "McMullin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-14",
    "title": "The Farrell family",
    "beats": [
     {
-     "id": "donegal:beat:familyhead:11",
+     "id": "donegal:beat:familyhead:14",
      "kind": "familyhead",
-     "chapter": "donegal:ch:family-11",
+     "chapter": "donegal:ch:family-14",
      "time": {
       "label": "The Farrell family",
       "iso": "1879",
@@ -2321,14 +2745,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "donegal:familypresence:11"
+      "open_card": "donegal:familypresence:14"
      },
      "caption": "The Farrell family appear in the records in 1879. The civil registers add one marriage, in 1879.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:familypresence:11",
+       "donegal:familypresence:14",
        "donegal:civil:CIV-M-donegal-1879-078:groom"
       ],
       "basis": "census_surname",
@@ -2337,14 +2761,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "donegal:family:11",
+      "id": "donegal:family:14",
       "label": "Farrell"
      }
     },
     {
-     "id": "donegal:beat:familycivil:11-1879-marriage-civ-m-donegal-1879-078-stated",
+     "id": "donegal:beat:familycivil:14-1879-marriage-civ-m-donegal-1879-078-stated",
      "kind": "familycivil",
-     "chapter": "donegal:ch:family-11",
+     "chapter": "donegal:ch:family-14",
      "time": {
       "label": "February 1879",
       "iso": "1879-02",
@@ -2432,20 +2856,20 @@
       "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
-      "id": "donegal:family:11",
+      "id": "donegal:family:14",
       "label": "Farrell"
      }
     }
    ]
   },
   {
-   "id": "donegal:ch:family-12",
+   "id": "donegal:ch:family-15",
    "title": "The Gillespie family",
    "beats": [
     {
-     "id": "donegal:beat:familyhead:12",
+     "id": "donegal:beat:familyhead:15",
      "kind": "familyhead",
-     "chapter": "donegal:ch:family-12",
+     "chapter": "donegal:ch:family-15",
      "time": {
       "label": "The Gillespie family",
       "iso": "1879",
@@ -2462,14 +2886,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "donegal:familypresence:12"
+      "open_card": "donegal:familypresence:15"
      },
      "caption": "The Gillespie family appear in the records in 1879. The civil registers add one marriage, in 1879.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:familypresence:12",
+       "donegal:familypresence:15",
        "donegal:civil:CIV-M-donegal-1879-078:bride"
       ],
       "basis": "census_surname",
@@ -2478,14 +2902,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "donegal:family:12",
+      "id": "donegal:family:15",
       "label": "Gillespie"
      }
     },
     {
-     "id": "donegal:beat:familycivil:12-1879-marriage-civ-m-donegal-1879-078-stated",
+     "id": "donegal:beat:familycivil:15-1879-marriage-civ-m-donegal-1879-078-stated",
      "kind": "familycivil",
-     "chapter": "donegal:ch:family-12",
+     "chapter": "donegal:ch:family-15",
      "time": {
       "label": "February 1879",
       "iso": "1879-02",
@@ -2573,8 +2997,149 @@
       "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
-      "id": "donegal:family:12",
+      "id": "donegal:family:15",
       "label": "Gillespie"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-16",
+   "title": "The McMenamin family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-16",
+     "time": {
+      "label": "The McMenamin family",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:16"
+     },
+     "caption": "The McMenamin family appear in the records in 1879. The civil registers add one birth, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:16",
+       "donegal:civil:CIV-B-donegal-1879-192:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:16",
+      "label": "McMenamin"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:16-1879-birth-civ-b-donegal-1879-192-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-16",
+     "time": {
+      "label": "5 February 1879",
+      "iso": "1879-02-05",
+      "sort": "1879-02-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-B-donegal-1879-192:child"
+     },
+     "caption": "Michael McMenamin was born on 5 February 1879. Daniel McMenamin and Mary McMenamin formerly Brogan were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-B-donegal-1879-192:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1879, entry 192",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "5 February 1879",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Michael",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Daniel McMenamin, Carrier, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary McMenamin formerly Brogan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Daniel McMenamin, Father, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "6 February 1879",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:16",
+      "label": "McMenamin"
      }
     }
    ]
@@ -2818,13 +3383,13 @@
    ]
   },
   {
-   "id": "donegal:ch:family-13",
+   "id": "donegal:ch:family-17",
    "title": "The McDaid family",
    "beats": [
     {
-     "id": "donegal:beat:familyhead:13",
+     "id": "donegal:beat:familyhead:17",
      "kind": "familyhead",
-     "chapter": "donegal:ch:family-13",
+     "chapter": "donegal:ch:family-17",
      "time": {
       "label": "The McDaid family",
       "iso": "1910",
@@ -2841,14 +3406,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "donegal:familypresence:13"
+      "open_card": "donegal:familypresence:17"
      },
      "caption": "The McDaid family appear in the records in 1910. The civil registers add one marriage, in 1910.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:familypresence:13",
+       "donegal:familypresence:17",
        "donegal:civil:CIV-M-donegal-1910-220:groom"
       ],
       "basis": "census_surname",
@@ -2857,14 +3422,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "donegal:family:13",
+      "id": "donegal:family:17",
       "label": "McDaid"
      }
     },
     {
-     "id": "donegal:beat:familycivil:13-1910-marriage-civ-m-donegal-1910-220-stated",
+     "id": "donegal:beat:familycivil:17-1910-marriage-civ-m-donegal-1910-220-stated",
      "kind": "familycivil",
-     "chapter": "donegal:ch:family-13",
+     "chapter": "donegal:ch:family-17",
      "time": {
       "label": "January 1910",
       "iso": "1910-01",
@@ -2952,20 +3517,20 @@
       "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
-      "id": "donegal:family:13",
+      "id": "donegal:family:17",
       "label": "McDaid"
      }
     }
    ]
   },
   {
-   "id": "donegal:ch:family-14",
+   "id": "donegal:ch:family-18",
    "title": "The Sharkey family",
    "beats": [
     {
-     "id": "donegal:beat:familyhead:14",
+     "id": "donegal:beat:familyhead:18",
      "kind": "familyhead",
-     "chapter": "donegal:ch:family-14",
+     "chapter": "donegal:ch:family-18",
      "time": {
       "label": "The Sharkey family",
       "iso": "1910",
@@ -2982,14 +3547,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "donegal:familypresence:14"
+      "open_card": "donegal:familypresence:18"
      },
      "caption": "The Sharkey family appear in the records in 1910. The civil registers add one marriage, in 1910.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:familypresence:14",
+       "donegal:familypresence:18",
        "donegal:civil:CIV-M-donegal-1910-220:bride"
       ],
       "basis": "census_surname",
@@ -2998,14 +3563,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "donegal:family:14",
+      "id": "donegal:family:18",
       "label": "Sharkey"
      }
     },
     {
-     "id": "donegal:beat:familycivil:14-1910-marriage-civ-m-donegal-1910-220-stated",
+     "id": "donegal:beat:familycivil:18-1910-marriage-civ-m-donegal-1910-220-stated",
      "kind": "familycivil",
-     "chapter": "donegal:ch:family-14",
+     "chapter": "donegal:ch:family-18",
      "time": {
       "label": "January 1910",
       "iso": "1910-01",
@@ -3093,7 +3658,7 @@
       "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
-      "id": "donegal:family:14",
+      "id": "donegal:family:18",
       "label": "Sharkey"
      }
     }
@@ -3303,6 +3868,288 @@
      "thread": {
       "id": "donegal:family:08",
       "label": "Walker"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-19",
+   "title": "The Bogan family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:19",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-19",
+     "time": {
+      "label": "The Bogan family",
+      "iso": "1913",
+      "sort": "1913-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:19"
+     },
+     "caption": "The Bogan family appear in the records in 1913. The civil registers add one birth, in 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:19",
+       "donegal:civil:CIV-B-donegal-1913-276:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:19",
+      "label": "Bogan"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:19-1913-birth-civ-b-donegal-1913-276-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-19",
+     "time": {
+      "label": "26 June 1913",
+      "iso": "1913-06-26",
+      "sort": "1913-06-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-B-donegal-1913-276:child"
+     },
+     "caption": "Teresa Bogan was born on 26 June 1913. John Bogan and Mary Bogan formerly McCandra were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-B-donegal-1913-276:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1913, entry 276",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "26 June 1913",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Teresa",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "John Bogan, Shoemaker, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Bogan formerly McCandra",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Mary Bogan, Mother, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "19 August 1913",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:19",
+      "label": "Bogan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-20",
+   "title": "The Doherty family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:20",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-20",
+     "time": {
+      "label": "The Doherty family",
+      "iso": "1913",
+      "sort": "1913-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:20"
+     },
+     "caption": "The Doherty family appear in the records in 1913. The civil registers add one birth, in 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:20",
+       "donegal:civil:CIV-B-donegal-1913-277:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:20",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:20-1913-birth-civ-b-donegal-1913-277-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-20",
+     "time": {
+      "label": "3 August 1913",
+      "iso": "1913-08-03",
+      "sort": "1913-08-03",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-B-donegal-1913-277:child"
+     },
+     "caption": "Jermiah Alphonsus Doherty was born on 3 August 1913. Francis Doherty and Mary Anne Doherty formerly Harvey were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-B-donegal-1913-277:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 8000,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1913, entry 277",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "3 August 1913",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Jermiah Alphonsus",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Francis Doherty, Butcher, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Anne Doherty formerly Harvey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Francis Doherty, Father, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "21 August 1913",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "donegal:family:20",
+      "label": "Doherty"
      }
     }
    ]

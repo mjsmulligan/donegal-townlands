@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Raforker",
  "span": {
-  "from": "1873",
+  "from": "1868",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1873-01-01",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Raforker, in Irish Ráth Forcair, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Raforker and its five families, from 1873 to 1926.",
+     "caption": "Raforker, in Irish Ráth Forcair, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Raforker and its five families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "raforker:baptism:TAW-B-p009-r86",
-       "raforker:census:1926"
+       "raforker:census:1926",
+       "raforker:civil:CIV-B-donegal-1868-043:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 12000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "raforker:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "raforker:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "raforker:ch:civil",
+     "time": {
+      "label": "1868",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "raforker",
+      "name": "Raforker",
+      "logainm_id": "14039",
+      "lat": 54.647635,
+      "lon": -8.105515,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "raforker:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Raforker in one birth, in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "raforker:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -368,8 +410,8 @@
      "chapter": "raforker:ch:family-01",
      "time": {
       "label": "The Curry family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1868",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -384,18 +426,114 @@
       "stage": "map",
       "open_card": "raforker:familypresence:01"
      },
-     "caption": "The Curry family appear in the records in 1901.",
+     "caption": "The Curry family appear in the records from 1868 to 1901. The civil registers add one birth, in 1868.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "raforker:familypresence:01"
+       "raforker:familypresence:01",
+       "raforker:civil:CIV-B-donegal-1868-043:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4000,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "raforker:family:01",
+      "label": "Curry"
+     }
+    },
+    {
+     "id": "raforker:beat:familycivil:01-1868-birth-civ-b-donegal-1868-043-stated",
+     "kind": "familycivil",
+     "chapter": "raforker:ch:family-01",
+     "time": {
+      "label": "22 July 1868",
+      "iso": "1868-07-22",
+      "sort": "1868-07-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "raforker",
+      "name": "Raforker",
+      "logainm_id": "14039",
+      "lat": 54.647635,
+      "lon": -8.105515,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "raforker:civil:CIV-B-donegal-1868-043:child"
+     },
+     "caption": "Andrew Curry was born on 22 July 1868. James Curry and Anne Jane Curry formerly White were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "raforker:civil:CIV-B-donegal-1868-043:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1868, entry 43",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Twenty Second July 1868",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Raforker",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Andrew",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "James Curry, Farm Labourer, Raforker",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Anne Jane Curry formerly White",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Anne Jane Curry, Mother, Raforker",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Ninth July 1868",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "raforker:family:01",
       "label": "Curry"

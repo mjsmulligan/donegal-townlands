@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Legnanornoge",
  "span": {
-  "from": "1901",
+  "from": "1882",
   "to": "1911"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1882-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Legnanornoge. Here is the story of Legnanornoge and its thirteen families, from 1901 to 1911.",
+     "caption": "Legnanornoge. Here is the story of Legnanornoge and its thirteen families, from 1882 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "legnanornoge:census:1901",
-       "legnanornoge:census:1911"
+       "legnanornoge:census:1911",
+       "legnanornoge:civil:CIV-B-laghey-1882-043:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "legnanornoge:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "legnanornoge:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "legnanornoge:ch:civil",
+     "time": {
+      "label": "1882",
+      "iso": "1882",
+      "sort": "1882-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "legnanornoge",
+      "name": "Legnanornoge",
+      "logainm_id": "13905",
+      "lat": 54.572597,
+      "lon": -8.0807,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "legnanornoge:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Legnanornoge in two births, in 1882.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "legnanornoge:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -1387,6 +1429,377 @@
    ]
   },
   {
+   "id": "legnanornoge:ch:family-04",
+   "title": "The Graham family",
+   "beats": [
+    {
+     "id": "legnanornoge:beat:familyhead:04",
+     "kind": "familyhead",
+     "chapter": "legnanornoge:ch:family-04",
+     "time": {
+      "label": "The Graham family",
+      "iso": "1882",
+      "sort": "1882-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "legnanornoge",
+      "name": "Legnanornoge",
+      "logainm_id": "13905",
+      "lat": 54.572597,
+      "lon": -8.0807,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "legnanornoge:familypresence:04"
+     },
+     "caption": "The Graham family appear in the records from 1882 to 1911. The civil registers add two births, in 1882.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "legnanornoge:familypresence:04",
+       "legnanornoge:civil:CIV-B-laghey-1882-043:child",
+       "legnanornoge:civil:CIV-B-laghey-1882-044:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "legnanornoge:family:04",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "legnanornoge:beat:familycivil:04-1882-birth-civ-b-laghey-1882-043-stated",
+     "kind": "familycivil",
+     "chapter": "legnanornoge:ch:family-04",
+     "time": {
+      "label": "9 March 1882",
+      "iso": "1882-03-09",
+      "sort": "1882-03-09",
+      "approximate": false
+     },
+     "place": {
+      "townland": "legnanornoge",
+      "name": "Legnanornoge",
+      "logainm_id": "13905",
+      "lat": 54.572597,
+      "lon": -8.0807,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "legnanornoge:civil:CIV-B-laghey-1882-043:child"
+     },
+     "caption": "Uphemia and Annamia were born on 9 March 1882. Mathew Graham and Mary Graham formerly Griffith were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "legnanornoge:civil:CIV-B-laghey-1882-043:child",
+       "legnanornoge:civil:CIV-B-laghey-1882-044:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth records",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Birth register, Laghey district, 1882, entry 43",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Born",
+        "name": "9 March 1882",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Legnanorage",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Uphemia",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Mathew Graham, Farmer, Legnanorage",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Graham formerly Griffith",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Mathew Graham, Father, Legnanorage",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "25 March 1882",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "group": true,
+        "ref": "",
+        "name": "Birth register, Laghey district, 1882, entry 44",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Born",
+        "name": "9 March 1882",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Legnanorage",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Annamia",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Mathew Graham, Farmer, Legnanorage",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Graham formerly Griffith",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Mathew Graham, Father, Legnanorage",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "25 March 1882",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "legnanornoge:family:04",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "legnanornoge:beat:familycensus:04-1901",
+     "kind": "familycensus",
+     "chapter": "legnanornoge:ch:family-04",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "legnanornoge",
+      "name": "Legnanornoge",
+      "logainm_id": "13905",
+      "lat": 54.572597,
+      "lon": -8.0807,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "legnanornoge:familycensus:04:1901"
+     },
+     "caption": "Legnanornoge had one Graham household in 1901, headed by Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "legnanornoge:familycensus:04:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Legnanornoge",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Mary Graham",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Graham",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Euphemie Graham",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Alemira Graham",
+        "rent": "19",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "legnanornoge:family:04",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "legnanornoge:beat:familycensus:04-1911",
+     "kind": "familycensus",
+     "chapter": "legnanornoge:ch:family-04",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "legnanornoge",
+      "name": "Legnanornoge",
+      "logainm_id": "13905",
+      "lat": 54.572597,
+      "lon": -8.0807,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "legnanornoge:familycensus:04:1911"
+     },
+     "caption": "Legnanornoge had one Graham household in 1911, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "legnanornoge:familycensus:04:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Legnanornoge",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Graham",
+        "rent": "41",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Maggie Jane Graham",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Willie James Graham",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sedie Jane Graham",
+        "rent": "4",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Ida May Graham",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Henery Graham",
+        "rent": "1",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Graham",
+        "rent": "69",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary Graham",
+        "rent": "33",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "legnanornoge:family:04",
+      "label": "Graham"
+     }
+    }
+   ]
+  },
+  {
    "id": "legnanornoge:ch:family-01",
    "title": "The Barnett family",
    "beats": [
@@ -1726,217 +2139,6 @@
      "thread": {
       "id": "legnanornoge:family:03",
       "label": "Gallagher"
-     }
-    }
-   ]
-  },
-  {
-   "id": "legnanornoge:ch:family-04",
-   "title": "The Graham family",
-   "beats": [
-    {
-     "id": "legnanornoge:beat:familyhead:04",
-     "kind": "familyhead",
-     "chapter": "legnanornoge:ch:family-04",
-     "time": {
-      "label": "The Graham family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "legnanornoge",
-      "name": "Legnanornoge",
-      "logainm_id": "13905",
-      "lat": 54.572597,
-      "lon": -8.0807,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "legnanornoge:familypresence:04"
-     },
-     "caption": "The Graham family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "legnanornoge:familypresence:04"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "legnanornoge:family:04",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "legnanornoge:beat:familycensus:04-1901",
-     "kind": "familycensus",
-     "chapter": "legnanornoge:ch:family-04",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "legnanornoge",
-      "name": "Legnanornoge",
-      "logainm_id": "13905",
-      "lat": 54.572597,
-      "lon": -8.0807,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "legnanornoge:familycensus:04:1901"
-     },
-     "caption": "Legnanornoge had one Graham household in 1901, headed by Mary.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "legnanornoge:familycensus:04:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Legnanornoge",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Mary Graham",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James Graham",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Euphemie Graham",
-        "rent": "19",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Alemira Graham",
-        "rent": "19",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "legnanornoge:family:04",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "legnanornoge:beat:familycensus:04-1911",
-     "kind": "familycensus",
-     "chapter": "legnanornoge:ch:family-04",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "legnanornoge",
-      "name": "Legnanornoge",
-      "logainm_id": "13905",
-      "lat": 54.572597,
-      "lon": -8.0807,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "legnanornoge:familycensus:04:1911"
-     },
-     "caption": "Legnanornoge had one Graham household in 1911, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "legnanornoge:familycensus:04:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Legnanornoge",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James Graham",
-        "rent": "41",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Maggie Jane Graham",
-        "rent": "33",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Willie James Graham",
-        "rent": "5",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Sedie Jane Graham",
-        "rent": "4",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Ida May Graham",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert Henery Graham",
-        "rent": "1",
-        "note": ""
-       },
-       {
-        "ref": "Mother",
-        "name": "Mary Graham",
-        "rent": "69",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Mary Graham",
-        "rent": "33",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "legnanornoge:family:04",
-      "label": "Graham"
      }
     }
    ]

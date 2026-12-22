@@ -121,7 +121,7 @@
       "stage": "map",
       "open_card": "leghawny:civil:summary"
      },
-     "caption": "The civil records gathered so far name Leghawny in nine births, three marriages and five deaths, between 1877 and 1942.",
+     "caption": "The civil records gathered so far name Leghawny in ten births, three marriages and five deaths, between 1877 and 1942.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1939,17 +1939,18 @@
       "stage": "map",
       "open_card": "leghawny:familypresence:02"
      },
-     "caption": "The Cassidy family appear in the records from 1874 to 1926.",
+     "caption": "The Cassidy family appear in the records from 1874 to 1926. The civil registers add one birth, in 1890.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "leghawny:familypresence:02"
+       "leghawny:familypresence:02",
+       "leghawny:civil:CIV-B-laghey-1890-242:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "leghawny:family:02",
@@ -1990,6 +1991,101 @@
      },
      "duration_ms": 6400,
      "audio": null,
+     "thread": {
+      "id": "leghawny:family:02",
+      "label": "Cassidy"
+     }
+    },
+    {
+     "id": "leghawny:beat:familycivil:02-1890-birth-civ-b-laghey-1890-242-stated",
+     "kind": "familycivil",
+     "chapter": "leghawny:ch:family-02",
+     "time": {
+      "label": "29 June 1890",
+      "iso": "1890-06-29",
+      "sort": "1890-06-29",
+      "approximate": false
+     },
+     "place": {
+      "townland": "leghawny",
+      "name": "Leghawny",
+      "logainm_id": "14281",
+      "lat": 54.662561,
+      "lon": -8.007576,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "leghawny:civil:CIV-B-laghey-1890-242:child"
+     },
+     "caption": "Francis Cassidy was born on 29 June 1890. James Cassidy and Bridget Cassidy formerly Murphy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "leghawny:civil:CIV-B-laghey-1890-242:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1890, entry 242",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "29 June 1890",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Leghowney",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Francis",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "James Cassidy, Farmer, Leghowney",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Bridget Cassidy formerly Murphy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "James Cassidy, Father, his mark, Leghowney",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "14 July 1890",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "leghawny:family:02",
       "label": "Cassidy"

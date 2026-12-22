@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Garvagh",
  "span": {
-  "from": "1869",
+  "from": "1868",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1869-01-01",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -35,14 +35,14 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Garvagh, in Irish Garbhachadh, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Garvagh and its twelve families, from 1869 to 1926.",
+     "caption": "Garvagh, in Irish Garbhachadh, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Garvagh and its twelve families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "garvagh:baptism:TAW-B-p006-r30",
        "garvagh:census:1926",
-       "garvagh:civil:CIV-M-donegal-1869-055:groom"
+       "garvagh:civil:CIV-B-donegal-1868-040:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
@@ -61,9 +61,9 @@
      "kind": "civil",
      "chapter": "garvagh:ch:civil",
      "time": {
-      "label": "1869",
-      "iso": "1869",
-      "sort": "1869-01-01",
+      "label": "1868 to 1869",
+      "iso": "1868",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -78,7 +78,7 @@
       "stage": "map",
       "open_card": "garvagh:civil:summary"
      },
-     "caption": "The civil records gathered so far name Garvagh in one marriage, in 1869.",
+     "caption": "The civil records gathered so far name Garvagh in one birth and one marriage, between 1868 and 1869.",
      "people": [],
      "media": [],
      "evidence": {
@@ -88,7 +88,7 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 5200,
+     "duration_ms": 7200,
      "audio": null
     }
    ]
@@ -1653,8 +1653,8 @@
      "chapter": "garvagh:ch:family-04",
      "time": {
       "label": "The Martin family",
-      "iso": "1873",
-      "sort": "1873-01-01",
+      "iso": "1868",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -1669,18 +1669,114 @@
       "stage": "map",
       "open_card": "garvagh:familypresence:04"
      },
-     "caption": "The Martin family appear in the records from 1873 to 1926.",
+     "caption": "The Martin family appear in the records from 1868 to 1926. The civil registers add one birth, in 1868.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "garvagh:familypresence:04"
+       "garvagh:familypresence:04",
+       "garvagh:civil:CIV-B-donegal-1868-040:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "garvagh:family:04",
+      "label": "Martin"
+     }
+    },
+    {
+     "id": "garvagh:beat:familycivil:04-1868-birth-civ-b-donegal-1868-040-stated",
+     "kind": "familycivil",
+     "chapter": "garvagh:ch:family-04",
+     "time": {
+      "label": "26 July 1868",
+      "iso": "1868-07-26",
+      "sort": "1868-07-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "garvagh",
+      "name": "Garvagh",
+      "logainm_id": "14242",
+      "lat": 54.707058,
+      "lon": -8.029315,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "garvagh:civil:CIV-B-donegal-1868-040:child"
+     },
+     "caption": "Unity Martin was born on 26 July 1868. Michael Martin and Anne Martin formerly McNulty were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "garvagh:civil:CIV-B-donegal-1868-040:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1868, entry 40",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Twenty Sixth July 1868",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Garvagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Unity",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Michael Martin, Farmer, Garvagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Anne Martin formerly McNulty",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Michael Martin, Father, his mark, Garvagh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Seventh July 1868",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "garvagh:family:04",
       "label": "Martin"

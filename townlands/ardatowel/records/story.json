@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ardatowel",
  "span": {
-  "from": "1873",
+  "from": "1868",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1873-01-01",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ardatowel, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Ardatowel and its thirteen families, from 1873 to 1926.",
+     "caption": "Ardatowel, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Ardatowel and its thirteen families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "ardatowel:baptism:TAW-B-p004-r11",
-       "ardatowel:census:1926"
+       "ardatowel:census:1926",
+       "ardatowel:civil:CIV-B-donegal-1868-042:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 10400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ardatowel:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "ardatowel:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ardatowel:ch:civil",
+     "time": {
+      "label": "1868",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardatowel",
+      "name": "Ardatowel",
+      "logainm_id": "14235",
+      "lat": 54.698932,
+      "lon": -8.018969,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardatowel:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Ardatowel in one birth, in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardatowel:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -3166,8 +3208,8 @@
      "chapter": "ardatowel:ch:family-11",
      "time": {
       "label": "The Slevin family",
-      "iso": "1873",
-      "sort": "1873-01-01",
+      "iso": "1868",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -3182,18 +3224,114 @@
       "stage": "map",
       "open_card": "ardatowel:familypresence:11"
      },
-     "caption": "The Slevin family appear in the records from 1873 to 1911.",
+     "caption": "The Slevin family appear in the records from 1868 to 1911. The civil registers add one birth, in 1868.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardatowel:familypresence:11"
+       "ardatowel:familypresence:11",
+       "ardatowel:civil:CIV-B-donegal-1868-042:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "ardatowel:family:11",
+      "label": "Slevin"
+     }
+    },
+    {
+     "id": "ardatowel:beat:familycivil:11-1868-birth-civ-b-donegal-1868-042-stated",
+     "kind": "familycivil",
+     "chapter": "ardatowel:ch:family-11",
+     "time": {
+      "label": "17 February 1868",
+      "iso": "1868-02-17",
+      "sort": "1868-02-17",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ardatowel",
+      "name": "Ardatowel",
+      "logainm_id": "14235",
+      "lat": 54.698932,
+      "lon": -8.018969,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardatowel:civil:CIV-B-donegal-1868-042:child"
+     },
+     "caption": "John Slavin was born on 17 February 1868. Charles Slavin and Susan Slavin formerly Marvin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardatowel:civil:CIV-B-donegal-1868-042:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1868, entry 42",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Seventeenth February 1868",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ardatole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "John",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Charles Slavin, Farm Labourer, Ardatole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Susan Slavin formerly Marvin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Charles Slavin, Father, Ardatole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Ninth July 1868",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "ardatowel:family:11",
       "label": "Slevin"

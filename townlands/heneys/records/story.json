@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Heneys",
  "span": {
-  "from": "1901",
+  "from": "1879",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1879-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Heneys. Here is the story of Heneys and its fourteen families, from 1901 to 1926.",
+     "caption": "Heneys. Here is the story of Heneys and its fifteen families, from 1879 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "heneys:census:1901",
-       "heneys:census:1926"
+       "heneys:census:1926",
+       "heneys:civil:CIV-B-donegal-1879-200:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "heneys:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "heneys:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "heneys:ch:civil",
+     "time": {
+      "label": "1879",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Heneys in one birth, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -1723,6 +1765,147 @@
      "thread": {
       "id": "heneys:family:14",
       "label": "Wray"
+     }
+    }
+   ]
+  },
+  {
+   "id": "heneys:ch:family-15",
+   "title": "The McKee family",
+   "beats": [
+    {
+     "id": "heneys:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "heneys:ch:family-15",
+     "time": {
+      "label": "The McKee family",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:familypresence:15"
+     },
+     "caption": "The McKee family appear in the records in 1879. The civil registers add one birth, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:familypresence:15",
+       "heneys:civil:CIV-B-donegal-1879-200:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "heneys:family:15",
+      "label": "McKee"
+     }
+    },
+    {
+     "id": "heneys:beat:familycivil:15-1879-birth-civ-b-donegal-1879-200-stated",
+     "kind": "familycivil",
+     "chapter": "heneys:ch:family-15",
+     "time": {
+      "label": "20 February 1879",
+      "iso": "1879-02-20",
+      "sort": "1879-02-20",
+      "approximate": false
+     },
+     "place": {
+      "townland": "heneys",
+      "name": "Heneys",
+      "logainm_id": "14095",
+      "lat": 54.680809,
+      "lon": -8.083987,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "heneys:civil:CIV-B-donegal-1879-200:child"
+     },
+     "caption": "Catherine Anne McKee was born on 20 February 1879. John McKee and Catherine McKee formerly Hewitt were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "heneys:civil:CIV-B-donegal-1879-200:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1879, entry 200",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "20 February 1879",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Heneys",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Catherine Anne",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "John McKee, Farmer, Heneys",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Catherine McKee formerly Hewitt",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Biddy Sharkey, Present at birth, her mark, Heneys",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "1 March 1879",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "heneys:family:15",
+      "label": "McKee"
      }
     }
    ]

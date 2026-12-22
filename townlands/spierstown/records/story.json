@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Spierstown",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Spierstown, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Spierstown and its seven families, from 1901 to 1926.",
+     "caption": "Spierstown, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Spierstown and its eight families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "spierstown:census:1901",
-       "spierstown:census:1926"
+       "spierstown:census:1926",
+       "spierstown:civil:CIV-B-donegal-1867-286:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 10400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "spierstown:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "spierstown:ch:civil",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Spierstown in one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -1269,6 +1311,147 @@
      "thread": {
       "id": "spierstown:family:04",
       "label": "Irwin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-08",
+   "title": "The Ramsey family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-08",
+     "time": {
+      "label": "The Ramsey family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:08"
+     },
+     "caption": "The Ramsey family appear in the records in 1867. The civil registers add one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:08",
+       "spierstown:civil:CIV-B-donegal-1867-286:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:08",
+      "label": "Ramsey"
+     }
+    },
+    {
+     "id": "spierstown:beat:familycivil:08-1867-birth-civ-b-donegal-1867-286-stated",
+     "kind": "familycivil",
+     "chapter": "spierstown:ch:family-08",
+     "time": {
+      "label": "8 February 1867",
+      "iso": "1867-02-08",
+      "sort": "1867-02-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:civil:CIV-B-donegal-1867-286:child"
+     },
+     "caption": "Margaret Ann Ramsey was born on 8 February 1867. Hugh Ramsey and Ann Ramsey formerly Wray were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:civil:CIV-B-donegal-1867-286:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1867, entry 286",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Eighth February 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Spierstown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Margaret Ann",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Hugh Ramsey, Farmer, Spierstown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Ann Ramsey formerly Wray",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Hugh Ramsey, Father, his mark, Spierstown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twelfth March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "spierstown:family:08",
+      "label": "Ramsey"
      }
     }
    ]

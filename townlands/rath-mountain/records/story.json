@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Rath Mountain",
  "span": {
-  "from": "1901",
+  "from": "1882",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1882-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Rath Mountain. Here is the story of Rath Mountain and its four families, from 1901 to 1926.",
+     "caption": "Rath Mountain. Here is the story of Rath Mountain and its four families, from 1882 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "rath mountain:census:1901",
-       "rath mountain:census:1926"
+       "rath mountain:census:1926",
+       "rath-mountain:civil:CIV-B-laghey-1882-042:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6800,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "rath-mountain:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "rath-mountain:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "rath-mountain:ch:civil",
+     "time": {
+      "label": "1882",
+      "iso": "1882",
+      "sort": "1882-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "rath-mountain",
+      "name": "Rath Mountain",
+      "logainm_id": "13913",
+      "lat": 54.584282,
+      "lon": -8.003873,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rath-mountain:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Rath Mountain in one birth, in 1882.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rath-mountain:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5600,
      "audio": null
     }
    ]
@@ -587,8 +629,8 @@
      "chapter": "rath-mountain:ch:family-02",
      "time": {
       "label": "The Edgar family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1882",
+      "sort": "1882-01-01",
       "approximate": true
      },
      "place": {
@@ -603,18 +645,114 @@
       "stage": "map",
       "open_card": "rath-mountain:familypresence:02"
      },
-     "caption": "The Edgar family appear in the records from 1901 to 1926.",
+     "caption": "The Edgar family appear in the records from 1882 to 1926. The civil registers add one birth, in 1882.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "rath-mountain:familypresence:02"
+       "rath-mountain:familypresence:02",
+       "rath-mountain:civil:CIV-B-laghey-1882-042:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "rath-mountain:family:02",
+      "label": "Edgar"
+     }
+    },
+    {
+     "id": "rath-mountain:beat:familycivil:02-1882-birth-civ-b-laghey-1882-042-stated",
+     "kind": "familycivil",
+     "chapter": "rath-mountain:ch:family-02",
+     "time": {
+      "label": "24 March 1882",
+      "iso": "1882-03-24",
+      "sort": "1882-03-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "rath-mountain",
+      "name": "Rath Mountain",
+      "logainm_id": "13913",
+      "lat": 54.584282,
+      "lon": -8.003873,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "rath-mountain:civil:CIV-B-laghey-1882-042:child"
+     },
+     "caption": "Joseph Edgar was born on 24 March 1882. Robert Edgar and Mary Edgar formerly Wray were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "rath-mountain:civil:CIV-B-laghey-1882-042:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1882, entry 42",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "24 March 1882",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Rath Mountain",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Joseph",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Robert Edgar, Farmer, Rath Mountain",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Edgar formerly Wray",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Robert Edgar, Father, Rath Mountain",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "25 March 1882",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "rath-mountain:family:02",
       "label": "Edgar"

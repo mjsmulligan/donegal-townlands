@@ -53,6 +53,47 @@
    ]
   },
   {
+   "id": "laghy:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "laghy:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "laghy:ch:civil",
+     "time": {
+      "label": "1867 to 1930",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Laghy in one birth and one death, between 1867 and 1930.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "laghy:ch:register",
    "title": "The parish register",
    "beats": [
@@ -2109,47 +2150,6 @@
    ]
   },
   {
-   "id": "laghy:ch:civil",
-   "title": "Civil records",
-   "beats": [
-    {
-     "id": "laghy:beat:civil:summary",
-     "kind": "civil",
-     "chapter": "laghy:ch:civil",
-     "time": {
-      "label": "1930",
-      "iso": "1930",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:civil:summary"
-     },
-     "caption": "The civil records gathered so far name Laghy in one death, in 1930.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:civil:summary"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 5200,
-     "audio": null
-    }
-   ]
-  },
-  {
    "id": "laghy:ch:1926",
    "title": "1926",
    "beats": [
@@ -3190,6 +3190,367 @@
      "thread": {
       "id": "laghy:family:17",
       "label": "McClay"
+     }
+    }
+   ]
+  },
+  {
+   "id": "laghy:ch:family-16",
+   "title": "The McCadden family",
+   "beats": [
+    {
+     "id": "laghy:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "laghy:ch:family-16",
+     "time": {
+      "label": "The McCadden family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familypresence:16"
+     },
+     "caption": "The McCadden family appear in the records from 1867 to 1930. The civil registers add one birth and one death, from 1867 to 1930.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familypresence:16",
+       "laghy:civil:CIV-B-laghey-1867-435:child",
+       "laghy:civil:CIV-D-prov-009:deceased"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 9600,
+     "audio": null,
+     "thread": {
+      "id": "laghy:family:16",
+      "label": "McCadden"
+     }
+    },
+    {
+     "id": "laghy:beat:familycivil:16-1867-birth-civ-b-laghey-1867-435-stated",
+     "kind": "familycivil",
+     "chapter": "laghy:ch:family-16",
+     "time": {
+      "label": "25 February 1867",
+      "iso": "1867-02-25",
+      "sort": "1867-02-25",
+      "approximate": false
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:civil:CIV-B-laghey-1867-435:child"
+     },
+     "caption": "George McCadden was born on 25 February 1867. William McCadden and Ann McCadden formerly Tunney were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:civil:CIV-B-laghey-1867-435:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1867, entry 435",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "25 February 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Laghey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "George",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "William McCadden, Farmer, Laghey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Ann McCadden formerly Tunney",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Ann McCadden, Mother, her mark, Laghey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "11 March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "laghy:family:16",
+      "label": "McCadden"
+     }
+    },
+    {
+     "id": "laghy:beat:familycensus:16-1901",
+     "kind": "familycensus",
+     "chapter": "laghy:ch:family-16",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familycensus:16:1901"
+     },
+     "caption": "Laghy had one McCadden household in 1901, headed by Anne.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familycensus:16:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Laghy",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Anne McCadden",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McCadden",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary McCadden",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary Timmoney",
+        "rent": "58",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "laghy:family:16",
+      "label": "McCadden"
+     }
+    },
+    {
+     "id": "laghy:beat:familycensus:16-1911",
+     "kind": "familycensus",
+     "chapter": "laghy:ch:family-16",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:familycensus:16:1911"
+     },
+     "caption": "Laghy had one McCadden household in 1911, headed by Anne.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:familycensus:16:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Laghy",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Anne McCadden",
+        "rent": "80",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McCadden",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary McCadden",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "John McMurray",
+        "rent": "26",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "laghy:family:16",
+      "label": "McCadden"
+     }
+    },
+    {
+     "id": "laghy:beat:familycivil:16-1930-death-civ-d-prov-009-stated",
+     "kind": "familycivil",
+     "chapter": "laghy:ch:family-16",
+     "time": {
+      "label": "26 October 1930",
+      "iso": "1930-10-26",
+      "sort": "1930-10-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "laghy",
+      "name": "Laghy",
+      "logainm_id": "14144",
+      "lat": 54.617851,
+      "lon": -8.081773,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "laghy:civil:CIV-D-prov-009:deceased"
+     },
+     "caption": "John McCadden died on 26 October 1930, aged 76.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "laghy:civil:CIV-D-prov-009:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Death: research note, 1930",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Died",
+        "name": "26 Oct 1930",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Laghy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Name",
+        "name": "John McCadden",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Age",
+        "name": "76",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "John McCadden, Nephew",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
+     },
+     "thread": {
+      "id": "laghy:family:16",
+      "label": "McCadden"
      }
     }
    ]
@@ -4714,271 +5075,6 @@
      "thread": {
       "id": "laghy:family:12",
       "label": "Hilly"
-     }
-    }
-   ]
-  },
-  {
-   "id": "laghy:ch:family-16",
-   "title": "The McCadden family",
-   "beats": [
-    {
-     "id": "laghy:beat:familyhead:16",
-     "kind": "familyhead",
-     "chapter": "laghy:ch:family-16",
-     "time": {
-      "label": "The McCadden family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familypresence:16"
-     },
-     "caption": "The McCadden family appear in the records from 1901 to 1930. The civil registers add one death, in 1930.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familypresence:16",
-       "laghy:civil:CIV-D-prov-009:deceased"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 7600,
-     "audio": null,
-     "thread": {
-      "id": "laghy:family:16",
-      "label": "McCadden"
-     }
-    },
-    {
-     "id": "laghy:beat:familycensus:16-1901",
-     "kind": "familycensus",
-     "chapter": "laghy:ch:family-16",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familycensus:16:1901"
-     },
-     "caption": "Laghy had one McCadden household in 1901, headed by Anne.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familycensus:16:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Laghy",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Anne McCadden",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John McCadden",
-        "rent": "40",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary McCadden",
-        "rent": "36",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Mary Timmoney",
-        "rent": "58",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "laghy:family:16",
-      "label": "McCadden"
-     }
-    },
-    {
-     "id": "laghy:beat:familycensus:16-1911",
-     "kind": "familycensus",
-     "chapter": "laghy:ch:family-16",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:familycensus:16:1911"
-     },
-     "caption": "Laghy had one McCadden household in 1911, headed by Anne.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:familycensus:16:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Laghy",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Anne McCadden",
-        "rent": "80",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John McCadden",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary McCadden",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "John McMurray",
-        "rent": "26",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "laghy:family:16",
-      "label": "McCadden"
-     }
-    },
-    {
-     "id": "laghy:beat:familycivil:16-1930-death-civ-d-prov-009-stated",
-     "kind": "familycivil",
-     "chapter": "laghy:ch:family-16",
-     "time": {
-      "label": "26 October 1930",
-      "iso": "1930-10-26",
-      "sort": "1930-10-26",
-      "approximate": false
-     },
-     "place": {
-      "townland": "laghy",
-      "name": "Laghy",
-      "logainm_id": "14144",
-      "lat": 54.617851,
-      "lon": -8.081773,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "laghy:civil:CIV-D-prov-009:deceased"
-     },
-     "caption": "John McCadden died on 26 October 1930, aged 76.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "laghy:civil:CIV-D-prov-009:deceased"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Death: research note, 1930",
-      "refhead": "Entry",
-      "renthead": "",
-      "rows": [
-       {
-        "ref": "Died",
-        "name": "26 Oct 1930",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Place",
-        "name": "Laghy",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Name",
-        "name": "John McCadden",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Age",
-        "name": "76",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Informant",
-        "name": "John McCadden, Nephew",
-        "rent": "",
-        "note": ""
-       }
-      ],
-      "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
-     },
-     "thread": {
-      "id": "laghy:family:16",
-      "label": "McCadden"
      }
     }
    ]

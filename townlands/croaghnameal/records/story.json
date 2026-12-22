@@ -640,6 +640,47 @@
    ]
   },
   {
+   "id": "croaghnameal:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "croaghnameal:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "croaghnameal:ch:civil",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Croaghnameal in one birth, in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "croaghnameal:ch:1926",
    "title": "1926",
    "beats": [
@@ -1669,8 +1710,8 @@
      "chapter": "croaghnameal:ch:family-03",
      "time": {
       "label": "The McMullin family",
-      "iso": "1926",
-      "sort": "1926-01-01",
+      "iso": "1911",
+      "sort": "1911-01-01",
       "approximate": true
      },
      "place": {
@@ -1685,18 +1726,114 @@
       "stage": "map",
       "open_card": "croaghnameal:familypresence:03"
      },
-     "caption": "The McMullin family appear in the records in 1926.",
+     "caption": "The McMullin family appear in the records from 1911 to 1926. The civil registers add one birth, in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "croaghnameal:familypresence:03"
+       "croaghnameal:familypresence:03",
+       "croaghnameal:civil:CIV-B-laghey-1912-367:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4000,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "croaghnameal:family:03",
+      "label": "McMullin"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:familycivil:03-1911-birth-civ-b-laghey-1912-367-stated",
+     "kind": "familycivil",
+     "chapter": "croaghnameal:ch:family-03",
+     "time": {
+      "label": "6 December 1911",
+      "iso": "1911-12-06",
+      "sort": "1911-12-06",
+      "approximate": false
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:civil:CIV-B-laghey-1912-367:child"
+     },
+     "caption": "Cissie Mullin was born on 6 December 1911. Thomas Mullin and Mary Anne Mullin formerly Thomas were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:civil:CIV-B-laghey-1912-367:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1911, entry 367",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "6 December 1911",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Finmore",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Cissie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Thomas Mullin, Farmer, Finmore",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Anne Mullin formerly Thomas",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Thomas Mullin, Father, his mark, Finmore",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "11 January 1912",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "croaghnameal:family:03",
       "label": "McMullin"

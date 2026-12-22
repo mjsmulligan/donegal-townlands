@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Doonan, in Irish An Dúnán. Here is the story of Doonan and its nineteen families, from 1901 to 1926.",
+     "caption": "Doonan, in Irish An Dúnán. Here is the story of Doonan and its twenty families, from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1106,6 +1106,47 @@
        "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "doonan:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "doonan:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "doonan:ch:civil",
+     "time": {
+      "label": "1913",
+      "iso": "1913",
+      "sort": "1913-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "doonan",
+      "name": "Doonan",
+      "logainm_id": "14003",
+      "lat": 54.65788,
+      "lon": -8.129126,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "doonan:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Doonan in one birth, in 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "doonan:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
     }
    ]
   },
@@ -3520,6 +3561,147 @@
      "thread": {
       "id": "doonan:family:19",
       "label": "Walsh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "doonan:ch:family-20",
+   "title": "The Sweeney family",
+   "beats": [
+    {
+     "id": "doonan:beat:familyhead:20",
+     "kind": "familyhead",
+     "chapter": "doonan:ch:family-20",
+     "time": {
+      "label": "The Sweeney family",
+      "iso": "1913",
+      "sort": "1913-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "doonan",
+      "name": "Doonan",
+      "logainm_id": "14003",
+      "lat": 54.65788,
+      "lon": -8.129126,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "doonan:familypresence:20"
+     },
+     "caption": "The Sweeney family appear in the records in 1913. The civil registers add one birth, in 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "doonan:familypresence:20",
+       "doonan:civil:CIV-B-donegal-1913-281:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "doonan:family:20",
+      "label": "Sweeney"
+     }
+    },
+    {
+     "id": "doonan:beat:familycivil:20-1913-birth-civ-b-donegal-1913-281-stated",
+     "kind": "familycivil",
+     "chapter": "doonan:ch:family-20",
+     "time": {
+      "label": "19 August 1913",
+      "iso": "1913-08-19",
+      "sort": "1913-08-19",
+      "approximate": false
+     },
+     "place": {
+      "townland": "doonan",
+      "name": "Doonan",
+      "logainm_id": "14003",
+      "lat": 54.65788,
+      "lon": -8.129126,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "doonan:civil:CIV-B-donegal-1913-281:child"
+     },
+     "caption": "John James Sweeny was born on 19 August 1913. Hugh Sweeny and Mary Anne Sweeny formerly Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "doonan:civil:CIV-B-donegal-1913-281:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 8000,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1913, entry 281",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "19 August 1913",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Doonan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "John James",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Hugh Sweeny, Railway Labourer, Doonan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Anne Sweeny formerly Gillespie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Mary A. Sweeny, Mother, Doonan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "12 September 1913",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "doonan:family:20",
+      "label": "Sweeney"
      }
     }
    ]

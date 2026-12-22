@@ -52,6 +52,47 @@
    ]
   },
   {
+   "id": "oughtnadrin:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "oughtnadrin:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "oughtnadrin:ch:civil",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "oughtnadrin",
+      "name": "Oughtnadrin",
+      "logainm_id": "14149",
+      "lat": 54.614885,
+      "lon": -8.102165,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "oughtnadrin:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Oughtnadrin in one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "oughtnadrin:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "oughtnadrin:ch:register",
    "title": "The parish register",
    "beats": [
@@ -1236,18 +1277,114 @@
       "stage": "map",
       "open_card": "oughtnadrin:familypresence:07"
      },
-     "caption": "The Timoney family appear in the records from 1867 to 1926.",
+     "caption": "The Timoney family appear in the records from 1867 to 1926. The civil registers add one birth, in 1867.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "oughtnadrin:familypresence:07"
+       "oughtnadrin:familypresence:07",
+       "oughtnadrin:civil:CIV-B-laghey-1867-438:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "oughtnadrin:family:07",
+      "label": "Timoney"
+     }
+    },
+    {
+     "id": "oughtnadrin:beat:familycivil:07-1867-birth-civ-b-laghey-1867-438-stated",
+     "kind": "familycivil",
+     "chapter": "oughtnadrin:ch:family-07",
+     "time": {
+      "label": "11 March 1867",
+      "iso": "1867-03-11",
+      "sort": "1867-03-11",
+      "approximate": false
+     },
+     "place": {
+      "townland": "oughtnadrin",
+      "name": "Oughtnadrin",
+      "logainm_id": "14149",
+      "lat": 54.614885,
+      "lon": -8.102165,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "oughtnadrin:civil:CIV-B-laghey-1867-438:child"
+     },
+     "caption": "Patrick Timmony was born on 11 March 1867. James Timmony and Ann Timmony formerly McIlhar were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "oughtnadrin:civil:CIV-B-laghey-1867-438:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1867, entry 438",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "11 March 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ought",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Patrick",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "James Timmony, Farmer, Ought",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Ann Timmony formerly McIlhar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "James Timmony, Father, his mark, Ought",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "15 March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "oughtnadrin:family:07",
       "label": "Timoney"

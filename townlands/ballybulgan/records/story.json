@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ballybulgan",
  "span": {
-  "from": "1901",
+  "from": "1882",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1882-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballybulgan. Here is the story of Ballybulgan and its seven families, from 1901 to 1926.",
+     "caption": "Ballybulgan. Here is the story of Ballybulgan and its eight families, from 1882 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "ballybulgan:census:1901",
-       "ballybulgan:census:1926"
+       "ballybulgan:census:1926",
+       "ballybulgan:civil:CIV-B-laghey-1882-040:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballybulgan:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "ballybulgan:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ballybulgan:ch:civil",
+     "time": {
+      "label": "1882",
+      "iso": "1882",
+      "sort": "1882-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballybulgan",
+      "name": "Ballybulgan",
+      "logainm_id": "13890",
+      "lat": 54.593142,
+      "lon": -8.140224,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballybulgan:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Ballybulgan in one birth, in 1882.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballybulgan:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -1522,6 +1564,147 @@
      "thread": {
       "id": "ballybulgan:family:06",
       "label": "Scott"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballybulgan:ch:family-08",
+   "title": "The Allin family",
+   "beats": [
+    {
+     "id": "ballybulgan:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "ballybulgan:ch:family-08",
+     "time": {
+      "label": "The Allin family",
+      "iso": "1882",
+      "sort": "1882-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballybulgan",
+      "name": "Ballybulgan",
+      "logainm_id": "13890",
+      "lat": 54.593142,
+      "lon": -8.140224,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballybulgan:familypresence:08"
+     },
+     "caption": "The Allin family appear in the records in 1882. The civil registers add one birth, in 1882.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballybulgan:familypresence:08",
+       "ballybulgan:civil:CIV-B-laghey-1882-040:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "ballybulgan:family:08",
+      "label": "Allin"
+     }
+    },
+    {
+     "id": "ballybulgan:beat:familycivil:08-1882-birth-civ-b-laghey-1882-040-stated",
+     "kind": "familycivil",
+     "chapter": "ballybulgan:ch:family-08",
+     "time": {
+      "label": "25 February 1882",
+      "iso": "1882-02-25",
+      "sort": "1882-02-25",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballybulgan",
+      "name": "Ballybulgan",
+      "logainm_id": "13890",
+      "lat": 54.593142,
+      "lon": -8.140224,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballybulgan:civil:CIV-B-laghey-1882-040:child"
+     },
+     "caption": "Robert Allin was born on 25 February 1882. Robert Allin and Fanny Allin formerly Ward were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballybulgan:civil:CIV-B-laghey-1882-040:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1882, entry 40",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "25 February 1882",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ballybulgan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Robert",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Robert Allin, Labourer, Ballybulgan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Fanny Allin formerly Ward",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Robert Allin, Father, his mark, Ballybulgan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "14 March 1882",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "ballybulgan:family:08",
+      "label": "Allin"
      }
     }
    ]
