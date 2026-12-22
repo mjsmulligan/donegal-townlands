@@ -141,7 +141,9 @@ def observations(directory=None, places=None, alias_rows=None, family_rows=None,
                     continue
                 fore, sur, other = split_name(name)
                 if kind == 'births' and role == 'child' and r.get('provenance', '').startswith('image_'):
-                    fore, sur, other = name, '', ''      # the register gives the child a forename only
+                    father = (r.get('father_name') or '').split()
+                    if not father or name.split()[-1] != father[-1]:
+                        fore, sur, other = name, '', ''      # no father's surname was added, so the cell is a forename only
                 basis, note = ('recorded' if sur else ''), ''
                 if name.upper() in ('N/A', 'NA'):
                     basis, note = '', 'The study gives N/A.'

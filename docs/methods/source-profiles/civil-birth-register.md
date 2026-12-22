@@ -51,7 +51,7 @@ Read the head of the page, then each entry across the row.
 | Column 1, number | `entry_no` | Digits. A written-over number is noted |
 | Column 2, when and where born | `date_born` | The year written above the day and month stays with them |
 | Column 2, last line | `place_born` | As written |
-| Column 3, name, if any | `child_name` | The forename only, as the register gives it. No surname is added |
+| Column 3, name, if any | `child_name` | The forename as the register gives it, then the father's surname (see section 4, The child's surname) |
 | Column 4, sex | `sex` | |
 | Column 5, name and surname of father | `father_name` | The residence under the name goes in `father_residence`. A parish added in the cell goes in `comment` |
 | Column 6, name and maiden surname of mother | `mother_name` | As written, including "formerly" and the maiden surname |
@@ -70,7 +70,7 @@ These are the same as for marriages (the marriage profile's section 4): as writt
 
 - **A struck and rewritten name.** The cell holds the reading that stands and `comment` records the struck word and where it sits ("Patrick struck out and written Anthony").
 - **A name added in the margin or an annotation** ("declaration received", a second signatory) goes in `comment`.
-- **The child's surname** is not written in `child_name`. The derived layer takes it from the father.
+- **The child's surname.** The register gives the child's forename only. When reading an image, add the father's surname to `child_name` (forename, then the father's surname as read, with Mc run together). This is the user's own practice, agreed 2026-12-22, and it applies to every `image_read` birth row. The surname is never doubted separately: it is the father's, and a doubt about it is a doubt about the father's name, noted in `comment`. Where the father's name is a dash or blank, leave the forename alone and the child has no family. Study-note rows already carry the surname. As a safeguard, `tools/civil_story.py` places a child that has no surname of its own in the father's family.
 - **The informant's qualification** is kept with any "his mark" or "her mark" in `informant_qualification`.
 - **A mother's maiden name** that repeats the father's, or that is written twice, is kept as written and noted.
 
