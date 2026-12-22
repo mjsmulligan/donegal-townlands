@@ -42,6 +42,7 @@ body.introing .app,body.introing .bg{opacity:0}
 /* the stage is a window that opens for a photograph or the people dots, and closes for the opening, the end and any moment with neither */
 .stage{position:relative;flex:0 0 34%;min-height:0;border-radius:16px;overflow:hidden;background:rgba(251,252,250,.9);border:1px solid var(--rule);transition:flex-basis .9s var(--ease),opacity .6s,margin .9s var(--ease)}
 .app.pic .stage{flex-basis:46%}
+.app.pic.records .stage{flex-basis:58%}   /* the list of civil records: a short caption leaves it the room */
 .app.hero .stage{flex-basis:0;opacity:0;border-width:0;margin-top:-8px;pointer-events:none;visibility:hidden;transition:flex-basis .9s var(--ease),opacity .6s,margin .9s var(--ease),visibility 0s .9s}
 .photo{position:absolute;inset:0;z-index:900;background:rgba(243,246,244,.97);display:flex;align-items:center;justify-content:center;padding:10px;opacity:0;pointer-events:none;transition:opacity .9s}
 .photo.on{opacity:1}
@@ -113,7 +114,8 @@ a.zoomable{cursor:zoom-in}
 .sheet.on{opacity:1}
 .sheet .sbox{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:8px 10px}
 .sheet h3{margin:0 0 6px;font:600 14px var(--body);color:var(--ink)}
-.sheet .sscroll{flex:1 1 auto;min-height:0;overflow:auto}
+.sheet .sscroll{flex:1 1 auto;min-height:0;overflow:auto;   /* a shadow at the foot while there is more to scroll to */
+  background:linear-gradient(transparent,var(--paper) 70%) bottom/100% 36px local no-repeat,linear-gradient(transparent,rgba(29,47,51,.16)) bottom/100% 14px scroll no-repeat}
 .sheet.on .sscroll,.sheet.on .sback{pointer-events:auto}
 .sheet .sback{appearance:none;align-self:flex-start;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 14px var(--body);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;margin-bottom:6px}
 .sheet table{width:100%;border-collapse:collapse;font-size:13px}
@@ -375,7 +377,8 @@ function boot(D,BASE){
        linked or checked them appears here. */
     var srcs=[], seenSrc={};
     b.evidence.events.concat([b.id]).forEach(function(id){((D.sources||{})[id]||[]).forEach(function(r){ if(!seenSrc[r.label]){seenSrc[r.label]=1; srcs.push(r)} })});
-    if(srcs.length){
+    /* a beat that lists its records needs no second list of where they are from */
+    if(srcs.length&&!(b.transcript&&b.transcript.rows.some(function(r){return r.record}))){
       var d=el('details',null); d.append(el('summary',null,'The records behind this'));
       srcs.forEach(function(r){
         var p=el('p',null);
@@ -646,24 +649,32 @@ function boot(D,BASE){
         var again=sc.querySelector('[data-ref="'+row.ref+'"] button'); if(again) again.focus({preventScroll:true}) }});
     $('sheet').querySelector('.sback').focus({preventScroll:true});
   }
+  /* one record opened from the list of civil records, and the way back to the same place in the list */
+  function record(list,at){
+    var sc=$('sheet').querySelector('.sscroll'), top=sc?sc.scrollTop:0;
+    sheetShow(Object.assign({},list.rows[at].record,{backLabel:'Back to records', back:function(){
+      sheetShow(list); var s=$('sheet').querySelector('.sscroll'); s.scrollTop=top;
+      var again=s.querySelector('[data-at="'+at+'"] button'); if(again) again.focus({preventScroll:true}) }}));
+    $('sheet').querySelector('.sback').focus({preventScroll:true});
+  }
   function sheetShow(t){
     var el=$('sheet');
     el.textContent=''; el.setAttribute('aria-hidden','true');
     if(!t||!t.rows||!t.rows.length){el.classList.remove('on'); return}
     var box=document.createElement('div'); box.className='sbox';
-    if(t.back){var bk=document.createElement('button'); bk.type='button'; bk.className='sback'; bk.textContent='\u2190 Back to heads'; bk.addEventListener('click',t.back); box.append(bk)}
+    if(t.back){var bk=document.createElement('button'); bk.type='button'; bk.className='sback'; bk.textContent='\u2190 '+(t.backLabel||'Back to heads'); bk.addEventListener('click',t.back); box.append(bk)}
     var h=document.createElement('h3'); h.textContent=t.title; box.append(h);
     var sc=document.createElement('div'); sc.className='sscroll';
     var tb=document.createElement('table'), hd=document.createElement('tr');
     [t.refhead,'Name',t.renthead].forEach(function(x){if(x){var th=document.createElement('th'); th.textContent=x; hd.append(th)}});
     tb.append(hd);
-    t.rows.forEach(function(r){
+    t.rows.forEach(function(r,at){
       var tr=document.createElement('tr'), a=document.createElement('td'), n=document.createElement('td');
       if(r.group){n.className='g'; n.colSpan=t.renthead?3:2; n.textContent=r.name; tr.append(n); tb.append(tr); return}
       a.className='r'; a.textContent=r.ref; n.textContent=r.name; tr.append(a,n);
-      if(r.to||r.people){   /* a list to choose from: the row opens its moment, or its household */
+      if(r.to||r.people||r.record){   /* a list to choose from: the row opens its moment, its household or its record */
         var pick=document.createElement('button'); pick.type='button'; pick.textContent=r.name; n.textContent=''; n.append(pick);
-        tr.className='pickable'; tr.dataset.ref=r.ref; tr.addEventListener('click',function(){ if(r.people) household(t,r); else go(byId[r.to]) });
+        tr.className='pickable'; tr.dataset.ref=r.ref; tr.dataset.at=at; tr.addEventListener('click',function(){ if(r.record) record(t,at); else if(r.people) household(t,r); else go(byId[r.to]) });
       }
       if(t.renthead){var m=document.createElement('td'); m.className='r'; m.textContent=r.rent; tr.append(m)}
       tb.append(tr);
@@ -671,7 +682,7 @@ function boot(D,BASE){
     sc.append(tb); box.append(sc);
     var c=document.createElement('p'); c.className='scredit'; c.textContent=t.credit; box.append(c);
     el.append(box); el.classList.add('on');
-    if(t.back||t.rows.some(function(r){return r.people||r.to})) el.removeAttribute('aria-hidden');
+    if(t.back||t.rows.some(function(r){return r.people||r.to||r.record})) el.removeAttribute('aria-hidden');
   }
 
   /* overlay: a drawing laid over the map (the 1825 map of the townland), faded in on its own moment and removed on the next */
@@ -762,6 +773,7 @@ function boot(D,BASE){
     var shows=!isHero(b)&&((b.media&&b.media.length)||hasDots);
     $('app').classList.toggle('hero',!shows);
     $('app').classList.toggle('pic',!!((b.media&&b.media.length)||(b.lists&&b.lists.length)||(b.transcript&&b.transcript.rows&&b.transcript.rows.length))&&!isHero(b));
+    $('app').classList.toggle('records',!!(b.transcript&&b.transcript.rows.some(function(r){return r.record})));
     cardEls.forEach(function(c,k){c.classList.toggle('cur',k===i); c.setAttribute('aria-hidden',k===i?'false':'true')});
     var at=view.indexOf(i);
     stopEls.forEach(function(s,k){var j=view.indexOf(k); s.classList.toggle('cur',k===i); s.classList.toggle('past',j>=0&&j<at)});
