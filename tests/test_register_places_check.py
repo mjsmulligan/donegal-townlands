@@ -182,6 +182,6 @@ class ExternalAndVillagePlaceTests(unittest.TestCase):
         import csv
         with (ROOT / "data/reference/external_places.csv").open(encoding="utf-8-sig", newline="") as h:
             rows = list(csv.DictReader(h))
-        self.assertEqual(len(rows), 8)
+        self.assertEqual(len(rows), 9)
         for r in rows:
             self.assertTrue(r["written"] and r["identification"] and r["region"] and r["status"] == "verified")

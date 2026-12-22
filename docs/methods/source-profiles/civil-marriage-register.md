@@ -93,7 +93,7 @@ Groom and bride fields stay distinct. The groom is the first line of each column
 Keep three stages apart (method section 3D).
 
 1. **Transcription.** `groom_residence` and `bride_residence` hold the place as written. Nothing is changed.
-2. **Identification.** Decide which real place it is, using Logainm, the place register, the aliases and the geography (section 2). A readable name can still have an unresolved identity. Leave it unresolved, with the candidates in `comment`, when the evidence does not settle it. A residence is not always a townland.
+2. **Identification.** Decide which real place it is, using Logainm, the place register, the aliases and the geography (section 2). A readable name can still have an unresolved identity. When the place register has no candidate (a neighbouring parish such as Inver, say), look the reading up on townlands.ie and logainm.ie and put the candidates in `comment`; an agreed identification of a place outside the study area goes in `data/reference/external_places.csv`. Leave it unresolved, with the candidates in `comment`, when the evidence does not settle it. A residence is not always a townland.
 3. **Normalisation.** An identified place is linked to its project identity in the derived layer. `tools/place_match.py` matches the whole text, then an agreed alias, and for civil rows the part before the first comma ("Meenadreen, Donegal"). The result is `exact`, `alias`, `ambiguous` or `unmatched`. A match is evidence for review, not a correction, and `unmatched` and `ambiguous` stay as they are.
 
 A new spelling is added to `data/reference/place_aliases.csv` only after the user agrees it.
