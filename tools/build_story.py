@@ -168,6 +168,8 @@ def widen_span(a, z, years):
     a townland whose other records begin in 1901 moves the start of the story to 1870."""
     if not years:
         return a, z
+    if not a and not z:          # the civil records are all that is held
+        return str(years[0]), str(years[-1])
     year = lambda label: int(m.group()) if (m := re.search(r'\d{4}', label or '')) else None
     ya, yz = year(a), year(z)
     if ya is not None and years[0] < ya:
@@ -178,7 +180,8 @@ def widen_span(a, z, years):
 
 
 def title_beat(display, name_ga, events, place, header, end_label='', families=0, parish='', barony='', start_label='', span_ids=()):
-    if events:
+    held = bool(events or start_label)        # civil records alone give the story its years
+    if held:
         a, b = start_label or span_label(events[0]), end_label or span_label(events[-1])
         runs = f'Its story here runs from {a} to {b}.' if a != b else f'Its story here is {a}.'
     else:
@@ -189,14 +192,14 @@ def title_beat(display, name_ga, events, place, header, end_label='', families=0
         where = f', in the civil parish of {parish} and the barony of {barony}'
     elif parish:
         where = f', in the civil parish of {parish}'
-    if events and families > 1:
+    if held and families > 1:
         a, b = start_label or span_label(events[0]), end_label or span_label(events[-1])
         tail = f'from {a} to {b}.' if a != b else f'in {a}.'
         caption = f'{display}{irish}{where}. Here is the story of {display} and its {num(families)} families, {tail}'
     else:
         caption = (f'{display}{irish}{where}. {runs}').strip() if runs else f'This is {display}{irish}{where}.'
     first = events[0] if events else {'date': {'label': '', 'iso': ''}, 'sort': '0000-01-01'}
-    ids = ([events[0]['id'], events[-1]['id']] + list(span_ids)) if events else []
+    ids = ([events[0]['id'], events[-1]['id']] if events else []) + list(span_ids)
     b = beat('title', 'title', f"{place['townland']}:ch:intro", first, caption, place,
              basis='place_record', events=ids, media=[r['file'] for r in header], camera='parish')
     b['scene']['open_card'] = ''
@@ -333,9 +336,9 @@ def unclear_sentence(e, subject=''):
 
 
 def enough_for_story(events):
-    """A case has a story with two events, or with one parish register event (a baptism or a marriage), however
-    short (the user, 2026-12-12). Anything less has a title card and a note."""
-    return len(events) >= 2 or any(e.get('type') in ('baptism', 'marriage') for e in events)
+    """A case has a story with two events, or with one parish register event (a baptism or a marriage) or one
+    civil record, however short (the user, 2026-12-12 and 2026-12-22). Anything less has a title card and a note."""
+    return len(events) >= 2 or any(e.get('type') in ('baptism', 'marriage', 'civil', 'civilsummary') for e in events)
 
 
 def baptised_when(date):
@@ -800,6 +803,7 @@ def closing_beat(events, place, later=None):
         return beat('closing', 'end', f"{place['townland']}:ch:{ly}", later, cap, place,
                     basis=last['association']['basis'], events=[last['id']])
     return beat('closing', 'end', f"{place['townland']}:ch:" + (last['date']['label'] if last['type'] == 'census' else
+                                                 'civil' if last['type'] == 'civil' else
                                                  '1850s' if last['type'] == 'valuation' else 'marriages' if last['type'] == 'marriage' else 'baptisms'),
                 last, cap, place, basis=last['association']['basis'], events=[last['id']])
 
@@ -922,7 +926,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
     events = sorted(events, key=lambda e: (e['sort'], bt.TYPE_ORDER.get(e['type'], 9), e['id']))
     place = {'townland': slug, 'name': display, 'logainm_id': str(place_record.get('logainm_id', '')),
              'lat': _num(place_record.get('latitude')), 'lon': _num(place_record.get('longitude'))}
-    dated_beats = dated_photo_beats(dated or [], place) if enough_for_story(events) else []
+    dated_beats = dated_photo_beats(dated or [], place) if events and enough_for_story(events) else []
     later = None
     if dated_beats:
         top = max(dated_beats, key=lambda b: b['time']['sort'])
@@ -958,7 +962,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                         span_z, nm.get('families', 0), parish, barony, span_a, span_ids)]
     tbeats = {}
     note = ''
-    if not enough_for_story(events):
+    if not enough_for_story(events + list(fam.get('civil') or ())):
         note = 'Fewer than two events are held, so there is no story to play yet.'
     else:
         vals = [e for e in events if e['type'] == 'valuation']
@@ -1028,7 +1032,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                                   (census_files or {}).get(e['date']['label'], ())) for e in cens]
         beats += photo_beats(events, by_event, place)
         beats += dated_beats
-        beats.append(closing_beat(events, place, later))
+        beats.append(closing_beat(events or civil_evs, place, later))
     # the civil overview is dated at its first year, but the townland's moments run in time order: it never falls after
     # the last of the others (a townland whose only civil record is a death long after the returns)
     civil_overview = [b for b in beats if b['kind'] == 'civil']

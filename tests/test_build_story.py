@@ -1585,7 +1585,12 @@ class RegisterStoryRuleTests(unittest.TestCase):
         self.assertTrue(bd.enough_for_story([{'type': 'baptism'}]))
         self.assertTrue(bd.enough_for_story([{'type': 'marriage'}]))
         self.assertFalse(bd.enough_for_story([{'type': 'census'}]))
+        self.assertTrue(bd.enough_for_story([{'type': 'civil'}]))
         self.assertTrue(bd.enough_for_story([{'type': 'census'}, {'type': 'valuation'}]))
+
+    def test_civil_records_alone_give_the_story_its_years(self):
+        self.assertEqual(bd.widen_span('', '', [1870, 1902]), ('1870', '1902'))
+        self.assertEqual(bd.widen_span('', '', []), ('', ''))
 
     def test_unclear_details_are_named_in_plain_words(self):
         self.assertEqual(bd.unclear_sentence({'unclear': ['date']}), 'The page is unclear on the date.')

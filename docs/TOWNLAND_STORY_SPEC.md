@@ -20,7 +20,7 @@ A beat is one moment with a caption, a time, a place, evidence and a certainty (
 2. Closing card, where the exploration hub opens.
 3. Family threads: one per surname (verified variants only), from census households, register entries and civil events. Where the user has accepted authored family beats, those families keep their own captions, and every other surname the records hold is still told by the records alone (the user, 2026-12-18), so a townland story surfaces all its data. A blank surname and the placeholder "unresolved" are not families. The title counts the families told.
 
-- A case with fewer than two events gets a title card and a note, nothing to play. Exception (the user, 2026-12-12): a case with at least one parish register event (baptism or marriage) has a story, however short.
+- A case with fewer than two events gets a title card and a note, nothing to play. Exception (the user, 2026-12-12): a case with at least one parish register event (baptism or marriage) has a story, however short. The same holds for a case with at least one civil record (the user, 2026-12-22).
 - A register entry read by a single reader is published like any other, for every register. What the reader marked doubtful is named in the caption ("The page is unclear on the date."), and a doubtful place is told with "possibly".
 - A case without coordinates gets data but no page. Report doubtful coordinates; do not correct them silently.
 - A build failure on one case is reported and does not stop the run. Rebuilding unchanged inputs gives identical files.
