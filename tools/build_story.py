@@ -1043,7 +1043,8 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
     order = lambda b: (b['time']['sort'], KIND_ORDER[b['kind']], b['id'])
     # the title opens the story: it is dated no later than the earliest beat (the register beat is dated
     # 1 January of its first year, which can fall before the first baptism the title was dated from)
-    beats[0]['time']['sort'] = min(b['time']['sort'] for b in beats)
+    # with civil records alone the title has no date of its own, so it takes the earliest of the others
+    beats[0]['time']['sort'] = min(b['time']['sort'] for b in (beats if events else beats[1:] or beats))
     beats.sort(key=order)
     closing = [b for b in beats if b['kind'] == 'closing']
     beats = [b for b in beats if b['kind'] != 'closing']
