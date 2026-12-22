@@ -479,7 +479,42 @@ def civil_beats(thread, place):
     return out
 
 
-def civil_summary_beat(ev, place):
+def civil_record_name(events):
+    """One record as a line of the list: the child or the person who died, or the groom and the bride."""
+    c = events[0]['civil']
+    if c['kind'] != 'marriage':
+        return c['subject']
+    pair = (c['subject'], c.get('spouse', ''))
+    if c['role'] == 'bride':
+        pair = pair[::-1]
+    return ' and '.join(x for x in pair if x)
+
+
+def civil_index_transcript(events, town):
+    """The records behind the overview, one line each, grouped by kind and in time order. A line opens what its
+    source row holds, the same panel as the family's own beat."""
+    records = {}
+    for e in sorted(events, key=lambda e: (e['sort'], e['id'])):
+        records.setdefault(e['civil']['row_id'], []).append(e)
+    rows = []
+    for kind, heading in (('birth', 'Births'), ('marriage', 'Marriages'), ('death', 'Deaths')):
+        found = [(i, evs) for i, evs in records.items() if evs[0]['civil']['kind'] == kind]
+        if not found:
+            continue
+        rows.append({'group': True, 'ref': '', 'name': heading, 'rent': '', 'note': ''})
+        for row_id, evs in found:
+            name = civil_record_name(evs)
+            if all(e['civil']['doubt'] for e in evs):
+                name += ' (possibly here)'
+            row = {'ref': str(evs[0]['civil']['year']), 'name': name, 'rent': '', 'note': ''}
+            if record := cs.civil_transcript([row_id]):
+                row['record'] = record
+            rows.append(row)
+    return {'title': f'Civil records, {town}', 'refhead': 'Year', 'renthead': '', 'rows': rows,
+            'credit': 'Tap a name to see the record. Civil Records, irishgenealogy.ie.'}
+
+
+def civil_summary_beat(ev, place, events=()):
     """The civil records as one milestone beside the register and the census: what has been gathered for the townland."""
     town = place['name']
     parts = [plural(ev['counts'][k], k[:-1] if ev['counts'][k] == 1 else k, k) for k in ('births', 'marriages', 'deaths') if ev['counts'][k]]
@@ -490,8 +525,11 @@ def civil_summary_beat(ev, place):
     doubt = ev['doubtful']
     if doubt:
         cap += f" {capital(plural(doubt, 'of them is', 'of them are'))} possibly at {town}."
-    return beat('civil', 'summary', f"{place['townland']}:ch:civil", ev, cap, place,
-                certainty='possible' if doubt else 'stated', basis=ev['association']['basis'], events=[ev['id']])
+    b = beat('civil', 'summary', f"{place['townland']}:ch:civil", ev, cap, place,
+             certainty='possible' if doubt else 'stated', basis=ev['association']['basis'], events=[ev['id']])
+    if events:
+        b['transcript'] = civil_index_transcript(events, town)
+    return b
 
 
 def census_counts(ev):
@@ -977,7 +1015,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         if reg:
             beats.append(register_beat(reg, place))
         if fam.get('civil_summary'):
-            beats.append(civil_summary_beat(fam['civil_summary'], place))
+            beats.append(civil_summary_beat(fam['civil_summary'], place, fam.get('civil') or ()))
         beats += baptism_beats([e for e in left if e['type'] == 'baptism'], place, parish_files or ())
         beats += marriage_beats([e for e in left if e['type'] == 'marriage'], place, parish_files or ())
         if len(cens) > 1 and threads:

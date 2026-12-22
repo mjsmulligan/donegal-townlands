@@ -222,6 +222,19 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(b['evidence']['certainty'], 'possible')
         self.assertEqual(bs.check_beat(b, {ev['id']: ev}, {ev['id']}), [])
 
+    def test_the_overview_lists_each_record_and_opens_what_is_held(self):
+        rows = (birth(1, 'Mary McCadden', '1879-09-20') + death(2, 'Patrick McCadden', '1933-01-06', '71')
+                + marriage(3, 'John McCadden', 'Mary Logue', '1909-12-30'))
+        evs = events(rows)
+        held = {'title': 'held', 'rows': []}
+        with mock.patch.object(cs, 'civil_transcript', return_value=held):
+            b = bs.civil_summary_beat(cs.summary_event('aghlem', evs, 'Aghlem'), PLACE, evs)
+        lines = [(r['ref'], r['name']) for r in b['transcript']['rows']]
+        self.assertEqual(lines, [('', 'Births'), ('1879', 'Mary McCadden'),
+                                 ('', 'Marriages'), ('1909', 'John McCadden and Mary Logue'),
+                                 ('', 'Deaths'), ('1933', 'Patrick McCadden')])
+        self.assertEqual([r['record'] for r in b['transcript']['rows'] if not r.get('group')], [held] * 3)
+
     def test_no_events_make_no_overview(self):
         self.assertIsNone(cs.summary_event('aghlem', [], 'Aghlem'))
 
