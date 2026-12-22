@@ -122,7 +122,7 @@
       "stage": "map",
       "open_card": "cullionboy:civil:summary"
      },
-     "caption": "The civil records gathered so far name Cullionboy in four marriages, between 1864 and 1949.",
+     "caption": "The civil records gathered so far name Cullionboy in one birth and four marriages, between 1864 and 1949.",
      "people": [],
      "media": [],
      "evidence": {
@@ -132,7 +132,7 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 6000,
+     "duration_ms": 7200,
      "audio": null
     }
    ]
@@ -4119,20 +4119,21 @@
       "stage": "map",
       "open_card": "cullionboy:familypresence:12"
      },
-     "caption": "The Kelly family appear in the records from 1855 to 1949. The civil registers add three marriages, from 1864 to 1949.",
+     "caption": "The Kelly family appear in the records from 1855 to 1949. The civil registers add one birth and three marriages, from 1864 to 1949.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "cullionboy:familypresence:12",
        "cullionboy:civil:CIV-M-donegal-1864-004:groom",
+       "cullionboy:civil:CIV-B-donegal-1875-308:child",
        "cullionboy:civil:CIV-M-donegal-1910-221:groom",
        "cullionboy:civil:CIV-M-donegal-1949-081:bride"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 8400,
+     "duration_ms": 9600,
      "audio": null,
      "thread": {
       "id": "cullionboy:family:12",
@@ -4270,6 +4271,101 @@
      },
      "duration_ms": 7400,
      "audio": null,
+     "thread": {
+      "id": "cullionboy:family:12",
+      "label": "Kelly"
+     }
+    },
+    {
+     "id": "cullionboy:beat:familycivil:12-1875-birth-civ-b-donegal-1875-308-stated",
+     "kind": "familycivil",
+     "chapter": "cullionboy:ch:family-12",
+     "time": {
+      "label": "11 June 1875",
+      "iso": "1875-06-11",
+      "sort": "1875-06-11",
+      "approximate": false
+     },
+     "place": {
+      "townland": "cullionboy",
+      "name": "Cullionboy",
+      "logainm_id": "13967",
+      "lat": 54.685502,
+      "lon": -7.975892,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cullionboy:civil:CIV-B-donegal-1875-308:child"
+     },
+     "caption": "Joseph Kelly was born on 11 June 1875. Thomas Kelly and Margaret Kelly formerly McElhar were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cullionboy:civil:CIV-B-donegal-1875-308:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1875, entry 308",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "11 June 1875",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Cullionboy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Joseph",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Thomas Kelly, Farmer, Cullionboy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Margaret Kelly formerly McElhar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Thomas Kelly, Father, his mark, Cullionboy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "18 June 1875",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "cullionboy:family:12",
       "label": "Kelly"

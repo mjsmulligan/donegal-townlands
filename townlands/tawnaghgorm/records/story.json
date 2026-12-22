@@ -95,6 +95,47 @@
    ]
   },
   {
+   "id": "tawnaghgorm:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "tawnaghgorm:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "tawnaghgorm:ch:civil",
+     "time": {
+      "label": "1879",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnaghgorm",
+      "name": "Tawnaghgorm",
+      "logainm_id": "14246",
+      "lat": 54.702174,
+      "lon": -8.024602,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnaghgorm:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Tawnaghgorm in one birth, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnaghgorm:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "tawnaghgorm:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -1654,17 +1695,18 @@
       "stage": "map",
       "open_card": "tawnaghgorm:familypresence:10"
      },
-     "caption": "The McGinty family appear in the records from 1873 to 1926.",
+     "caption": "The McGinty family appear in the records from 1873 to 1926. The civil registers add one birth, in 1879.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnaghgorm:familypresence:10"
+       "tawnaghgorm:familypresence:10",
+       "tawnaghgorm:civil:CIV-B-donegal-1879-199:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "tawnaghgorm:family:10",
@@ -1783,6 +1825,101 @@
      },
      "duration_ms": 6400,
      "audio": null,
+     "thread": {
+      "id": "tawnaghgorm:family:10",
+      "label": "McGinty"
+     }
+    },
+    {
+     "id": "tawnaghgorm:beat:familycivil:10-1879-birth-civ-b-donegal-1879-199-stated",
+     "kind": "familycivil",
+     "chapter": "tawnaghgorm:ch:family-10",
+     "time": {
+      "label": "27 February 1879",
+      "iso": "1879-02-27",
+      "sort": "1879-02-27",
+      "approximate": false
+     },
+     "place": {
+      "townland": "tawnaghgorm",
+      "name": "Tawnaghgorm",
+      "logainm_id": "14246",
+      "lat": 54.702174,
+      "lon": -8.024602,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnaghgorm:civil:CIV-B-donegal-1879-199:child"
+     },
+     "caption": "Catherine McGinty was born on 27 February 1879. Conel McGinty and Anne McGinty formerly Martin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnaghgorm:civil:CIV-B-donegal-1879-199:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1879, entry 199",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "27 February 1879",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Townagorm",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Catherine",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Conel McGinty, Farmer, Townagorm",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Anne McGinty formerly Martin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Connell McGinty, Father, Townagorm",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "28 February 1879",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "tawnaghgorm:family:10",
       "label": "McGinty"

@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drummenny Upper",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drummenny Upper, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drummenny Upper and its twelve families, from 1901 to 1926.",
+     "caption": "Drummenny Upper, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drummenny Upper and its thirteen families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "drummenny upper:census:1901",
-       "drummenny upper:census:1926"
+       "drummenny upper:census:1926",
+       "drummenny-upper:civil:CIV-B-laghey-1867-041:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 11200,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drummenny-upper:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "drummenny-upper:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "drummenny-upper:ch:civil",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drummenny-upper",
+      "name": "Drummenny Upper",
+      "logainm_id": "14278",
+      "lat": 54.658619,
+      "lon": -8.052215,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drummenny-upper:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Drummenny Upper in one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drummenny-upper:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5600,
      "audio": null
     }
    ]
@@ -1399,6 +1441,147 @@
      "thread": {
       "id": "drummenny-upper:family:06",
       "label": "Little"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drummenny-upper:ch:family-13",
+   "title": "The Callaghin family",
+   "beats": [
+    {
+     "id": "drummenny-upper:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "drummenny-upper:ch:family-13",
+     "time": {
+      "label": "The Callaghin family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drummenny-upper",
+      "name": "Drummenny Upper",
+      "logainm_id": "14278",
+      "lat": 54.658619,
+      "lon": -8.052215,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drummenny-upper:familypresence:13"
+     },
+     "caption": "The Callaghin family appear in the records in 1867. The civil registers add one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drummenny-upper:familypresence:13",
+       "drummenny-upper:civil:CIV-B-laghey-1867-041:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "drummenny-upper:family:13",
+      "label": "Callaghin"
+     }
+    },
+    {
+     "id": "drummenny-upper:beat:familycivil:13-1867-birth-civ-b-laghey-1867-041-stated",
+     "kind": "familycivil",
+     "chapter": "drummenny-upper:ch:family-13",
+     "time": {
+      "label": "16 December 1867",
+      "iso": "1867-12-16",
+      "sort": "1867-12-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drummenny-upper",
+      "name": "Drummenny Upper",
+      "logainm_id": "14278",
+      "lat": 54.658619,
+      "lon": -8.052215,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drummenny-upper:civil:CIV-B-laghey-1867-041:child"
+     },
+     "caption": "John Callaghin was born on 16 December 1867. Peter Callaghin and Mary Callaghin formerly Moran were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drummenny-upper:civil:CIV-B-laghey-1867-041:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1867, entry 41",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "16 December 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Dummeny upper",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "John",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Peter Callaghin, Farmer, Dummeny upper",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Callaghin formerly Moran",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Peter Callaghin, Father, his mark, Dummeny upper",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "30 December 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "drummenny-upper:family:13",
+      "label": "Callaghin"
      }
     }
    ]

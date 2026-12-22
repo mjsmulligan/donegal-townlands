@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Aghadowey. Here is the story of Aghadowey and its ten families, from 1867 to 1926.",
+     "caption": "Aghadowey. Here is the story of Aghadowey and its eleven families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -44,6 +44,47 @@
        "aghadowey:census:1926"
       ],
       "basis": "place_record",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "aghadowey:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "aghadowey:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "aghadowey:ch:civil",
+     "time": {
+      "label": "1867 to 1890",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Aghadowey in three births, between 1867 and 1890.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:civil:summary"
+      ],
+      "basis": "civil_place",
       "certainty": "stated"
      },
      "duration_ms": 6000,
@@ -734,18 +775,114 @@
       "stage": "map",
       "open_card": "aghadowey:familypresence:03"
      },
-     "caption": "The Gallagher family appear in the records from 1867 to 1926.",
+     "caption": "The Gallagher family appear in the records from 1867 to 1926. The civil registers add one birth, in 1867.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "aghadowey:familypresence:03"
+       "aghadowey:familypresence:03",
+       "aghadowey:civil:CIV-B-laghey-1867-440:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "aghadowey:family:03",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "aghadowey:beat:familycivil:03-1867-birth-civ-b-laghey-1867-440-stated",
+     "kind": "familycivil",
+     "chapter": "aghadowey:ch:family-03",
+     "time": {
+      "label": "26 February 1867",
+      "iso": "1867-02-26",
+      "sort": "1867-02-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:civil:CIV-B-laghey-1867-440:child"
+     },
+     "caption": "Catherine Gallagher was born on 26 February 1867. Patrick Gallagher and Catherine Gallagher formerly Hilley [?] were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:civil:CIV-B-laghey-1867-440:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1867, entry 440",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "26 February 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Aghadowey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Catherine",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Patrick Gallagher, Farmer, Aghadowey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Catherine Gallagher formerly Hilley [?]",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Patrick Gallagher, Father, his mark, Aghadowey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "16 March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "aghadowey:family:03",
       "label": "Gallagher"
@@ -1140,6 +1277,147 @@
    ]
   },
   {
+   "id": "aghadowey:ch:family-11",
+   "title": "The Morrow family",
+   "beats": [
+    {
+     "id": "aghadowey:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "aghadowey:ch:family-11",
+     "time": {
+      "label": "The Morrow family",
+      "iso": "1882",
+      "sort": "1882-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:familypresence:11"
+     },
+     "caption": "The Morrow family appear in the records in 1882. The civil registers add one birth, in 1882.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:familypresence:11",
+       "aghadowey:civil:CIV-B-laghey-1882-041:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "aghadowey:family:11",
+      "label": "Morrow"
+     }
+    },
+    {
+     "id": "aghadowey:beat:familycivil:11-1882-birth-civ-b-laghey-1882-041-stated",
+     "kind": "familycivil",
+     "chapter": "aghadowey:ch:family-11",
+     "time": {
+      "label": "22 February 1882",
+      "iso": "1882-02-22",
+      "sort": "1882-02-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:civil:CIV-B-laghey-1882-041:child"
+     },
+     "caption": "Maggie Jane Morrow was born on 22 February 1882. Robert Morrow and Mary Morrow formerly Wilson were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:civil:CIV-B-laghey-1882-041:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1882, entry 41",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "22 February 1882",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Aghadoey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Maggie Jane",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Robert Morrow, Labourer, Aghadoey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Morrow formerly Wilson",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Mary Morrow, Mother, her mark, Aghadoey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "15 March 1882",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "aghadowey:family:11",
+      "label": "Morrow"
+     }
+    }
+   ]
+  },
+  {
    "id": "aghadowey:ch:family-01",
    "title": "The Collins family",
    "beats": [
@@ -1149,8 +1427,8 @@
      "chapter": "aghadowey:ch:family-01",
      "time": {
       "label": "The Collins family",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "iso": "1890",
+      "sort": "1890-01-01",
       "approximate": true
      },
      "place": {
@@ -1165,18 +1443,114 @@
       "stage": "map",
       "open_card": "aghadowey:familypresence:01"
      },
-     "caption": "The Collins family appear in the records in 1911.",
+     "caption": "The Collins family appear in the records from 1890 to 1911. The civil registers add one birth, in 1890.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "aghadowey:familypresence:01"
+       "aghadowey:familypresence:01",
+       "aghadowey:civil:CIV-B-laghey-1890-238:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4000,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "aghadowey:family:01",
+      "label": "Collins"
+     }
+    },
+    {
+     "id": "aghadowey:beat:familycivil:01-1890-birth-civ-b-laghey-1890-238-stated",
+     "kind": "familycivil",
+     "chapter": "aghadowey:ch:family-01",
+     "time": {
+      "label": "21 May 1890",
+      "iso": "1890-05-21",
+      "sort": "1890-05-21",
+      "approximate": false
+     },
+     "place": {
+      "townland": "aghadowey",
+      "name": "Aghadowey",
+      "logainm_id": "13887",
+      "lat": 54.586348,
+      "lon": -8.051562,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "aghadowey:civil:CIV-B-laghey-1890-238:child"
+     },
+     "caption": "David Collins was born on 21 May 1890. Thomas Benjamin Collins and Cassie Collins formerly Funston were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "aghadowey:civil:CIV-B-laghey-1890-238:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1890, entry 238",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "21 May 1890",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Aghadowey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "David",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Thomas Benjamin Collins, Merchant, Aghadowey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Cassie Collins formerly Funston",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Thomas Benjamin Collins, Father, Aghadowey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "4 July 1890",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "aghadowey:family:01",
       "label": "Collins"

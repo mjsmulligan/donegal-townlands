@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Cuilly",
  "span": {
-  "from": "1901",
+  "from": "1882",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1882-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Cuilly, in Irish An Choillidh. Here is the story of Cuilly and its fourteen families, from 1901 to 1926.",
+     "caption": "Cuilly, in Irish An Choillidh. Here is the story of Cuilly and its fifteen families, from 1882 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "cuilly:census:1901",
-       "cuilly:census:1926"
+       "cuilly:census:1926",
+       "cuilly:civil:CIV-B-laghey-1882-036:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "cuilly:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "cuilly:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "cuilly:ch:civil",
+     "time": {
+      "label": "1882 to 1912",
+      "iso": "1882",
+      "sort": "1882-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cuilly",
+      "name": "Cuilly",
+      "logainm_id": "14292",
+      "lat": 54.6394,
+      "lon": -8.050937,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cuilly:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Cuilly in two births, between 1882 and 1912.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cuilly:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null
     }
    ]
@@ -2232,6 +2274,371 @@
    ]
   },
   {
+   "id": "cuilly:ch:family-03",
+   "title": "The Graham family",
+   "beats": [
+    {
+     "id": "cuilly:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "cuilly:ch:family-03",
+     "time": {
+      "label": "The Graham family",
+      "iso": "1882",
+      "sort": "1882-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cuilly",
+      "name": "Cuilly",
+      "logainm_id": "14292",
+      "lat": 54.6394,
+      "lon": -8.050937,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cuilly:familypresence:03"
+     },
+     "caption": "The Graham family appear in the records from 1882 to 1911. The civil registers add one birth, in 1882.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cuilly:familypresence:03",
+       "cuilly:civil:CIV-B-laghey-1882-036:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "cuilly:family:03",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "cuilly:beat:familycivil:03-1882-birth-civ-b-laghey-1882-036-stated",
+     "kind": "familycivil",
+     "chapter": "cuilly:ch:family-03",
+     "time": {
+      "label": "26 February 1882",
+      "iso": "1882-02-26",
+      "sort": "1882-02-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "cuilly",
+      "name": "Cuilly",
+      "logainm_id": "14292",
+      "lat": 54.6394,
+      "lon": -8.050937,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cuilly:civil:CIV-B-laghey-1882-036:child"
+     },
+     "caption": "Jane Graham was born on 26 February 1882. John Graham and Anne Graham formerly Love were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cuilly:civil:CIV-B-laghey-1882-036:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1882, entry 36",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "26 February 1882",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Cuillie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Jane",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "John Graham, Farmer, Cuillie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Anne Graham formerly Love",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "John Graham, Father, his mark, Cuillie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "27 February 1882",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "cuilly:family:03",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "cuilly:beat:familycensus:03-1901",
+     "kind": "familycensus",
+     "chapter": "cuilly:ch:family-03",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cuilly",
+      "name": "Cuilly",
+      "logainm_id": "14292",
+      "lat": 54.6394,
+      "lon": -8.050937,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cuilly:familycensus:03:1901"
+     },
+     "caption": "Cuilly had two Graham households in 1901, headed by Anne and John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cuilly:familycensus:03:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Cuilly",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Anne Graham",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "Step Son",
+        "name": "Joseph Graham",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Jane Graham",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Graham",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Alexander Graham",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William Graham",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Isaac Graham",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "John Graham",
+        "rent": "42",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Sarah Graham",
+        "rent": "83",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary Graham",
+        "rent": "44",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Maggie Graham",
+        "rent": "19",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "cuilly:family:03",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "cuilly:beat:familycensus:03-1911",
+     "kind": "familycensus",
+     "chapter": "cuilly:ch:family-03",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cuilly",
+      "name": "Cuilly",
+      "logainm_id": "14292",
+      "lat": 54.6394,
+      "lon": -8.050937,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cuilly:familycensus:03:1911"
+     },
+     "caption": "Cuilly had two Graham households in 1911, headed by Mary and Anne.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cuilly:familycensus:03:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Cuilly",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Mary Graham",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Margaret Graham",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Margaret Graham",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Anne Graham",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Jane Graham",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Isaac Graham",
+        "rent": "20",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "cuilly:family:03",
+      "label": "Graham"
+     }
+    }
+   ]
+  },
+  {
    "id": "cuilly:ch:family-02",
    "title": "The Freeborn family",
    "beats": [
@@ -2571,275 +2978,6 @@
      "thread": {
       "id": "cuilly:family:02",
       "label": "Freeborn"
-     }
-    }
-   ]
-  },
-  {
-   "id": "cuilly:ch:family-03",
-   "title": "The Graham family",
-   "beats": [
-    {
-     "id": "cuilly:beat:familyhead:03",
-     "kind": "familyhead",
-     "chapter": "cuilly:ch:family-03",
-     "time": {
-      "label": "The Graham family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "cuilly",
-      "name": "Cuilly",
-      "logainm_id": "14292",
-      "lat": 54.6394,
-      "lon": -8.050937,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "cuilly:familypresence:03"
-     },
-     "caption": "The Graham family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "cuilly:familypresence:03"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "cuilly:family:03",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "cuilly:beat:familycensus:03-1901",
-     "kind": "familycensus",
-     "chapter": "cuilly:ch:family-03",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "cuilly",
-      "name": "Cuilly",
-      "logainm_id": "14292",
-      "lat": 54.6394,
-      "lon": -8.050937,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "cuilly:familycensus:03:1901"
-     },
-     "caption": "Cuilly had two Graham households in 1901, headed by Anne and John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "cuilly:familycensus:03:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Cuilly",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Anne Graham",
-        "rent": "52",
-        "note": ""
-       },
-       {
-        "ref": "Step Son",
-        "name": "Joseph Graham",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Jane Graham",
-        "rent": "19",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John Graham",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Alexander Graham",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "William Graham",
-        "rent": "12",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Isaac Graham",
-        "rent": "10",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "John Graham",
-        "rent": "42",
-        "note": ""
-       },
-       {
-        "ref": "Mother",
-        "name": "Sarah Graham",
-        "rent": "83",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Mary Graham",
-        "rent": "44",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Maggie Graham",
-        "rent": "19",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "cuilly:family:03",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "cuilly:beat:familycensus:03-1911",
-     "kind": "familycensus",
-     "chapter": "cuilly:ch:family-03",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "cuilly",
-      "name": "Cuilly",
-      "logainm_id": "14292",
-      "lat": 54.6394,
-      "lon": -8.050937,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "cuilly:familycensus:03:1911"
-     },
-     "caption": "Cuilly had two Graham households in 1911, headed by Mary and Anne.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "cuilly:familycensus:03:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Cuilly",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Mary Graham",
-        "rent": "53",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Margaret Graham",
-        "rent": "65",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Margaret Graham",
-        "rent": "25",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Anne Graham",
-        "rent": "62",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Jane Graham",
-        "rent": "28",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Isaac Graham",
-        "rent": "20",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "cuilly:family:03",
-      "label": "Graham"
      }
     }
    ]
@@ -4390,6 +4528,147 @@
      "thread": {
       "id": "cuilly:family:12",
       "label": "McElhinny"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cuilly:ch:family-15",
+   "title": "The Peery family",
+   "beats": [
+    {
+     "id": "cuilly:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "cuilly:ch:family-15",
+     "time": {
+      "label": "The Peery family",
+      "iso": "1912",
+      "sort": "1912-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cuilly",
+      "name": "Cuilly",
+      "logainm_id": "14292",
+      "lat": 54.6394,
+      "lon": -8.050937,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cuilly:familypresence:15"
+     },
+     "caption": "The Peery family appear in the records in 1912. The civil registers add one birth, in 1912.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cuilly:familypresence:15",
+       "cuilly:civil:CIV-B-laghey-1912-369:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "cuilly:family:15",
+      "label": "Peery"
+     }
+    },
+    {
+     "id": "cuilly:beat:familycivil:15-1912-birth-civ-b-laghey-1912-369-stated",
+     "kind": "familycivil",
+     "chapter": "cuilly:ch:family-15",
+     "time": {
+      "label": "6 January 1912",
+      "iso": "1912-01-06",
+      "sort": "1912-01-06",
+      "approximate": false
+     },
+     "place": {
+      "townland": "cuilly",
+      "name": "Cuilly",
+      "logainm_id": "14292",
+      "lat": 54.6394,
+      "lon": -8.050937,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cuilly:civil:CIV-B-laghey-1912-369:child"
+     },
+     "caption": "Mary Anne Peery was born on 6 January 1912. Robert Peery and Mary Anne Peery formerly Freeborn were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cuilly:civil:CIV-B-laghey-1912-369:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 8000,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1912, entry 369",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "6 January 1912",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Cullie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Mary Anne",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Robert Peery, Farmer, Cullie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Anne Peery formerly Freeborn",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Robert Peery, Father, his mark, Cullie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "15 January 1912",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "cuilly:family:15",
+      "label": "Peery"
      }
     }
    ]

@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Haugh",
  "span": {
-  "from": "1901",
+  "from": "1879",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1879-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Haugh, in Irish An Hách. Here is the story of Haugh and its ten families, from 1901 to 1926.",
+     "caption": "Haugh, in Irish An Hách. Here is the story of Haugh and its ten families, from 1879 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "haugh:census:1901",
-       "haugh:census:1926"
+       "haugh:census:1926",
+       "haugh:civil:CIV-B-donegal-1879-198:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "haugh:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "haugh:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "haugh:ch:civil",
+     "time": {
+      "label": "1879",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "haugh",
+      "name": "Haugh",
+      "logainm_id": "14094",
+      "lat": 54.674085,
+      "lon": -8.099552,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "haugh:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Haugh in one birth, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "haugh:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -850,8 +892,8 @@
      "chapter": "haugh:ch:family-01",
      "time": {
       "label": "The Arnold family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1879",
+      "sort": "1879-01-01",
       "approximate": true
      },
      "place": {
@@ -866,18 +908,114 @@
       "stage": "map",
       "open_card": "haugh:familypresence:01"
      },
-     "caption": "The Arnold family appear in the records from 1901 to 1926.",
+     "caption": "The Arnold family appear in the records from 1879 to 1926. The civil registers add one birth, in 1879.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "haugh:familypresence:01"
+       "haugh:familypresence:01",
+       "haugh:civil:CIV-B-donegal-1879-198:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "haugh:family:01",
+      "label": "Arnold"
+     }
+    },
+    {
+     "id": "haugh:beat:familycivil:01-1879-birth-civ-b-donegal-1879-198-stated",
+     "kind": "familycivil",
+     "chapter": "haugh:ch:family-01",
+     "time": {
+      "label": "5 February 1879",
+      "iso": "1879-02-05",
+      "sort": "1879-02-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "haugh",
+      "name": "Haugh",
+      "logainm_id": "14094",
+      "lat": 54.674085,
+      "lon": -8.099552,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "haugh:civil:CIV-B-donegal-1879-198:child"
+     },
+     "caption": "Mary Jane Arnold was born on 5 February 1879. James Arnold and Sarah Anne Arnold formerly Perry were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "haugh:civil:CIV-B-donegal-1879-198:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 8000,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1879, entry 198",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "5 February 1879",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Haugh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Mary Jane",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "James Arnold, Farmer, Haugh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Sarah Anne Arnold formerly Perry",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "James Arnold, Father, Haugh",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "24 February 1879",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "haugh:family:01",
       "label": "Arnold"

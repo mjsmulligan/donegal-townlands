@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Corveen",
  "span": {
-  "from": "1901",
+  "from": "1868",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Corveen, in Irish An Chorr Mhín, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Corveen and its nine families, from 1901 to 1926.",
+     "caption": "Corveen, in Irish An Chorr Mhín, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Corveen and its nine families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "corveen:census:1901",
-       "corveen:census:1926"
+       "corveen:census:1926",
+       "corveen:civil:CIV-B-donegal-1868-041:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 12400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "corveen:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "corveen:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "corveen:ch:civil",
+     "time": {
+      "label": "1868",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "corveen",
+      "name": "Corveen",
+      "logainm_id": "13965",
+      "lat": 54.685146,
+      "lon": -8.0388,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "corveen:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Corveen in one birth, in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "corveen:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -1310,6 +1352,402 @@
    ]
   },
   {
+   "id": "corveen:ch:family-08",
+   "title": "The McGinty family",
+   "beats": [
+    {
+     "id": "corveen:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "corveen:ch:family-08",
+     "time": {
+      "label": "The McGinty family",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "corveen",
+      "name": "Corveen",
+      "logainm_id": "13965",
+      "lat": 54.685146,
+      "lon": -8.0388,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "corveen:familypresence:08"
+     },
+     "caption": "The McGinty family appear in the records from 1868 to 1926. The civil registers add one birth, in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "corveen:familypresence:08",
+       "corveen:civil:CIV-B-donegal-1868-041:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "corveen:family:08",
+      "label": "McGinty"
+     }
+    },
+    {
+     "id": "corveen:beat:familycivil:08-1868-birth-civ-b-donegal-1868-041-stated",
+     "kind": "familycivil",
+     "chapter": "corveen:ch:family-08",
+     "time": {
+      "label": "14 July 1868",
+      "iso": "1868-07-14",
+      "sort": "1868-07-14",
+      "approximate": false
+     },
+     "place": {
+      "townland": "corveen",
+      "name": "Corveen",
+      "logainm_id": "13965",
+      "lat": 54.685146,
+      "lon": -8.0388,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "corveen:civil:CIV-B-donegal-1868-041:child"
+     },
+     "caption": "Catharine McGinty was born on 14 July 1868. Denis McGinty and Bridget McGinty formerly Curriskin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "corveen:civil:CIV-B-donegal-1868-041:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1868, entry 41",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Fourteenth July 1868",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Corvin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Catharine",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Denis McGinty, Farmer, Corvin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Bridget McGinty formerly Curriskin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Denis McGinty, Father, Corvin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Eighth July 1868",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "corveen:family:08",
+      "label": "McGinty"
+     }
+    },
+    {
+     "id": "corveen:beat:familycensus:08-1901",
+     "kind": "familycensus",
+     "chapter": "corveen:ch:family-08",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "corveen",
+      "name": "Corveen",
+      "logainm_id": "13965",
+      "lat": 54.685146,
+      "lon": -8.0388,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "corveen:familycensus:08:1901"
+     },
+     "caption": "Corveen had one McGinty household in 1901, headed by Anthony.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "corveen:familycensus:08:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Corveen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Anthony McGinty",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Maggie McGinty",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Hannah McGinty",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Catherine McGinty",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Anne McGinty",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie McGinty",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Charles McGinty",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick McGinty",
+        "rent": "4",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Lawrence McGinty",
+        "rent": "0",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary McGinty",
+        "rent": "63",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "corveen:family:08",
+      "label": "McGinty"
+     }
+    },
+    {
+     "id": "corveen:beat:familycensus:08-1911",
+     "kind": "familycensus",
+     "chapter": "corveen:ch:family-08",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "corveen",
+      "name": "Corveen",
+      "logainm_id": "13965",
+      "lat": 54.685146,
+      "lon": -8.0388,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "corveen:familycensus:08:1911"
+     },
+     "caption": "Corveen had one McGinty household in 1911, headed by Anthony.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "corveen:familycensus:08:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Corveen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Anthony McGinty",
+        "rent": "69",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret McGinty",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Charles McGinty",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Anne McGinty",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick McGinty",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie McGinty",
+        "rent": "13",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "corveen:family:08",
+      "label": "McGinty"
+     }
+    },
+    {
+     "id": "corveen:beat:familycensus:08-1926",
+     "kind": "familycensus",
+     "chapter": "corveen:ch:family-08",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "corveen",
+      "name": "Corveen",
+      "logainm_id": "13965",
+      "lat": 54.685146,
+      "lon": -8.0388,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "corveen:familycensus:08:1926"
+     },
+     "caption": "Corveen had one McGinty household in 1926, headed by Charles.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "corveen:familycensus:08:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Corveen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Charles McGinty",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Mary McGinty",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margaret McGinty",
+        "rent": "5",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "corveen:family:08",
+      "label": "McGinty"
+     }
+    }
+   ]
+  },
+  {
    "id": "corveen:ch:family-03",
    "title": "The Graham family",
    "beats": [
@@ -1795,306 +2233,6 @@
      "thread": {
       "id": "corveen:family:07",
       "label": "McAnaw"
-     }
-    }
-   ]
-  },
-  {
-   "id": "corveen:ch:family-08",
-   "title": "The McGinty family",
-   "beats": [
-    {
-     "id": "corveen:beat:familyhead:08",
-     "kind": "familyhead",
-     "chapter": "corveen:ch:family-08",
-     "time": {
-      "label": "The McGinty family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "corveen",
-      "name": "Corveen",
-      "logainm_id": "13965",
-      "lat": 54.685146,
-      "lon": -8.0388,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "corveen:familypresence:08"
-     },
-     "caption": "The McGinty family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "corveen:familypresence:08"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "corveen:family:08",
-      "label": "McGinty"
-     }
-    },
-    {
-     "id": "corveen:beat:familycensus:08-1901",
-     "kind": "familycensus",
-     "chapter": "corveen:ch:family-08",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "corveen",
-      "name": "Corveen",
-      "logainm_id": "13965",
-      "lat": 54.685146,
-      "lon": -8.0388,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "corveen:familycensus:08:1901"
-     },
-     "caption": "Corveen had one McGinty household in 1901, headed by Anthony.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "corveen:familycensus:08:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Corveen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Anthony McGinty",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Maggie McGinty",
-        "rent": "45",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Hannah McGinty",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Catherine McGinty",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Anne McGinty",
-        "rent": "12",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Lizzie McGinty",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Charles McGinty",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick McGinty",
-        "rent": "4",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Lawrence McGinty",
-        "rent": "0",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Mary McGinty",
-        "rent": "63",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "corveen:family:08",
-      "label": "McGinty"
-     }
-    },
-    {
-     "id": "corveen:beat:familycensus:08-1911",
-     "kind": "familycensus",
-     "chapter": "corveen:ch:family-08",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "corveen",
-      "name": "Corveen",
-      "logainm_id": "13965",
-      "lat": 54.685146,
-      "lon": -8.0388,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "corveen:familycensus:08:1911"
-     },
-     "caption": "Corveen had one McGinty household in 1911, headed by Anthony.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "corveen:familycensus:08:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Corveen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Anthony McGinty",
-        "rent": "69",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Margaret McGinty",
-        "rent": "53",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Charles McGinty",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Anne McGinty",
-        "rent": "21",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick McGinty",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Lizzie McGinty",
-        "rent": "13",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "corveen:family:08",
-      "label": "McGinty"
-     }
-    },
-    {
-     "id": "corveen:beat:familycensus:08-1926",
-     "kind": "familycensus",
-     "chapter": "corveen:ch:family-08",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "corveen",
-      "name": "Corveen",
-      "logainm_id": "13965",
-      "lat": 54.685146,
-      "lon": -8.0388,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "corveen:familycensus:08:1926"
-     },
-     "caption": "Corveen had one McGinty household in 1926, headed by Charles.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "corveen:familycensus:08:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Corveen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Charles McGinty",
-        "rent": "39",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Mary McGinty",
-        "rent": "35",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Margaret McGinty",
-        "rent": "5",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "corveen:family:08",
-      "label": "McGinty"
      }
     }
    ]

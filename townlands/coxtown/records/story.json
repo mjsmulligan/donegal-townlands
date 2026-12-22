@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Coxtown",
  "span": {
-  "from": "1911",
+  "from": "1890",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1911-01-01",
+      "sort": "1890-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Coxtown. Here is the story of Coxtown and its six families, from 1911 to 1926.",
+     "caption": "Coxtown. Here is the story of Coxtown and its six families, from 1890 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "coxtown:census:1911",
-       "coxtown:census:1926"
+       "coxtown:census:1926",
+       "coxtown:civil:CIV-B-laghey-1890-245:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "coxtown:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "coxtown:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "coxtown:ch:civil",
+     "time": {
+      "label": "1890",
+      "iso": "1890",
+      "sort": "1890-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "coxtown",
+      "name": "Coxtown",
+      "logainm_id": "13896",
+      "lat": 54.600021,
+      "lon": -8.113889,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "coxtown:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Coxtown in one birth, in 1890.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "coxtown:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -499,6 +541,333 @@
    ]
   },
   {
+   "id": "coxtown:ch:family-03",
+   "title": "The Harron family",
+   "beats": [
+    {
+     "id": "coxtown:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "coxtown:ch:family-03",
+     "time": {
+      "label": "The Harron family",
+      "iso": "1890",
+      "sort": "1890-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "coxtown",
+      "name": "Coxtown",
+      "logainm_id": "13896",
+      "lat": 54.600021,
+      "lon": -8.113889,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "coxtown:familypresence:03"
+     },
+     "caption": "The Harron family appear in the records from 1890 to 1926. The civil registers add one birth, in 1890.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "coxtown:familypresence:03",
+       "coxtown:civil:CIV-B-laghey-1890-245:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "coxtown:family:03",
+      "label": "Harron"
+     }
+    },
+    {
+     "id": "coxtown:beat:familycivil:03-1890-birth-civ-b-laghey-1890-245-stated",
+     "kind": "familycivil",
+     "chapter": "coxtown:ch:family-03",
+     "time": {
+      "label": "15 July 1890",
+      "iso": "1890-07-15",
+      "sort": "1890-07-15",
+      "approximate": false
+     },
+     "place": {
+      "townland": "coxtown",
+      "name": "Coxtown",
+      "logainm_id": "13896",
+      "lat": 54.600021,
+      "lon": -8.113889,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "coxtown:civil:CIV-B-laghey-1890-245:child"
+     },
+     "caption": "John Harron was born on 15 July 1890. Robert Harron and Elizabeth Harron formerly Harron were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "coxtown:civil:CIV-B-laghey-1890-245:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1890, entry 245",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "15 July 1890",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Coxtown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "John",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Robert Harron, Farmer, Coxtown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Elizabeth Harron formerly Harron",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Robert Harron, Father, his mark, Coxtown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "31 July 1890",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "coxtown:family:03",
+      "label": "Harron"
+     }
+    },
+    {
+     "id": "coxtown:beat:familycensus:03-1911",
+     "kind": "familycensus",
+     "chapter": "coxtown:ch:family-03",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "coxtown",
+      "name": "Coxtown",
+      "logainm_id": "13896",
+      "lat": 54.600021,
+      "lon": -8.113889,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "coxtown:familycensus:03:1911"
+     },
+     "caption": "Coxtown had one Harron household in 1911, headed by Robert.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "coxtown:familycensus:03:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Coxtown",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Robert Harron",
+        "rent": "64",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Christania Harron",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Harron",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Jane Harron",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Harron",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Fanny Harron",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lena Harron",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Eliza Harron",
+        "rent": "2",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "coxtown:family:03",
+      "label": "Harron"
+     }
+    },
+    {
+     "id": "coxtown:beat:familycensus:03-1926",
+     "kind": "familycensus",
+     "chapter": "coxtown:ch:family-03",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "coxtown",
+      "name": "Coxtown",
+      "logainm_id": "13896",
+      "lat": 54.600021,
+      "lon": -8.113889,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "coxtown:familycensus:03:1926"
+     },
+     "caption": "Coxtown had two Harron households in 1926, headed by Lizzie and Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "coxtown:familycensus:03:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Coxtown",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Lizzie Harron",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Anabella Harron",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head",
+        "name": "Mary Harron",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Jane Harron",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Mary Elizabeth Harron",
+        "rent": "17",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "coxtown:family:03",
+      "label": "Harron"
+     }
+    }
+   ]
+  },
+  {
    "id": "coxtown:ch:family-02",
    "title": "The Hamilton family",
    "beats": [
@@ -717,237 +1086,6 @@
      "thread": {
       "id": "coxtown:family:02",
       "label": "Hamilton"
-     }
-    }
-   ]
-  },
-  {
-   "id": "coxtown:ch:family-03",
-   "title": "The Harron family",
-   "beats": [
-    {
-     "id": "coxtown:beat:familyhead:03",
-     "kind": "familyhead",
-     "chapter": "coxtown:ch:family-03",
-     "time": {
-      "label": "The Harron family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "coxtown",
-      "name": "Coxtown",
-      "logainm_id": "13896",
-      "lat": 54.600021,
-      "lon": -8.113889,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "coxtown:familypresence:03"
-     },
-     "caption": "The Harron family appear in the records from 1911 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "coxtown:familypresence:03"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "coxtown:family:03",
-      "label": "Harron"
-     }
-    },
-    {
-     "id": "coxtown:beat:familycensus:03-1911",
-     "kind": "familycensus",
-     "chapter": "coxtown:ch:family-03",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "coxtown",
-      "name": "Coxtown",
-      "logainm_id": "13896",
-      "lat": 54.600021,
-      "lon": -8.113889,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "coxtown:familycensus:03:1911"
-     },
-     "caption": "Coxtown had one Harron household in 1911, headed by Robert.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "coxtown:familycensus:03:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Coxtown",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Robert Harron",
-        "rent": "64",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Christania Harron",
-        "rent": "62",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Harron",
-        "rent": "39",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Jane Harron",
-        "rent": "36",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John Harron",
-        "rent": "33",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Fanny Harron",
-        "rent": "33",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Lena Harron",
-        "rent": "6",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Eliza Harron",
-        "rent": "2",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "coxtown:family:03",
-      "label": "Harron"
-     }
-    },
-    {
-     "id": "coxtown:beat:familycensus:03-1926",
-     "kind": "familycensus",
-     "chapter": "coxtown:ch:family-03",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "coxtown",
-      "name": "Coxtown",
-      "logainm_id": "13896",
-      "lat": 54.600021,
-      "lon": -8.113889,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "coxtown:familycensus:03:1926"
-     },
-     "caption": "Coxtown had two Harron households in 1926, headed by Lizzie and Mary.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "coxtown:familycensus:03:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Coxtown",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head",
-        "name": "Lizzie Harron",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Anabella Harron",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head",
-        "name": "Mary Harron",
-        "rent": "52",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Jane Harron",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Mary Elizabeth Harron",
-        "rent": "17",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "coxtown:family:03",
-      "label": "Harron"
      }
     }
    ]

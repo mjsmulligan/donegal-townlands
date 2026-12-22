@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Copany",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Copany, in Irish Copanaigh. Here is the story of Copany and its seven families, from 1901 to 1926.",
+     "caption": "Copany, in Irish Copanaigh. Here is the story of Copany and its eight families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "copany:census:1901",
-       "copany:census:1926"
+       "copany:census:1926",
+       "copany:civil:CIV-B-laghey-1867-042:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7200,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "copany:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "copany:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "copany:ch:civil",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "copany",
+      "name": "Copany",
+      "logainm_id": "14289",
+      "lat": 54.647858,
+      "lon": -8.031866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "copany:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Copany in one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "copany:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
      "audio": null
     }
    ]
@@ -1757,6 +1799,147 @@
      "thread": {
       "id": "copany:family:06",
       "label": "Scott"
+     }
+    }
+   ]
+  },
+  {
+   "id": "copany:ch:family-08",
+   "title": "The McGlinchy family",
+   "beats": [
+    {
+     "id": "copany:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "copany:ch:family-08",
+     "time": {
+      "label": "The McGlinchy family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "copany",
+      "name": "Copany",
+      "logainm_id": "14289",
+      "lat": 54.647858,
+      "lon": -8.031866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "copany:familypresence:08"
+     },
+     "caption": "The McGlinchy family appear in the records in 1867. The civil registers add one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "copany:familypresence:08",
+       "copany:civil:CIV-B-laghey-1867-042:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "copany:family:08",
+      "label": "McGlinchy"
+     }
+    },
+    {
+     "id": "copany:beat:familycivil:08-1867-birth-civ-b-laghey-1867-042-stated",
+     "kind": "familycivil",
+     "chapter": "copany:ch:family-08",
+     "time": {
+      "label": "29 December 1867",
+      "iso": "1867-12-29",
+      "sort": "1867-12-29",
+      "approximate": false
+     },
+     "place": {
+      "townland": "copany",
+      "name": "Copany",
+      "logainm_id": "14289",
+      "lat": 54.647858,
+      "lon": -8.031866,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "copany:civil:CIV-B-laghey-1867-042:child"
+     },
+     "caption": "Patrick McGlinchy was born on 29 December 1867. John McGlinchy and Ann McGlinchy formerly Fury were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "copany:civil:CIV-B-laghey-1867-042:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1867, entry 42",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "29 December 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Coppony",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Patrick",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "John McGlinchy, Farmer, Coppony",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Ann McGlinchy formerly Fury",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "John McGlinchy, Father, his mark, Coppony",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "30 December 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "copany:family:08",
+      "label": "McGlinchy"
      }
     }
    ]

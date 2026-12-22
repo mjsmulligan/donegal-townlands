@@ -95,6 +95,47 @@
    ]
   },
   {
+   "id": "tullyloskan:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "tullyloskan:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "tullyloskan:ch:civil",
+     "time": {
+      "label": "1890",
+      "iso": "1890",
+      "sort": "1890-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tullyloskan",
+      "name": "Tullyloskan",
+      "logainm_id": "14286",
+      "lat": 54.644115,
+      "lon": -8.07139,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tullyloskan:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Tullyloskan in one birth, in 1890.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tullyloskan:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "tullyloskan:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -839,8 +880,8 @@
      "chapter": "tullyloskan:ch:family-01",
      "time": {
       "label": "The Cassidy family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1890",
+      "sort": "1890-01-01",
       "approximate": true
      },
      "place": {
@@ -855,18 +896,114 @@
       "stage": "map",
       "open_card": "tullyloskan:familypresence:01"
      },
-     "caption": "The Cassidy family appear in the records from 1901 to 1926.",
+     "caption": "The Cassidy family appear in the records from 1890 to 1926. The civil registers add one birth, in 1890.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tullyloskan:familypresence:01"
+       "tullyloskan:familypresence:01",
+       "tullyloskan:civil:CIV-B-laghey-1890-241:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "tullyloskan:family:01",
+      "label": "Cassidy"
+     }
+    },
+    {
+     "id": "tullyloskan:beat:familycivil:01-1890-birth-civ-b-laghey-1890-241-stated",
+     "kind": "familycivil",
+     "chapter": "tullyloskan:ch:family-01",
+     "time": {
+      "label": "20 June 1890",
+      "iso": "1890-06-20",
+      "sort": "1890-06-20",
+      "approximate": false
+     },
+     "place": {
+      "townland": "tullyloskan",
+      "name": "Tullyloskan",
+      "logainm_id": "14286",
+      "lat": 54.644115,
+      "lon": -8.07139,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tullyloskan:civil:CIV-B-laghey-1890-241:child"
+     },
+     "caption": "Sarah Cassidy was born on 20 June 1890. Francis Cassidy and Mary Cassidy formerly Philips were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tullyloskan:civil:CIV-B-laghey-1890-241:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1890, entry 241",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "20 June 1890",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Tullyloskin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Sarah",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Francis Cassidy, Farmer, Tullyloskin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Cassidy formerly Philips",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Francis Cassidy, Father, his mark, Tullyloskin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "14 July 1890",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "tullyloskan:family:01",
       "label": "Cassidy"

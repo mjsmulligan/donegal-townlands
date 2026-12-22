@@ -1990,6 +1990,47 @@
    ]
   },
   {
+   "id": "ardinawark:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "ardinawark:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ardinawark:ch:civil",
+     "time": {
+      "label": "1913",
+      "iso": "1913",
+      "sort": "1913-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardinawark",
+      "name": "Ardinawark",
+      "logainm_id": "14237",
+      "lat": 54.705926,
+      "lon": -7.983339,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardinawark:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Ardinawark in one birth, in 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardinawark:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "ardinawark:ch:1926",
    "title": "1926",
    "beats": [
@@ -2632,17 +2673,18 @@
       "stage": "map",
       "open_card": "ardinawark:familypresence:02"
      },
-     "caption": "The Callaghan family appear in the records from 1874 to 1926.",
+     "caption": "The Callaghan family appear in the records from 1874 to 1926. The civil registers add one birth, in 1913.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardinawark:familypresence:02"
+       "ardinawark:familypresence:02",
+       "ardinawark:civil:CIV-B-donegal-1913-273:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "ardinawark:family:02",
@@ -3260,6 +3302,101 @@
        }
       ],
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardinawark:family:02",
+      "label": "Callaghan"
+     }
+    },
+    {
+     "id": "ardinawark:beat:familycivil:02-1913-birth-civ-b-donegal-1913-273-stated",
+     "kind": "familycivil",
+     "chapter": "ardinawark:ch:family-02",
+     "time": {
+      "label": "27 July 1913",
+      "iso": "1913-07-27",
+      "sort": "1913-07-27",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ardinawark",
+      "name": "Ardinawark",
+      "logainm_id": "14237",
+      "lat": 54.705926,
+      "lon": -7.983339,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardinawark:civil:CIV-B-donegal-1913-273:child"
+     },
+     "caption": "Bridget Agnes Callaghan was born on 27 July 1913. Peter Callaghan and Bridget Callaghan formerly Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardinawark:civil:CIV-B-donegal-1913-273:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1913, entry 273",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "27 July 1913",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ardnawark",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Bridget Agnes",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Peter Callaghan, Farmer, Ardnawark",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Bridget Callaghan formerly Gillespie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Bridget McGinty, Present at birth, her mark, Ardnawark",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "15 August 1913",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
       "id": "ardinawark:family:02",

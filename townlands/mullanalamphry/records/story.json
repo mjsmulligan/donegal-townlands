@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Mullanalamphry, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Mullanalamphry and its twelve families, from the 1850s to 1926.",
+     "caption": "Mullanalamphry, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Mullanalamphry and its thirteen families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -205,6 +205,47 @@
       ],
       "credit": "From the Libraries Ireland Griffith's Valuation index."
      }
+    }
+   ]
+  },
+  {
+   "id": "mullanalamphry:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "mullanalamphry:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "mullanalamphry:ch:civil",
+     "time": {
+      "label": "1867 to 1913",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "mullanalamphry",
+      "name": "Mullanalamphry",
+      "logainm_id": "13976",
+      "lat": 54.687714,
+      "lon": -8.020136,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "mullanalamphry:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Mullanalamphry in two births and one marriage, between 1867 and 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "mullanalamphry:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null
     }
    ]
   },
@@ -1095,47 +1136,6 @@
        "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "mullanalamphry:ch:civil",
-   "title": "Civil records",
-   "beats": [
-    {
-     "id": "mullanalamphry:beat:civil:summary",
-     "kind": "civil",
-     "chapter": "mullanalamphry:ch:civil",
-     "time": {
-      "label": "1910",
-      "iso": "1910",
-      "sort": "1910-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "mullanalamphry",
-      "name": "Mullanalamphry",
-      "logainm_id": "13976",
-      "lat": 54.687714,
-      "lon": -8.020136,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "mullanalamphry:civil:summary"
-     },
-     "caption": "The civil records gathered so far name Mullanalamphry in one marriage, in 1910.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "mullanalamphry:civil:summary"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 5200,
-     "audio": null
     }
    ]
   },
@@ -2167,18 +2167,114 @@
       "stage": "map",
       "open_card": "mullanalamphry:familypresence:02"
      },
-     "caption": "The Devlin family appear in the records from 1855 to 1901.",
+     "caption": "The Devlin family appear in the records from 1855 to 1901. The civil registers add one birth, in 1867.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "mullanalamphry:familypresence:02"
+       "mullanalamphry:familypresence:02",
+       "mullanalamphry:civil:CIV-B-donegal-1867-282:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "mullanalamphry:family:02",
+      "label": "Devlin"
+     }
+    },
+    {
+     "id": "mullanalamphry:beat:familycivil:02-1867-birth-civ-b-donegal-1867-282-stated",
+     "kind": "familycivil",
+     "chapter": "mullanalamphry:ch:family-02",
+     "time": {
+      "label": "13 January 1867",
+      "iso": "1867-01-13",
+      "sort": "1867-01-13",
+      "approximate": false
+     },
+     "place": {
+      "townland": "mullanalamphry",
+      "name": "Mullanalamphry",
+      "logainm_id": "13976",
+      "lat": 54.687714,
+      "lon": -8.020136,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "mullanalamphry:civil:CIV-B-donegal-1867-282:child"
+     },
+     "caption": "James Devlin was born on 13 January 1867. Michael Devlin and Catharine Devlin formerly Thomas were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "mullanalamphry:civil:CIV-B-donegal-1867-282:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1867, entry 282",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Thirteenth January 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Mullinalamphry",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "James",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Michael Devlin, Farmer, Mullinalamphry",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Catharine Devlin formerly Thomas",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Michael Devlin, Father, his mark, Mullinalamphry",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Fourth March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "mullanalamphry:family:02",
       "label": "Devlin"
@@ -3392,6 +3488,147 @@
      "thread": {
       "id": "mullanalamphry:family:01",
       "label": "Davis"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mullanalamphry:ch:family-13",
+   "title": "The Kelly family",
+   "beats": [
+    {
+     "id": "mullanalamphry:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "mullanalamphry:ch:family-13",
+     "time": {
+      "label": "The Kelly family",
+      "iso": "1913",
+      "sort": "1913-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "mullanalamphry",
+      "name": "Mullanalamphry",
+      "logainm_id": "13976",
+      "lat": 54.687714,
+      "lon": -8.020136,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "mullanalamphry:familypresence:13"
+     },
+     "caption": "The Kelly family appear in the records in 1913. The civil registers add one birth, in 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "mullanalamphry:familypresence:13",
+       "mullanalamphry:civil:CIV-B-donegal-1913-279:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "mullanalamphry:family:13",
+      "label": "Kelly"
+     }
+    },
+    {
+     "id": "mullanalamphry:beat:familycivil:13-1913-birth-civ-b-donegal-1913-279-stated",
+     "kind": "familycivil",
+     "chapter": "mullanalamphry:ch:family-13",
+     "time": {
+      "label": "6 August 1913",
+      "iso": "1913-08-06",
+      "sort": "1913-08-06",
+      "approximate": false
+     },
+     "place": {
+      "townland": "mullanalamphry",
+      "name": "Mullanalamphry",
+      "logainm_id": "13976",
+      "lat": 54.687714,
+      "lon": -8.020136,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "mullanalamphry:civil:CIV-B-donegal-1913-279:child"
+     },
+     "caption": "Rosanna Kelly was born on 6 August 1913. Joseph Kelly and Isabella Kelly formerly McGettigan were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "mullanalamphry:civil:CIV-B-donegal-1913-279:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1913, entry 279",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "6 August 1913",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Mullinalamphry",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Rosanna",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Joseph Kelly, Farmer, Cullionboy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Isabella Kelly formerly McGettigan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "M. A. McGettigan, Present at birth, Mullinalamphry",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "2 September 1913",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "mullanalamphry:family:13",
+      "label": "Kelly"
      }
     }
    ]

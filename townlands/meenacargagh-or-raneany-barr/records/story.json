@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Meenacargagh or Raneany Barr",
  "span": {
-  "from": "1901",
+  "from": "1867",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Meenacargagh or Raneany Barr. Here is the story of Meenacargagh or Raneany Barr and its five families, from 1901 to 1926.",
+     "caption": "Meenacargagh or Raneany Barr. Here is the story of Meenacargagh or Raneany Barr and its five families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "meenacargagh or raneany barr:census:1901",
-       "meenacargagh or raneany barr:census:1926"
+       "meenacargagh or raneany barr:census:1926",
+       "meenacargagh-or-raneany-barr:civil:CIV-B-laghey-1867-433:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8400,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "meenacargagh-or-raneany-barr:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "meenacargagh-or-raneany-barr:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "meenacargagh-or-raneany-barr:ch:civil",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "meenacargagh-or-raneany-barr",
+      "name": "Meenacargagh or Raneany Barr",
+      "logainm_id": "14145",
+      "lat": 54.62562,
+      "lon": -7.990059,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenacargagh-or-raneany-barr:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Meenacargagh or Raneany Barr in two births, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenacargagh-or-raneany-barr:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
      "audio": null
     }
    ]
@@ -974,8 +1016,8 @@
      "chapter": "meenacargagh-or-raneany-barr:ch:family-03",
      "time": {
       "label": "The Gallagher family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1867",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -990,18 +1032,114 @@
       "stage": "map",
       "open_card": "meenacargagh-or-raneany-barr:familypresence:03"
      },
-     "caption": "The Gallagher family appear in the records from 1901 to 1926.",
+     "caption": "The Gallagher family appear in the records from 1867 to 1926. The civil registers add one birth, in 1867.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "meenacargagh-or-raneany-barr:familypresence:03"
+       "meenacargagh-or-raneany-barr:familypresence:03",
+       "meenacargagh-or-raneany-barr:civil:CIV-B-laghey-1867-040:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "meenacargagh-or-raneany-barr:family:03",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "meenacargagh-or-raneany-barr:beat:familycivil:03-1867-birth-civ-b-laghey-1867-040-stated",
+     "kind": "familycivil",
+     "chapter": "meenacargagh-or-raneany-barr:ch:family-03",
+     "time": {
+      "label": "28 November 1867",
+      "iso": "1867-11-28",
+      "sort": "1867-11-28",
+      "approximate": false
+     },
+     "place": {
+      "townland": "meenacargagh-or-raneany-barr",
+      "name": "Meenacargagh or Raneany Barr",
+      "logainm_id": "14145",
+      "lat": 54.62562,
+      "lon": -7.990059,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenacargagh-or-raneany-barr:civil:CIV-B-laghey-1867-040:child"
+     },
+     "caption": "Serah Gallagher was born on 28 November 1867. James Gallagher and Mary Gallagher formerly McElhar were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenacargagh-or-raneany-barr:civil:CIV-B-laghey-1867-040:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1867, entry 40",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "28 November 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Raneeny Bar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Serah",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "James Gallagher, Farmer, Raneeny Bar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Gallagher formerly McElhar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "James Gallagher, Father, his mark, Raneeny Bar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "26 December 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "meenacargagh-or-raneany-barr:family:03",
       "label": "Gallagher"
@@ -1518,8 +1656,8 @@
      "chapter": "meenacargagh-or-raneany-barr:ch:family-04",
      "time": {
       "label": "The McGlinchy family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1867",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -1534,18 +1672,114 @@
       "stage": "map",
       "open_card": "meenacargagh-or-raneany-barr:familypresence:04"
      },
-     "caption": "The McGlinchy family appear in the records from 1901 to 1926.",
+     "caption": "The McGlinchy family appear in the records from 1867 to 1926. The civil registers add one birth, in 1867.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "meenacargagh-or-raneany-barr:familypresence:04"
+       "meenacargagh-or-raneany-barr:familypresence:04",
+       "meenacargagh-or-raneany-barr:civil:CIV-B-laghey-1867-433:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "meenacargagh-or-raneany-barr:family:04",
+      "label": "McGlinchy"
+     }
+    },
+    {
+     "id": "meenacargagh-or-raneany-barr:beat:familycivil:04-1867-birth-civ-b-laghey-1867-433-stated",
+     "kind": "familycivil",
+     "chapter": "meenacargagh-or-raneany-barr:ch:family-04",
+     "time": {
+      "label": "23 January 1867",
+      "iso": "1867-01-23",
+      "sort": "1867-01-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "meenacargagh-or-raneany-barr",
+      "name": "Meenacargagh or Raneany Barr",
+      "logainm_id": "14145",
+      "lat": 54.62562,
+      "lon": -7.990059,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "meenacargagh-or-raneany-barr:civil:CIV-B-laghey-1867-433:child"
+     },
+     "caption": "Peter McGlinchy was born on 23 January 1867. Peter McGlinchy and Bridget McGlinchy formerly Martin were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "meenacargagh-or-raneany-barr:civil:CIV-B-laghey-1867-433:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1867, entry 433",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "23 January 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Raneeny Bar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Peter",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Peter McGlinchy, Farmer, Raneeny Bar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Bridget McGlinchy formerly Martin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Briget McGlinchy, Mother, her mark, Raneeny Bar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "5 March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "meenacargagh-or-raneany-barr:family:04",
       "label": "McGlinchy"

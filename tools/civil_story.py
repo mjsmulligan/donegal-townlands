@@ -195,11 +195,16 @@ def events_for(name, today=None, observations=None, questions=None):
                 continue
             date, sort, precise = when
             surname = (o.get('surname_as_recorded') or '').strip()
+            if not surname and kind == 'birth' and role == 'child':
+                # A civil birth entry gives the child a forename only; the child is placed in the father's family.
+                surname = ((roles.get('father') or {}).get('surname_as_recorded') or '').strip()
             if not surname:
                 continue
             question = questions.get((row_id, role)) or questions.get((row_id, ''))
             stated = o['place_status'] in PLACE_STATUS_STATED and not question
             subject = _name(o)
+            if not (o.get('surname_as_recorded') or '').strip() and surname:
+                subject = ' '.join(x for x in ((o.get('forename') or o.get('name_as_written') or '').strip(), surname) if x)
             civil = {'kind': kind, 'row_id': row_id, 'role': role, 'subject': subject, 'forename': o.get('forename', ''),
                      'family_key': vr.key(surname), 'surname': surname, 'date_label': date['label'], 'precise': precise,
                      'day_month': date['label'].rsplit(' ', 1)[0] if precise else '', 'year': int(sort[:4]),

@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumroosk",
  "span": {
-  "from": "1901",
+  "from": "1868",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1868-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,60 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumroosk, in Irish Droim Rúisc. Here is the story of Drumroosk and its eight families, from 1901 to 1926.",
+     "caption": "Drumroosk, in Irish Droim Rúisc. Here is the story of Drumroosk and its ten families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "drumroosk:census:1901",
-       "drumroosk:census:1926"
+       "drumroosk:census:1926",
+       "drumroosk:civil:CIV-B-donegal-1868-039:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumroosk:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "drumroosk:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "drumroosk:ch:civil",
+     "time": {
+      "label": "1868 to 1875",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumroosk",
+      "name": "Drumroosk",
+      "logainm_id": "14010",
+      "lat": 54.667496,
+      "lon": -8.114543,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumroosk:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Drumroosk in two births, between 1868 and 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumroosk:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
      "audio": null
     }
    ]
@@ -941,6 +983,288 @@
      "thread": {
       "id": "drumroosk:family:07",
       "label": "O'Donnell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumroosk:ch:family-09",
+   "title": "The Dogherty family",
+   "beats": [
+    {
+     "id": "drumroosk:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "drumroosk:ch:family-09",
+     "time": {
+      "label": "The Dogherty family",
+      "iso": "1868",
+      "sort": "1868-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumroosk",
+      "name": "Drumroosk",
+      "logainm_id": "14010",
+      "lat": 54.667496,
+      "lon": -8.114543,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumroosk:familypresence:09"
+     },
+     "caption": "The Dogherty family appear in the records in 1868. The civil registers add one birth, in 1868.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumroosk:familypresence:09",
+       "drumroosk:civil:CIV-B-donegal-1868-039:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "drumroosk:family:09",
+      "label": "Dogherty"
+     }
+    },
+    {
+     "id": "drumroosk:beat:familycivil:09-1868-birth-civ-b-donegal-1868-039-stated",
+     "kind": "familycivil",
+     "chapter": "drumroosk:ch:family-09",
+     "time": {
+      "label": "3 July 1868",
+      "iso": "1868-07-03",
+      "sort": "1868-07-03",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumroosk",
+      "name": "Drumroosk",
+      "logainm_id": "14010",
+      "lat": 54.667496,
+      "lon": -8.114543,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumroosk:civil:CIV-B-donegal-1868-039:child"
+     },
+     "caption": "Charles Dogherty was born on 3 July 1868. Charles Dogherty and Catharine Dogherty formerly Craig were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumroosk:civil:CIV-B-donegal-1868-039:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1868, entry 39",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Third July 1868",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Drumroosk",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Charles",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Charles Dogherty, Farmer, Drumroosk",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Catharine Dogherty formerly Craig",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Charles Dougherty, Father, Drumroosk",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Fifth July 1868",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "drumroosk:family:09",
+      "label": "Dogherty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumroosk:ch:family-10",
+   "title": "The Kelly family",
+   "beats": [
+    {
+     "id": "drumroosk:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "drumroosk:ch:family-10",
+     "time": {
+      "label": "The Kelly family",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumroosk",
+      "name": "Drumroosk",
+      "logainm_id": "14010",
+      "lat": 54.667496,
+      "lon": -8.114543,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumroosk:familypresence:10"
+     },
+     "caption": "The Kelly family appear in the records in 1875. The civil registers add one birth, in 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumroosk:familypresence:10",
+       "drumroosk:civil:CIV-B-donegal-1875-304:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "drumroosk:family:10",
+      "label": "Kelly"
+     }
+    },
+    {
+     "id": "drumroosk:beat:familycivil:10-1875-birth-civ-b-donegal-1875-304-stated",
+     "kind": "familycivil",
+     "chapter": "drumroosk:ch:family-10",
+     "time": {
+      "label": "30 May 1875",
+      "iso": "1875-05-30",
+      "sort": "1875-05-30",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumroosk",
+      "name": "Drumroosk",
+      "logainm_id": "14010",
+      "lat": 54.667496,
+      "lon": -8.114543,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumroosk:civil:CIV-B-donegal-1875-304:child"
+     },
+     "caption": "Edward Kelly was born on 30 May 1875. Philip Kelly and Mary Kelly formerly Doherty were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumroosk:civil:CIV-B-donegal-1875-304:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1875, entry 304",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "30 May 1875",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Drumroske",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Edward",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Philip Kelly, Farmer, Drumroske",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Kelly formerly Doherty",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Philip Kelly, Father, Drumroske",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "15 June 1875",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "drumroosk:family:10",
+      "label": "Kelly"
      }
     }
    ]

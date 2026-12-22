@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1867-01-31",
+      "sort": "1867-01-01",
       "approximate": true
      },
      "place": {
@@ -44,6 +44,47 @@
        "ballykillowen:census:1926"
       ],
       "basis": "place_record",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ballykillowen:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "ballykillowen:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ballykillowen:ch:civil",
+     "time": {
+      "label": "1867 to 1890",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballykillowen",
+      "name": "Ballykillowen",
+      "logainm_id": "14133",
+      "lat": 54.636841,
+      "lon": -8.023426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballykillowen:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Ballykillowen in two births, between 1867 and 1890.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballykillowen:civil:summary"
+      ],
+      "basis": "civil_place",
       "certainty": "stated"
      },
      "duration_ms": 6000,
@@ -3067,17 +3108,18 @@
       "stage": "map",
       "open_card": "ballykillowen:familypresence:03"
      },
-     "caption": "The Cassidy family appear in the records from 1867 to 1926.",
+     "caption": "The Cassidy family appear in the records from 1867 to 1926. The civil registers add one birth, in 1890.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ballykillowen:familypresence:03"
+       "ballykillowen:familypresence:03",
+       "ballykillowen:civil:CIV-B-laghey-1890-244:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "ballykillowen:family:03",
@@ -3118,6 +3160,101 @@
      },
      "duration_ms": 6400,
      "audio": null,
+     "thread": {
+      "id": "ballykillowen:family:03",
+      "label": "Cassidy"
+     }
+    },
+    {
+     "id": "ballykillowen:beat:familycivil:03-1890-birth-civ-b-laghey-1890-244-stated",
+     "kind": "familycivil",
+     "chapter": "ballykillowen:ch:family-03",
+     "time": {
+      "label": "8 June 1890",
+      "iso": "1890-06-08",
+      "sort": "1890-06-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballykillowen",
+      "name": "Ballykillowen",
+      "logainm_id": "14133",
+      "lat": 54.636841,
+      "lon": -8.023426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballykillowen:civil:CIV-B-laghey-1890-244:child"
+     },
+     "caption": "Maggie Ellen Cassidy was born on 8 June 1890. James Cassidy and Mary Cassidy formerly Lynch were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballykillowen:civil:CIV-B-laghey-1890-244:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1890, entry 244",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "8 June 1890",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ballykillowen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Maggie Ellen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "James Cassidy, Farmer, Ballykillowen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Cassidy formerly Lynch",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "James Cassidy, Father, his mark, Ballykillowen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "21 July 1890",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "ballykillowen:family:03",
       "label": "Cassidy"
@@ -3446,6 +3583,478 @@
      "thread": {
       "id": "ballykillowen:family:03",
       "label": "Cassidy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballykillowen:ch:family-06",
+   "title": "The Doherty family",
+   "beats": [
+    {
+     "id": "ballykillowen:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "ballykillowen:ch:family-06",
+     "time": {
+      "label": "The Doherty family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballykillowen",
+      "name": "Ballykillowen",
+      "logainm_id": "14133",
+      "lat": 54.636841,
+      "lon": -8.023426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballykillowen:familypresence:06"
+     },
+     "caption": "The Doherty family appear in the records from 1867 to 1926. The civil registers add one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballykillowen:familypresence:06",
+       "ballykillowen:civil:CIV-B-laghey-1867-439:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "ballykillowen:family:06",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballykillowen:beat:familycivil:06-1867-birth-civ-b-laghey-1867-439-stated",
+     "kind": "familycivil",
+     "chapter": "ballykillowen:ch:family-06",
+     "time": {
+      "label": "1 March 1867",
+      "iso": "1867-03-01",
+      "sort": "1867-03-01",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballykillowen",
+      "name": "Ballykillowen",
+      "logainm_id": "14133",
+      "lat": 54.636841,
+      "lon": -8.023426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballykillowen:civil:CIV-B-laghey-1867-439:child"
+     },
+     "caption": "Elizabeth Doherty was born on 1 March 1867. Frank Doherty and Biddy Doherty formerly Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballykillowen:civil:CIV-B-laghey-1867-439:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Laghey district, 1867, entry 439",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "1 March 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ballykillowen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Elizabeth",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Frank Doherty, Farmer, Ballykillowen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Biddy Doherty formerly Gillespie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Frank Doherty, Father, his mark, Ballykillowen",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "15 March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "ballykillowen:family:06",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballykillowen:beat:familycensus:06-1901",
+     "kind": "familycensus",
+     "chapter": "ballykillowen:ch:family-06",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballykillowen",
+      "name": "Ballykillowen",
+      "logainm_id": "14133",
+      "lat": 54.636841,
+      "lon": -8.023426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballykillowen:familycensus:06:1901"
+     },
+     "caption": "Ballykillowen had two Doherty households in 1901, headed by two named John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballykillowen:familycensus:06:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ballykillowen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "John Doherty",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Doherty",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Doherty",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Anne Doherty",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Francis Doherty",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Doherty",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Anthony Doherty",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "John Doherty",
+        "rent": "56",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Bridget Doherty",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Bessey Doherty",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "J Jacob Doherty",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Fanney Doherty",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Mary Doherty",
+        "rent": "19",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballykillowen:family:06",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballykillowen:beat:familycensus:06-1911",
+     "kind": "familycensus",
+     "chapter": "ballykillowen:ch:family-06",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballykillowen",
+      "name": "Ballykillowen",
+      "logainm_id": "14133",
+      "lat": 54.636841,
+      "lon": -8.023426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballykillowen:familycensus:06:1911"
+     },
+     "caption": "Ballykillowen had two Doherty households in 1911, headed by two named John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballykillowen:familycensus:06:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ballykillowen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "John Doherty",
+        "rent": "57",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Doherty",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Anne Doherty",
+        "rent": "27",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Francis Doherty",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Anthony Doherty",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "John Doherty",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Bridget Doherty",
+        "rent": "76",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Bessie Doherty",
+        "rent": "74",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "John Jacob Doherty",
+        "rent": "33",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Fanney Doherty",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Mary Doherty",
+        "rent": "28",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballykillowen:family:06",
+      "label": "Doherty"
+     }
+    },
+    {
+     "id": "ballykillowen:beat:familycensus:06-1926",
+     "kind": "familycensus",
+     "chapter": "ballykillowen:ch:family-06",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballykillowen",
+      "name": "Ballykillowen",
+      "logainm_id": "14133",
+      "lat": 54.636841,
+      "lon": -8.023426,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballykillowen:familycensus:06:1926"
+     },
+     "caption": "Ballykillowen had one Doherty household in 1926, headed by John J.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballykillowen:familycensus:06:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ballykillowen",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "John J Doherty",
+        "rent": "46",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Farney Doherty",
+        "rent": "43",
+        "note": ""
+       },
+       {
+        "ref": "Visitor",
+        "name": "Mary Doherty",
+        "rent": "41",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ballykillowen:family:06",
+      "label": "Doherty"
      }
     }
    ]
@@ -3976,382 +4585,6 @@
      "thread": {
       "id": "ballykillowen:family:04",
       "label": "Corriston"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ballykillowen:ch:family-06",
-   "title": "The Doherty family",
-   "beats": [
-    {
-     "id": "ballykillowen:beat:familyhead:06",
-     "kind": "familyhead",
-     "chapter": "ballykillowen:ch:family-06",
-     "time": {
-      "label": "The Doherty family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballykillowen",
-      "name": "Ballykillowen",
-      "logainm_id": "14133",
-      "lat": 54.636841,
-      "lon": -8.023426,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballykillowen:familypresence:06"
-     },
-     "caption": "The Doherty family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballykillowen:familypresence:06"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ballykillowen:family:06",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "ballykillowen:beat:familycensus:06-1901",
-     "kind": "familycensus",
-     "chapter": "ballykillowen:ch:family-06",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballykillowen",
-      "name": "Ballykillowen",
-      "logainm_id": "14133",
-      "lat": 54.636841,
-      "lon": -8.023426,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballykillowen:familycensus:06:1901"
-     },
-     "caption": "Ballykillowen had two Doherty households in 1901, headed by two named John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballykillowen:familycensus:06:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ballykillowen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "John Doherty",
-        "rent": "55",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Doherty",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John Doherty",
-        "rent": "19",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Anne Doherty",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Francis Doherty",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Doherty",
-        "rent": "14",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Anthony Doherty",
-        "rent": "13",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "John Doherty",
-        "rent": "56",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Bridget Doherty",
-        "rent": "58",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Bessey Doherty",
-        "rent": "53",
-        "note": ""
-       },
-       {
-        "ref": "Nephew",
-        "name": "J Jacob Doherty",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Fanney Doherty",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Mary Doherty",
-        "rent": "19",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballykillowen:family:06",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "ballykillowen:beat:familycensus:06-1911",
-     "kind": "familycensus",
-     "chapter": "ballykillowen:ch:family-06",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballykillowen",
-      "name": "Ballykillowen",
-      "logainm_id": "14133",
-      "lat": 54.636841,
-      "lon": -8.023426,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballykillowen:familycensus:06:1911"
-     },
-     "caption": "Ballykillowen had two Doherty households in 1911, headed by two named John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballykillowen:familycensus:06:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ballykillowen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "John Doherty",
-        "rent": "57",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Doherty",
-        "rent": "65",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Anne Doherty",
-        "rent": "27",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Francis Doherty",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Anthony Doherty",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "John Doherty",
-        "rent": "72",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Bridget Doherty",
-        "rent": "76",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Bessie Doherty",
-        "rent": "74",
-        "note": ""
-       },
-       {
-        "ref": "Nephew",
-        "name": "John Jacob Doherty",
-        "rent": "33",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Fanney Doherty",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Mary Doherty",
-        "rent": "28",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballykillowen:family:06",
-      "label": "Doherty"
-     }
-    },
-    {
-     "id": "ballykillowen:beat:familycensus:06-1926",
-     "kind": "familycensus",
-     "chapter": "ballykillowen:ch:family-06",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ballykillowen",
-      "name": "Ballykillowen",
-      "logainm_id": "14133",
-      "lat": 54.636841,
-      "lon": -8.023426,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ballykillowen:familycensus:06:1926"
-     },
-     "caption": "Ballykillowen had one Doherty household in 1926, headed by John J.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ballykillowen:familycensus:06:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ballykillowen",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "John J Doherty",
-        "rent": "46",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Farney Doherty",
-        "rent": "43",
-        "note": ""
-       },
-       {
-        "ref": "Visitor",
-        "name": "Mary Doherty",
-        "rent": "41",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ballykillowen:family:06",
-      "label": "Doherty"
      }
     }
    ]

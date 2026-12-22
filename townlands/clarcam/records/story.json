@@ -95,6 +95,47 @@
    ]
   },
   {
+   "id": "clarcam:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "clarcam:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "clarcam:ch:civil",
+     "time": {
+      "label": "1875",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Clarcam in one birth, in 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "clarcam:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -1608,8 +1649,8 @@
      "chapter": "clarcam:ch:family-04",
      "time": {
       "label": "The Bustard family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1875",
+      "sort": "1875-01-01",
       "approximate": true
      },
      "place": {
@@ -1624,18 +1665,114 @@
       "stage": "map",
       "open_card": "clarcam:familypresence:04"
      },
-     "caption": "The Bustard family appear in the records from 1901 to 1926.",
+     "caption": "The Bustard family appear in the records from 1875 to 1926. The civil registers add one birth, in 1875.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:04"
+       "clarcam:familypresence:04",
+       "clarcam:civil:CIV-B-donegal-1875-309:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "clarcam:family:04",
+      "label": "Bustard"
+     }
+    },
+    {
+     "id": "clarcam:beat:familycivil:04-1875-birth-civ-b-donegal-1875-309-stated",
+     "kind": "familycivil",
+     "chapter": "clarcam:ch:family-04",
+     "time": {
+      "label": "8 June 1875",
+      "iso": "1875-06-08",
+      "sort": "1875-06-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:civil:CIV-B-donegal-1875-309:child"
+     },
+     "caption": "Thomas Bustard was born on 8 June 1875. Thomas Bustard and Anne Bustard formerly Scott were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:civil:CIV-B-donegal-1875-309:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1875, entry 309",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "8 June 1875",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Clarcam",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Thomas",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Thomas Bustard, Farmer, Clarcam",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Anne Bustard formerly Scott",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Thomas Bustard, Father, Clarcam",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "22 June 1875",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
      "thread": {
       "id": "clarcam:family:04",
       "label": "Bustard"

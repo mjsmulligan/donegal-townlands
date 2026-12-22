@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Altadoo",
  "span": {
-  "from": "1901",
+  "from": "1875",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1875-01-01",
       "approximate": true
      },
      "place": {
@@ -35,15 +35,57 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Altadoo. Here is the story of Altadoo and its 25 families, from 1901 to 1926.",
+     "caption": "Altadoo. Here is the story of Altadoo and its 25 families, from 1875 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "altadoo:census:1901",
-       "altadoo:census:1926"
+       "altadoo:census:1926",
+       "altadoo:civil:CIV-B-donegal-1875-307:child"
       ],
       "basis": "place_record",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "altadoo:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "altadoo:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "altadoo:ch:civil",
+     "time": {
+      "label": "1875 to 1913",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "altadoo",
+      "name": "Altadoo",
+      "logainm_id": "13996",
+      "lat": 54.672798,
+      "lon": -8.160758,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "altadoo:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Altadoo in three births, between 1875 and 1913.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "altadoo:civil:summary"
+      ],
+      "basis": "civil_place",
       "certainty": "stated"
      },
      "duration_ms": 6000,
@@ -2852,6 +2894,392 @@
    ]
   },
   {
+   "id": "altadoo:ch:family-13",
+   "title": "The Kennedy family",
+   "beats": [
+    {
+     "id": "altadoo:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "altadoo:ch:family-13",
+     "time": {
+      "label": "The Kennedy family",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "altadoo",
+      "name": "Altadoo",
+      "logainm_id": "13996",
+      "lat": 54.672798,
+      "lon": -8.160758,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "altadoo:familypresence:13"
+     },
+     "caption": "The Kennedy family appear in the records from 1875 to 1926. The civil registers add one birth, in 1875.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "altadoo:familypresence:13",
+       "altadoo:civil:CIV-B-donegal-1875-307:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "altadoo:family:13",
+      "label": "Kennedy"
+     }
+    },
+    {
+     "id": "altadoo:beat:familycivil:13-1875-birth-civ-b-donegal-1875-307-stated",
+     "kind": "familycivil",
+     "chapter": "altadoo:ch:family-13",
+     "time": {
+      "label": "5 June 1875",
+      "iso": "1875-06-05",
+      "sort": "1875-06-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "altadoo",
+      "name": "Altadoo",
+      "logainm_id": "13996",
+      "lat": 54.672798,
+      "lon": -8.160758,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "altadoo:civil:CIV-B-donegal-1875-307:child"
+     },
+     "caption": "Alfred Kennedy was born on 5 June 1875. Edward Kennedy and Bridget Kennedy formerly Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "altadoo:civil:CIV-B-donegal-1875-307:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1875, entry 307",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "5 June 1875",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Alfred",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Edward Kennedy, Farmer, Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Bridget Kennedy formerly Gillespie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Edward Kennedy, Father, his mark, Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "15 June 1875",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "altadoo:family:13",
+      "label": "Kennedy"
+     }
+    },
+    {
+     "id": "altadoo:beat:familycensus:13-1901",
+     "kind": "familycensus",
+     "chapter": "altadoo:ch:family-13",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "altadoo",
+      "name": "Altadoo",
+      "logainm_id": "13996",
+      "lat": 54.672798,
+      "lon": -8.160758,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "altadoo:familycensus:13:1901"
+     },
+     "caption": "Altadoo had two Kennedy households in 1901, headed by Bridget and Michael.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "altadoo:familycensus:13:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Altadoo",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Bridget Kennedy",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Thomas Kennedy",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Bryne Kennedy",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Agnes Kennedy",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Kennedy",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Kennedy",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Kennedy",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Michael Kennedy",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Anne Kennedy",
+        "rent": "45",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "altadoo:family:13",
+      "label": "Kennedy"
+     }
+    },
+    {
+     "id": "altadoo:beat:familycensus:13-1911",
+     "kind": "familycensus",
+     "chapter": "altadoo:ch:family-13",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "altadoo",
+      "name": "Altadoo",
+      "logainm_id": "13996",
+      "lat": 54.672798,
+      "lon": -8.160758,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "altadoo:familycensus:13:1911"
+     },
+     "caption": "Altadoo had one Kennedy household in 1911, headed by Bridget.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "altadoo:familycensus:13:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Altadoo",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Bridget Kennedy",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Thomas Kennedy",
+        "rent": "37",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Kennedy",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Sister In Law",
+        "name": "Anne Kennedy",
+        "rent": "76",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "altadoo:family:13",
+      "label": "Kennedy"
+     }
+    },
+    {
+     "id": "altadoo:beat:familycensus:13-1926",
+     "kind": "familycensus",
+     "chapter": "altadoo:ch:family-13",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "altadoo",
+      "name": "Altadoo",
+      "logainm_id": "13996",
+      "lat": 54.672798,
+      "lon": -8.160758,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "altadoo:familycensus:13:1926"
+     },
+     "caption": "Altadoo had one Kennedy household in 1926, headed by Thomas.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "altadoo:familycensus:13:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Altadoo",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Thomas Kennedy",
+        "rent": "51",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Annie Kennedy",
+        "rent": "41",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "altadoo:family:13",
+      "label": "Kennedy"
+     }
+    }
+   ]
+  },
+  {
    "id": "altadoo:ch:family-02",
    "title": "The Cairns family",
    "beats": [
@@ -4742,296 +5170,6 @@
    ]
   },
   {
-   "id": "altadoo:ch:family-13",
-   "title": "The Kennedy family",
-   "beats": [
-    {
-     "id": "altadoo:beat:familyhead:13",
-     "kind": "familyhead",
-     "chapter": "altadoo:ch:family-13",
-     "time": {
-      "label": "The Kennedy family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "altadoo",
-      "name": "Altadoo",
-      "logainm_id": "13996",
-      "lat": 54.672798,
-      "lon": -8.160758,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "altadoo:familypresence:13"
-     },
-     "caption": "The Kennedy family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "altadoo:familypresence:13"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "altadoo:family:13",
-      "label": "Kennedy"
-     }
-    },
-    {
-     "id": "altadoo:beat:familycensus:13-1901",
-     "kind": "familycensus",
-     "chapter": "altadoo:ch:family-13",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "altadoo",
-      "name": "Altadoo",
-      "logainm_id": "13996",
-      "lat": 54.672798,
-      "lon": -8.160758,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "altadoo:familycensus:13:1901"
-     },
-     "caption": "Altadoo had two Kennedy households in 1901, headed by Bridget and Michael.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "altadoo:familycensus:13:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Altadoo",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Bridget Kennedy",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Thomas Kennedy",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Bryne Kennedy",
-        "rent": "19",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Agnes Kennedy",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie Kennedy",
-        "rent": "21",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Kennedy",
-        "rent": "13",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bridget Kennedy",
-        "rent": "9",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Michael Kennedy",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Anne Kennedy",
-        "rent": "45",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "altadoo:family:13",
-      "label": "Kennedy"
-     }
-    },
-    {
-     "id": "altadoo:beat:familycensus:13-1911",
-     "kind": "familycensus",
-     "chapter": "altadoo:ch:family-13",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "altadoo",
-      "name": "Altadoo",
-      "logainm_id": "13996",
-      "lat": 54.672798,
-      "lon": -8.160758,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "altadoo:familycensus:13:1911"
-     },
-     "caption": "Altadoo had one Kennedy household in 1911, headed by Bridget.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "altadoo:familycensus:13:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Altadoo",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Bridget Kennedy",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Thomas Kennedy",
-        "rent": "37",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bridget Kennedy",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "Sister In Law",
-        "name": "Anne Kennedy",
-        "rent": "76",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "altadoo:family:13",
-      "label": "Kennedy"
-     }
-    },
-    {
-     "id": "altadoo:beat:familycensus:13-1926",
-     "kind": "familycensus",
-     "chapter": "altadoo:ch:family-13",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "altadoo",
-      "name": "Altadoo",
-      "logainm_id": "13996",
-      "lat": 54.672798,
-      "lon": -8.160758,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "altadoo:familycensus:13:1926"
-     },
-     "caption": "Altadoo had one Kennedy household in 1926, headed by Thomas.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "altadoo:familycensus:13:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Altadoo",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Thomas Kennedy",
-        "rent": "51",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Annie Kennedy",
-        "rent": "41",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "altadoo:family:13",
-      "label": "Kennedy"
-     }
-    }
-   ]
-  },
-  {
    "id": "altadoo:ch:family-16",
    "title": "The McGroarty family",
    "beats": [
@@ -5232,17 +5370,18 @@
       "stage": "map",
       "open_card": "altadoo:familypresence:19"
      },
-     "caption": "The O'Donnell family appear in the records from 1901 to 1926.",
+     "caption": "The O'Donnell family appear in the records from 1901 to 1926. The civil registers add one birth, in 1913.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "altadoo:familypresence:19"
+       "altadoo:familypresence:19",
+       "altadoo:civil:CIV-B-donegal-1913-275:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "altadoo:family:19",
@@ -5415,6 +5554,101 @@
        }
       ],
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "altadoo:family:19",
+      "label": "O'Donnell"
+     }
+    },
+    {
+     "id": "altadoo:beat:familycivil:19-1913-birth-civ-b-donegal-1913-275-stated",
+     "kind": "familycivil",
+     "chapter": "altadoo:ch:family-19",
+     "time": {
+      "label": "5 August 1913",
+      "iso": "1913-08-05",
+      "sort": "1913-08-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "altadoo",
+      "name": "Altadoo",
+      "logainm_id": "13996",
+      "lat": 54.672798,
+      "lon": -8.160758,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "altadoo:civil:CIV-B-donegal-1913-275:child"
+     },
+     "caption": "Daniel O'Donnell was born on 5 August 1913. John O'Donnell and Lizzie Ellen O'Donnell formerly Kearns were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "altadoo:civil:CIV-B-donegal-1913-275:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1913, entry 275",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "5 August 1913",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Daniel",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "John O'Donnell, Farmer, Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Lizzie Ellen O'Donnell formerly Kearns",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Lizzie Ellen O'Donnell, Mother, Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "19 August 1913",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
       "id": "altadoo:family:19",
@@ -5985,17 +6219,18 @@
       "stage": "map",
       "open_card": "altadoo:familypresence:22"
      },
-     "caption": "The Torrens family appear in the records from 1901 to 1926.",
+     "caption": "The Torrens family appear in the records from 1901 to 1926. The civil registers add one birth, in 1913.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "altadoo:familypresence:22"
+       "altadoo:familypresence:22",
+       "altadoo:civil:CIV-B-donegal-1913-280:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "altadoo:family:22",
@@ -6144,6 +6379,101 @@
        }
       ],
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "altadoo:family:22",
+      "label": "Torrens"
+     }
+    },
+    {
+     "id": "altadoo:beat:familycivil:22-1913-birth-civ-b-donegal-1913-280-stated",
+     "kind": "familycivil",
+     "chapter": "altadoo:ch:family-22",
+     "time": {
+      "label": "24 August 1913",
+      "iso": "1913-08-24",
+      "sort": "1913-08-24",
+      "approximate": false
+     },
+     "place": {
+      "townland": "altadoo",
+      "name": "Altadoo",
+      "logainm_id": "13996",
+      "lat": 54.672798,
+      "lon": -8.160758,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "altadoo:civil:CIV-B-donegal-1913-280:child"
+     },
+     "caption": "James Torrens was born on 24 August 1913. William Torrens and Fannie Torrens formerly Scott were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "altadoo:civil:CIV-B-donegal-1913-280:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1913, entry 280",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "24 August 1913",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "James",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Male",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "William Torrens, Farmer, Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Fannie Torrens formerly Scott",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "William Torrens, Father, his mark, Altidoo",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "6 September 1913",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
      },
      "thread": {
       "id": "altadoo:family:22",
