@@ -2,14 +2,14 @@
 
 Repo location: `docs/methods/source-profiles/civil-birth-register.md`
 
-The single authoritative instruction for transcribing civil birth entries into `data/source/civil_records/births.csv`. It follows the template in `docs/methods/image-only-source-method.md` and requires the context set out in that method's section 3D before any entry is read. Shared method is referred to, not repeated. Status: in use. Reference pages: three image-read pages (Donegal 1867 entries 282 to 291 and 1868 entries 36 to 45, Laghey 1867 entries 431 to 440). They are examples, not exclusive templates. The fields were checked against the schema as it stood before this migration, the validator and those 30 image-read rows. No new birth image was read in writing this profile.
+The single authoritative instruction for transcribing civil birth entries into `data/source/civil_records/births.csv`. It follows the template in `docs/methods/image-only-source-method.md` and requires the context set out in that method's section 3D before any entry is read. Shared method is referred to, not repeated. Status: in use. Reference pages: three image-read pages (Donegal 1867 entries 282 to 291 and 1868 entries 36 to 45, Laghey 1867 entries 431 to 440). They are examples, not exclusive templates. The fields were checked against the schema as it stood before this migration, the validator and those 30 image-read rows. Seven further pages (64 entries, 1867 to 1913) were read with the context-first protocol and added in batch B-2026-12-22-01.
 
 The civil marriage profile (`civil-marriage-register.md`) sets out the shared parts in full: the context preparation commands, the place stages, companion review, the `comment` conventions and the intake loop. This profile gives what is particular to births and does not repeat them. Where it says "as for marriages", follow that profile's section.
 
 | Question | Answer |
 |---|---|
 | Source name and holder | The registrar's register of births for each registrar's district (General Register Office, Ireland), read as a certified copy of one register page, from irishgenealogy.ie or an image supplied by the user |
-| Reference number and image address pattern | `image_id` is the number printed at the top of the page (eight digits, for example 02258546). One image holds about ten entries. A record page address goes in `source_url` for a `site_transcript`. Images are supplied by the user and are not committed |
+| Reference number and image address pattern | `image_id` is the number printed at the top of the page (eight digits, for example 02258546). One image holds about ten entries. A record page address goes in `source_url` for a `site_transcript`. Images are supplied by the user; the page image is published (see Credit and publishing) |
 | Date range and pages supplied | Civil registration of births began in 1864. Image-read rows so far are 1867 and 1868. Study-note rows (the McCadden study) have provisional IDs |
 | Pages missing or not supplied | Not tracked by page. `batches.csv` records what each session read. A search is not a conclusion |
 | Unit of record | One birth entry: one printed row across the page |
@@ -109,3 +109,7 @@ As for marriages, through `tools/civil_add.py` with `kind` set to `birth`. An im
 | 02285462 | Donegal 1867, page 37, entries 282 to 291 | The father's cell adding a parish, a surname struck and rewritten for both parents, late registrations signed by a deputy superintendent |
 | 02258546 | Donegal 1868, page 32, entries 36 to 45 | A name struck and rewritten (Patrick to Anthony), a maiden surname read as a variant (Curriskin for Curristan), an informant cell rewritten |
 | 02285472 | Laghey 1867, page 47, entries 431 to 440 | Places that needed the user's local knowledge (Ought for Oughtnadrin, Ballykillowen, Aghadowey), a struck "Fourth" above the registration date, a margin note |
+
+## Credit and publishing
+
+The page image is published in `docs/media/sources/civil-registers/` as `civil-birth-<image_id>.jpg` (greyscale JPEG, about 2400 px wide), with a row in that folder's `media.csv` that names the townlands on the page and the entries it holds. Credit: "Image courtesy of the General Register Office" (credit key `gro`). Add the image when the batch is added, then run `python tools/validate.py`.
