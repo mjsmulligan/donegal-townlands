@@ -76,7 +76,7 @@ These are the same as for marriages (the marriage profile's section 4): as writt
 
 ## 5. Place transcription, identification and normalisation
 
-As for marriages. `place_born`, `father_residence` and `informant_residence` hold the place as written; identification uses the place context, and townlands.ie and logainm.ie for a place outside the register, and may stay unresolved; normalisation is the derived layer's match through `tools/place_match.py`. A place can be a townland, town, street, mountain, estate or another locality. A new spelling goes to `place_aliases.csv` only after the user agrees it.
+As for marriages. `place_born`, `father_residence` and `informant_residence` hold the place as written; identification uses the place context and may stay unresolved, but a place that matches nothing is looked up on townlands.ie and logainm.ie first, as for marriages, and any candidate is a `Lookup:` lead in `comment` for the user's review; normalisation is the derived layer's match through `tools/place_match.py`. A place can be a townland, town, street, mountain, estate or another locality. A new spelling goes to `place_aliases.csv` only after the user agrees it.
 
 ## 6. Reading, companion review and provenance
 
