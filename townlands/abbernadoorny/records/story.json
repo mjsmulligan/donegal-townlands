@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Abbernadoorny",
  "span": {
-  "from": "1901",
+  "from": "1898",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1898-01-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,138 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Abbernadoorny. Here is the story of Abbernadoorny and its five families, from 1901 to 1926.",
+     "caption": "Abbernadoorny. Here is the story of Abbernadoorny and its five families, from 1898 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "abbernadoorny:census:1901",
-       "abbernadoorny:census:1926"
+       "abbernadoorny:census:1926",
+       "abbernadoorny:civil:CIV-M-donegal-1898-227:bride"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "abbernadoorny:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "abbernadoorny:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "abbernadoorny:ch:civil",
+     "time": {
+      "label": "1898",
+      "iso": "1898",
+      "sort": "1898-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "abbernadoorny",
+      "name": "Abbernadoorny",
+      "logainm_id": "13995",
+      "lat": 54.688945,
+      "lon": -8.156102,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "abbernadoorny:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Abbernadoorny in one marriage, in 1898.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "abbernadoorny:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Civil records, Abbernadoorny",
+      "refhead": "Year",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Marriages",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1898",
+        "name": "John McGuire and Maggie Quinn",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Marriage register, Donegal district, 1898, entry 227",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Married",
+           "name": "22nd Day of November 1898",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Chapel",
+           "name": "Roman Catholic Chapel of Donegal",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Groom",
+           "name": "John McGuire, age Full, Bachelor, Farmer, Knockagar Inver",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Groom's father",
+           "name": "James McGuire, Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Bride",
+           "name": "Maggie Quinn, age ditto mark, Spinster, Abernadorna Killymard",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Bride's father",
+           "name": "William Quinn, Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Married by",
+           "name": "Edward Cassidy C.C.",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Witnesses",
+           "name": "Neil McGuire and Jane Gildea",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+        }
+       }
+      ],
+      "credit": "Tap a name to see the record. Civil Records, irishgenealogy.ie."
+     }
     }
    ]
   },
@@ -1280,6 +1399,218 @@
    ]
   },
   {
+   "id": "abbernadoorny:ch:family-05",
+   "title": "The Quinn family",
+   "beats": [
+    {
+     "id": "abbernadoorny:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "abbernadoorny:ch:family-05",
+     "time": {
+      "label": "The Quinn family",
+      "iso": "1898",
+      "sort": "1898-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "abbernadoorny",
+      "name": "Abbernadoorny",
+      "logainm_id": "13995",
+      "lat": 54.688945,
+      "lon": -8.156102,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "abbernadoorny:familypresence:05"
+     },
+     "caption": "The Quinn family appear in the records from 1898 to 1901. The civil registers add one marriage, in 1898.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "abbernadoorny:familypresence:05",
+       "abbernadoorny:civil:CIV-M-donegal-1898-227:bride"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "abbernadoorny:family:05",
+      "label": "Quinn"
+     }
+    },
+    {
+     "id": "abbernadoorny:beat:familycivil:05-1898-marriage-civ-m-donegal-1898-227-stated",
+     "kind": "familycivil",
+     "chapter": "abbernadoorny:ch:family-05",
+     "time": {
+      "label": "22 November 1898",
+      "iso": "1898-11-22",
+      "sort": "1898-11-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "abbernadoorny",
+      "name": "Abbernadoorny",
+      "logainm_id": "13995",
+      "lat": 54.688945,
+      "lon": -8.156102,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "abbernadoorny:civil:CIV-M-donegal-1898-227:bride"
+     },
+     "caption": "John McGuire married Maggie Quinn on 22 November 1898.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "abbernadoorny:civil:CIV-M-donegal-1898-227:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1898, entry 227",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "22nd Day of November 1898",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "John McGuire, age Full, Bachelor, Farmer, Knockagar Inver",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "James McGuire, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Maggie Quinn, age ditto mark, Spinster, Abernadorna Killymard",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "William Quinn, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Edward Cassidy C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Neil McGuire and Jane Gildea",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "abbernadoorny:family:05",
+      "label": "Quinn"
+     }
+    },
+    {
+     "id": "abbernadoorny:beat:familycensus:05-1901",
+     "kind": "familycensus",
+     "chapter": "abbernadoorny:ch:family-05",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "abbernadoorny",
+      "name": "Abbernadoorny",
+      "logainm_id": "13995",
+      "lat": 54.688945,
+      "lon": -8.156102,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "abbernadoorny:familycensus:05:1901"
+     },
+     "caption": "Abbernadoorny had one Quinn household in 1901, headed by Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "abbernadoorny:familycensus:05:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Abbernadoorny",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Mary Quinn",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Son in Law",
+        "name": "John McGuire",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie McGuire",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "John McGuire",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "abbernadoorny:family:05",
+      "label": "Quinn"
+     }
+    }
+   ]
+  },
+  {
    "id": "abbernadoorny:ch:family-04",
    "title": "The McManus family",
    "beats": [
@@ -1521,122 +1852,6 @@
      "thread": {
       "id": "abbernadoorny:family:04",
       "label": "McManus"
-     }
-    }
-   ]
-  },
-  {
-   "id": "abbernadoorny:ch:family-05",
-   "title": "The Quinn family",
-   "beats": [
-    {
-     "id": "abbernadoorny:beat:familyhead:05",
-     "kind": "familyhead",
-     "chapter": "abbernadoorny:ch:family-05",
-     "time": {
-      "label": "The Quinn family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "abbernadoorny",
-      "name": "Abbernadoorny",
-      "logainm_id": "13995",
-      "lat": 54.688945,
-      "lon": -8.156102,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "abbernadoorny:familypresence:05"
-     },
-     "caption": "The Quinn family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "abbernadoorny:familypresence:05"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "abbernadoorny:family:05",
-      "label": "Quinn"
-     }
-    },
-    {
-     "id": "abbernadoorny:beat:familycensus:05-1901",
-     "kind": "familycensus",
-     "chapter": "abbernadoorny:ch:family-05",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "abbernadoorny",
-      "name": "Abbernadoorny",
-      "logainm_id": "13995",
-      "lat": 54.688945,
-      "lon": -8.156102,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "abbernadoorny:familycensus:05:1901"
-     },
-     "caption": "Abbernadoorny had one Quinn household in 1901, headed by Mary.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "abbernadoorny:familycensus:05:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Abbernadoorny",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Mary Quinn",
-        "rent": "40",
-        "note": ""
-       },
-       {
-        "ref": "Son in Law",
-        "name": "John McGuire",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie McGuire",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "John McGuire",
-        "rent": "0",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "abbernadoorny:family:05",
-      "label": "Quinn"
      }
     }
    ]
