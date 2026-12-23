@@ -102,12 +102,17 @@ CREDIT['image_checked'] = CREDIT['image_read']
 
 
 def register_images(rows):
-    """The register pages of these source rows that are held in the media library: the file (its path inside
-    docs/media/) and the custodian's credit for the entry, in the wording the user gave (2026-12-21). One page once."""
+    """The register images of these source rows that are held in the media library: the file (its path inside
+    docs/media/) and the custodian's credit for the entry, in the wording the user gave (2026-12-21). The crop of the
+    entry itself (civil-<kind>-<image_id>-<entry_no>.jpg) is used where held, otherwise the whole page. One file once."""
     pages = {}
     for r in rows:
         kind, image = r['record_type'], (r.get('image_id') or '').strip()
-        file = f'sources/civil-registers/civil-{kind}-{image}.jpg'
+        entry_no = (r.get('entry_no') or '').strip()
+        file = f'sources/civil-registers/civil-{kind}-{image}-{entry_no}.jpg'
+        crop = bool(entry_no) and (ROOT / 'docs' / 'media' / file).is_file()
+        if not crop:
+            file = f'sources/civil-registers/civil-{kind}-{image}.jpg'
         if not image or not (ROOT / 'docs' / 'media' / file).is_file():
             continue
         names = ('groom_name', 'bride_name') if kind == 'marriage' else ('child_name',) if kind == 'birth' else ('name',)
@@ -115,7 +120,7 @@ def register_images(rows):
         district = (r.get('registrar_district') or '').strip()
         entry = ', '.join(v for v in (name, _cells(r, cr.DATE_FIELD[kind + 's']), district and district + ' district',
                                       'Group Registration ID ' + image) if v)
-        page = pages.setdefault(file, {'file': file, 'kind': kind, 'entries': [], 'numbers': []})
+        page = pages.setdefault(file, {'file': file, 'kind': kind, 'crop': crop, 'entries': [], 'numbers': []})
         page['entries'].append(f'Civil {kind.capitalize()} Register entry for {entry}.')
         if r.get('entry_no'):
             page['numbers'].append(r['entry_no'])
@@ -123,8 +128,11 @@ def register_images(rows):
     for p in pages.values():
         n = p['numbers']
         where = ('Entry ' if len(n) == 1 else 'Entries ') + ', '.join(n) + ' on this page. ' if n else ''
-        out.append({'file': p['file'], 'alt': f"Page of the civil {p['kind']} register",
-                    'note': where + 'Tap the page to enlarge it.',
+        alt, note = f"Page of the civil {p['kind']} register", where + 'Tap the page to enlarge it.'
+        if p['crop']:
+            alt = f"Entry {n[0]} in the civil {p['kind']} register"
+            note = f'Entry {n[0]} of the register page. Tap the image to enlarge it.'
+        out.append({'file': p['file'], 'alt': alt, 'note': note,
                     'credit': ' '.join(p['entries']) + ' Image courtesy of the General Register Office.'})
     return out
 
