@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Cornaveagh, in Irish Corr na bhFiach, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Cornaveagh and its seven families, from 1868 to 1926.",
+     "caption": "Cornaveagh, in Irish Corr na bhFiach, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Cornaveagh and its eight families, from 1868 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -61,7 +61,7 @@
      "kind": "civil",
      "chapter": "cornaveagh:ch:civil",
      "time": {
-      "label": "1868",
+      "label": "1868 to 1891",
       "iso": "1868",
       "sort": "1868-01-01",
       "approximate": true
@@ -78,7 +78,7 @@
       "stage": "map",
       "open_card": "cornaveagh:civil:summary"
      },
-     "caption": "The civil records gathered so far name Cornaveagh in one birth, in 1868.",
+     "caption": "The civil records gathered so far name Cornaveagh in one birth and one marriage, between 1868 and 1891.",
      "people": [],
      "media": [],
      "evidence": {
@@ -88,7 +88,7 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 5200,
+     "duration_ms": 7200,
      "audio": null,
      "transcript": {
       "title": "Civil records, Cornaveagh",
@@ -157,6 +157,75 @@
           {
            "ref": "Registered",
            "name": "Twenty Second July 1868",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+        }
+       },
+       {
+        "group": true,
+        "ref": "",
+        "name": "Marriages",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1891",
+        "name": "John Timeny and Catherine Callaghan",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Marriage register, Donegal district, 1891, entry 89",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Married",
+           "name": "22 day of January 1891",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Chapel",
+           "name": "Roman Catholic Chapel of Donegal",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Groom",
+           "name": "John Timeny, age 25, Bachelor, Farmer, Cornaveigh Tawnawilly",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Groom's father",
+           "name": "Denis Timeny, Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Bride",
+           "name": "Catherine Callaghan, age 21, Spinster, Ardnawark Tawnawilly",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Bride's father",
+           "name": "Charles Callaghan, Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Married by",
+           "name": "Edward Cassidy C.C.",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Witnesses",
+           "name": "John Craig and Mary Harley",
            "rent": "",
            "note": ""
           }
@@ -2338,6 +2407,147 @@
      "thread": {
       "id": "cornaveagh:family:01",
       "label": "Callaghan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cornaveagh:ch:family-08",
+   "title": "The Timeny family",
+   "beats": [
+    {
+     "id": "cornaveagh:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "cornaveagh:ch:family-08",
+     "time": {
+      "label": "The Timeny family",
+      "iso": "1891",
+      "sort": "1891-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cornaveagh",
+      "name": "Cornaveagh",
+      "logainm_id": "14239",
+      "lat": 54.724235,
+      "lon": -8.033047,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cornaveagh:familypresence:08"
+     },
+     "caption": "The Timeny family appear in the records in 1891. The civil registers add one marriage, in 1891.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cornaveagh:familypresence:08",
+       "cornaveagh:civil:CIV-M-donegal-1891-089:groom"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "cornaveagh:family:08",
+      "label": "Timeny"
+     }
+    },
+    {
+     "id": "cornaveagh:beat:familycivil:08-1891-marriage-civ-m-donegal-1891-089-stated",
+     "kind": "familycivil",
+     "chapter": "cornaveagh:ch:family-08",
+     "time": {
+      "label": "22 January 1891",
+      "iso": "1891-01-22",
+      "sort": "1891-01-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "cornaveagh",
+      "name": "Cornaveagh",
+      "logainm_id": "14239",
+      "lat": 54.724235,
+      "lon": -8.033047,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cornaveagh:civil:CIV-M-donegal-1891-089:groom"
+     },
+     "caption": "John Timeny married Catherine Callaghan on 22 January 1891.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cornaveagh:civil:CIV-M-donegal-1891-089:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1891, entry 89",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "22 day of January 1891",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "John Timeny, age 25, Bachelor, Farmer, Cornaveigh Tawnawilly",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Denis Timeny, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Catherine Callaghan, age 21, Spinster, Ardnawark Tawnawilly",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Charles Callaghan, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Edward Cassidy C.C.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "John Craig and Mary Harley",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "cornaveagh:family:08",
+      "label": "Timeny"
      }
     }
    ]
