@@ -250,6 +250,13 @@ class SummaryTests(unittest.TestCase):
                          'Donegal district, Group Registration ID 08268643. Image courtesy of the General Register Office.')
         self.assertEqual(cs.register_images([dict(row, image_id='00000000')]), [])
 
+    def test_the_crop_of_an_entry_is_used_instead_of_the_whole_page(self):
+        row = {'record_type': 'marriage', 'image_id': '05935569', 'entry_no': '9', 'groom_name': 'Patrick McGettigan',
+               'bride_name': 'Cassie Gillespie', 'date_married': '7 February 1887', 'registrar_district': 'Donegal'}
+        image = cs.register_images([row])[0]
+        self.assertEqual(image['file'], 'sources/civil-registers/civil-marriage-05935569-9.jpg')
+        self.assertEqual(image['alt'], 'Entry 9 in the civil marriage register')
+
     def test_no_events_make_no_overview(self):
         self.assertIsNone(cs.summary_event('aghlem', [], 'Aghlem'))
 

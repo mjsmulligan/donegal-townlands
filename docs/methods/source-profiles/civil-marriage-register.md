@@ -7,7 +7,7 @@ The single authoritative instruction for transcribing civil marriage entries int
 | Question | Answer |
 |---|---|
 | Source name and holder | The registrar's register of marriages for each registrar's district (General Register Office, Ireland), read as a certified copy of one register page, from irishgenealogy.ie or an image supplied by the user |
-| Reference number and image address pattern | `image_id` is the number printed at the top of the page (eight digits, for example 08044632). One image holds up to four entries. A record page address goes in `source_url` for a `site_transcript`. Images are supplied by the user and are not committed |
+| Reference number and image address pattern | `image_id` is the number printed at the top of the page (eight digits, for example 08044632). One image holds up to four entries. A record page address goes in `source_url` for a `site_transcript`. The user supplies the page images and keeps the originals; a crop of each entry is committed (section 9) |
 | Date range and pages supplied | 1864 (civil registration of Catholic marriages began that year) to 1949 so far |
 | Pages missing or not supplied | Not tracked by page. `batches.csv` records what each session read. A search is not a conclusion, and absence from the files says nothing about the register |
 | Unit of record | One marriage entry: a block of two printed lines (groom, then bride) with its own signature block and margin |
@@ -147,7 +147,9 @@ Accepted transcriptions enter only through `tools/civil_add.py`. The existing co
 
 Accepted rows appear in the townland story where a party's residence matches the townland (`docs/TOWNLAND_STORY_SPEC.md`). A residence that is unmatched attaches nothing, and the row stays in the data.
 
-Privacy is applied by the source (marriages under 75 years are withheld), so the repo applies no further age check to civil records. The page image is published in `docs/media/sources/civil-registers/` as `civil-marriage-<image_id>.jpg` (greyscale JPEG, about 2400 px wide), with a row in that folder's `media.csv` that names the townlands on the page and the entries it holds. Credit: "Image courtesy of the General Register Office" (credit key `gro`). Add the image when the batch is added, then run `python tools/validate.py`.
+Privacy is applied by the source (marriages under 75 years are withheld), so the repo applies no further age check to civil records. **Entry images.** Each record has its own image in `docs/media/sources/civil-registers/`, added in the same batch as the row: `civil-marriage-<image_id>-<entry_no>.jpg` (greyscale JPEG, 1800 px wide). It shows that one entry whole: the heading line, the column headings, both lines, the minister, the signatures and witnesses, and the margin where the form has one. Make one for every entry on a supplied page, including entries already held. Look at each crop before committing it: nothing clipped, and nothing of another entry's lines.
+
+A crop whose record attaches to a townland has a row in that folder's `media.csv` naming those townlands. A crop with no townland match is committed without a row, and gets one when its place is identified. Credit: "Image courtesy of the General Register Office" (credit key `gro`). Then rebuild the stories and run `python tools/validate.py`. A story shows the entry crop, and falls back to the whole page image (`civil-marriage-<image_id>.jpg`) for records published before crops were made.
 
 ## 10. Reference examples
 
