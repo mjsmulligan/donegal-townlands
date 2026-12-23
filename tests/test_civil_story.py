@@ -235,6 +235,21 @@ class SummaryTests(unittest.TestCase):
                                  ('', 'Deaths'), ('1933', 'Patrick McCadden')])
         self.assertEqual([r['record'] for r in b['transcript']['rows'] if not r.get('group')], [held] * 3)
 
+    def test_a_marriage_reads_the_same_in_both_families(self):
+        rows = marriage(3, 'John McCadden', 'Mary Logue', '1909-12-30')
+        self.assertEqual({e['text'] for e in events(rows)}, {e['text'] for e in events(rows)[:1]})
+        for e in events(rows):
+            self.assertTrue(e['text'].startswith('John McCadden married Mary Logue'))
+
+    def test_a_register_page_in_the_library_is_offered_with_its_credit(self):
+        row = {'record_type': 'marriage', 'image_id': '08268643', 'entry_no': '4', 'groom_name': 'Thomas Kelly',
+               'bride_name': 'Margaret Carr', 'date_married': '7th February 1864', 'registrar_district': 'Donegal'}
+        image = cs.register_images([row])[0]
+        self.assertEqual(image['file'], 'sources/civil-registers/civil-marriage-08268643.jpg')
+        self.assertEqual(image['credit'], 'Civil Marriage Register entry for Thomas Kelly and Margaret Carr, 7th February 1864, '
+                         'Donegal district, Group Registration ID 08268643. Image courtesy of the General Register Office.')
+        self.assertEqual(cs.register_images([dict(row, image_id='00000000')]), [])
+
     def test_no_events_make_no_overview(self):
         self.assertIsNone(cs.summary_event('aghlem', [], 'Aghlem'))
 
