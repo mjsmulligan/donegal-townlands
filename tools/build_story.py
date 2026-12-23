@@ -1180,6 +1180,8 @@ def _payload(doc, found, outline=None, events=None):
                 media[r['file']][key] = r[key]
     # the credits the page must show: only those of images a beat actually uses
     keys = sorted({m['credit'] for f, m in media.items() if f in used and m.get('credit')})
+    if any(has_register_image(b) for c in doc['chapters'] for b in c['beats']):
+        keys = sorted(set(keys) | {'gro'})
     payload = dict(doc, media=media, foot='', credits={k: credits.credit_block(k) for k in keys})
     if events is not None:
         payload['sources'] = page_sources(doc, events)
@@ -1218,6 +1220,12 @@ def copy_player():
         return False
     shutil.copyfile(src, target)
     return True
+
+
+def has_register_image(b):
+    """Whether a beat's panel, or a record its list opens, shows a civil register page."""
+    t = b.get('transcript') or {}
+    return bool(t.get('images') or any((r.get('record') or {}).get('images') for r in t.get('rows') or ()))
 
 
 def write_page(name, doc, found, events=None):

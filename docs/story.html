@@ -67,6 +67,7 @@ a.zoomable{cursor:zoom-in}
 .zbar span{flex:1 1 auto;min-width:0}
 .zscroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#0e2a36}
 .zscroll img{display:block;max-width:none;width:auto;min-width:1200px}
+.zscroll img.regpage{width:1000px;min-width:0}
 .credit{font-size:14px;margin:0 0 12px}
 .credit a{overflow-wrap:anywhere}
 
@@ -116,7 +117,14 @@ a.zoomable{cursor:zoom-in}
 .sheet h3{margin:0 0 6px;font:600 14px var(--body);color:var(--ink)}
 .sheet .sscroll{flex:1 1 auto;min-height:0;overflow:auto;   /* a shadow at the foot while there is more to scroll to */
   background:linear-gradient(transparent,var(--paper) 70%) bottom/100% 36px local no-repeat,linear-gradient(transparent,rgba(29,47,51,.16)) bottom/100% 14px scroll no-repeat}
-.sheet.on .sscroll,.sheet.on .sback{pointer-events:auto}
+.sheet.on .sscroll,.sheet.on .sback,.sheet.on .stabs button{pointer-events:auto}
+/* a record with its register page: two tabs, the transcription and the page */
+.sheet .stabs{display:flex;gap:6px;margin-bottom:6px}
+.sheet .stabs button{appearance:none;flex:1 1 0;min-height:40px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink2);font:500 14px var(--body);cursor:pointer}
+.sheet .stabs button[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.sheet [hidden]{display:none}
+.sheet .spage{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.sheet .spage img{display:block;width:100%;height:auto}
 .sheet .sback{appearance:none;align-self:flex-start;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 14px var(--body);min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;margin-bottom:6px}
 .sheet table{width:100%;border-collapse:collapse;font-size:13px}
 .sheet th{position:sticky;top:0;background:var(--paper);text-align:left;font:600 11px var(--body);letter-spacing:.05em;color:var(--ink2);padding:2px 6px 4px;border-bottom:1px solid var(--rule)}
@@ -523,9 +531,18 @@ function boot(D,BASE){
     if(!m.focus) return;
     zoomFrom=document.activeElement;
     var img=$('zimg'), p=m.focus.split(','), fx=parseFloat(p[0]), fy=parseFloat(p[1]);
+    img.className='';
     var aim=function(){var s=$('zscroll'); s.scrollLeft=Math.max(0,fx*img.offsetWidth-s.clientWidth/2); s.scrollTop=Math.max(0,fy*img.offsetHeight-s.clientHeight/2)};
     img.alt=m.alt||m.caption||''; $('zcap').textContent=m.caption||'';
     $('zoom').hidden=false; img.onload=aim; img.src=mpath(f); if(img.complete) aim();
+    $('zclose').focus();
+  }
+  /* a register page at a size the handwriting can be read, panned by hand from its top left */
+  function openPage(im){
+    zoomFrom=document.activeElement;
+    var img=$('zimg'), s=$('zscroll');
+    img.onload=null; img.className='regpage'; img.alt=im.alt; $('zcap').textContent=im.alt;
+    $('zoom').hidden=false; img.src=mpath(im.file); s.scrollLeft=0; s.scrollTop=0;
     $('zclose').focus();
   }
   function closeZoom(){ $('zoom').hidden=true; if(zoomFrom&&zoomFrom.focus) zoomFrom.focus() }
@@ -657,6 +674,25 @@ function boot(D,BASE){
       var again=s.querySelector('[data-at="'+at+'"] button'); if(again) again.focus({preventScroll:true}) }}));
     $('sheet').querySelector('.sback').focus({preventScroll:true});
   }
+  /* the second tab of a record: the register page it was read from, loaded when the tab is first opened */
+  function pageTab(t,box,sc,credit){
+    var tabs=document.createElement('div'), pg=document.createElement('div'), made=false;
+    tabs.className='stabs'; tabs.setAttribute('role','tablist'); pg.className='sscroll'; pg.hidden=true;
+    var btns=['Transcription','Register page'].map(function(name,k){
+      var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',k===0?'true':'false'); b.textContent=name;
+      b.addEventListener('click',function(){ pick(k) }); tabs.append(b); return b });
+    function pick(k){
+      if(k===1&&!made){ made=true; t.images.forEach(function(im){
+        var p=document.createElement('p'); p.className='scredit'; p.textContent=im.note; pg.append(p);
+        var go=document.createElement('button'), img=document.createElement('img');
+        go.type='button'; go.className='spage'; img.src=mpath(im.file); img.alt=im.alt; go.append(img);
+        go.addEventListener('click',function(){ openPage(im) }); pg.append(go);
+        var cr=document.createElement('p'); cr.className='scredit'; cr.textContent=im.credit; pg.append(cr) }) }
+      sc.hidden=k===1; credit.hidden=k===1; pg.hidden=k!==1;
+      btns.forEach(function(b,j){b.setAttribute('aria-selected',j===k?'true':'false')});
+    }
+    box.insertBefore(tabs,sc); box.append(pg);
+  }
   function sheetShow(t){
     var el=$('sheet');
     el.textContent=''; el.setAttribute('aria-hidden','true');
@@ -681,8 +717,9 @@ function boot(D,BASE){
     });
     sc.append(tb); box.append(sc);
     var c=document.createElement('p'); c.className='scredit'; c.textContent=t.credit; box.append(c);
+    if(t.images) pageTab(t,box,sc,c);
     el.append(box); el.classList.add('on');
-    if(t.back||t.rows.some(function(r){return r.people||r.to||r.record})) el.removeAttribute('aria-hidden');
+    if(t.back||t.images||t.rows.some(function(r){return r.people||r.to||r.record})) el.removeAttribute('aria-hidden');
   }
 
   /* overlay: a drawing laid over the map (the 1825 map of the townland), faded in on its own moment and removed on the next */

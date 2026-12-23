@@ -26,6 +26,8 @@ A beat is one moment with a caption, a time, a place, evidence and a certainty (
 - A build failure on one case is reported and does not stop the run. Rebuilding unchanged inputs gives identical files.
 - There are no beats comparing returns. Marriage-register beats depend on the register: the Tawnawilly marriages name no townland, so they have no beats. The Drumhome marriages record the residence of each party and of their parents, so, as decided by the user on 2026-12-12, a Drumhome marriage gets a townland beat and enters the surname's family thread where a residence in the entry reads exactly the townland (the couple's residences or their parents'; not witnesses'). A residence that is not an exact or user verified match to a townland attaches nothing. Civil marriages are told where a party's residence is the townland.
 - The civil records overview lists every record it counts, grouped into births, marriages and deaths in time order. Tapping one shows what its source row holds, with a way back to the list (the user, 2026-12-22).
+- Where the register page of a civil record is in the media library, its panel has a second tab showing the page, with the General Register Office credit, so the transcription can be checked against it. This holds in the overview and in the family's own beat (the user, 2026-12-22).
+- A civil marriage is worded the same way in both families' stories: the groom first, then the bride.
 
 ## Exploration hub
 

@@ -101,9 +101,37 @@ CREDIT = {
 CREDIT['image_checked'] = CREDIT['image_read']
 
 
+def register_images(rows):
+    """The register pages of these source rows that are held in the media library: the file (its path inside
+    docs/media/) and the custodian's credit for the entry, in the wording the user gave (2026-12-21). One page once."""
+    pages = {}
+    for r in rows:
+        kind, image = r['record_type'], (r.get('image_id') or '').strip()
+        file = f'sources/civil-registers/civil-{kind}-{image}.jpg'
+        if not image or not (ROOT / 'docs' / 'media' / file).is_file():
+            continue
+        names = ('groom_name', 'bride_name') if kind == 'marriage' else ('child_name',) if kind == 'birth' else ('name',)
+        name = ' and '.join(v for v in (_real((r.get(c) or '').strip()) for c in names) if v)
+        district = (r.get('registrar_district') or '').strip()
+        entry = ', '.join(v for v in (name, _cells(r, cr.DATE_FIELD[kind + 's']), district and district + ' district',
+                                      'Group Registration ID ' + image) if v)
+        page = pages.setdefault(file, {'file': file, 'kind': kind, 'entries': [], 'numbers': []})
+        page['entries'].append(f'Civil {kind.capitalize()} Register entry for {entry}.')
+        if r.get('entry_no'):
+            page['numbers'].append(r['entry_no'])
+    out = []
+    for p in pages.values():
+        n = p['numbers']
+        where = ('Entry ' if len(n) == 1 else 'Entries ') + ', '.join(n) + ' on this page. ' if n else ''
+        out.append({'file': p['file'], 'alt': f"Page of the civil {p['kind']} register",
+                    'note': where + 'Tap the page to enlarge it.',
+                    'credit': ' '.join(p['entries']) + ' Image courtesy of the General Register Office.'})
+    return out
+
+
 def civil_transcript(row_ids):
-    """The panel of a civil beat: whatever each of its source rows holds, as written, no image (the reuse terms of
-    the register images are not clear, 2026-11-30). A study note is headed as a research note and never as a register
+    """The panel of a civil beat: whatever each of its source rows holds, as written, with the register page where
+    it is held. A study note is headed as a research note and never as a register
     entry; a name it gives by forename alone is shown that way. None when no row is held."""
     # a marriage whose groom and bride belong to one family thread is passed once for each party: it is one row
     held = [r for r in (_source_rows().get(i) for i in dict.fromkeys(row_ids)) if r]
@@ -128,7 +156,10 @@ def civil_transcript(row_ids):
     if len(held) > 1:
         heading = f"{held[0]['record_type'].capitalize()} records"
     credits = list(dict.fromkeys(CREDIT.get(r.get('provenance'), CREDIT['study_note']) for r in held))
-    return {'title': heading, 'refhead': 'Entry', 'renthead': '', 'rows': rows, 'credit': ' '.join(credits)}
+    out = {'title': heading, 'refhead': 'Entry', 'renthead': '', 'rows': rows, 'credit': ' '.join(credits)}
+    if images := register_images(held):
+        out['images'] = images
+    return out
 
 
 def logainm_id(name):
@@ -226,9 +257,11 @@ def events_for(name, today=None, observations=None, questions=None):
             else:
                 other = roles.get('bride' if role == 'groom' else 'groom')
                 civil['spouse'] = _real(_name(other)) if other else ''
-                title = 'Marriage of ' + subject + (' and ' + civil['spouse'] if civil['spouse'] else '')
-                parts = [(f'{subject} married {civil["spouse"]} on {date["label"]}.' if civil['spouse'] else f'{subject} married on {date["label"]}.')
-                         if precise else f'{subject} married in {date["label"]}.']
+                # told the same way in both families' stories: the groom first, then the bride
+                first, second = (civil['spouse'], subject) if role == 'bride' and civil['spouse'] else (subject, civil['spouse'])
+                who = first + (' married ' + second if second else ' married')
+                title = 'Marriage of ' + first + (' and ' + second if second else '')
+                parts = [f'{who} on {date["label"]}.' if precise else f'{subject} married in {date["label"]}.']
             if question:
                 basis = 'civil_place_question'
             else:
