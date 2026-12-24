@@ -242,7 +242,7 @@ class SummaryTests(unittest.TestCase):
             self.assertTrue(e['text'].startswith('John McCadden married Mary Logue'))
 
     def test_a_register_page_in_the_library_is_offered_with_its_credit(self):
-        row = {'record_type': 'marriage', 'image_id': '08268643', 'entry_no': '4', 'groom_name': 'Thomas Kelly',
+        row = {'record_type': 'marriage', 'image_id': '08268643', 'entry_no': '9', 'groom_name': 'Thomas Kelly',
                'bride_name': 'Margaret Carr', 'date_married': '7th February 1864', 'registrar_district': 'Donegal'}
         image = cs.register_images([row])[0]
         self.assertEqual(image['file'], 'sources/civil-registers/civil-marriage-08268643.jpg')
