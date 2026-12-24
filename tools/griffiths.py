@@ -59,7 +59,7 @@ def load(slug, root=ROOT):
                 rows[-1]['total'] = rows[-1]['total'] or total
                 continue
             rows.append({'plots': [plot], 'occ': occ, 'total': total,
-                         'nofamily': not occ or occ == LANDLORD})
+                         'nofamily': occ in ('', LANDLORD, 'Unoccupied')})
             last = key
     for r in rows:
         r['lot'] = _lot(r.pop('plots'))

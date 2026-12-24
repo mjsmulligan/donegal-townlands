@@ -17,12 +17,16 @@ def pence(townland, column):
 
 def test_totals_add_to_the_printed_page():
     for townland, printed in (('clogher', (112, 14)), ('cullionboy', (93, 7)),
-                              ('druminnin', (96, 10)), ('mullanalamphry', (59, 17))):
+                              ('druminnin', (96, 10)), ('mullanalamphry', (59, 17)),
+                              ('birchhill', (89, 5)), ('corveen', (90, 0))):
         assert pence(townland, 'total') == printed[0] * 240 + printed[1] * 12, townland
 
 
-def test_a_part_page_is_not_used():
-    assert gv.load('birchhill') is None
+def test_a_part_page_is_not_used(tmp_path):
+    folder = tmp_path / 'data/source/griffiths/printed'
+    folder.mkdir(parents=True)
+    (folder / 'coverage.csv').write_text('townland,parish,pages,complete,notes\nalpha,Donegal,1,no,\n')
+    assert gv.load('alpha', tmp_path) is None
 
 
 def test_bracketed_lines_are_one_row_and_two_names_are_two():
