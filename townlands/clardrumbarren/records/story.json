@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Clardrumbarren",
  "span": {
-  "from": "1874",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1874-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,88 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Clardrumbarren, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Clardrumbarren and its three families, from 1874 to 1926.",
+     "caption": "Clardrumbarren, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Clardrumbarren and its five families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumbarren:baptism:TAW-B-p012-r146",
+       "clardrumbarren:valuation:griffiths",
        "clardrumbarren:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 10400,
+     "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "clardrumbarren:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "clardrumbarren:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "clardrumbarren:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clardrumbarren",
+      "name": "Clardrumbarren",
+      "logainm_id": "13961",
+      "lat": 54.673269,
+      "lon": -8.071599,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clardrumbarren:valuation:griffiths"
+     },
+     "caption": "In the 1850s the land was valued and its occupiers listed. In all, 3 plots are numbered for Clardrumbarren. The occupiers included Adair, McClure and Rutherford.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p092-drumbarren+clarlougheask+drumnagahan.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "clardrumbarren:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Clardrumbarren",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "George McClure",
+        "rent": "£5 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "John Adair",
+        "rent": "£41 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Sarah Rutherford",
+        "rent": "£4 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -320,17 +389,17 @@
    ]
   },
   {
-   "id": "clardrumbarren:ch:family-01",
+   "id": "clardrumbarren:ch:family-02",
    "title": "The McClure family",
    "beats": [
     {
-     "id": "clardrumbarren:beat:familyhead:01",
+     "id": "clardrumbarren:beat:familyhead:02",
      "kind": "familyhead",
-     "chapter": "clardrumbarren:ch:family-01",
+     "chapter": "clardrumbarren:ch:family-02",
      "time": {
       "label": "The McClure family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -343,14 +412,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clardrumbarren:familypresence:01"
+      "open_card": "clardrumbarren:familypresence:02"
      },
-     "caption": "The McClure family appear in the records from 1901 to 1911.",
+     "caption": "The McClure family appear in the records from 1855 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumbarren:familypresence:01"
+       "clardrumbarren:familypresence:02"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -358,14 +427,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "clardrumbarren:family:01",
+      "id": "clardrumbarren:family:02",
       "label": "McClure"
      }
     },
     {
-     "id": "clardrumbarren:beat:familycensus:01-1901",
+     "id": "clardrumbarren:beat:familyvaluation:02",
+     "kind": "familyvaluation",
+     "chapter": "clardrumbarren:ch:family-02",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clardrumbarren",
+      "name": "Clardrumbarren",
+      "logainm_id": "13961",
+      "lat": 54.673269,
+      "lon": -8.071599,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clardrumbarren:familyvaluation:02"
+     },
+     "caption": "Griffith's Valuation lists George McClure in Clardrumbarren.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p092-drumbarren+clarlougheask+drumnagahan.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "clardrumbarren:familyvaluation:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Clardrumbarren",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "George McClure",
+        "rent": "£5 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "clardrumbarren:family:02",
+      "label": "McClure"
+     }
+    },
+    {
+     "id": "clardrumbarren:beat:familycensus:02-1901",
      "kind": "familycensus",
-     "chapter": "clardrumbarren:ch:family-01",
+     "chapter": "clardrumbarren:ch:family-02",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -382,14 +506,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clardrumbarren:familycensus:01:1901"
+      "open_card": "clardrumbarren:familycensus:02:1901"
      },
      "caption": "Clardrumbarren had one McClure household in 1901, headed by Letitia.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumbarren:familycensus:01:1901"
+       "clardrumbarren:familycensus:02:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -411,14 +535,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clardrumbarren:family:01",
+      "id": "clardrumbarren:family:02",
       "label": "McClure"
      }
     },
     {
-     "id": "clardrumbarren:beat:familycensus:01-1911",
+     "id": "clardrumbarren:beat:familycensus:02-1911",
      "kind": "familycensus",
-     "chapter": "clardrumbarren:ch:family-01",
+     "chapter": "clardrumbarren:ch:family-02",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -435,14 +559,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clardrumbarren:familycensus:01:1911"
+      "open_card": "clardrumbarren:familycensus:02:1911"
      },
      "caption": "Clardrumbarren had one McClure household in 1911, headed by Letitia.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumbarren:familycensus:01:1911"
+       "clardrumbarren:familycensus:02:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -464,20 +588,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clardrumbarren:family:01",
+      "id": "clardrumbarren:family:02",
       "label": "McClure"
      }
     }
    ]
   },
   {
-   "id": "clardrumbarren:ch:family-02",
+   "id": "clardrumbarren:ch:family-03",
    "title": "The Moran family",
    "beats": [
     {
-     "id": "clardrumbarren:beat:familyhead:02",
+     "id": "clardrumbarren:beat:familyhead:03",
      "kind": "familyhead",
-     "chapter": "clardrumbarren:ch:family-02",
+     "chapter": "clardrumbarren:ch:family-03",
      "time": {
       "label": "The Moran family",
       "iso": "1926",
@@ -494,14 +618,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clardrumbarren:familypresence:02"
+      "open_card": "clardrumbarren:familypresence:03"
      },
      "caption": "The Moran family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumbarren:familypresence:02"
+       "clardrumbarren:familypresence:03"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -509,14 +633,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "clardrumbarren:family:02",
+      "id": "clardrumbarren:family:03",
       "label": "Moran"
      }
     },
     {
-     "id": "clardrumbarren:beat:familycensus:02-1926",
+     "id": "clardrumbarren:beat:familycensus:03-1926",
      "kind": "familycensus",
-     "chapter": "clardrumbarren:ch:family-02",
+     "chapter": "clardrumbarren:ch:family-03",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -533,14 +657,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clardrumbarren:familycensus:02:1926"
+      "open_card": "clardrumbarren:familycensus:03:1926"
      },
      "caption": "Clardrumbarren had one Moran household in 1926, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumbarren:familycensus:02:1926"
+       "clardrumbarren:familycensus:03:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -616,20 +740,220 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clardrumbarren:family:02",
+      "id": "clardrumbarren:family:03",
       "label": "Moran"
      }
     }
    ]
   },
   {
-   "id": "clardrumbarren:ch:family-03",
+   "id": "clardrumbarren:ch:family-01",
+   "title": "The Adair family",
+   "beats": [
+    {
+     "id": "clardrumbarren:beat:familyhead:01",
+     "kind": "familyhead",
+     "chapter": "clardrumbarren:ch:family-01",
+     "time": {
+      "label": "The Adair family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clardrumbarren",
+      "name": "Clardrumbarren",
+      "logainm_id": "13961",
+      "lat": 54.673269,
+      "lon": -8.071599,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clardrumbarren:familypresence:01"
+     },
+     "caption": "The Adair family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clardrumbarren:familypresence:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "clardrumbarren:family:01",
+      "label": "Adair"
+     }
+    },
+    {
+     "id": "clardrumbarren:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "clardrumbarren:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clardrumbarren",
+      "name": "Clardrumbarren",
+      "logainm_id": "13961",
+      "lat": 54.673269,
+      "lon": -8.071599,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clardrumbarren:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists John Adair in Clardrumbarren.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p092-drumbarren+clarlougheask+drumnagahan.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "clardrumbarren:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Clardrumbarren",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "John Adair",
+        "rent": "£41 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "clardrumbarren:family:01",
+      "label": "Adair"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clardrumbarren:ch:family-04",
+   "title": "The Rutherford family",
+   "beats": [
+    {
+     "id": "clardrumbarren:beat:familyhead:04",
+     "kind": "familyhead",
+     "chapter": "clardrumbarren:ch:family-04",
+     "time": {
+      "label": "The Rutherford family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clardrumbarren",
+      "name": "Clardrumbarren",
+      "logainm_id": "13961",
+      "lat": 54.673269,
+      "lon": -8.071599,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clardrumbarren:familypresence:04"
+     },
+     "caption": "The Rutherford family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clardrumbarren:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "clardrumbarren:family:04",
+      "label": "Rutherford"
+     }
+    },
+    {
+     "id": "clardrumbarren:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "clardrumbarren:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clardrumbarren",
+      "name": "Clardrumbarren",
+      "logainm_id": "13961",
+      "lat": 54.673269,
+      "lon": -8.071599,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clardrumbarren:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists Sarah Rutherford in Clardrumbarren.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p092-drumbarren+clarlougheask+drumnagahan.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "clardrumbarren:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Clardrumbarren",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3",
+        "name": "Sarah Rutherford",
+        "rent": "£4 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "clardrumbarren:family:04",
+      "label": "Rutherford"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clardrumbarren:ch:family-05",
    "title": "The Sharkey family",
    "beats": [
     {
-     "id": "clardrumbarren:beat:familyhead:03",
+     "id": "clardrumbarren:beat:familyhead:05",
      "kind": "familyhead",
-     "chapter": "clardrumbarren:ch:family-03",
+     "chapter": "clardrumbarren:ch:family-05",
      "time": {
       "label": "The Sharkey family",
       "iso": "1874",
@@ -646,14 +970,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clardrumbarren:familypresence:03"
+      "open_card": "clardrumbarren:familypresence:05"
      },
      "caption": "The Sharkey family appear in the records in 1874.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clardrumbarren:familypresence:03"
+       "clardrumbarren:familypresence:05"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -661,14 +985,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "clardrumbarren:family:03",
+      "id": "clardrumbarren:family:05",
       "label": "Sharkey"
      }
     },
     {
      "id": "clardrumbarren:beat:baptism:1874-08-30-TAW-B-p012-r146",
      "kind": "baptism",
-     "chapter": "clardrumbarren:ch:family-03",
+     "chapter": "clardrumbarren:ch:family-05",
      "time": {
       "label": "30 August 1874",
       "iso": "1874-08-30",
@@ -700,7 +1024,7 @@
      "duration_ms": 8800,
      "audio": null,
      "thread": {
-      "id": "clardrumbarren:family:03",
+      "id": "clardrumbarren:family:05",
       "label": "Sharkey"
      }
     }

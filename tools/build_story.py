@@ -29,7 +29,7 @@ ROOT = bt.ROOT
 SCHEMA = 1
 BAPTISM_MIN_AGE = bt.BAPTISM_MIN_AGE
 MARRIAGE_MIN_AGE = bt.MARRIAGE_MIN_AGE
-KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyhead': 1, 'family': 2, 'baptism': 2, 'marriage': 2, 'familycivil': 2, 'civil': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'householdindex': 3, 'household': 4, 'photo': 5, 'closing': 9}
+KIND_ORDER = {'title': 0, 'estate': 1, 'valuation': 1, 'familyhead': 1, 'familyvaluation': 2, 'family': 2, 'baptism': 2, 'marriage': 2, 'familycivil': 2, 'civil': 2, 'register': 2, 'census': 3, 'familycensus': 3, 'householdindex': 3, 'household': 4, 'photo': 5, 'closing': 9}
 CERTAINTY = ('stated', 'possible')
 CAMERAS = ('parish', 'townland', 'household')
 
@@ -705,6 +705,25 @@ def family_head_beat(t, place):
     return b
 
 
+def family_valuation_beat(thread, place, media=()):
+    """The family's holdings in Griffith's: who is listed, the lines themselves, and the page they are printed on.
+    A list, so a family with no transcribed holding adds nothing. No number goes in the caption."""
+    ev = thread.get('valuation')
+    if not ev:
+        return []
+    names = list(dict.fromkeys(r['occ'].replace(', sen.', ' senior').replace(', jun.', ' junior') for r in ev['rows']))
+    listed = name_list(names) if len(names) <= 4 else ', '.join(names[:3]) + ' and others of the name'
+    cap = f"Griffith's Valuation lists {listed} in {place['name']}."
+    pages = {r['page'] for r in ev['rows']}
+    shown = [m for m in media if (p := re.search(r'-p0*(\d+)-', m)) and int(p.group(1)) in pages]
+    b = beat('familyvaluation', thread['id'].rsplit(':', 1)[1], f"{place['townland']}:ch:{thread['key']}", ev, cap, place,
+             basis=ev['association']['basis'], events=[ev['id']], media=shown)
+    b['transcript'] = {'title': f"Griffith's Valuation, {place['name']}", 'refhead': 'Lot', 'renthead': 'Valuation',
+                       'rows': [{'ref': r['lot'], 'name': r['occ'], 'rent': r['total'], 'note': ''} for r in ev['rows']],
+                       'credit': "Transcribed from the printed page of Griffith's Valuation."}
+    return [b]
+
+
 def family_census_beat(ev, place, thread):
     """One family's households in one census year, told in the family's own thread."""
     y, town = ev['date']['label'], place['name']
@@ -991,12 +1010,13 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                 if t['start_sort'] < fb['time']['sort']:
                     fb['time']['sort'] = t['start_sort']
                 head = [family_head_beat(t, place)] if t.get('presence') else []
-                tbeats[t['id']] = head + [fb] + [family_census_beat(x, place, t) for x in t['events']]
+                tbeats[t['id']] = head + [fb] + family_valuation_beat(t, place, griffiths_files or ()) + [family_census_beat(x, place, t) for x in t['events']]
             elif e['type'] == 'family':
                 beats.append(family_beat(e, place))
         for t in threads:       # a family told by the records alone (a surname), with no authored caption
             if t.get('auto') and t.get('presence') and t['id'] not in tbeats:
-                tbeats[t['id']] = [family_head_beat(t, place)] + [family_census_beat(x, place, t) for x in t['events']]
+                tbeats[t['id']] = ([family_head_beat(t, place)] + family_valuation_beat(t, place, griffiths_files or ())
+                                   + [family_census_beat(x, place, t) for x in t['events']])
         # a baptism joins the thread of the family named by the father's surname; the rest stay in the townland story
         left = []
         for e in baps + mars:
@@ -1071,7 +1091,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
     # the townland's own story ends at the closing card, where the viewer chooses. The families (the user's
     # highlights first) and the census follow it, each a track of its own, and none plays unasked
     beats = beats + closing + [b for tb in first_told + rest for b in tb] + explored
-    extra_events = [x for t in threads for x in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + ([fam['register']] if fam.get('register') else []) + ([fam['civil_summary']] if fam.get('civil_summary') else [])
+    extra_events = [x for t in threads for x in t['events'] + [v for v in (t.get('presence'), t.get('valuation')) if v] + t.get('civil', [])] + ([fam['register']] if fam.get('register') else []) + ([fam['civil_summary']] if fam.get('civil_summary') else [])
     extra_events += home_events
     by_id = {e['id']: e for e in events + extra_events}
     known = set(by_id)
@@ -1173,6 +1193,8 @@ def _payload(doc, found, outline=None, events=None):
     for r in found['rows']:
         media[r['file']] = {'caption': r.get('caption', ''), 'alt': r.get('alt', ''),
                             'source': r.get('source', ''), 'lat': r.get('lat', ''), 'lon': r.get('lon', '')}
+        if r.get('scope') == 'griffiths':
+            media[r['file']]['zoom'] = 'page'               # a printed page: the player offers to enlarge it
         if found.get('base_url'):
             media[r['file']]['url'] = found['base_url'] + quote(r['file'], safe='/')
         for key in ('credit', 'focus', 'reference', 'date'):
@@ -1309,7 +1331,7 @@ def thread_events(name, today=None, display=None):
     reg = sf.register_event(name, today or datetime.date.today(), display or name.title())
     found, _ = threads_with_register(name, today)
     summary = cs.summary_event(name, cs.events_for(name, today or datetime.date.today()), display or name.title())
-    return [e for t in found for e in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + ([reg] if reg else []) + ([summary] if summary else [])
+    return [e for t in found for e in t['events'] + [v for v in (t.get('presence'), t.get('valuation')) if v] + t.get('civil', [])] + ([reg] if reg else []) + ([summary] if summary else [])
 
 
 def census_files_by_year(rows):
@@ -1405,7 +1427,7 @@ def _build(name, today, only_story, written):
     if _num(place.get('latitude')) is None or _num(place.get('longitude')) is None:
         print('  no usable coordinates, so no page was built.')
     else:
-        written.append(str(write_page(name, doc, found, feed['events'] + source_events(name, today, feed['events']) + [e for t in (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', []) for e in t['events'] + ([t['presence']] if t.get('presence') else []) + t.get('civil', [])] + [r for r in [(inputs['args'][10] if len(inputs['args']) > 10 else {}).get('register'), (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('civil_summary')] if r]).relative_to(ROOT)))
+        written.append(str(write_page(name, doc, found, feed['events'] + source_events(name, today, feed['events']) + [e for t in (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('threads', []) for e in t['events'] + [v for v in (t.get('presence'), t.get('valuation')) if v] + t.get('civil', [])] + [r for r in [(inputs['args'][10] if len(inputs['args']) > 10 else {}).get('register'), (inputs['args'][10] if len(inputs['args']) > 10 else {}).get('civil_summary')] if r]).relative_to(ROOT)))
     for row_id, why in refused + [(r, w) for r, w in feed['skipped']]:
         print('  left out ' + row_id + ': ' + why)
     # neither list fails the build: they are for the author to read, apart from the evidence checks above

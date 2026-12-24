@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Spierstown",
  "span": {
-  "from": "1867",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1867-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,20 +35,148 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Spierstown, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Spierstown and its eight families, from 1867 to 1926.",
+     "caption": "Spierstown, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Spierstown and its fifteen families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:census:1901",
-       "spierstown:census:1926",
-       "spierstown:civil:CIV-B-donegal-1867-286:child"
+       "spierstown:valuation:griffiths",
+       "spierstown:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 10400,
+     "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "spierstown:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "spierstown:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:valuation:griffiths"
+     },
+     "caption": "In the 1850s the land was valued and its occupiers listed. In all, 11 plots are numbered for Spierstown. The occupiers included Hanna, Buchanan and Ingram.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1a",
+        "name": "Mary Buchanan",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "1b",
+        "name": "Andrew Ingram",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "William Hanna",
+        "rent": "£0 18s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Thomas Rea",
+        "rent": "£5 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "Hugh Ramsay",
+        "rent": "£4 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "Adam Irwin",
+        "rent": "£8 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6",
+        "name": "Robert Knight",
+        "rent": "£12 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7a",
+        "name": "William Hanna",
+        "rent": "£9 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7b",
+        "name": "Thompson Mahon",
+        "rent": "£0 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7c",
+        "name": "Margaret Johnson",
+        "rent": "£0 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "8",
+        "name": "Robert Lowry",
+        "rent": "£19 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "- a",
+        "name": "Jane Perry",
+        "rent": "£0 7s 0d",
+        "note": ""
+       },
+       {
+        "ref": "10",
+        "name": "Denis Sharkey",
+        "rent": "£4 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -856,8 +984,8 @@
      "chapter": "spierstown:ch:family-03",
      "time": {
       "label": "The Hanna family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -872,7 +1000,7 @@
       "stage": "map",
       "open_card": "spierstown:familypresence:03"
      },
-     "caption": "The Hanna family appear in the records from 1901 to 1926.",
+     "caption": "The Hanna family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -884,6 +1012,67 @@
      },
      "duration_ms": 4400,
      "audio": null,
+     "thread": {
+      "id": "spierstown:family:03",
+      "label": "Hanna"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:03",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-03",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:03"
+     },
+     "caption": "Griffith's Valuation lists William Hanna in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "William Hanna",
+        "rent": "£0 18s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7a",
+        "name": "William Hanna",
+        "rent": "£9 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
      "thread": {
       "id": "spierstown:family:03",
       "label": "Hanna"
@@ -1099,17 +1288,17 @@
    ]
   },
   {
-   "id": "spierstown:ch:family-04",
+   "id": "spierstown:ch:family-05",
    "title": "The Irwin family",
    "beats": [
     {
-     "id": "spierstown:beat:familyhead:04",
+     "id": "spierstown:beat:familyhead:05",
      "kind": "familyhead",
-     "chapter": "spierstown:ch:family-04",
+     "chapter": "spierstown:ch:family-05",
      "time": {
       "label": "The Irwin family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1122,14 +1311,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familypresence:04"
+      "open_card": "spierstown:familypresence:05"
      },
-     "caption": "The Irwin family appear in the records from 1901 to 1926.",
+     "caption": "The Irwin family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familypresence:04"
+       "spierstown:familypresence:05"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1137,14 +1326,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "spierstown:family:04",
+      "id": "spierstown:family:05",
       "label": "Irwin"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:04-1901",
+     "id": "spierstown:beat:familyvaluation:05",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-05",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:05"
+     },
+     "caption": "Griffith's Valuation lists Adam Irwin in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "5",
+        "name": "Adam Irwin",
+        "rent": "£8 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:05",
+      "label": "Irwin"
+     }
+    },
+    {
+     "id": "spierstown:beat:familycensus:05-1901",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-04",
+     "chapter": "spierstown:ch:family-05",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1161,14 +1405,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:04:1901"
+      "open_card": "spierstown:familycensus:05:1901"
      },
      "caption": "Spierstown had one Irwin household in 1901, headed by Samuel.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:04:1901"
+       "spierstown:familycensus:05:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1226,14 +1470,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:04",
+      "id": "spierstown:family:05",
       "label": "Irwin"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:04-1911",
+     "id": "spierstown:beat:familycensus:05-1911",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-04",
+     "chapter": "spierstown:ch:family-05",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1250,14 +1494,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:04:1911"
+      "open_card": "spierstown:familycensus:05:1911"
      },
      "caption": "Spierstown had one Irwin household in 1911, headed by Samuel.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:04:1911"
+       "spierstown:familycensus:05:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1315,14 +1559,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:04",
+      "id": "spierstown:family:05",
       "label": "Irwin"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:04-1926",
+     "id": "spierstown:beat:familycensus:05-1926",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-04",
+     "chapter": "spierstown:ch:family-05",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1339,14 +1583,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:04:1926"
+      "open_card": "spierstown:familycensus:05:1926"
      },
      "caption": "Spierstown had one Irwin household in 1926, headed by Samuel.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:04:1926"
+       "spierstown:familycensus:05:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1386,149 +1630,8 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:04",
+      "id": "spierstown:family:05",
       "label": "Irwin"
-     }
-    }
-   ]
-  },
-  {
-   "id": "spierstown:ch:family-08",
-   "title": "The Ramsey family",
-   "beats": [
-    {
-     "id": "spierstown:beat:familyhead:08",
-     "kind": "familyhead",
-     "chapter": "spierstown:ch:family-08",
-     "time": {
-      "label": "The Ramsey family",
-      "iso": "1867",
-      "sort": "1867-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "spierstown",
-      "name": "Spierstown",
-      "logainm_id": "13978",
-      "lat": 54.669498,
-      "lon": -8.06129,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "spierstown:familypresence:08"
-     },
-     "caption": "The Ramsey family appear in the records in 1867. The civil registers add one birth, in 1867.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "spierstown:familypresence:08",
-       "spierstown:civil:CIV-B-donegal-1867-286:child"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 6800,
-     "audio": null,
-     "thread": {
-      "id": "spierstown:family:08",
-      "label": "Ramsey"
-     }
-    },
-    {
-     "id": "spierstown:beat:familycivil:08-1867-birth-civ-b-donegal-1867-286-stated",
-     "kind": "familycivil",
-     "chapter": "spierstown:ch:family-08",
-     "time": {
-      "label": "8 February 1867",
-      "iso": "1867-02-08",
-      "sort": "1867-02-08",
-      "approximate": false
-     },
-     "place": {
-      "townland": "spierstown",
-      "name": "Spierstown",
-      "logainm_id": "13978",
-      "lat": 54.669498,
-      "lon": -8.06129,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "spierstown:civil:CIV-B-donegal-1867-286:child"
-     },
-     "caption": "Margaret Ann Ramsey was born on 8 February 1867. Hugh Ramsey and Ann Ramsey formerly Wray were the parents.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "spierstown:civil:CIV-B-donegal-1867-286:child"
-      ],
-      "basis": "civil_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 7600,
-     "audio": null,
-     "transcript": {
-      "title": "Birth register, Donegal district, 1867, entry 286",
-      "refhead": "Entry",
-      "renthead": "",
-      "rows": [
-       {
-        "ref": "Born",
-        "name": "Eighth February 1867",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Place",
-        "name": "Spierstown",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Child",
-        "name": "Margaret Ann Ramsey",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Sex",
-        "name": "Female",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Father",
-        "name": "Hugh Ramsey, Farmer, Spierstown",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Mother",
-        "name": "Ann Ramsey formerly Wray",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Informant",
-        "name": "Hugh Ramsey, Father, his mark, Spierstown",
-        "rent": "",
-        "note": ""
-       },
-       {
-        "ref": "Registered",
-        "name": "Twelfth March 1867",
-        "rent": "",
-        "note": ""
-       }
-      ],
-      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
-     },
-     "thread": {
-      "id": "spierstown:family:08",
-      "label": "Ramsey"
      }
     }
    ]
@@ -1543,8 +1646,8 @@
      "chapter": "spierstown:ch:family-01",
      "time": {
       "label": "The Buchanan family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1559,7 +1662,7 @@
       "stage": "map",
       "open_card": "spierstown:familypresence:01"
      },
-     "caption": "The Buchanan family appear in the records from 1901 to 1911.",
+     "caption": "The Buchanan family appear in the records from 1855 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1571,6 +1674,61 @@
      },
      "duration_ms": 4400,
      "audio": null,
+     "thread": {
+      "id": "spierstown:family:01",
+      "label": "Buchanan"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists Mary Buchanan in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1a",
+        "name": "Mary Buchanan",
+        "rent": "£3 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
      "thread": {
       "id": "spierstown:family:01",
       "label": "Buchanan"
@@ -1727,17 +1885,17 @@
    ]
   },
   {
-   "id": "spierstown:ch:family-05",
-   "title": "The Knight family",
+   "id": "spierstown:ch:family-04",
+   "title": "The Ingram family",
    "beats": [
     {
-     "id": "spierstown:beat:familyhead:05",
+     "id": "spierstown:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "spierstown:ch:family-05",
+     "chapter": "spierstown:ch:family-04",
      "time": {
-      "label": "The Knight family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The Ingram family",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1750,14 +1908,214 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familypresence:05"
+      "open_card": "spierstown:familypresence:04"
      },
-     "caption": "The Knight family appear in the records from 1901 to 1926.",
+     "caption": "The Ingram family appear in the records in 1855.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familypresence:05"
+       "spierstown:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:04",
+      "label": "Ingram"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists Andrew Ingram in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1b",
+        "name": "Andrew Ingram",
+        "rent": "£3 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:04",
+      "label": "Ingram"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-06",
+   "title": "The Johnston family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-06",
+     "time": {
+      "label": "The Johnston family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:06"
+     },
+     "caption": "The Johnston family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:06",
+      "label": "Johnston"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:06",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-06",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:06"
+     },
+     "caption": "Griffith's Valuation lists Margaret Johnson in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "7c",
+        "name": "Margaret Johnson",
+        "rent": "£0 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:06",
+      "label": "Johnston"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-07",
+   "title": "The Knight family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-07",
+     "time": {
+      "label": "The Knight family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:07"
+     },
+     "caption": "The Knight family appear in the records from 1855 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:07"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1765,14 +2123,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "spierstown:family:05",
+      "id": "spierstown:family:07",
       "label": "Knight"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:05-1901",
+     "id": "spierstown:beat:familyvaluation:07",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-07",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:07"
+     },
+     "caption": "Griffith's Valuation lists Robert Knight in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "6",
+        "name": "Robert Knight",
+        "rent": "£12 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:07",
+      "label": "Knight"
+     }
+    },
+    {
+     "id": "spierstown:beat:familycensus:07-1901",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-05",
+     "chapter": "spierstown:ch:family-07",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1789,14 +2202,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:05:1901"
+      "open_card": "spierstown:familycensus:07:1901"
      },
      "caption": "Spierstown had one Knight household in 1901, headed by Samuel.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:05:1901"
+       "spierstown:familycensus:07:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1836,14 +2249,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:05",
+      "id": "spierstown:family:07",
       "label": "Knight"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:05-1911",
+     "id": "spierstown:beat:familycensus:07-1911",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-05",
+     "chapter": "spierstown:ch:family-07",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1860,14 +2273,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:05:1911"
+      "open_card": "spierstown:familycensus:07:1911"
      },
      "caption": "Spierstown had one Knight household in 1911, headed by Samuel.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:05:1911"
+       "spierstown:familycensus:07:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1907,14 +2320,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:05",
+      "id": "spierstown:family:07",
       "label": "Knight"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:05-1926",
+     "id": "spierstown:beat:familycensus:07-1926",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-05",
+     "chapter": "spierstown:ch:family-07",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1931,14 +2344,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:05:1926"
+      "open_card": "spierstown:familycensus:07:1926"
      },
      "caption": "Spierstown had one Knight household in 1926, headed by Eleanor.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:05:1926"
+       "spierstown:familycensus:07:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1978,24 +2391,24 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:05",
+      "id": "spierstown:family:07",
       "label": "Knight"
      }
     }
    ]
   },
   {
-   "id": "spierstown:ch:family-06",
+   "id": "spierstown:ch:family-08",
    "title": "The Lowry family",
    "beats": [
     {
-     "id": "spierstown:beat:familyhead:06",
+     "id": "spierstown:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "spierstown:ch:family-06",
+     "chapter": "spierstown:ch:family-08",
      "time": {
       "label": "The Lowry family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -2008,14 +2421,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familypresence:06"
+      "open_card": "spierstown:familypresence:08"
      },
-     "caption": "The Lowry family appear in the records from 1901 to 1926.",
+     "caption": "The Lowry family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familypresence:06"
+       "spierstown:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2023,14 +2436,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "spierstown:family:06",
+      "id": "spierstown:family:08",
       "label": "Lowry"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:06-1901",
+     "id": "spierstown:beat:familyvaluation:08",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-08",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:08"
+     },
+     "caption": "Griffith's Valuation lists Robert Lowry in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "8",
+        "name": "Robert Lowry",
+        "rent": "£19 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:08",
+      "label": "Lowry"
+     }
+    },
+    {
+     "id": "spierstown:beat:familycensus:08-1901",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-06",
+     "chapter": "spierstown:ch:family-08",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2047,14 +2515,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:06:1901"
+      "open_card": "spierstown:familycensus:08:1901"
      },
      "caption": "Spierstown had one Lowry household in 1901, headed by Robert.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:06:1901"
+       "spierstown:familycensus:08:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2100,14 +2568,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:06",
+      "id": "spierstown:family:08",
       "label": "Lowry"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:06-1911",
+     "id": "spierstown:beat:familycensus:08-1911",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-06",
+     "chapter": "spierstown:ch:family-08",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2124,14 +2592,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:06:1911"
+      "open_card": "spierstown:familycensus:08:1911"
      },
      "caption": "Spierstown had one Lowry household in 1911, headed by Robert.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:06:1911"
+       "spierstown:familycensus:08:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2189,14 +2657,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:06",
+      "id": "spierstown:family:08",
       "label": "Lowry"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:06-1926",
+     "id": "spierstown:beat:familycensus:08-1926",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-06",
+     "chapter": "spierstown:ch:family-08",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2213,14 +2681,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:06:1926"
+      "open_card": "spierstown:familycensus:08:1926"
      },
      "caption": "Spierstown had one Lowry household in 1926, headed by Robert.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:06:1926"
+       "spierstown:familycensus:08:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2272,20 +2740,661 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:06",
+      "id": "spierstown:family:08",
       "label": "Lowry"
      }
     }
    ]
   },
   {
-   "id": "spierstown:ch:family-07",
+   "id": "spierstown:ch:family-09",
+   "title": "The Mahon family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-09",
+     "time": {
+      "label": "The Mahon family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:09"
+     },
+     "caption": "The Mahon family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:09",
+      "label": "Mahon"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:09",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-09",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:09"
+     },
+     "caption": "Griffith's Valuation lists Thompson Mahon in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "7b",
+        "name": "Thompson Mahon",
+        "rent": "£0 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:09",
+      "label": "Mahon"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-10",
+   "title": "The Perry family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-10",
+     "time": {
+      "label": "The Perry family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:10"
+     },
+     "caption": "The Perry family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:10",
+      "label": "Perry"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:10",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-10",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:10"
+     },
+     "caption": "Griffith's Valuation lists Jane Perry in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "- a",
+        "name": "Jane Perry",
+        "rent": "£0 7s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:10",
+      "label": "Perry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-11",
+   "title": "The Ramsay family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-11",
+     "time": {
+      "label": "The Ramsay family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:11"
+     },
+     "caption": "The Ramsay family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:11"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:11",
+      "label": "Ramsay"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:11",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-11",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:11"
+     },
+     "caption": "Griffith's Valuation lists Hugh Ramsay in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:11"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4",
+        "name": "Hugh Ramsay",
+        "rent": "£4 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:11",
+      "label": "Ramsay"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-12",
+   "title": "The Rea family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:12",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-12",
+     "time": {
+      "label": "The Rea family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:12"
+     },
+     "caption": "The Rea family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:12"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:12",
+      "label": "Rea"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:12",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-12",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:12"
+     },
+     "caption": "Griffith's Valuation lists Thomas Rea in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:12"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3",
+        "name": "Thomas Rea",
+        "rent": "£5 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:12",
+      "label": "Rea"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-13",
+   "title": "The Sharkey family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-13",
+     "time": {
+      "label": "The Sharkey family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:13"
+     },
+     "caption": "The Sharkey family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:13"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:13",
+      "label": "Sharkey"
+     }
+    },
+    {
+     "id": "spierstown:beat:familyvaluation:13",
+     "kind": "familyvaluation",
+     "chapter": "spierstown:ch:family-13",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familyvaluation:13"
+     },
+     "caption": "Griffith's Valuation lists Denis Sharkey in Spierstown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "spierstown:familyvaluation:13"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Spierstown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "10",
+        "name": "Denis Sharkey",
+        "rent": "£4 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "spierstown:family:13",
+      "label": "Sharkey"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-15",
+   "title": "The Ramsey family",
+   "beats": [
+    {
+     "id": "spierstown:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "spierstown:ch:family-15",
+     "time": {
+      "label": "The Ramsey family",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:familypresence:15"
+     },
+     "caption": "The Ramsey family appear in the records in 1867. The civil registers add one birth, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:familypresence:15",
+       "spierstown:civil:CIV-B-donegal-1867-286:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "spierstown:family:15",
+      "label": "Ramsey"
+     }
+    },
+    {
+     "id": "spierstown:beat:familycivil:15-1867-birth-civ-b-donegal-1867-286-stated",
+     "kind": "familycivil",
+     "chapter": "spierstown:ch:family-15",
+     "time": {
+      "label": "8 February 1867",
+      "iso": "1867-02-08",
+      "sort": "1867-02-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "spierstown",
+      "name": "Spierstown",
+      "logainm_id": "13978",
+      "lat": 54.669498,
+      "lon": -8.06129,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "spierstown:civil:CIV-B-donegal-1867-286:child"
+     },
+     "caption": "Margaret Ann Ramsey was born on 8 February 1867. Hugh Ramsey and Ann Ramsey formerly Wray were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "spierstown:civil:CIV-B-donegal-1867-286:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1867, entry 286",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Eighth February 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Spierstown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Margaret Ann Ramsey",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "Female",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Hugh Ramsey, Farmer, Spierstown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Ann Ramsey formerly Wray",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Hugh Ramsey, Father, his mark, Spierstown",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twelfth March 1867",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie."
+     },
+     "thread": {
+      "id": "spierstown:family:15",
+      "label": "Ramsey"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spierstown:ch:family-14",
    "title": "The Wray family",
    "beats": [
     {
-     "id": "spierstown:beat:familyhead:07",
+     "id": "spierstown:beat:familyhead:14",
      "kind": "familyhead",
-     "chapter": "spierstown:ch:family-07",
+     "chapter": "spierstown:ch:family-14",
      "time": {
       "label": "The Wray family",
       "iso": "1901",
@@ -2302,14 +3411,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familypresence:07"
+      "open_card": "spierstown:familypresence:14"
      },
      "caption": "The Wray family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familypresence:07"
+       "spierstown:familypresence:14"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2317,14 +3426,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "spierstown:family:07",
+      "id": "spierstown:family:14",
       "label": "Wray"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:07-1901",
+     "id": "spierstown:beat:familycensus:14-1901",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-07",
+     "chapter": "spierstown:ch:family-14",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2341,14 +3450,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:07:1901"
+      "open_card": "spierstown:familycensus:14:1901"
      },
      "caption": "Spierstown had one Wray household in 1901, headed by Alexander.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:07:1901"
+       "spierstown:familycensus:14:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2376,14 +3485,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:07",
+      "id": "spierstown:family:14",
       "label": "Wray"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:07-1911",
+     "id": "spierstown:beat:familycensus:14-1911",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-07",
+     "chapter": "spierstown:ch:family-14",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2400,14 +3509,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:07:1911"
+      "open_card": "spierstown:familycensus:14:1911"
      },
      "caption": "Spierstown had one Wray household in 1911, headed by Alexander.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:07:1911"
+       "spierstown:familycensus:14:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2435,14 +3544,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:07",
+      "id": "spierstown:family:14",
       "label": "Wray"
      }
     },
     {
-     "id": "spierstown:beat:familycensus:07-1926",
+     "id": "spierstown:beat:familycensus:14-1926",
      "kind": "familycensus",
-     "chapter": "spierstown:ch:family-07",
+     "chapter": "spierstown:ch:family-14",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2459,14 +3568,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "spierstown:familycensus:07:1926"
+      "open_card": "spierstown:familycensus:14:1926"
      },
      "caption": "Spierstown had one Wray household in 1926, headed by Alexander.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "spierstown:familycensus:07:1926"
+       "spierstown:familycensus:14:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2494,7 +3603,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "spierstown:family:07",
+      "id": "spierstown:family:14",
       "label": "Wray"
      }
     }

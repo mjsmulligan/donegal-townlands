@@ -20,7 +20,11 @@ def test_totals_add_to_the_printed_page():
                               ('druminnin', (96, 10)), ('mullanalamphry', (59, 17)),
                               ('birchhill', (89, 5)), ('corveen', (90, 0)),
                               ('tinnycahil', (58, 5)), ('finnabanes', (70, 2)),
-                              ('carnbeagh-north', (37, 15)), ('carnbeagh-south', (28, 10))):
+                              ('carnbeagh-north', (37, 15)), ('carnbeagh-south', (28, 10)),
+                              ('clarcam', (135, 5)), ('craigroe', (63, 15)), ('keeldrum', (74, 15)),
+                              ('spierstown', (71, 15)), ('drumbarren', (36, 0)), ('clardrumbarren', (51, 0)),
+                              ('clardrumnagahan', (27, 0)), ('clarlougheask', (103, 14)),
+                              ('drumnagahan', (45, 5)), ('keadew-lower', (35, 15))):
         assert pence(townland, 'total') == printed[0] * 240 + printed[1] * 12, townland
 
 
@@ -45,7 +49,27 @@ def test_shared_land_is_listed_with_each_holder():
     assert lots['Danl. McRuddin, jun.'] == '20, 21, 22, 21b'
 
 
+def test_exempt_property_and_institutions_are_not_families():
+    for townland in ('clarcam', 'spierstown', 'keadew-lower'):
+        names = [r['occ'] for r in gv.occupiers(townland)]
+        assert not {'School-house & office', 'R. C. Chapel & grave-yd.', 'Wesleyan Methodist Society',
+                    'Police-barrack, offices, and garden'} & set(names), townland
+
+
 def test_every_complete_townland_has_rows():
     with (FOLDER / 'coverage.csv').open(encoding='utf-8') as f:
         for r in csv.DictReader(f):
             assert bool(gv.load(r['townland'])) == (r['complete'] == 'yes')
+
+
+def test_a_family_card_holds_only_that_family_and_their_page():
+    from tools import build_story as bd, story_families as sf
+    ev = sf.valuation_event('birchhill', 1, ['McGinty'], {sf.vr.key('McGinty')})
+    assert ev['rows'] and all(r['occ'].endswith('McGinty') for r in ev['rows'])
+    thread = {'id': 'birchhill:family:01', 'key': 'family-01', 'valuation': ev}
+    place = {'townland': 'birchhill', 'name': 'Birchhill'}
+    pages = ['sources/griffiths/griffiths-donegal-p094-birchhill.jpg', 'sources/griffiths/griffiths-donegal-p096-clogher.jpg']
+    beat, = bd.family_valuation_beat(thread, place, pages)
+    assert beat['media'] == pages[:1]
+    assert [r['ref'] for r in beat['transcript']['rows']] == [r['lot'] for r in ev['rows']]
+    assert sf.valuation_event('birchhill', 1, ['Nobody'], {'nobody'}) is None

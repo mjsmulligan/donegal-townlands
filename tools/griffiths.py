@@ -8,6 +8,7 @@ import csv, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANDLORD = 'Earl of Arran'          # listed as occupier of waste and mountain: not a family
+INSTITUTIONS = ('Constabulary Force', 'Wesleyan Methodist Society')
 
 
 def _read(path):
@@ -32,7 +33,7 @@ def _money(line):
 
 
 def load(slug, root=ROOT):
-    """{'parish', 'pages', 'rows': [{'lot', 'occ', 'total', 'nofamily'}]} for a complete townland, else None.
+    """{'parish', 'pages', 'rows': [{'lot', 'occ', 'total', 'nofamily', 'page'}]} for a complete townland, else None.
     Consecutive lines of one occupier under one bracketed total are one row, as the page brackets them.
     Two names printed on one line are one row each."""
     folder = pathlib.Path(root) / 'data' / 'source' / 'griffiths' / 'printed'
@@ -43,7 +44,8 @@ def load(slug, root=ROOT):
         return None
     lines = []
     for page in sorted(folder.glob(f'{slug}_valuation_page*.csv')):
-        lines += _read(page)
+        number = int(page.stem.rsplit('page', 1)[1])
+        lines += [dict(r, page=number) for r in _read(page)]
     # A line with no name, in an area group that has named lines, is land those people hold together:
     # its plot is listed on each of their rows, ahead of their own house plot.
     named = {ln.get('area_group') for ln in lines if ln.get('area_group') and ln['occupier_as_printed']}
@@ -55,6 +57,8 @@ def load(slug, root=ROOT):
     for ln in lines:
         number, letter = ln['plot_as_printed'], ln['letter_as_printed'].strip('-')
         if number == '-' and letter and above[1]:     # 'b' under '1 a' is 1b; after an unlettered plot the dash stays
+            number = above[0]
+        if number == '-' and not letter:              # a bare dash repeats the plot above
             number = above[0]
         plot = above = (number, letter)
         held = shared.get(ln.get('area_group'), [])
@@ -68,8 +72,9 @@ def load(slug, root=ROOT):
                 rows[-1]['plots'].append(plot)
                 rows[-1]['total'] = rows[-1]['total'] or total
                 continue
-            rows.append({'plots': held + [plot], 'occ': occ, 'total': total,
-                         'nofamily': occ in ('', LANDLORD, 'Unoccupied')})
+            rows.append({'plots': held + [plot], 'occ': occ, 'total': total, 'page': ln['page'],
+                         'nofamily': occ in ('', LANDLORD, 'Unoccupied', *INSTITUTIONS)
+                         or ln.get('lessor_as_printed') == '(See Exemptions)'})
             last = key
     for r in rows:
         r['lot'] = _lot(r.pop('plots'))
