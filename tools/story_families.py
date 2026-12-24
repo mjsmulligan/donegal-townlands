@@ -17,9 +17,9 @@ import json
 import re
 
 try:
-    from tools import build, events as bt, variants_reference as vr
+    from tools import build, events as bt, variants_reference as vr, griffiths as gv
 except ImportError:                  # run as a script from tools/
-    import build, events as bt, variants_reference as vr
+    import build, events as bt, variants_reference as vr, griffiths as gv
 
 HIGHLIGHTS = 2
 CENSUS_YEARS = ('1901', '1911', '1926')
@@ -85,13 +85,11 @@ def _occupier(occ):
 
 
 def _griffiths_rows(base):
-    """The occupiers of Griffith's, as {'surname', 'forename'}. The printed page transcribed in content.json is
-    the count the story uses (see events.valuation_event); the Libraries Ireland index is the fallback."""
-    content = base / 'content.json'
-    if content.is_file():
-        rows = (json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}).get('rows', [])
-        if bt.printed_plots(rows):
-            return [_occupier(r['occ']) for r in rows if (r.get('occ') or '').strip() and not r.get('nofamily')]
+    """The occupiers of Griffith's, as {'surname', 'forename'}. Our transcription of the printed page is the
+    count the story uses (see events.valuation_event); the Libraries Ireland index is the fallback."""
+    rows = gv.occupiers(base.name, base.parent.parent)
+    if rows:
+        return [_occupier(re.sub(r',? (sen|jun)\.$', '', r['occ'])) for r in rows]
     path = base / 'records' / 'griffiths_index.json'
     if not path.is_file():
         return []

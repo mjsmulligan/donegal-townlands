@@ -299,8 +299,8 @@ def valuation_beat(ev, place, media=(), names=()):
              basis=ev['association']['basis'], events=[ev['id']], media=media)
     if ev.get('griffiths_rows'):
         g = ev['griffiths_rows']       # the occupiers' names; with a page image too, the player shows one after the other
-        b['transcript'] = {'title': f"Griffith's Valuation, {town}", 'refhead': g['refhead'], 'renthead': '',
-                           'rows': [{'ref': r['ref'], 'name': r['name'], 'rent': '', 'note': ''} for r in g['rows']],
+        b['transcript'] = {'title': f"Griffith's Valuation, {town}", 'refhead': g['refhead'], 'renthead': 'Valuation' if any(r.get('value') for r in g['rows']) else '',
+                           'rows': [{'ref': r['ref'], 'name': r['name'], 'rent': r.get('value', ''), 'note': ''} for r in g['rows']],
                            'credit': g['credit']}
     return b
 

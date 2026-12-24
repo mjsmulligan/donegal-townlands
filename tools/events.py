@@ -21,9 +21,9 @@ The feed is internal data: the story places its beats in time order from these e
 own, and this module reads files and writes nothing."""
 import csv, datetime, json, pathlib, re
 try:
-    from tools import build, media
+    from tools import build, media, griffiths as gv
 except ImportError:                  # run from the tools folder
-    import build, media
+    import build, media, griffiths as gv
 
 ROOT = build.ROOT
 REGISTER = ROOT / 'data' / 'source' / 'nli_parish' / 'tawnawilly' / 'raw' / 'tawnawilly_baptisms_raw.csv'
@@ -367,38 +367,27 @@ def valuation_event(base, name):
     otherwise from the authored transcription in content.json."""
     label, url, ref, count, noun = "Griffith's Valuation", '', '', 0, 'occupiers are named for the townland'
     idx = base / 'records' / 'griffiths_index.json'
-    content = base / 'content.json'
-    printed = []
-    if content.is_file():
-        printed = (json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}).get('rows', [])
-    plots = printed_plots(printed)
-    if plots and plots == set(range(1, max(plots) + 1)):
-        # the printed page, as the user transcribed it, is the count: its numbered plots, not index entries
-        count, noun = len(plots), 'plots are numbered for the townland'
-        sub = ((json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}).get('sheet') or {}).get('sub', '')
-        where = sub.split('. Ord')[0].strip().rstrip('.') if sub else ''
-        label = "Griffith's Valuation" + (', ' + where if where else '') + ', our transcription'
-        ref = 'content.json griffiths.rows'
-        if idx.is_file():
-            idata = json.loads(idx.read_text(encoding='utf-8'))
-            irows = [r for r in idata.get('rows', []) if r.get('role') == 'occupier']
-            if irows:
-                label, url = label + ', and the Libraries Ireland index', irows[0].get('listing_url', '')
-    elif idx.is_file():
+    irows = []
+    if idx.is_file():
         data = json.loads(idx.read_text(encoding='utf-8'))
-        rows = [r for r in data.get('rows', []) if r.get('role') == 'occupier']
-        count = len(rows)
-        if rows:
-            label, url = "Griffith's Valuation, Libraries Ireland index", rows[0].get('listing_url', '')
-            ref = f"index place {data.get('griffiths_place_id', '')}"
-    elif content.is_file():
-        g = json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}
-        count = len([r for r in g.get('rows', []) if (r.get('occ') or '').strip()])
-        noun = 'entries name an occupier (a person may appear in more than one)'
-        sub = (g.get('sheet') or {}).get('sub', '')
-        where = sub.split('. Ord')[0].strip().rstrip('.') if sub else ''
-        label = "Griffith's Valuation" + (', ' + where if where else '') + ', our transcription'
-        ref = 'content.json griffiths.rows'
+        irows = [r for r in data.get('rows', []) if r.get('role') == 'occupier']
+    printed = gv.load(base.name, base.parent.parent)
+    if printed:
+        # the printed page, as transcribed, is the count: its numbered plots, not index entries
+        label = f"Griffith's Valuation, Parish of {printed['parish']}, our transcription"
+        ref = 'data/source/griffiths/printed'
+        plots = printed_plots(printed['rows'])
+        if plots and plots == set(range(1, max(plots) + 1)):
+            count, noun = len(plots), 'plots are numbered for the townland'
+        else:
+            count = sum(not r['nofamily'] for r in printed['rows'])
+            noun = 'entries name an occupier (a person may appear in more than one)'
+        if irows:
+            label, url = label + ', and the Libraries Ireland index', irows[0].get('listing_url', '')
+    elif irows:
+        count = len(irows)
+        label, url = "Griffith's Valuation, Libraries Ireland index", irows[0].get('listing_url', '')
+        ref = f"index place {data.get('griffiths_place_id', '')}"
     if not count:
         return None
     ev = {
@@ -415,7 +404,7 @@ def valuation_event(base, name):
         'association': {'basis': 'townland_entry', 'label': 'A valuation entry for the townland.'},
         'source': {'label': label, 'url': url, 'reference': ref},
     }
-    if gr := griffiths_names(base, plots):
+    if gr := griffiths_names(base):
         ev['griffiths_rows'] = gr
     return ev
 
@@ -424,15 +413,15 @@ def _title_name(s):
     return re.sub(r'\bMc([a-z])', lambda m: 'Mc' + m.group(1).upper(), ' '.join(s.split()).title())
 
 
-def griffiths_names(base, plots):
-    """The occupiers' names for the story's names panel: the authored printed page (lot and occupier) where the
-    case has one, otherwise the Libraries Ireland index (position and name). Names as written; none are joined."""
-    content, idx = base / 'content.json', base / 'records' / 'griffiths_index.json'
-    if plots:
-        rows = (json.loads(content.read_text(encoding='utf-8')).get('griffiths') or {}).get('rows', [])
-        out = [{'ref': str(r.get('lot') or r.get('hd') or ''), 'name': r['occ'].strip()} for r in rows
-               if (r.get('occ') or '').strip() and not r.get('nofamily')]
-        return {'refhead': 'Lot', 'rows': out, 'credit': "Transcribed from the printed page of Griffith's Valuation."} if out else None
+def griffiths_names(base):
+    """The occupiers for the story's names panel: our transcription of the printed page (plot, occupier and
+    total valuation) where the townland is complete, otherwise the Libraries Ireland index (position and
+    name). Names as written; none are joined."""
+    idx = base / 'records' / 'griffiths_index.json'
+    rows = gv.occupiers(base.name, base.parent.parent)
+    if rows:
+        out = [{'ref': r['lot'], 'name': r['occ'], 'value': r['total']} for r in rows]
+        return {'refhead': 'Lot', 'rows': out, 'credit': "Transcribed from the printed page of Griffith's Valuation."}
     if idx.is_file():
         rows = [r for r in json.loads(idx.read_text(encoding='utf-8')).get('rows', []) if r.get('role') == 'occupier']
         out = [{'ref': str(r.get('position', '')), 'name': _title_name(f"{r.get('forename', '')} {r.get('surname', '')}")} for r in rows]

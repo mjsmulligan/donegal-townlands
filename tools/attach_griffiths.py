@@ -13,16 +13,16 @@ Inputs (kept exactly as retrieved, never edited):
 
 Outputs, per townland that has an individuals file:
     townlands/<case>/records/griffiths_index.json    tier 1 rows, ready for the page
-    townlands/<case>/records/griffiths_match.json    only when the case also holds an
-                                                     authored transcription (content.json)
+    townlands/<case>/records/griffiths_match.json    only when the townland also has a complete
+                                                     transcription (see tools/griffiths.py)
 Output for the whole run: a report on screen.
 
 Three tiers of effort (DECISIONS.md, 2026-11-04):
     1  the index: names, page position, record id (the minimum, retrieved first)
     2  the detail page: holding number, lessor, description, area
     3  the page image: valuations, which need real transcription
-A row's tier comes from its two status columns. A row matched to the authored
-transcription in content.json counts as tier 3 whatever the status columns say.
+A row's tier comes from its two status columns. A row matched to our
+transcription counts as tier 3 whatever the status columns say.
 
 Rules.
 - Griffith's Valuation moved from askaboutireland.ie to Libraries Ireland in 2026. Record and
@@ -42,8 +42,12 @@ Rules.
   position (rs) is not monotonic within a townland: Druminnin runs 35 to 38 and then 1 to 34.
 - Matching to a transcription is by page order, then checked name by name. A mismatch
   is reported and recorded, never silently resolved.
-- Authored content.json is never changed."""
+- Transcriptions are never changed."""
 import csv, json, pathlib, re, sys
+try:
+    from tools import griffiths as gv
+except ImportError:                  # run as a script: python tools/attach_griffiths.py
+    import griffiths as gv
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'data' / 'source' / 'griffiths'
@@ -168,9 +172,7 @@ def run(src=SRC, root=ROOT, say=print):
             sorted({r['tier'] for r in rows})))
         if index['parish_master_entries'] is not None and index['parish_master_entries'] != len(rows):
             say('  parish master says %s entries, file has %d' % (index['parish_master_entries'], len(rows))); problems_total += 1
-        cp = folder / 'content.json'
-        authored = json.loads(cp.read_text(encoding='utf-8')) if cp.is_file() else {}
-        trows = (authored.get('griffiths') or {}).get('rows')
+        trows = gv.occupiers(folder.name, root)
         if trows:
             pairs, problems = match(rows, trows)
             out = {'basis': 'page order, then names compared without nicknames', 'pairs': pairs, 'problems': problems,
