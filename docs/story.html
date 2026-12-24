@@ -118,10 +118,9 @@ a.zoomable{cursor:zoom-in}
 .sheet .sscroll{flex:1 1 auto;min-height:0;overflow:auto;   /* a shadow at the foot while there is more to scroll to */
   background:linear-gradient(transparent,var(--paper) 70%) bottom/100% 36px local no-repeat,linear-gradient(transparent,rgba(29,47,51,.16)) bottom/100% 14px scroll no-repeat}
 .sheet.on .sscroll,.sheet.on .sback,.sheet.on .stabs button{pointer-events:auto}
-/* a record with its register page: two tabs, the transcription and the page */
-.sheet .stabs{display:flex;gap:6px;margin-bottom:6px}
-.sheet .stabs button{appearance:none;flex:1 1 0;min-height:40px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink2);font:500 14px var(--body);cursor:pointer}
-.sheet .stabs button[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+/* a record with its register page: two pages, the transcription and the image, turned by a swipe or the dots */
+.sheet.paged{padding-bottom:24px}
+.sheet.on.paged .sbox{pointer-events:auto}
 .sheet [hidden]{display:none}
 .sheet .spage{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .sheet .spage img{display:block;width:100%;height:auto}
@@ -513,10 +512,17 @@ function boot(D,BASE){
   /* a census moment with form images has the dots as its first page (pageIdx -1) and the forms after it */
   var dual=false, lists=[], nL=0;
   function np(){return nL+curFiles.length}
+  /* a record open with its register page has its own two pages, and the dots are theirs until it is closed */
+  var paged=null;
   function pips(){
-    var box=$('pips'), n=np()+(dual?1:0);
+    var box=$('pips'), n=paged?2:np()+(dual?1:0), at=paged?paged.at:pageIdx+(dual?1:0);
     box.textContent=''; box.hidden=n<2;
-    for(var k=0;k<n;k++){var d=document.createElement('b'); if(k===pageIdx+(dual?1:0)) d.className='on'; d.onclick=(function(to){return function(){setPage(to)}})(k-(dual?1:0)); box.append(d)}
+    if(paged) box.removeAttribute('aria-hidden'); else box.setAttribute('aria-hidden','true');
+    for(var k=0;k<n;k++){var d=document.createElement('b'); if(k===at) d.className='on';
+      d.onclick=(function(to,k){return function(){ if(paged) paged.turn(k); else setPage(to) }})(k-(dual?1:0),k);
+      if(paged){ d.tabIndex=0; d.setAttribute('role','button'); d.setAttribute('aria-label',['Transcription','Register page'][k]); if(k===at) d.setAttribute('aria-current','page');
+        d.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); this.click(); var on=$('pips').querySelector('.on'); if(on) on.focus() } } }
+      box.append(d)}
   }
   function showPage(n){
     var lo=dual?-1:0; pageIdx=Math.max(lo,Math.min(np()-1,n));
@@ -574,8 +580,8 @@ function boot(D,BASE){
     stg.addEventListener('touchend',function(e){
       if(sx===null) return;
       var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
-      if(np()+(dual?1:0)<2) return;
-      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5) setPage(pageIdx+(dx<0?1:-1));
+      if(!paged&&np()+(dual?1:0)<2) return;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){ if(paged) paged.turn(paged.at+(dx<0?1:-1)); else setPage(pageIdx+(dx<0?1:-1)) }
     },{passive:true});
     $('photolink').addEventListener('click',function(e){ if($('photolink').classList.contains('zoomable')){e.preventDefault(); openZoom()} });
     $('zclose').addEventListener('click',closeZoom);
@@ -674,14 +680,12 @@ function boot(D,BASE){
       var again=s.querySelector('[data-at="'+at+'"] button'); if(again) again.focus({preventScroll:true}) }}));
     $('sheet').querySelector('.sback').focus({preventScroll:true});
   }
-  /* the second tab of a record: the register page it was read from, loaded when the tab is first opened */
-  function pageTab(t,box,sc,credit){
-    var tabs=document.createElement('div'), pg=document.createElement('div'), made=false;
-    tabs.className='stabs'; tabs.setAttribute('role','tablist'); pg.className='sscroll'; pg.hidden=true;
-    var btns=['Transcription','Register page'].map(function(name,k){
-      var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',k===0?'true':'false'); b.textContent=name;
-      b.addEventListener('click',function(){ pick(k) }); tabs.append(b); return b });
-    function pick(k){
+  /* the second page of a record: the register page it was read from, loaded when first turned to */
+  function pageTurn(t,box,sc,credit){
+    var pg=document.createElement('div'), made=false;
+    pg.className='sscroll'; pg.hidden=true;
+    function turn(k){
+      k=Math.max(0,Math.min(1,k));
       if(k===1&&!made){ made=true; t.images.forEach(function(im){
         var p=document.createElement('p'); p.className='scredit'; p.textContent=im.note; pg.append(p);
         var go=document.createElement('button'), img=document.createElement('img');
@@ -689,14 +693,16 @@ function boot(D,BASE){
         go.addEventListener('click',function(){ openPage(im) }); pg.append(go);
         var cr=document.createElement('p'); cr.className='scredit'; cr.textContent=im.credit; pg.append(cr) }) }
       sc.hidden=k===1; credit.hidden=k===1; pg.hidden=k!==1;
-      btns.forEach(function(b,j){b.setAttribute('aria-selected',j===k?'true':'false')});
+      paged.at=k; pips();
     }
-    box.insertBefore(tabs,sc); box.append(pg);
+    paged={at:0,turn:turn};
+    box.append(pg);
   }
   function sheetShow(t){
     var el=$('sheet');
-    el.textContent=''; el.setAttribute('aria-hidden','true');
-    if(!t||!t.rows||!t.rows.length){el.classList.remove('on'); return}
+    el.textContent=''; el.setAttribute('aria-hidden','true'); el.classList.remove('paged');
+    var was=paged; paged=null;
+    if(!t||!t.rows||!t.rows.length){el.classList.remove('on'); if(was) pips(); return}
     var box=document.createElement('div'); box.className='sbox';
     if(t.back){var bk=document.createElement('button'); bk.type='button'; bk.className='sback'; bk.textContent='\u2190 '+(t.backLabel||'Back to heads'); bk.addEventListener('click',t.back); box.append(bk)}
     var h=document.createElement('h3'); h.textContent=t.title; box.append(h);
@@ -717,8 +723,9 @@ function boot(D,BASE){
     });
     sc.append(tb); box.append(sc);
     var c=document.createElement('p'); c.className='scredit'; c.textContent=t.credit; box.append(c);
-    if(t.images) pageTab(t,box,sc,c);
+    if(t.images){ pageTurn(t,box,sc,c); el.classList.add('paged') }
     el.append(box); el.classList.add('on');
+    if(t.images||was) pips();
     if(t.back||t.images||t.rows.some(function(r){return r.people||r.to||r.record})) el.removeAttribute('aria-hidden');
   }
 
