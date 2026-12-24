@@ -44,12 +44,22 @@ def load(slug, root=ROOT):
     lines = []
     for page in sorted(folder.glob(f'{slug}_valuation_page*.csv')):
         lines += _read(page)
+    # A line with no name, in an area group that has named lines, is land those people hold together:
+    # its plot is listed on each of their rows, ahead of their own house plot.
+    named = {ln.get('area_group') for ln in lines if ln.get('area_group') and ln['occupier_as_printed']}
+    shared = {}
+    for ln in lines:
+        if not ln['occupier_as_printed'] and ln.get('area_group') in named:
+            shared.setdefault(ln['area_group'], []).append((ln['plot_as_printed'], ''))
     rows, last, above = [], None, ('', '')
     for ln in lines:
         number, letter = ln['plot_as_printed'], ln['letter_as_printed'].strip('-')
         if number == '-' and letter and above[1]:     # 'b' under '1 a' is 1b; after an unlettered plot the dash stays
             number = above[0]
         plot = above = (number, letter)
+        held = shared.get(ln.get('area_group'), [])
+        if held and not ln['occupier_as_printed']:
+            continue
         names = [n.strip() for n in ln['occupier_as_printed'].split(';')]
         total = _money(ln) + (' shared' if len(names) > 1 and _money(ln) else '')
         for occ in names:
@@ -58,7 +68,7 @@ def load(slug, root=ROOT):
                 rows[-1]['plots'].append(plot)
                 rows[-1]['total'] = rows[-1]['total'] or total
                 continue
-            rows.append({'plots': [plot], 'occ': occ, 'total': total,
+            rows.append({'plots': held + [plot], 'occ': occ, 'total': total,
                          'nofamily': occ in ('', LANDLORD, 'Unoccupied')})
             last = key
     for r in rows:

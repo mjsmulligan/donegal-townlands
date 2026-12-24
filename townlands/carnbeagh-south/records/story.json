@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Carnbeagh South",
  "span": {
-  "from": "1901",
+  "from": "the 1850s",
   "to": "1911"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,112 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Carnbeagh South, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Carnbeagh South and its five families, from 1901 to 1911.",
+     "caption": "Carnbeagh South, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Carnbeagh South and its nine families, from the 1850s to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh south:census:1901",
+       "carnbeagh south:valuation:griffiths",
        "carnbeagh south:census:1911"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 11200,
+     "duration_ms": 11600,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "carnbeagh-south:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "carnbeagh-south:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "carnbeagh-south:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "carnbeagh-south",
+      "name": "Carnbeagh South",
+      "logainm_id": "13959",
+      "lat": 54.66313,
+      "lon": -8.042585,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "carnbeagh south:valuation:griffiths"
+     },
+     "caption": "Griffith's Valuation listed the land and its occupiers in the 1850s. Here, 5 plots are numbered for Carnbeagh South. The occupiers included Irwin, Gregory and Haller.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p090-carnbeagh-north+carnbeagh-south+clarcam.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "carnbeagh south:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Carnbeagh South",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Thomas Irwin, sen.",
+        "rent": "£5 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "Susan Haller",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "William Irwin",
+        "rent": "£5 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "Thomas Irwin",
+        "rent": "£5 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5a",
+        "name": "James Ingram",
+        "rent": "£8 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5b",
+        "name": "Thomas Moran",
+        "rent": "£0 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5c",
+        "name": "Mary Gregory",
+        "rent": "£0 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -449,17 +542,17 @@
    ]
   },
   {
-   "id": "carnbeagh-south:ch:family-02",
+   "id": "carnbeagh-south:ch:family-05",
    "title": "The Irwin family",
    "beats": [
     {
-     "id": "carnbeagh-south:beat:familyhead:02",
+     "id": "carnbeagh-south:beat:familyhead:05",
      "kind": "familyhead",
-     "chapter": "carnbeagh-south:ch:family-02",
+     "chapter": "carnbeagh-south:ch:family-05",
      "time": {
       "label": "The Irwin family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -472,14 +565,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familypresence:02"
+      "open_card": "carnbeagh-south:familypresence:05"
      },
-     "caption": "The Irwin family appear in the records from 1901 to 1911.",
+     "caption": "The Irwin family appear in the records from 1855 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familypresence:02"
+       "carnbeagh-south:familypresence:05"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -487,14 +580,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "carnbeagh-south:family:02",
+      "id": "carnbeagh-south:family:05",
       "label": "Irwin"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:02-1901",
+     "id": "carnbeagh-south:beat:familycensus:05-1901",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-02",
+     "chapter": "carnbeagh-south:ch:family-05",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -511,14 +604,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:02:1901"
+      "open_card": "carnbeagh-south:familycensus:05:1901"
      },
      "caption": "Carnbeagh South had one Irwin household in 1901, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:02:1901"
+       "carnbeagh-south:familycensus:05:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -570,14 +663,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:02",
+      "id": "carnbeagh-south:family:05",
       "label": "Irwin"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:02-1911",
+     "id": "carnbeagh-south:beat:familycensus:05-1911",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-02",
+     "chapter": "carnbeagh-south:ch:family-05",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -594,14 +687,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:02:1911"
+      "open_card": "carnbeagh-south:familycensus:05:1911"
      },
      "caption": "Carnbeagh South had one Irwin household in 1911, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:02:1911"
+       "carnbeagh-south:familycensus:05:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -659,20 +752,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:02",
+      "id": "carnbeagh-south:family:05",
       "label": "Irwin"
      }
     }
    ]
   },
   {
-   "id": "carnbeagh-south:ch:family-03",
+   "id": "carnbeagh-south:ch:family-06",
    "title": "The McNeely family",
    "beats": [
     {
-     "id": "carnbeagh-south:beat:familyhead:03",
+     "id": "carnbeagh-south:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "carnbeagh-south:ch:family-03",
+     "chapter": "carnbeagh-south:ch:family-06",
      "time": {
       "label": "The McNeely family",
       "iso": "1901",
@@ -689,14 +782,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familypresence:03"
+      "open_card": "carnbeagh-south:familypresence:06"
      },
      "caption": "The McNeely family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familypresence:03"
+       "carnbeagh-south:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -704,14 +797,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "carnbeagh-south:family:03",
+      "id": "carnbeagh-south:family:06",
       "label": "McNeely"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:03-1901",
+     "id": "carnbeagh-south:beat:familycensus:06-1901",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-03",
+     "chapter": "carnbeagh-south:ch:family-06",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -728,14 +821,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:03:1901"
+      "open_card": "carnbeagh-south:familycensus:06:1901"
      },
      "caption": "Carnbeagh South had one McNeely household in 1901, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:03:1901"
+       "carnbeagh-south:familycensus:06:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -769,14 +862,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:03",
+      "id": "carnbeagh-south:family:06",
       "label": "McNeely"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:03-1911",
+     "id": "carnbeagh-south:beat:familycensus:06-1911",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-03",
+     "chapter": "carnbeagh-south:ch:family-06",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -793,14 +886,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:03:1911"
+      "open_card": "carnbeagh-south:familycensus:06:1911"
      },
      "caption": "Carnbeagh South had one McNeely household in 1911, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:03:1911"
+       "carnbeagh-south:familycensus:06:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -840,7 +933,7 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:03",
+      "id": "carnbeagh-south:family:06",
       "label": "McNeely"
      }
     }
@@ -848,12 +941,192 @@
   },
   {
    "id": "carnbeagh-south:ch:family-01",
-   "title": "The Hilly family",
+   "title": "The Gregory family",
    "beats": [
     {
      "id": "carnbeagh-south:beat:familyhead:01",
      "kind": "familyhead",
      "chapter": "carnbeagh-south:ch:family-01",
+     "time": {
+      "label": "The Gregory family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "carnbeagh-south",
+      "name": "Carnbeagh South",
+      "logainm_id": "13959",
+      "lat": 54.66313,
+      "lon": -8.042585,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "carnbeagh-south:familypresence:01"
+     },
+     "caption": "The Gregory family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "carnbeagh-south:familypresence:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "carnbeagh-south:family:01",
+      "label": "Gregory"
+     }
+    }
+   ]
+  },
+  {
+   "id": "carnbeagh-south:ch:family-02",
+   "title": "The Haller family",
+   "beats": [
+    {
+     "id": "carnbeagh-south:beat:familyhead:02",
+     "kind": "familyhead",
+     "chapter": "carnbeagh-south:ch:family-02",
+     "time": {
+      "label": "The Haller family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "carnbeagh-south",
+      "name": "Carnbeagh South",
+      "logainm_id": "13959",
+      "lat": 54.66313,
+      "lon": -8.042585,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "carnbeagh-south:familypresence:02"
+     },
+     "caption": "The Haller family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "carnbeagh-south:familypresence:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "carnbeagh-south:family:02",
+      "label": "Haller"
+     }
+    }
+   ]
+  },
+  {
+   "id": "carnbeagh-south:ch:family-04",
+   "title": "The Ingram family",
+   "beats": [
+    {
+     "id": "carnbeagh-south:beat:familyhead:04",
+     "kind": "familyhead",
+     "chapter": "carnbeagh-south:ch:family-04",
+     "time": {
+      "label": "The Ingram family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "carnbeagh-south",
+      "name": "Carnbeagh South",
+      "logainm_id": "13959",
+      "lat": 54.66313,
+      "lon": -8.042585,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "carnbeagh-south:familypresence:04"
+     },
+     "caption": "The Ingram family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "carnbeagh-south:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "carnbeagh-south:family:04",
+      "label": "Ingram"
+     }
+    }
+   ]
+  },
+  {
+   "id": "carnbeagh-south:ch:family-07",
+   "title": "The Moran family",
+   "beats": [
+    {
+     "id": "carnbeagh-south:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "carnbeagh-south:ch:family-07",
+     "time": {
+      "label": "The Moran family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "carnbeagh-south",
+      "name": "Carnbeagh South",
+      "logainm_id": "13959",
+      "lat": 54.66313,
+      "lon": -8.042585,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "carnbeagh-south:familypresence:07"
+     },
+     "caption": "The Moran family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "carnbeagh-south:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "carnbeagh-south:family:07",
+      "label": "Moran"
+     }
+    }
+   ]
+  },
+  {
+   "id": "carnbeagh-south:ch:family-03",
+   "title": "The Hilly family",
+   "beats": [
+    {
+     "id": "carnbeagh-south:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "carnbeagh-south:ch:family-03",
      "time": {
       "label": "The Hilly family",
       "iso": "1901",
@@ -870,14 +1143,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familypresence:01"
+      "open_card": "carnbeagh-south:familypresence:03"
      },
      "caption": "The Hilly family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familypresence:01"
+       "carnbeagh-south:familypresence:03"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -885,14 +1158,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "carnbeagh-south:family:01",
+      "id": "carnbeagh-south:family:03",
       "label": "Hilly"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:01-1901",
+     "id": "carnbeagh-south:beat:familycensus:03-1901",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-01",
+     "chapter": "carnbeagh-south:ch:family-03",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -909,14 +1182,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:01:1901"
+      "open_card": "carnbeagh-south:familycensus:03:1901"
      },
      "caption": "Carnbeagh South had one Hilly household in 1901, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:01:1901"
+       "carnbeagh-south:familycensus:03:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -944,20 +1217,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:01",
+      "id": "carnbeagh-south:family:03",
       "label": "Hilly"
      }
     }
    ]
   },
   {
-   "id": "carnbeagh-south:ch:family-04",
+   "id": "carnbeagh-south:ch:family-08",
    "title": "The Morrow family",
    "beats": [
     {
-     "id": "carnbeagh-south:beat:familyhead:04",
+     "id": "carnbeagh-south:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "carnbeagh-south:ch:family-04",
+     "chapter": "carnbeagh-south:ch:family-08",
      "time": {
       "label": "The Morrow family",
       "iso": "1901",
@@ -974,14 +1247,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familypresence:04"
+      "open_card": "carnbeagh-south:familypresence:08"
      },
      "caption": "The Morrow family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familypresence:04"
+       "carnbeagh-south:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -989,14 +1262,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "carnbeagh-south:family:04",
+      "id": "carnbeagh-south:family:08",
       "label": "Morrow"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:04-1901",
+     "id": "carnbeagh-south:beat:familycensus:08-1901",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-04",
+     "chapter": "carnbeagh-south:ch:family-08",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1013,14 +1286,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:04:1901"
+      "open_card": "carnbeagh-south:familycensus:08:1901"
      },
      "caption": "Carnbeagh South had one Morrow household in 1901, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:04:1901"
+       "carnbeagh-south:familycensus:08:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1072,14 +1345,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:04",
+      "id": "carnbeagh-south:family:08",
       "label": "Morrow"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:04-1911",
+     "id": "carnbeagh-south:beat:familycensus:08-1911",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-04",
+     "chapter": "carnbeagh-south:ch:family-08",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1096,14 +1369,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:04:1911"
+      "open_card": "carnbeagh-south:familycensus:08:1911"
      },
      "caption": "Carnbeagh South had one Morrow household in 1911, headed by Elizabeth.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:04:1911"
+       "carnbeagh-south:familycensus:08:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1137,20 +1410,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:04",
+      "id": "carnbeagh-south:family:08",
       "label": "Morrow"
      }
     }
    ]
   },
   {
-   "id": "carnbeagh-south:ch:family-05",
+   "id": "carnbeagh-south:ch:family-09",
    "title": "The Stevenson family",
    "beats": [
     {
-     "id": "carnbeagh-south:beat:familyhead:05",
+     "id": "carnbeagh-south:beat:familyhead:09",
      "kind": "familyhead",
-     "chapter": "carnbeagh-south:ch:family-05",
+     "chapter": "carnbeagh-south:ch:family-09",
      "time": {
       "label": "The Stevenson family",
       "iso": "1901",
@@ -1167,14 +1440,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familypresence:05"
+      "open_card": "carnbeagh-south:familypresence:09"
      },
      "caption": "The Stevenson family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familypresence:05"
+       "carnbeagh-south:familypresence:09"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1182,14 +1455,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "carnbeagh-south:family:05",
+      "id": "carnbeagh-south:family:09",
       "label": "Stevenson"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:05-1901",
+     "id": "carnbeagh-south:beat:familycensus:09-1901",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-05",
+     "chapter": "carnbeagh-south:ch:family-09",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1206,14 +1479,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:05:1901"
+      "open_card": "carnbeagh-south:familycensus:09:1901"
      },
      "caption": "Carnbeagh South had one Stevenson household in 1901, headed by Margaret.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:05:1901"
+       "carnbeagh-south:familycensus:09:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1241,14 +1514,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:05",
+      "id": "carnbeagh-south:family:09",
       "label": "Stevenson"
      }
     },
     {
-     "id": "carnbeagh-south:beat:familycensus:05-1911",
+     "id": "carnbeagh-south:beat:familycensus:09-1911",
      "kind": "familycensus",
-     "chapter": "carnbeagh-south:ch:family-05",
+     "chapter": "carnbeagh-south:ch:family-09",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1265,14 +1538,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "carnbeagh-south:familycensus:05:1911"
+      "open_card": "carnbeagh-south:familycensus:09:1911"
      },
      "caption": "Carnbeagh South had one Stevenson household in 1911, headed by Margaret.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carnbeagh-south:familycensus:05:1911"
+       "carnbeagh-south:familycensus:09:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1324,7 +1597,7 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "carnbeagh-south:family:05",
+      "id": "carnbeagh-south:family:09",
       "label": "Stevenson"
      }
     }

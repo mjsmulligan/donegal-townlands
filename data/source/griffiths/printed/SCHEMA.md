@@ -17,7 +17,7 @@ File name: `<townland>_valuation_page<printed page, 3 digits>.csv`. The images a
 | reading | `certain`, `probable` or `possible` |
 | notes | Basis for doubt, or what the print does |
 
-In a number column `nil` means the page prints a dash. An empty cell means nothing is printed on that line, usually because the value is bracketed with another line. A changed reading is recorded in `notes` with the old value.
+In a number column `nil` means the page prints a dash. An empty cell means nothing is printed on that line, usually because the value is bracketed with another line. A line with no name that shares an `area_group` with named lines is land those people hold together; its plot is listed with each of them. A changed reading is recorded in `notes` with the old value.
 
 The build reads these files and nothing else for transcribed values (`tools/griffiths.py`). `coverage.csv` has one row per townland: `townland` (folder name), `parish`, `pages`, `complete` (`yes` or `no`; only `yes` is used) and `notes`. A townland added here needs its row there.
 
@@ -33,5 +33,7 @@ The build reads these files and nothing else for transcribed values (`tools/grif
 | `corveen_valuation_page095.csv` | Page 95 | Area 232a 0r 31p, land £82 3s 0d, buildings £7 17s 0d, total £90 0s 0d |
 | `clogher_valuation_page096.csv` | https://griffiths.librariesireland.ie/gv4/z/pix/066/066106.jpg (supplied by the user, SHA-256 93422046a9463ea1dae81fbb2326a3386504a33f5a2cdb55b81a505b4a49699e) | Area 1281a 2r 35p, land £98 18s 0d, buildings £13 16s 0d, total £112 14s 0d. The lines add to all four |
 | `cullionboy_valuation_page095.csv` | Screen grabs of page 95; `docs/media/sources/griffiths/griffiths-donegal-p095-cullionboy.jpg` used for plots 21 to 23 | Area 1653a 3r 0p, land £82 18s 0d, buildings £10 9s 0d, total £93 7s 0d |
+| `tinnycahil_valuation_page089.csv`, `finnabanes_valuation_page089.csv` | https://griffiths.librariesireland.ie/gv4/z/pix/066/066099.jpg (supplied by the user, SHA-256 fc8b6103d50a53876e7ceb653d3ed46d0f70c6bc27f3f92ca27a5092274c0582) | Tinnycahil 113a 0r 35p, land £52 15s, buildings £5 10s, total £58 5s. Finnabanes 188a 1r 29p, land £61 12s, buildings £8 10s, total £70 2s. The lines add to all |
+| `carnbeagh-north_valuation_page090.csv`, `carnbeagh-south_valuation_page090.csv`, `clarcam_valuation_page090.csv` | https://griffiths.librariesireland.ie/gv4/z/pix/066/066100.jpg (supplied by the user, SHA-256 c08e542bf2c03f833ba3f27d1399f9986900cdbab601514c39970d66cc9d92d6) | Carnbeagh North 89a 2r 24p, land £33 15s, buildings £4, total £37 15s. Carnbeagh South 60a 2r 11p, land £25 15s, buildings £2 15s, total £28 10s. The lines add to all. Clarcam has no total on this page |
 
 Page images are in `docs/media/sources/griffiths/`.
