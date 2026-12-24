@@ -1,4 +1,6 @@
 """Tests for tools/civil_story.py and the civil beats in tools/build_story.py (WP24)."""
+import pathlib
+import tempfile
 import datetime
 import json
 import unittest
@@ -244,11 +246,15 @@ class SummaryTests(unittest.TestCase):
     def test_a_register_page_in_the_library_is_offered_with_its_credit(self):
         row = {'record_type': 'marriage', 'image_id': '08268643', 'entry_no': '4', 'groom_name': 'Thomas Kelly',
                'bride_name': 'Margaret Carr', 'date_married': '7th February 1864', 'registrar_district': 'Donegal'}
-        image = cs.register_images([row])[0]
-        self.assertEqual(image['file'], 'sources/civil-registers/civil-marriage-08268643.jpg')
-        self.assertEqual(image['credit'], 'Civil Marriage Register entry for Thomas Kelly and Margaret Carr, 7th February 1864, '
-                         'Donegal district, Group Registration ID 08268643. Image courtesy of the General Register Office.')
-        self.assertEqual(cs.register_images([dict(row, image_id='00000000')]), [])
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cs, 'ROOT', pathlib.Path(tmp)):
+            folder = pathlib.Path(tmp, 'docs', 'media', 'sources', 'civil-registers')
+            folder.mkdir(parents=True)
+            (folder / 'civil-marriage-08268643.jpg').write_bytes(b'')
+            image = cs.register_images([row])[0]
+            self.assertEqual(image['file'], 'sources/civil-registers/civil-marriage-08268643.jpg')
+            self.assertEqual(image['credit'], 'Civil Marriage Register entry for Thomas Kelly and Margaret Carr, 7th February 1864, '
+                             'Donegal district, Group Registration ID 08268643. Image courtesy of the General Register Office.')
+            self.assertEqual(cs.register_images([dict(row, image_id='00000000')]), [])
 
     def test_the_crop_of_an_entry_is_used_instead_of_the_whole_page(self):
         row = {'record_type': 'marriage', 'image_id': '05935569', 'entry_no': '9', 'groom_name': 'Patrick McGettigan',

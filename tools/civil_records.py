@@ -45,8 +45,8 @@ value), search_scope (what was searched or read), rows_added, files and note.
 
 Rules. Privacy is applied by the source (births under 100 years, marriages under 75 and deaths under 50 are
 withheld), so the repo applies no further age check to civil records. Register page images may be published, as resized
-greyscale JPEGs: for marriages one crop of each entry, civil-marriage-<image_id>-<entry_no>.jpg (births and deaths, and
-earlier batches, hold the whole page as civil-<kind>-<image_id>.jpg), in
+greyscale JPEGs: one image of each entry, civil-<kind>-<image_id>-<entry_no>.jpg (a birth image joins the page
+headings to the entry's row; a whole page, civil-<kind>-<image_id>.jpg, is shown only where no entry image exists), in
 docs/media/sources/civil-registers/, credited to the General Register Office (tools/credits.py, key gro, wording
 agreed with the user on 2026-12-21). image_id gives the file name; the user keeps the originals. The files are not entered in data/source/manifest.csv,
 because they change with every batch; batches.csv is their log. A study_note row that comes from a study table keeps
