@@ -149,7 +149,7 @@ Accepted rows appear in the townland story where a party's residence matches the
 
 Privacy is applied by the source (marriages under 75 years are withheld), so the repo applies no further age check to civil records. **Entry images.** Each record has its own image in `docs/media/sources/civil-registers/`, added in the same batch as the row: `civil-marriage-<image_id>-<entry_no>.jpg` (greyscale JPEG, 1800 px wide). It shows that one entry whole: the heading line, the column headings, both lines, the minister, the signatures and witnesses, and the margin where the form has one. Make one for every entry on a supplied page, including entries already held. Look at each crop before committing it: nothing clipped, and nothing of another entry's lines.
 
-A crop whose record attaches to a townland has a row in that folder's `media.csv` naming those townlands. A crop with no townland match is committed without a row, and gets one when its place is identified. Credit: "Image courtesy of the General Register Office" (credit key `gro`). Then rebuild the stories and run `python tools/validate.py`. A story shows the entry crop, and falls back to the whole page image (`civil-marriage-<image_id>.jpg`) for records published before crops were made.
+A crop whose record attaches to a townland has a row in that folder's `media.csv` naming those townlands. A crop with no townland match is committed without a row, and gets one when its place is identified. Credit: "Image courtesy of the General Register Office" (credit key `gro`). Then rebuild the stories and run `python tools/validate.py`. A story shows the entry crop. Whole pages are not committed.
 
 ## 10. Reference examples
 
