@@ -763,6 +763,15 @@ class CensusFormPlayerTests(unittest.TestCase):
             self.assertLessEqual(s['scrollW'], width, width)
 
 
+class PrintedPageZoomTests(unittest.TestCase):
+    def test_only_a_griffiths_page_is_marked_to_enlarge(self):
+        doc = {'townland': 'Alpha', 'chapters': [{'beats': []}]}
+        rows = [{'file': 'g.jpg', 'scope': 'griffiths'}, {'file': 'p.jpg', 'scope': 'townland'}]
+        media = json.loads(bd._payload(doc, {'rows': rows}))['media']
+        self.assertEqual(media['g.jpg']['zoom'], 'page')
+        self.assertNotIn('zoom', media['p.jpg'])
+
+
 @unittest.skipIf(sync_playwright is None, 'Playwright is not installed')
 class ThinPlayerTests(unittest.TestCase):
     """For a case with no story the player shows the title card and the note and nothing to play."""

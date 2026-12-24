@@ -1173,6 +1173,8 @@ def _payload(doc, found, outline=None, events=None):
     for r in found['rows']:
         media[r['file']] = {'caption': r.get('caption', ''), 'alt': r.get('alt', ''),
                             'source': r.get('source', ''), 'lat': r.get('lat', ''), 'lon': r.get('lon', '')}
+        if r.get('scope') == 'griffiths':
+            media[r['file']]['zoom'] = 'page'               # a printed page: the player offers to enlarge it
         if found.get('base_url'):
             media[r['file']]['url'] = found['base_url'] + quote(r['file'], safe='/')
         for key in ('credit', 'focus', 'reference', 'date'):

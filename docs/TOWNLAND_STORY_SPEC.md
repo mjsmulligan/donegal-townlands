@@ -84,6 +84,7 @@ Privacy: baptisms must be 100 or more years old; census returns to 1926 are publ
 - Reduced motion removes the zoom. Without the map library the story still works.
 - Phones first: usable at 360 px with no horizontal scroll and 48 px controls; map beside cards on desktop.
 - Photographs are shown whole, never cropped, and images have alt text.
+- A Griffith's page image can be enlarged: tap it or "Zoom in", then pan by hand, as with a register page.
 - A photograph with no event is placed only if its date is a four figure year.
 - Caption duration is derived from word count, never set by hand.
 

@@ -292,7 +292,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
     <button class="btn close" id="credclose" type="button">Close</button>
   </div>
 </div>
-<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Zoomed view of the form" hidden>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Zoomed view of the page" hidden>
   <div class="zbar"><span id="zcap"></span><button class="btn" id="zclose" type="button">Close</button></div>
   <div class="zscroll" id="zscroll" tabindex="0"><img id="zimg" alt=""></div>
 </div>
@@ -498,13 +498,14 @@ function boot(D,BASE){
   function fillPhoto(f){
     var m=(D.media||{})[f]||{}, a=$('photolink'), multi=curFiles.length>1, cr=m.credit&&D.credits&&D.credits[m.credit];
     $('photoimg').src=mpath(f); a.href=mpath(f); $('photoimg').alt=m.alt||m.caption||'';
-    a.classList.toggle('zoomable',!!m.focus);
-    /* a record form: the pages, a zoom, and the custodian's credit line under the image */
+    var zooms=!!(m.focus||m.zoom);
+    a.classList.toggle('zoomable',zooms);
+    /* a record form or printed page: the pages, a zoom, and the custodian's credit line under the image */
     var pager=multi||dual;
-    $('pbar').hidden=!(pager||m.focus);
+    $('pbar').hidden=!(pager||zooms);
     $('pprev').hidden=$('pnum').hidden=!pager; $('pnext').hidden=!multi;
     if(pager){$('pnum').textContent=(nL?'Form ':'Page ')+(pageIdx-nL+1)+' of '+curFiles.length; $('pprev').disabled=pageIdx===(dual?-1:0); $('pnext').disabled=pageIdx===nL+curFiles.length-1}
-    $('pzoom').hidden=!m.focus;
+    $('pzoom').hidden=!zooms;
     $('pcredit').hidden=!cr;
     if(cr) $('pcredtext').textContent=cr.short+(m.reference?' \u00b7 '+m.reference:'');
     shownPhoto=f;
@@ -534,7 +535,7 @@ function boot(D,BASE){
   function setPage(n){ showPage(n) }
   function openZoom(){
     var f=curFiles[pageIdx-nL]||shownPhoto, m=(D.media||{})[f]||{};
-    if(!m.focus) return;
+    if(!m.focus){ if(m.zoom) openPage({file:f, alt:m.alt||m.caption||''}); return }
     zoomFrom=document.activeElement;
     var img=$('zimg'), p=m.focus.split(','), fx=parseFloat(p[0]), fy=parseFloat(p[1]);
     img.className='';
@@ -543,7 +544,7 @@ function boot(D,BASE){
     $('zoom').hidden=false; img.onload=aim; img.src=mpath(f); if(img.complete) aim();
     $('zclose').focus();
   }
-  /* a register page at a size the handwriting can be read, panned by hand from its top left */
+  /* a register or printed page at a size it can be read, panned by hand from its top left */
   function openPage(im){
     zoomFrom=document.activeElement;
     var img=$('zimg'), s=$('zscroll');
