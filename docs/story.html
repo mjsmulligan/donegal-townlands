@@ -590,10 +590,14 @@ function boot(D,BASE){
   function photo(b){
     var p=$('photo'), f=b.media&&b.media[0];
     clearTimeout(swapTimer);
-    curFiles=b.media||[]; pageIdx=0; lists=b.lists||[]; nL=lists.length;
+    curFiles=b.media||[]; pageIdx=0; lists=b.lists||[];
+    /* a moment with both a transcription and its image: the transcription is the first page, the image the next */
+    var both=!!(f&&!isHero(b)&&!lists.length&&b.transcript&&b.transcript.rows&&b.transcript.rows.length);
+    if(both) lists=[b.transcript];
+    nL=lists.length;
     /* a moment with the people and either lists or forms opens on the people; those are the pages after them */
     dual=!!((f||nL)&&!isHero(b)&&b.counts&&b.counts.returns);
-    if(dual){ p.classList.remove('swap'); showPage(-1); return }
+    if(dual||both){ p.classList.remove('swap'); showPage(dual?-1:0); return }
     if(f&&!isHero(b)){
       if(shownPhoto&&shownPhoto!==f&&p.classList.contains('on')&&!reduce){
         /* one photograph dissolves into the next */
@@ -662,7 +666,7 @@ function boot(D,BASE){
   }
 
   /* sheet: the transcription of an estate sheet or rental, names and rents as written */
-  function sheet(b){ if(!dual) sheetShow(b.transcript) }
+  function sheet(b){ if(!dual&&!nL) sheetShow(b.transcript) }
   /* a household opened from the list of heads: its members, and the way back to the same place in the list */
   function household(list,row){
     var at=$('sheet').querySelector('.sscroll'), top=at?at.scrollTop:0;
@@ -723,7 +727,8 @@ function boot(D,BASE){
     });
     sc.append(tb); box.append(sc);
     var c=document.createElement('p'); c.className='scredit'; c.textContent=t.credit; box.append(c);
-    if(t.images){ pageTurn(t,box,sc,c); el.classList.add('paged') }
+    if(t.images) pageTurn(t,box,sc,c);
+    if(t.images||np()+(dual?1:0)>1) el.classList.add('paged');   /* room for the dots under the box */
     el.append(box); el.classList.add('on');
     if(t.images||was) pips();
     if(t.back||t.images||t.rows.some(function(r){return r.people||r.to||r.record})) el.removeAttribute('aria-hidden');
