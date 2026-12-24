@@ -8,6 +8,7 @@ import csv, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANDLORD = 'Earl of Arran'          # listed as occupier of waste and mountain: not a family
+INSTITUTIONS = ('Constabulary Force', 'Wesleyan Methodist Society')
 
 
 def _read(path):
@@ -56,6 +57,8 @@ def load(slug, root=ROOT):
         number, letter = ln['plot_as_printed'], ln['letter_as_printed'].strip('-')
         if number == '-' and letter and above[1]:     # 'b' under '1 a' is 1b; after an unlettered plot the dash stays
             number = above[0]
+        if number == '-' and not letter:              # a bare dash repeats the plot above
+            number = above[0]
         plot = above = (number, letter)
         held = shared.get(ln.get('area_group'), [])
         if held and not ln['occupier_as_printed']:
@@ -69,7 +72,8 @@ def load(slug, root=ROOT):
                 rows[-1]['total'] = rows[-1]['total'] or total
                 continue
             rows.append({'plots': held + [plot], 'occ': occ, 'total': total,
-                         'nofamily': occ in ('', LANDLORD, 'Unoccupied')})
+                         'nofamily': occ in ('', LANDLORD, 'Unoccupied', *INSTITUTIONS)
+                         or ln.get('lessor_as_printed') == '(See Exemptions)'})
             last = key
     for r in rows:
         r['lot'] = _lot(r.pop('plots'))

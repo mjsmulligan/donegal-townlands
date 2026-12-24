@@ -20,7 +20,11 @@ def test_totals_add_to_the_printed_page():
                               ('druminnin', (96, 10)), ('mullanalamphry', (59, 17)),
                               ('birchhill', (89, 5)), ('corveen', (90, 0)),
                               ('tinnycahil', (58, 5)), ('finnabanes', (70, 2)),
-                              ('carnbeagh-north', (37, 15)), ('carnbeagh-south', (28, 10))):
+                              ('carnbeagh-north', (37, 15)), ('carnbeagh-south', (28, 10)),
+                              ('clarcam', (135, 5)), ('craigroe', (63, 15)), ('keeldrum', (74, 15)),
+                              ('spierstown', (71, 15)), ('drumbarren', (36, 0)), ('clardrumbarren', (51, 0)),
+                              ('clardrumnagahan', (27, 0)), ('clarlougheask', (103, 14)),
+                              ('drumnagahan', (45, 5)), ('keadew-lower', (35, 15))):
         assert pence(townland, 'total') == printed[0] * 240 + printed[1] * 12, townland
 
 
@@ -43,6 +47,13 @@ def test_shared_land_is_listed_with_each_holder():
     lots = {r['occ']: r['lot'] for r in gv.load('finnabanes')['rows']}
     assert lots['Margaret Rea'] == '4, 5, 6, 7, 4b'
     assert lots['Danl. McRuddin, jun.'] == '20, 21, 22, 21b'
+
+
+def test_exempt_property_and_institutions_are_not_families():
+    for townland in ('clarcam', 'spierstown', 'keadew-lower'):
+        names = [r['occ'] for r in gv.occupiers(townland)]
+        assert not {'School-house & office', 'R. C. Chapel & grave-yd.', 'Wesleyan Methodist Society',
+                    'Police-barrack, offices, and garden'} & set(names), townland
 
 
 def test_every_complete_townland_has_rows():

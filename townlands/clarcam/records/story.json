@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Clarcam",
  "span": {
-  "from": "1873",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1873-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,215 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Clarcam, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Clarcam and its seventeen families, from 1873 to 1926.",
+     "caption": "Clarcam, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Clarcam and its 22 families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:baptism:TAW-B-p005-r14",
+       "clarcam:valuation:griffiths",
        "clarcam:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 10400,
+     "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "clarcam:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "clarcam:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "clarcam:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:valuation:griffiths"
+     },
+     "caption": "Griffith's Valuation listed the land and its occupiers in the 1850s. Here, 28 plots are numbered for Clarcam. The occupiers included Bustard, Morrow and Morris.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p090-carnbeagh-north+carnbeagh-south+clarcam.jpg",
+      "sources/griffiths/griffiths-donegal-p091-clarcam+craigroe+keeldrum+spierstown.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "clarcam:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Clarcam",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Charles Quinn",
+        "rent": "£7 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "John Hamilton",
+        "rent": "£5 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "Susan Campbell",
+        "rent": "£2 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5, 6",
+        "name": "Thomas Kelly",
+        "rent": "£12 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7",
+        "name": "John McGinty",
+        "rent": "£4 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "8",
+        "name": "John Moran",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "9",
+        "name": "William Bustard",
+        "rent": "£5 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "10, 11",
+        "name": "John Bustard (Ganick)",
+        "rent": "£12 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "12",
+        "name": "James Bustard",
+        "rent": "£3 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "13",
+        "name": "John Bustard, jun.",
+        "rent": "£4 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "14, 15",
+        "name": "Eliza Bustard",
+        "rent": "£4 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "16",
+        "name": "John Hanna",
+        "rent": "£2 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "17, 18, 17a",
+        "name": "George Morris",
+        "rent": "£6 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "17, 18, 17b",
+        "name": "James Morris",
+        "rent": "£6 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "19",
+        "name": "George Morrow",
+        "rent": "£3 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "20",
+        "name": "John Richie",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "21",
+        "name": "Robin Morrow",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "22",
+        "name": "William Bustard, sen.",
+        "rent": "£15 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "23",
+        "name": "William Morrow",
+        "rent": "£2 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "24",
+        "name": "William Bustard, jun.",
+        "rent": "£1 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "25",
+        "name": "William Morrow, sen.",
+        "rent": "£2 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "26",
+        "name": "Richard Morrow",
+        "rent": "£1 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "27",
+        "name": "Andrew Bustard",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "28",
+        "name": "John Bustard (Faussett)",
+        "rent": "£7 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -1734,8 +1930,8 @@
      "chapter": "clarcam:ch:family-04",
      "time": {
       "label": "The Bustard family",
-      "iso": "1875",
-      "sort": "1875-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1750,7 +1946,7 @@
       "stage": "map",
       "open_card": "clarcam:familypresence:04"
      },
-     "caption": "The Bustard family appear in the records from 1875 to 1926. The civil registers add one birth, in 1875.",
+     "caption": "The Bustard family appear in the records from 1855 to 1926. The civil registers add one birth, in 1875.",
      "people": [],
      "media": [],
      "evidence": {
@@ -2417,17 +2613,17 @@
    ]
   },
   {
-   "id": "clarcam:ch:family-14",
+   "id": "clarcam:ch:family-17",
    "title": "The Morrow family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:14",
+     "id": "clarcam:beat:familyhead:17",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-14",
+     "chapter": "clarcam:ch:family-17",
      "time": {
       "label": "The Morrow family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -2440,14 +2636,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:14"
+      "open_card": "clarcam:familypresence:17"
      },
-     "caption": "The Morrow family appear in the records from 1901 to 1926.",
+     "caption": "The Morrow family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:14"
+       "clarcam:familypresence:17"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2455,14 +2651,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:14",
+      "id": "clarcam:family:17",
       "label": "Morrow"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:14-1901",
+     "id": "clarcam:beat:familycensus:17-1901",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-14",
+     "chapter": "clarcam:ch:family-17",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2479,14 +2675,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:14:1901"
+      "open_card": "clarcam:familycensus:17:1901"
      },
      "caption": "Clarcam had four Morrow households in 1901, headed by Thomas, John, Francis and Richard.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:14:1901"
+       "clarcam:familycensus:17:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2758,14 +2954,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:14",
+      "id": "clarcam:family:17",
       "label": "Morrow"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:14-1911",
+     "id": "clarcam:beat:familycensus:17-1911",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-14",
+     "chapter": "clarcam:ch:family-17",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2782,14 +2978,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:14:1911"
+      "open_card": "clarcam:familycensus:17:1911"
      },
      "caption": "Clarcam had four Morrow households in 1911, headed by Thomas, Susan, Francis and William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:14:1911"
+       "clarcam:familycensus:17:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2983,14 +3179,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:14",
+      "id": "clarcam:family:17",
       "label": "Morrow"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:14-1926",
+     "id": "clarcam:beat:familycensus:17-1926",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-14",
+     "chapter": "clarcam:ch:family-17",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -3007,14 +3203,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:14:1926"
+      "open_card": "clarcam:familycensus:17:1926"
      },
      "caption": "Clarcam had four Morrow households in 1926, headed by Thomas, Susan, Francis and William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:14:1926"
+       "clarcam:familycensus:17:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3148,24 +3344,114 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:14",
+      "id": "clarcam:family:17",
       "label": "Morrow"
      }
     }
    ]
   },
   {
+   "id": "clarcam:ch:family-05",
+   "title": "The Campbell family",
+   "beats": [
+    {
+     "id": "clarcam:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "clarcam:ch:family-05",
+     "time": {
+      "label": "The Campbell family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familypresence:05"
+     },
+     "caption": "The Campbell family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "clarcam:family:05",
+      "label": "Campbell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clarcam:ch:family-07",
+   "title": "The Hamilton family",
+   "beats": [
+    {
+     "id": "clarcam:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "clarcam:ch:family-07",
+     "time": {
+      "label": "The Hamilton family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familypresence:07"
+     },
+     "caption": "The Hamilton family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "clarcam:family:07",
+      "label": "Hamilton"
+     }
+    }
+   ]
+  },
+  {
    "id": "clarcam:ch:family-08",
-   "title": "The Kelly family",
+   "title": "The Hanna family",
    "beats": [
     {
      "id": "clarcam:beat:familyhead:08",
      "kind": "familyhead",
      "chapter": "clarcam:ch:family-08",
      "time": {
-      "label": "The Kelly family",
-      "iso": "1873",
-      "sort": "1873-01-01",
+      "label": "The Hanna family",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -3180,7 +3466,7 @@
       "stage": "map",
       "open_card": "clarcam:familypresence:08"
      },
-     "caption": "The Kelly family appear in the records from 1873 to 1911.",
+     "caption": "The Hanna family appear in the records from 1855 to 1901.",
      "people": [],
      "media": [],
      "evidence": {
@@ -3194,13 +3480,111 @@
      "audio": null,
      "thread": {
       "id": "clarcam:family:08",
+      "label": "Hanna"
+     }
+    },
+    {
+     "id": "clarcam:beat:familycensus:08-1901",
+     "kind": "familycensus",
+     "chapter": "clarcam:ch:family-08",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familycensus:08:1901"
+     },
+     "caption": "Clarcam had one Hanna household in 1901, headed by Jane.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familycensus:08:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Clarcam",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Jane Hanna",
+        "rent": "83",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "clarcam:family:08",
+      "label": "Hanna"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clarcam:ch:family-10",
+   "title": "The Kelly family",
+   "beats": [
+    {
+     "id": "clarcam:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "clarcam:ch:family-10",
+     "time": {
+      "label": "The Kelly family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familypresence:10"
+     },
+     "caption": "The Kelly family appear in the records from 1855 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "clarcam:family:10",
       "label": "Kelly"
      }
     },
     {
      "id": "clarcam:beat:baptism:1873-02-04-TAW-B-p005-r16",
      "kind": "baptism",
-     "chapter": "clarcam:ch:family-08",
+     "chapter": "clarcam:ch:family-10",
      "time": {
       "label": "4 February 1873",
       "iso": "1873-02-04",
@@ -3232,14 +3616,14 @@
      "duration_ms": 6400,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:08",
+      "id": "clarcam:family:10",
       "label": "Kelly"
      }
     },
     {
      "id": "clarcam:beat:baptism:1874-11-25-TAW-B-p013-r165b",
      "kind": "baptism",
-     "chapter": "clarcam:ch:family-08",
+     "chapter": "clarcam:ch:family-10",
      "time": {
       "label": "25 November 1874",
       "iso": "1874-11-25",
@@ -3271,14 +3655,14 @@
      "duration_ms": 6400,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:08",
+      "id": "clarcam:family:10",
       "label": "Kelly"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:08-1901",
+     "id": "clarcam:beat:familycensus:10-1901",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-08",
+     "chapter": "clarcam:ch:family-10",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -3295,14 +3679,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:08:1901"
+      "open_card": "clarcam:familycensus:10:1901"
      },
      "caption": "Clarcam had two Kelly households in 1901, headed by James and Jeremiah.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:08:1901"
+       "clarcam:familycensus:10:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3350,14 +3734,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:08",
+      "id": "clarcam:family:10",
       "label": "Kelly"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:08-1911",
+     "id": "clarcam:beat:familycensus:10-1911",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-08",
+     "chapter": "clarcam:ch:family-10",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3374,14 +3758,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:08:1911"
+      "open_card": "clarcam:familycensus:10:1911"
      },
      "caption": "Clarcam had one Kelly household in 1911, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:08:1911"
+       "clarcam:familycensus:10:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3403,24 +3787,24 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:08",
+      "id": "clarcam:family:10",
       "label": "Kelly"
      }
     }
    ]
   },
   {
-   "id": "clarcam:ch:family-12",
+   "id": "clarcam:ch:family-14",
    "title": "The McGinty family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:12",
+     "id": "clarcam:beat:familyhead:14",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-12",
+     "chapter": "clarcam:ch:family-14",
      "time": {
       "label": "The McGinty family",
-      "iso": "1873",
-      "sort": "1873-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -3433,14 +3817,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:12"
+      "open_card": "clarcam:familypresence:14"
      },
-     "caption": "The McGinty family appear in the records from 1873 to 1911.",
+     "caption": "The McGinty family appear in the records from 1855 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:12"
+       "clarcam:familypresence:14"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3448,14 +3832,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:12",
+      "id": "clarcam:family:14",
       "label": "McGinty"
      }
     },
     {
      "id": "clarcam:beat:baptism:1873-02-02-TAW-B-p005-r14",
      "kind": "baptism",
-     "chapter": "clarcam:ch:family-12",
+     "chapter": "clarcam:ch:family-14",
      "time": {
       "label": "2 February 1873",
       "iso": "1873-02-02",
@@ -3487,14 +3871,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:12",
+      "id": "clarcam:family:14",
       "label": "McGinty"
      }
     },
     {
      "id": "clarcam:beat:baptism:1875-01-31-TAW-B-p015-r183",
      "kind": "baptism",
-     "chapter": "clarcam:ch:family-12",
+     "chapter": "clarcam:ch:family-14",
      "time": {
       "label": "31 January 1875",
       "iso": "1875-01-31",
@@ -3526,14 +3910,14 @@
      "duration_ms": 6400,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:12",
+      "id": "clarcam:family:14",
       "label": "McGinty"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:12-1901",
+     "id": "clarcam:beat:familycensus:14-1901",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-12",
+     "chapter": "clarcam:ch:family-14",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -3550,14 +3934,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:12:1901"
+      "open_card": "clarcam:familycensus:14:1901"
      },
      "caption": "Clarcam had one McGinty household in 1901, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:12:1901"
+       "clarcam:familycensus:14:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3585,14 +3969,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:12",
+      "id": "clarcam:family:14",
       "label": "McGinty"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:12-1911",
+     "id": "clarcam:beat:familycensus:14-1911",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-12",
+     "chapter": "clarcam:ch:family-14",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3609,14 +3993,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:12:1911"
+      "open_card": "clarcam:familycensus:14:1911"
      },
      "caption": "Clarcam had one McGinty household in 1911, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:12:1911"
+       "clarcam:familycensus:14:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3644,8 +4028,377 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:12",
+      "id": "clarcam:family:14",
       "label": "McGinty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clarcam:ch:family-15",
+   "title": "The Moran family",
+   "beats": [
+    {
+     "id": "clarcam:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "clarcam:ch:family-15",
+     "time": {
+      "label": "The Moran family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familypresence:15"
+     },
+     "caption": "The Moran family appear in the records from 1855 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familypresence:15"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "clarcam:family:15",
+      "label": "Moran"
+     }
+    },
+    {
+     "id": "clarcam:beat:familycensus:15-1901",
+     "kind": "familycensus",
+     "chapter": "clarcam:ch:family-15",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familycensus:15:1901"
+     },
+     "caption": "Clarcam had one Moran household in 1901, headed by George.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familycensus:15:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Clarcam",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "George Moran",
+        "rent": "61",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Moran",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Moran",
+        "rent": "25",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "clarcam:family:15",
+      "label": "Moran"
+     }
+    },
+    {
+     "id": "clarcam:beat:familycensus:15-1911",
+     "kind": "familycensus",
+     "chapter": "clarcam:ch:family-15",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familycensus:15:1911"
+     },
+     "caption": "Clarcam had one Moran household in 1911, headed by George.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familycensus:15:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Clarcam",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "George Moran",
+        "rent": "71",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Moran",
+        "rent": "36",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "clarcam:family:15",
+      "label": "Moran"
+     }
+    },
+    {
+     "id": "clarcam:beat:familycensus:15-1926",
+     "kind": "familycensus",
+     "chapter": "clarcam:ch:family-15",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familycensus:15:1926"
+     },
+     "caption": "Clarcam had one Moran household in 1926, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familycensus:15:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Clarcam",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "James Moran",
+        "rent": "51",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Annie Moran",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "George Moran",
+        "rent": "7",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "clarcam:family:15",
+      "label": "Moran"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clarcam:ch:family-16",
+   "title": "The Morris family",
+   "beats": [
+    {
+     "id": "clarcam:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "clarcam:ch:family-16",
+     "time": {
+      "label": "The Morris family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familypresence:16"
+     },
+     "caption": "The Morris family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familypresence:16"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "clarcam:family:16",
+      "label": "Morris"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clarcam:ch:family-18",
+   "title": "The Quinn family",
+   "beats": [
+    {
+     "id": "clarcam:beat:familyhead:18",
+     "kind": "familyhead",
+     "chapter": "clarcam:ch:family-18",
+     "time": {
+      "label": "The Quinn family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familypresence:18"
+     },
+     "caption": "The Quinn family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familypresence:18"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "clarcam:family:18",
+      "label": "Quinn"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clarcam:ch:family-20",
+   "title": "The Richie family",
+   "beats": [
+    {
+     "id": "clarcam:beat:familyhead:20",
+     "kind": "familyhead",
+     "chapter": "clarcam:ch:family-20",
+     "time": {
+      "label": "The Richie family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:familypresence:20"
+     },
+     "caption": "The Richie family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:familypresence:20"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "clarcam:family:20",
+      "label": "Richie"
      }
     }
    ]
@@ -3761,111 +4514,13 @@
    ]
   },
   {
-   "id": "clarcam:ch:family-06",
-   "title": "The Hanna family",
-   "beats": [
-    {
-     "id": "clarcam:beat:familyhead:06",
-     "kind": "familyhead",
-     "chapter": "clarcam:ch:family-06",
-     "time": {
-      "label": "The Hanna family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clarcam",
-      "name": "Clarcam",
-      "logainm_id": "13960",
-      "lat": 54.666169,
-      "lon": -8.054174,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarcam:familypresence:06"
-     },
-     "caption": "The Hanna family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarcam:familypresence:06"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "clarcam:family:06",
-      "label": "Hanna"
-     }
-    },
-    {
-     "id": "clarcam:beat:familycensus:06-1901",
-     "kind": "familycensus",
-     "chapter": "clarcam:ch:family-06",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clarcam",
-      "name": "Clarcam",
-      "logainm_id": "13960",
-      "lat": 54.666169,
-      "lon": -8.054174,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarcam:familycensus:06:1901"
-     },
-     "caption": "Clarcam had one Hanna household in 1901, headed by Jane.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarcam:familycensus:06:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Clarcam",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Jane Hanna",
-        "rent": "83",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "clarcam:family:06",
-      "label": "Hanna"
-     }
-    }
-   ]
-  },
-  {
-   "id": "clarcam:ch:family-07",
+   "id": "clarcam:ch:family-09",
    "title": "The Henry family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:07",
+     "id": "clarcam:beat:familyhead:09",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-07",
+     "chapter": "clarcam:ch:family-09",
      "time": {
       "label": "The Henry family",
       "iso": "1901",
@@ -3882,14 +4537,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:07"
+      "open_card": "clarcam:familypresence:09"
      },
      "caption": "The Henry family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:07"
+       "clarcam:familypresence:09"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3897,14 +4552,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:07",
+      "id": "clarcam:family:09",
       "label": "Henry"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:07-1901",
+     "id": "clarcam:beat:familycensus:09-1901",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-07",
+     "chapter": "clarcam:ch:family-09",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -3921,14 +4576,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:07:1901"
+      "open_card": "clarcam:familycensus:09:1901"
      },
      "caption": "Clarcam had one Henry household in 1901, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:07:1901"
+       "clarcam:familycensus:09:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3956,14 +4611,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:07",
+      "id": "clarcam:family:09",
       "label": "Henry"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:07-1911",
+     "id": "clarcam:beat:familycensus:09-1911",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-07",
+     "chapter": "clarcam:ch:family-09",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -3980,14 +4635,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:07:1911"
+      "open_card": "clarcam:familycensus:09:1911"
      },
      "caption": "Clarcam had one Henry household in 1911, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:07:1911"
+       "clarcam:familycensus:09:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4015,20 +4670,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:07",
+      "id": "clarcam:family:09",
       "label": "Henry"
      }
     }
    ]
   },
   {
-   "id": "clarcam:ch:family-11",
+   "id": "clarcam:ch:family-13",
    "title": "The McElhinney family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:11",
+     "id": "clarcam:beat:familyhead:13",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-11",
+     "chapter": "clarcam:ch:family-13",
      "time": {
       "label": "The McElhinney family",
       "iso": "1901",
@@ -4045,14 +4700,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:11"
+      "open_card": "clarcam:familypresence:13"
      },
      "caption": "The McElhinney family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:11"
+       "clarcam:familypresence:13"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4060,14 +4715,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:11",
+      "id": "clarcam:family:13",
       "label": "McElhinney"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:11-1901",
+     "id": "clarcam:beat:familycensus:13-1901",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-11",
+     "chapter": "clarcam:ch:family-13",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -4084,14 +4739,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:11:1901"
+      "open_card": "clarcam:familycensus:13:1901"
      },
      "caption": "Clarcam had one McElhinney household in 1901, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:11:1901"
+       "clarcam:familycensus:13:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4119,14 +4774,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:11",
+      "id": "clarcam:family:13",
       "label": "McElhinney"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:11-1911",
+     "id": "clarcam:beat:familycensus:13-1911",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-11",
+     "chapter": "clarcam:ch:family-13",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -4143,14 +4798,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:11:1911"
+      "open_card": "clarcam:familycensus:13:1911"
      },
      "caption": "Clarcam had one McElhinney household in 1911, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:11:1911"
+       "clarcam:familycensus:13:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4178,230 +4833,8 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:11",
+      "id": "clarcam:family:13",
       "label": "McElhinney"
-     }
-    },
-    {
-     "id": "clarcam:beat:familycensus:11-1926",
-     "kind": "familycensus",
-     "chapter": "clarcam:ch:family-11",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clarcam",
-      "name": "Clarcam",
-      "logainm_id": "13960",
-      "lat": 54.666169,
-      "lon": -8.054174,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarcam:familycensus:11:1926"
-     },
-     "caption": "Clarcam had one McElhinney household in 1926, headed by Jane.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarcam:familycensus:11:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Clarcam",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Jane McIlhiney",
-        "rent": "74",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "clarcam:family:11",
-      "label": "McElhinney"
-     }
-    }
-   ]
-  },
-  {
-   "id": "clarcam:ch:family-13",
-   "title": "The Moran family",
-   "beats": [
-    {
-     "id": "clarcam:beat:familyhead:13",
-     "kind": "familyhead",
-     "chapter": "clarcam:ch:family-13",
-     "time": {
-      "label": "The Moran family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clarcam",
-      "name": "Clarcam",
-      "logainm_id": "13960",
-      "lat": 54.666169,
-      "lon": -8.054174,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarcam:familypresence:13"
-     },
-     "caption": "The Moran family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarcam:familypresence:13"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "clarcam:family:13",
-      "label": "Moran"
-     }
-    },
-    {
-     "id": "clarcam:beat:familycensus:13-1901",
-     "kind": "familycensus",
-     "chapter": "clarcam:ch:family-13",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clarcam",
-      "name": "Clarcam",
-      "logainm_id": "13960",
-      "lat": 54.666169,
-      "lon": -8.054174,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarcam:familycensus:13:1901"
-     },
-     "caption": "Clarcam had one Moran household in 1901, headed by George.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarcam:familycensus:13:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Clarcam",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "George Moran",
-        "rent": "61",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John Moran",
-        "rent": "28",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James Moran",
-        "rent": "25",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "clarcam:family:13",
-      "label": "Moran"
-     }
-    },
-    {
-     "id": "clarcam:beat:familycensus:13-1911",
-     "kind": "familycensus",
-     "chapter": "clarcam:ch:family-13",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "clarcam",
-      "name": "Clarcam",
-      "logainm_id": "13960",
-      "lat": 54.666169,
-      "lon": -8.054174,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "clarcam:familycensus:13:1911"
-     },
-     "caption": "Clarcam had one Moran household in 1911, headed by George.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "clarcam:familycensus:13:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Clarcam",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "George Moran",
-        "rent": "71",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James Moran",
-        "rent": "36",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "clarcam:family:13",
-      "label": "Moran"
      }
     },
     {
@@ -4426,7 +4859,7 @@
       "stage": "map",
       "open_card": "clarcam:familycensus:13:1926"
      },
-     "caption": "Clarcam had one Moran household in 1926, headed by James.",
+     "caption": "Clarcam had one McElhinney household in 1926, headed by Jane.",
      "people": [],
      "media": [],
      "evidence": {
@@ -4445,20 +4878,8 @@
       "rows": [
        {
         "ref": "Head",
-        "name": "James Moran",
-        "rent": "51",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Annie Moran",
-        "rent": "39",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "George Moran",
-        "rent": "7",
+        "name": "Jane McIlhiney",
+        "rent": "74",
         "note": ""
        }
       ],
@@ -4466,19 +4887,19 @@
      },
      "thread": {
       "id": "clarcam:family:13",
-      "label": "Moran"
+      "label": "McElhinney"
      }
     }
    ]
   },
   {
-   "id": "clarcam:ch:family-15",
+   "id": "clarcam:ch:family-19",
    "title": "The Rea family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:15",
+     "id": "clarcam:beat:familyhead:19",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-15",
+     "chapter": "clarcam:ch:family-19",
      "time": {
       "label": "The Rea family",
       "iso": "1901",
@@ -4495,14 +4916,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:15"
+      "open_card": "clarcam:familypresence:19"
      },
      "caption": "The Rea family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:15"
+       "clarcam:familypresence:19"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4510,14 +4931,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:15",
+      "id": "clarcam:family:19",
       "label": "Rea"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:15-1901",
+     "id": "clarcam:beat:familycensus:19-1901",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-15",
+     "chapter": "clarcam:ch:family-19",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -4534,14 +4955,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:15:1901"
+      "open_card": "clarcam:familycensus:19:1901"
      },
      "caption": "Clarcam had one Rea household in 1901, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:15:1901"
+       "clarcam:familycensus:19:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4575,20 +4996,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:15",
+      "id": "clarcam:family:19",
       "label": "Rea"
      }
     }
    ]
   },
   {
-   "id": "clarcam:ch:family-16",
+   "id": "clarcam:ch:family-21",
    "title": "The Taylor family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:16",
+     "id": "clarcam:beat:familyhead:21",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-16",
+     "chapter": "clarcam:ch:family-21",
      "time": {
       "label": "The Taylor family",
       "iso": "1901",
@@ -4605,14 +5026,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:16"
+      "open_card": "clarcam:familypresence:21"
      },
      "caption": "The Taylor family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:16"
+       "clarcam:familypresence:21"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4620,14 +5041,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:16",
+      "id": "clarcam:family:21",
       "label": "Taylor"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:16-1901",
+     "id": "clarcam:beat:familycensus:21-1901",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-16",
+     "chapter": "clarcam:ch:family-21",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -4644,14 +5065,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:16:1901"
+      "open_card": "clarcam:familycensus:21:1901"
      },
      "caption": "Clarcam had one Taylor household in 1901, headed by Samuel.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:16:1901"
+       "clarcam:familycensus:21:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4673,20 +5094,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:16",
+      "id": "clarcam:family:21",
       "label": "Taylor"
      }
     }
    ]
   },
   {
-   "id": "clarcam:ch:family-17",
+   "id": "clarcam:ch:family-22",
    "title": "The Wray family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:17",
+     "id": "clarcam:beat:familyhead:22",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-17",
+     "chapter": "clarcam:ch:family-22",
      "time": {
       "label": "The Wray family",
       "iso": "1901",
@@ -4703,14 +5124,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:17"
+      "open_card": "clarcam:familypresence:22"
      },
      "caption": "The Wray family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:17"
+       "clarcam:familypresence:22"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4718,14 +5139,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:17",
+      "id": "clarcam:family:22",
       "label": "Wray"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:17-1901",
+     "id": "clarcam:beat:familycensus:22-1901",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-17",
+     "chapter": "clarcam:ch:family-22",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -4742,14 +5163,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:17:1901"
+      "open_card": "clarcam:familycensus:22:1901"
      },
      "caption": "Clarcam had one Wray household in 1901, headed by Eliza.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:17:1901"
+       "clarcam:familycensus:22:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4777,14 +5198,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:17",
+      "id": "clarcam:family:22",
       "label": "Wray"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:17-1911",
+     "id": "clarcam:beat:familycensus:22-1911",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-17",
+     "chapter": "clarcam:ch:family-22",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -4801,14 +5222,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:17:1911"
+      "open_card": "clarcam:familycensus:22:1911"
      },
      "caption": "Clarcam had one Wray household in 1911, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:17:1911"
+       "clarcam:familycensus:22:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4836,14 +5257,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:17",
+      "id": "clarcam:family:22",
       "label": "Wray"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:17-1926",
+     "id": "clarcam:beat:familycensus:22-1926",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-17",
+     "chapter": "clarcam:ch:family-22",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -4860,14 +5281,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:17:1926"
+      "open_card": "clarcam:familycensus:22:1926"
      },
      "caption": "Clarcam had one Wray household in 1926, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:17:1926"
+       "clarcam:familycensus:22:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -4907,7 +5328,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:17",
+      "id": "clarcam:family:22",
       "label": "Wray"
      }
     }
@@ -5116,13 +5537,13 @@
    ]
   },
   {
-   "id": "clarcam:ch:family-05",
+   "id": "clarcam:ch:family-06",
    "title": "The Graham family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:05",
+     "id": "clarcam:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-05",
+     "chapter": "clarcam:ch:family-06",
      "time": {
       "label": "The Graham family",
       "iso": "1926",
@@ -5139,14 +5560,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:05"
+      "open_card": "clarcam:familypresence:06"
      },
      "caption": "The Graham family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:05"
+       "clarcam:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -5154,14 +5575,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:05",
+      "id": "clarcam:family:06",
       "label": "Graham"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:05-1926",
+     "id": "clarcam:beat:familycensus:06-1926",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-05",
+     "chapter": "clarcam:ch:family-06",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -5178,14 +5599,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:05:1926"
+      "open_card": "clarcam:familycensus:06:1926"
      },
      "caption": "Clarcam had one Graham household in 1926, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:05:1926"
+       "clarcam:familycensus:06:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -5231,20 +5652,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:05",
+      "id": "clarcam:family:06",
       "label": "Graham"
      }
     }
    ]
   },
   {
-   "id": "clarcam:ch:family-09",
+   "id": "clarcam:ch:family-11",
    "title": "The Mac Cuinneagáin family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:09",
+     "id": "clarcam:beat:familyhead:11",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-09",
+     "chapter": "clarcam:ch:family-11",
      "time": {
       "label": "The Mac Cuinneagáin family",
       "iso": "1926",
@@ -5261,14 +5682,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:09"
+      "open_card": "clarcam:familypresence:11"
      },
      "caption": "The Mac Cuinneagáin family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:09"
+       "clarcam:familypresence:11"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -5276,14 +5697,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:09",
+      "id": "clarcam:family:11",
       "label": "Mac Cuinneagáin"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:09-1926",
+     "id": "clarcam:beat:familycensus:11-1926",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-09",
+     "chapter": "clarcam:ch:family-11",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -5300,14 +5721,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:09:1926"
+      "open_card": "clarcam:familycensus:11:1926"
      },
      "caption": "Clarcam had one Mac Cuinneagáin household in 1926, headed by Brian.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:09:1926"
+       "clarcam:familycensus:11:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -5341,20 +5762,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:09",
+      "id": "clarcam:family:11",
       "label": "Mac Cuinneagáin"
      }
     }
    ]
   },
   {
-   "id": "clarcam:ch:family-10",
+   "id": "clarcam:ch:family-12",
    "title": "The Martin family",
    "beats": [
     {
-     "id": "clarcam:beat:familyhead:10",
+     "id": "clarcam:beat:familyhead:12",
      "kind": "familyhead",
-     "chapter": "clarcam:ch:family-10",
+     "chapter": "clarcam:ch:family-12",
      "time": {
       "label": "The Martin family",
       "iso": "1926",
@@ -5371,14 +5792,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familypresence:10"
+      "open_card": "clarcam:familypresence:12"
      },
      "caption": "The Martin family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:10"
+       "clarcam:familypresence:12"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -5386,14 +5807,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "clarcam:family:10",
+      "id": "clarcam:family:12",
       "label": "Martin"
      }
     },
     {
-     "id": "clarcam:beat:familycensus:10-1926",
+     "id": "clarcam:beat:familycensus:12-1926",
      "kind": "familycensus",
-     "chapter": "clarcam:ch:family-10",
+     "chapter": "clarcam:ch:family-12",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -5410,14 +5831,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "clarcam:familycensus:10:1926"
+      "open_card": "clarcam:familycensus:12:1926"
      },
      "caption": "Clarcam had one Martin household in 1926, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familycensus:10:1926"
+       "clarcam:familycensus:12:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -5445,7 +5866,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "clarcam:family:10",
+      "id": "clarcam:family:12",
       "label": "Martin"
      }
     }
