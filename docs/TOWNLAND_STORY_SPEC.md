@@ -81,6 +81,7 @@ Privacy: baptisms must be 100 or more years old; census returns to 1926 are publ
 - A caption card has no year title. A family's name and the townland's name remain.
 - A head of household, or a group of census dots, opens that household: relation to head, name and age.
 - `#beat=<id>` opens that moment. Arrows, swipe and Escape work.
+- A family listed in a townland's transcribed Griffith's has a card for it in its own thread: who is listed, the lot and valuation lines, and the printed page.
 - Reduced motion removes the zoom. Without the map library the story still works.
 - Phones first: usable at 360 px with no horizontal scroll and 48 px controls; map beside cards on desktop.
 - Photographs are shown whole, never cropped, and images have alt text.

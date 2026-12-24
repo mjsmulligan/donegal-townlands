@@ -100,6 +100,23 @@ def _census(base):
     return bt.read_census(base)
 
 
+def valuation_event(name, i, fams, spellings):
+    """The family's own lines of our Griffith's transcription (lot, name, valuation and printed page), or None when
+    the townland has no complete transcription or none of its occupiers bears the name."""
+    rows = [r for r in gv.occupiers(name, build.case_dir(name, build.ROOT).parent.parent)
+            if vr.key(_occupier(re.sub(r',? (sen|jun)\.$', '', r['occ']))['surname']) in spellings]
+    if not rows:
+        return None
+    return {'id': f'{name.lower()}:familyvaluation:{i:02d}', 'type': 'family_valuation', 'milestone': False,
+            'date': {'kind': 'range', 'label': 'The 1850s', 'iso': '1850/1859'}, 'sort': '1855-07-01',
+            'approximate_sort': True, 'title': f'The {" and ".join(fams)} family in Griffith\'s Valuation',
+            'text': f'The {" and ".join(fams)} family are listed in Griffith\'s Valuation.', 'people': [], 'media': [],
+            'family': f'{name.lower()}:family:{i:02d}', 'rows': rows,
+            'association': {'basis': 'census_surname', 'label': CERTAINTY_NOTE},
+            'source': {'label': "Griffith's Valuation, our transcription of the printed page", 'url': '',
+                       'reference': 'data/source/griffiths/printed'}}
+
+
 def _top(counter, n=3):
     return [k for k, _ in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0].casefold()))[:n]]
 
@@ -266,7 +283,8 @@ def _thread(name, i, fams, caption, sort, census, estate, grif, labels, covers=(
     presence = _presence(name, i, fams, years) if years else None
     return {'id': fid, 'label': ' and '.join(fams), 'presence': presence, 'labels': fams, 'start_sort': f'{min(years)}-01-01' if years else sort,
             'span': (max(years) - min(years)) if years else 0, 'sources': sources, 'households': houses,
-            'events': events, 'spellings': sorted(every), 'caption': caption, 'covers': list(covers),
+            'events': events, 'valuation': valuation_event(name, i, fams, every),
+            'spellings': sorted(every), 'caption': caption, 'covers': list(covers),
             'census_facts': census_facts(fams, census, labels)}
 
 

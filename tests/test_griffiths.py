@@ -60,3 +60,16 @@ def test_every_complete_townland_has_rows():
     with (FOLDER / 'coverage.csv').open(encoding='utf-8') as f:
         for r in csv.DictReader(f):
             assert bool(gv.load(r['townland'])) == (r['complete'] == 'yes')
+
+
+def test_a_family_card_holds_only_that_family_and_their_page():
+    from tools import build_story as bd, story_families as sf
+    ev = sf.valuation_event('birchhill', 1, ['McGinty'], {sf.vr.key('McGinty')})
+    assert ev['rows'] and all(r['occ'].endswith('McGinty') for r in ev['rows'])
+    thread = {'id': 'birchhill:family:01', 'key': 'family-01', 'valuation': ev}
+    place = {'townland': 'birchhill', 'name': 'Birchhill'}
+    pages = ['sources/griffiths/griffiths-donegal-p094-birchhill.jpg', 'sources/griffiths/griffiths-donegal-p096-clogher.jpg']
+    beat, = bd.family_valuation_beat(thread, place, pages)
+    assert beat['media'] == pages[:1]
+    assert [r['ref'] for r in beat['transcript']['rows']] == [r['lot'] for r in ev['rows']]
+    assert sf.valuation_event('birchhill', 1, ['Nobody'], {'nobody'}) is None
