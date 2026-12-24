@@ -14,9 +14,9 @@ Building never deletes a page and never changes a case folder. docs/index.html i
 hand (its layout is engine/index.html). To rebuild everything: python tools/build_story.py --all, then this."""
 import collections, csv, datetime, html as htmllib, json, re, shutil, sys, pathlib
 try:
-    from tools import media, variants_reference
+    from tools import media, variants_reference, griffiths as gv
 except ImportError:                  # run as a script: python tools/build.py
-    import media, variants_reference
+    import media, variants_reference, griffiths as gv
 try:
     from tools import parishes as parish_layers
 except ImportError:
@@ -232,9 +232,7 @@ def case_summary(base, label, today=None, settlement=False):
     if held:
         out.append(('Census', ', '.join('%s (%d %s)' % (y, n, 'person' if n == 1 else 'people') if i == 0
                                         else '%s (%d)' % (y, n) for i, (y, n) in enumerate(held))))
-    rows = 0
-    if (base / 'content.json').is_file():
-        rows = len((load(base / 'content.json').get('griffiths') or {}).get('rows') or [])
+    rows = len(gv.occupiers(base.name, base.parent.parent))
     if rows:
         out.append(("Griffith's Valuation", '%d entries transcribed' % rows))
     elif (rec / 'griffiths_index.json').is_file():

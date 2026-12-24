@@ -1,0 +1,51 @@
+"""Tests for tools/griffiths.py and the transcriptions it reads."""
+import csv
+from tools import griffiths as gv
+
+FOLDER = gv.ROOT / 'data/source/griffiths/printed'
+
+
+def pence(townland, column):
+    n = 0
+    for page in FOLDER.glob(f'{townland}_valuation_page*.csv'):
+        for r in gv._read(page):
+            l, s, d = (r[f'{column}_{u}'] for u in 'lsd')
+            if l and l != 'nil':
+                n += int(l) * 240 + int(s or 0) * 12 + int(d or 0)
+    return n
+
+
+def test_totals_add_to_the_printed_page():
+    for townland, printed in (('clogher', (112, 14)), ('cullionboy', (93, 7)),
+                              ('druminnin', (96, 10)), ('mullanalamphry', (59, 17)),
+                              ('birchhill', (89, 5)), ('corveen', (90, 0)),
+                              ('tinnycahil', (58, 5)), ('finnabanes', (70, 2)),
+                              ('carnbeagh-north', (37, 15)), ('carnbeagh-south', (28, 10))):
+        assert pence(townland, 'total') == printed[0] * 240 + printed[1] * 12, townland
+
+
+def test_a_part_page_is_not_used(tmp_path):
+    folder = tmp_path / 'data/source/griffiths/printed'
+    folder.mkdir(parents=True)
+    (folder / 'coverage.csv').write_text('townland,parish,pages,complete,notes\nalpha,Donegal,1,no,\n')
+    assert gv.load('alpha', tmp_path) is None
+
+
+def test_bracketed_lines_are_one_row_and_two_names_are_two():
+    rows = gv.load('druminnin')['rows']
+    assert [r['lot'] for r in rows if r['occ'] == 'Michael Cassidy'] == ['4 to 6']
+    thomas = gv.load('mullanalamphry')['rows'][:2]
+    assert [r['occ'] for r in thomas] == ['Michael Thomas', 'Philip Thomas']
+    assert all(r['total'].endswith('shared') for r in thomas)
+
+
+def test_shared_land_is_listed_with_each_holder():
+    lots = {r['occ']: r['lot'] for r in gv.load('finnabanes')['rows']}
+    assert lots['Margaret Rea'] == '4, 5, 6, 7, 4b'
+    assert lots['Danl. McRuddin, jun.'] == '20, 21, 22, 21b'
+
+
+def test_every_complete_townland_has_rows():
+    with (FOLDER / 'coverage.csv').open(encoding='utf-8') as f:
+        for r in csv.DictReader(f):
+            assert bool(gv.load(r['townland'])) == (r['complete'] == 'yes')

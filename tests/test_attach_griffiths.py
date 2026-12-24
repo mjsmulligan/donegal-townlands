@@ -111,22 +111,25 @@ class AttachTests(unittest.TestCase):
         self.assertEqual(n, 1)
         self.assertFalse((self.root / "townlands" / "testland").exists())
 
+    def transcribe(self, *names):
+        folder = self.root / "data" / "source" / "griffiths" / "printed"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "coverage.csv").write_text("townland,parish,pages,complete,notes\ntestland,Donegal,1,yes,\n")
+        (folder / "testland_valuation_page001.csv").write_text(
+            "plot_as_printed,letter_as_printed,occupier_as_printed,total_group,total_l,total_s,total_d\n"
+            + "".join("%d,,%s,,1,0,0\n" % (i, n) for i, n in enumerate(names, 1)))
+
     def test_match_pairs_by_order_and_ignores_nicknames(self):
         self.write_index()
-        authored = {"griffiths": {"rows": [{"lot": "1", "occ": "Mary Doherty"}, {"lot": "2", "occ": "Edw. McCool (Wee)"},
-                                           {"lot": "3", "occ": "Edwd. McCool (Long)"}]}}
-        (self.root / "townlands" / "testland" / "content.json").write_text(json.dumps(authored))
-        before = (self.root / "townlands" / "testland" / "content.json").read_text()
+        self.transcribe("Mary Doherty", "Edw. McCool (Wee)", "Edwd. McCool (Long)")
         n, _ = self.run_it()
         m = json.loads((self.root / "townlands" / "testland" / "records" / "griffiths_match.json").read_text())
         self.assertEqual(n, 1)                      # Edward vs Edw. is a real difference, reported
         self.assertEqual([p["names_agree"] for p in m["pairs"]], [True, True, False])
-        self.assertEqual((self.root / "townlands" / "testland" / "content.json").read_text(), before)
 
     def test_extra_rows_on_either_side_are_problems(self):
         self.write_index()
-        authored = {"griffiths": {"rows": [{"occ": "Mary Doherty"}]}}
-        (self.root / "townlands" / "testland" / "content.json").write_text(json.dumps(authored))
+        self.transcribe("Mary Doherty")
         n, out = self.run_it()
         self.assertEqual(n, 2)
 

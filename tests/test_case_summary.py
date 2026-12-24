@@ -30,8 +30,9 @@ class CaseSummaryTests(unittest.TestCase):
             json.dumps({y: [person(i) for i in range(n)] for y, n in years.items()}), encoding='utf-8')
 
     def transcribed(self, n=3):
-        (self.base / 'content.json').write_text(
-            json.dumps({'griffiths': {'rows': [{'occ': 'Zzalpha'}] * n}}), encoding='utf-8')
+        patch = mock.patch.object(build.gv, 'occupiers', return_value=[{'occ': 'Zzalpha'}] * n)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def index_only(self, n=2):
         (self.base / 'records' / 'griffiths_index.json').write_text(
