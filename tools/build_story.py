@@ -297,8 +297,8 @@ def valuation_beat(ev, place, media=(), names=()):
         cap += f' The occupiers included {name_list(names)}.'
     b = beat('valuation', 'griffiths', f"{place['townland']}:ch:1850s", ev, cap, place,
              basis=ev['association']['basis'], events=[ev['id']], media=media)
-    if not media and ev.get('griffiths_rows'):
-        g = ev['griffiths_rows']       # no image: the occupiers' names scroll above the caption
+    if ev.get('griffiths_rows'):
+        g = ev['griffiths_rows']       # the occupiers' names; with a page image too, the player shows one after the other
         b['transcript'] = {'title': f"Griffith's Valuation, {town}", 'refhead': g['refhead'], 'renthead': '',
                            'rows': [{'ref': r['ref'], 'name': r['name'], 'rent': '', 'note': ''} for r in g['rows']],
                            'credit': g['credit']}

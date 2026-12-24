@@ -856,6 +856,8 @@ class EstateEventTests(unittest.TestCase):
         val = bs.valuation_beat(ev, place)
         self.assertEqual([r['name'] for r in val['transcript']['rows']], ['Zzalpha'])
         self.assertEqual(val['transcript']['renthead'], '')
+        both = bs.valuation_beat(ev, place, media=['page.jpg'])
+        self.assertEqual((both['media'], both['transcript']), (['page.jpg'], val['transcript']))
         cen = dict(census(1901, 3, 1), households=[[{'r': 'Head', 'f': 'Pat', 's': 'Zzalpha', 'a': 40}]])
         thread = {'id': 'alpha:family:01', 'key': 'zzalpha', 'label': 'Zzalpha'}
         cen['id'] = 'alpha:familycensus:zzalpha:1901'
