@@ -23,6 +23,8 @@ The name describes the source, which exists only as images. It does not describe
 11. **Disagreements stay open until resolved.** A plausible suggestion, from either reader, is not an accepted reading until it has been reviewed and the reason recorded.
 12. **Context comes before reading.** Personal-name context and geographical context are prepared before transcription begins and remain available to the primary and companion readers throughout. They apply to every entry, not only difficult ones. They help recognise plausible names and places and understand what the hand supports. They never replace the image, and context-assisted readings are flagged so they cannot later count as independent confirmation (section 3D).
 
+**Civil register images.** Every civil birth, marriage and death entry read from a supplied page is cropped to that one entry and added to `docs/media/sources/civil-registers/` as `civil-<kind>-<image_id>-<entry_no>.jpg` in the same batch as its row. Whole pages are not committed. `python tools/validate.py` checks this. Pages read before the rule, whose images are still wanted, are listed in `data/reference/civil_image_backlog.csv`; a page leaves that list when its crops are added, and no new page is added to it.
+
 ## 2. Standing rules
 
 - Lower, Middle and Upper in townland names are almost always distinct places. They are never merged or treated as variants of each other.

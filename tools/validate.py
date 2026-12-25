@@ -90,6 +90,23 @@ bad += build_story.check_repo()
 
 # Civil records (WP24): unique keys, known provenance and batch, columns as in tools/civil_records.py, 100/75/50.
 bad += civil_records.check_repo()
+# Every image-read civil entry has its own image in the media library, unless its page is on the backlog of pages read
+# before that rule. A page leaves the backlog once its images are added.
+with open(ROOT / "data/reference/civil_image_backlog.csv", newline="", encoding="utf-8") as fh:
+    backlog = {(r["record_type"], r["image_id"], n) for r in csv.DictReader(fh) for n in r["entries"].split(";")}
+for kind in ("birth", "marriage", "death"):
+    with open(ROOT / f"data/source/civil_records/{kind}s.csv", newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            image, entry = r["image_id"].strip(), r["entry_no"].strip()
+            if not (r["provenance"].startswith("image_") and image):
+                continue
+            name = f"civil-{kind}-{image}-{entry}.jpg"
+            held = (ROOT / "docs/media/sources/civil-registers" / name).is_file()
+            listed = (kind, image, entry) in backlog
+            if not held and not listed:
+                bad.append(f"{r['row_id']}: no entry image {name}; crop it into docs/media/sources/civil-registers/")
+            elif held and listed:
+                bad.append(f"civil_image_backlog.csv: {name} is now held, remove entry {entry} from the backlog")
 # Stage 2: the derived observation files equal a fresh build, and the place and batch reference files are well formed.
 bad += civil_observations.check_repo()
 bad += civil_observations.check_questions()
