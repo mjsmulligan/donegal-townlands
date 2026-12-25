@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Donegal, in Irish Dún na nGall, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Donegal and its 21 families, from 1867 to 1926.",
+     "caption": "Donegal, in Irish Dún na nGall, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Donegal and its 22 families, from 1867 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -78,7 +78,7 @@
       "stage": "map",
       "open_card": "donegal:civil:summary"
      },
-     "caption": "The civil records gathered so far name Donegal in six births and four marriages, between 1867 and 1913.",
+     "caption": "The civil records gathered so far name Donegal in six births, four marriages and one death, between 1867 and 1913.",
      "people": [],
      "media": [],
      "evidence": {
@@ -88,7 +88,7 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 7200,
+     "duration_ms": 8000,
      "audio": null,
      "transcript": {
       "title": "Civil records, Donegal",
@@ -805,6 +805,95 @@
            "alt": "Entry 220 in the civil marriage register",
            "note": "Entry 220 of the register page. Tap the image to enlarge it.",
            "credit": "Civil Marriage Register entry for Michael McDaid and Mary Anne Sharkey, January 24th 1910, Donegal district, Group Registration ID 05626438. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
+       {
+        "group": true,
+        "ref": "",
+        "name": "Deaths",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1905",
+        "name": "Margaret Cannon",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Death register, Donegal district, 1905, entry 255",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Died",
+           "name": "Sixteenth March 1905",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Donegal",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Name",
+           "name": "Margaret Cannon",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "F",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Condition",
+           "name": "Married",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Age",
+           "name": "63 years",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Occupation",
+           "name": "Farmers wife",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Cause",
+           "name": "Scirrhus of breast, 1 year, certified",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Patrick Cannon, Son of deceased, present at death, Donegal",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Tenth April 1905",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-death-04572069-255.jpg",
+           "alt": "Entry 255 in the civil death register",
+           "note": "Entry 255 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Death Register entry for Margaret Cannon, Sixteenth March 1905, Donegal district, Group Registration ID 04572069. Image courtesy of the General Register Office."
           }
          ]
         }
@@ -4407,12 +4496,173 @@
   },
   {
    "id": "donegal:ch:family-18",
-   "title": "The McDaid family",
+   "title": "The Cannon family",
    "beats": [
     {
      "id": "donegal:beat:familyhead:18",
      "kind": "familyhead",
      "chapter": "donegal:ch:family-18",
+     "time": {
+      "label": "The Cannon family",
+      "iso": "1905",
+      "sort": "1905-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:familypresence:18"
+     },
+     "caption": "The Cannon family appear in the records in 1905. The civil registers add one death, in 1905.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:familypresence:18",
+       "donegal:civil:CIV-D-donegal-1905-255:deceased"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "donegal:family:18",
+      "label": "Cannon"
+     }
+    },
+    {
+     "id": "donegal:beat:familycivil:18-1905-death-civ-d-donegal-1905-255-stated",
+     "kind": "familycivil",
+     "chapter": "donegal:ch:family-18",
+     "time": {
+      "label": "16 March 1905",
+      "iso": "1905-03-16",
+      "sort": "1905-03-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "donegal",
+      "name": "Donegal",
+      "logainm_id": "14030",
+      "lat": 54.65472,
+      "lon": -8.10177,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "donegal:civil:CIV-D-donegal-1905-255:deceased"
+     },
+     "caption": "Margaret Cannon died on 16 March 1905.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "donegal:civil:CIV-D-donegal-1905-255:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Death register, Donegal district, 1905, entry 255",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Died",
+        "name": "Sixteenth March 1905",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Name",
+        "name": "Margaret Cannon",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "F",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Condition",
+        "name": "Married",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Age",
+        "name": "63 years",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Occupation",
+        "name": "Farmers wife",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Cause",
+        "name": "Scirrhus of breast, 1 year, certified",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Patrick Cannon, Son of deceased, present at death, Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Tenth April 1905",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-death-04572069-255.jpg",
+        "alt": "Entry 255 in the civil death register",
+        "note": "Entry 255 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Death Register entry for Margaret Cannon, Sixteenth March 1905, Donegal district, Group Registration ID 04572069. Image courtesy of the General Register Office."
+       }
+      ]
+     },
+     "thread": {
+      "id": "donegal:family:18",
+      "label": "Cannon"
+     }
+    }
+   ]
+  },
+  {
+   "id": "donegal:ch:family-19",
+   "title": "The McDaid family",
+   "beats": [
+    {
+     "id": "donegal:beat:familyhead:19",
+     "kind": "familyhead",
+     "chapter": "donegal:ch:family-19",
      "time": {
       "label": "The McDaid family",
       "iso": "1910",
@@ -4429,14 +4679,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "donegal:familypresence:18"
+      "open_card": "donegal:familypresence:19"
      },
      "caption": "The McDaid family appear in the records in 1910. The civil registers add one marriage, in 1910.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:familypresence:18",
+       "donegal:familypresence:19",
        "donegal:civil:CIV-M-donegal-1910-220:groom"
       ],
       "basis": "census_surname",
@@ -4445,14 +4695,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "donegal:family:18",
+      "id": "donegal:family:19",
       "label": "McDaid"
      }
     },
     {
-     "id": "donegal:beat:familycivil:18-1910-marriage-civ-m-donegal-1910-220-stated",
+     "id": "donegal:beat:familycivil:19-1910-marriage-civ-m-donegal-1910-220-stated",
      "kind": "familycivil",
-     "chapter": "donegal:ch:family-18",
+     "chapter": "donegal:ch:family-19",
      "time": {
       "label": "January 1910",
       "iso": "1910-01",
@@ -4548,20 +4798,20 @@
       ]
      },
      "thread": {
-      "id": "donegal:family:18",
+      "id": "donegal:family:19",
       "label": "McDaid"
      }
     }
    ]
   },
   {
-   "id": "donegal:ch:family-19",
+   "id": "donegal:ch:family-20",
    "title": "The Sharkey family",
    "beats": [
     {
-     "id": "donegal:beat:familyhead:19",
+     "id": "donegal:beat:familyhead:20",
      "kind": "familyhead",
-     "chapter": "donegal:ch:family-19",
+     "chapter": "donegal:ch:family-20",
      "time": {
       "label": "The Sharkey family",
       "iso": "1910",
@@ -4578,14 +4828,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "donegal:familypresence:19"
+      "open_card": "donegal:familypresence:20"
      },
      "caption": "The Sharkey family appear in the records in 1910. The civil registers add one marriage, in 1910.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:familypresence:19",
+       "donegal:familypresence:20",
        "donegal:civil:CIV-M-donegal-1910-220:bride"
       ],
       "basis": "census_surname",
@@ -4594,14 +4844,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "donegal:family:19",
+      "id": "donegal:family:20",
       "label": "Sharkey"
      }
     },
     {
-     "id": "donegal:beat:familycivil:19-1910-marriage-civ-m-donegal-1910-220-stated",
+     "id": "donegal:beat:familycivil:20-1910-marriage-civ-m-donegal-1910-220-stated",
      "kind": "familycivil",
-     "chapter": "donegal:ch:family-19",
+     "chapter": "donegal:ch:family-20",
      "time": {
       "label": "January 1910",
       "iso": "1910-01",
@@ -4697,7 +4947,7 @@
       ]
      },
      "thread": {
-      "id": "donegal:family:19",
+      "id": "donegal:family:20",
       "label": "Sharkey"
      }
     }
@@ -4912,13 +5162,13 @@
    ]
   },
   {
-   "id": "donegal:ch:family-20",
+   "id": "donegal:ch:family-21",
    "title": "The Bogan family",
    "beats": [
     {
-     "id": "donegal:beat:familyhead:20",
+     "id": "donegal:beat:familyhead:21",
      "kind": "familyhead",
-     "chapter": "donegal:ch:family-20",
+     "chapter": "donegal:ch:family-21",
      "time": {
       "label": "The Bogan family",
       "iso": "1913",
@@ -4935,14 +5185,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "donegal:familypresence:20"
+      "open_card": "donegal:familypresence:21"
      },
      "caption": "The Bogan family appear in the records in 1913. The civil registers add one birth, in 1913.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:familypresence:20",
+       "donegal:familypresence:21",
        "donegal:civil:CIV-B-donegal-1913-276:child"
       ],
       "basis": "census_surname",
@@ -4951,14 +5201,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "donegal:family:20",
+      "id": "donegal:family:21",
       "label": "Bogan"
      }
     },
     {
-     "id": "donegal:beat:familycivil:20-1913-birth-civ-b-donegal-1913-276-stated",
+     "id": "donegal:beat:familycivil:21-1913-birth-civ-b-donegal-1913-276-stated",
      "kind": "familycivil",
-     "chapter": "donegal:ch:family-20",
+     "chapter": "donegal:ch:family-21",
      "time": {
       "label": "26 June 1913",
       "iso": "1913-06-26",
@@ -5054,20 +5304,20 @@
       ]
      },
      "thread": {
-      "id": "donegal:family:20",
+      "id": "donegal:family:21",
       "label": "Bogan"
      }
     }
    ]
   },
   {
-   "id": "donegal:ch:family-21",
+   "id": "donegal:ch:family-22",
    "title": "The Doherty family",
    "beats": [
     {
-     "id": "donegal:beat:familyhead:21",
+     "id": "donegal:beat:familyhead:22",
      "kind": "familyhead",
-     "chapter": "donegal:ch:family-21",
+     "chapter": "donegal:ch:family-22",
      "time": {
       "label": "The Doherty family",
       "iso": "1913",
@@ -5084,14 +5334,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "donegal:familypresence:21"
+      "open_card": "donegal:familypresence:22"
      },
      "caption": "The Doherty family appear in the records in 1913. The civil registers add one birth, in 1913.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "donegal:familypresence:21",
+       "donegal:familypresence:22",
        "donegal:civil:CIV-B-donegal-1913-277:child"
       ],
       "basis": "census_surname",
@@ -5100,14 +5350,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "donegal:family:21",
+      "id": "donegal:family:22",
       "label": "Doherty"
      }
     },
     {
-     "id": "donegal:beat:familycivil:21-1913-birth-civ-b-donegal-1913-277-stated",
+     "id": "donegal:beat:familycivil:22-1913-birth-civ-b-donegal-1913-277-stated",
      "kind": "familycivil",
-     "chapter": "donegal:ch:family-21",
+     "chapter": "donegal:ch:family-22",
      "time": {
       "label": "3 August 1913",
       "iso": "1913-08-03",
@@ -5203,7 +5453,7 @@
       ]
      },
      "thread": {
-      "id": "donegal:family:21",
+      "id": "donegal:family:22",
       "label": "Doherty"
      }
     }

@@ -54,7 +54,7 @@ each cell as the study gives it, quotes the study's own row in `comment`, and st
 surname spelling goes through data/reference/surname_variants.csv only after the user agrees it.
 
 Open items. (1) The number printed top right of an image appears to identify it (the 1930 death page prints 04332987,
-the 1878 marriage page 06058320) and is treated as image_id; the user has still to confirm it. (2) How irishgenealogy.ie
+the 1878 marriage page 08058320) and is treated as image_id; the user has still to confirm it. (2) How irishgenealogy.ie
 page copies are to be loaded in bulk. (3) A study's "Donegal district" is provisionally taken as the union
 (agreed with the user on 2026-12-21); no district is written on those study rows.
 
