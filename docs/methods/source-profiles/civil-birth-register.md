@@ -9,7 +9,7 @@ The civil marriage profile (`civil-marriage-register.md`) sets out the shared pa
 | Question | Answer |
 |---|---|
 | Source name and holder | The registrar's register of births for each registrar's district (General Register Office, Ireland), read as a certified copy of one register page, from irishgenealogy.ie or an image supplied by the user |
-| Reference number and image address pattern | `image_id` is the number printed at the top of the page (eight digits, for example 02258546). One image holds about ten entries. A record page address goes in `source_url` for a `site_transcript`. Images are supplied by the user; the page image is published (see Credit and publishing) |
+| Reference number and image address pattern | `image_id` is the number printed at the top of the page (eight digits, for example 02258546). One image holds about ten entries. A record page address goes in `source_url` for a `site_transcript`. Images are supplied by the user; an image of each entry is published, not the whole page (see Credit and publishing) |
 | Date range and pages supplied | Civil registration of births began in 1864. Image-read rows so far are 1867 and 1868. Study-note rows (the McCadden study) have provisional IDs |
 | Pages missing or not supplied | Not tracked by page. `batches.csv` records what each session read. A search is not a conclusion |
 | Unit of record | One birth entry: one printed row across the page |
@@ -111,5 +111,7 @@ As for marriages, through `tools/civil_add.py` with `kind` set to `birth`. An im
 | 02285472 | Laghey 1867, page 47, entries 431 to 440 | Places that needed the user's local knowledge (Ought for Oughtnadrin, Ballykillowen, Aghadowey), a struck "Fourth" above the registration date, a margin note |
 
 ## Credit and publishing
+
+Entry images are a required intake step, as in the marriage profile's section 9: a batch is not finished without them, and `python tools/validate.py` fails on an image-read row that has none.
 
 Each record has its own image in `docs/media/sources/civil-registers/`, added in the same batch as the row: `civil-birth-<image_id>-<entry_no>.jpg` (greyscale JPEG, 1800 px wide). It joins the page heading and column headings to that one entry's row, cut from the same page. Straighten a tilted page first. Make one for every entry on a supplied page, and look at each before committing it: nothing clipped, and no other entry's writing beyond unavoidable strokes. A crop that attaches to a townland has a row in that folder's `media.csv` naming those townlands. Credit: "Image courtesy of the General Register Office" (credit key `gro`). Then rebuild the stories and run `python tools/validate.py`.
