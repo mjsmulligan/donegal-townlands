@@ -93,6 +93,132 @@
    ]
   },
   {
+   "id": "glasbolie:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "glasbolie:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "glasbolie:ch:civil",
+     "time": {
+      "label": "1867",
+      "iso": "1867",
+      "sort": "1867-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "glasbolie",
+      "name": "Glasbolie",
+      "logainm_id": "13786",
+      "lat": 54.554677,
+      "lon": -8.153732,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "glasbolie:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Glasbolie in one marriage, in 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "glasbolie:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Civil records, Glasbolie",
+      "refhead": "Year",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Marriages",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1867",
+        "name": "Michael McCafferty and Mary McGinley",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Marriage register, Laghey district, 1867, entry 43",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Married",
+           "name": "22 January 1867",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Chapel",
+           "name": "St Brigid, Ballintra",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Groom",
+           "name": "Michael McCafferty, age Full age, Widower, Farmer, Glasbolly",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Groom's father",
+           "name": "Francis McCafferty, Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Bride",
+           "name": "Mary McGinley, age Full age, Spinster, Trummon",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Bride's father",
+           "name": "Hugh McGinley, Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Married by",
+           "name": "John Ward, P.P.",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Witnesses",
+           "name": "James McGonigle and Michael Walsh",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-marriage-08221206-43.jpg",
+           "alt": "Entry 43 in the civil marriage register",
+           "note": "Entry 43 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Marriage Register entry for Michael McCafferty and Mary McGinley, 22 January 1867, Laghey district, Group Registration ID 08221206. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       }
+      ],
+      "credit": "Tap a name to see the record. Civil Records, irishgenealogy.ie."
+     }
+    }
+   ]
+  },
+  {
    "id": "glasbolie:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -3817,18 +3943,122 @@
       "stage": "map",
       "open_card": "glasbolie:familypresence:16"
      },
-     "caption": "The McCaffrey family appear in the records from 1867 to 1901.",
+     "caption": "The McCaffrey family appear in the records from 1867 to 1901. The civil registers add one marriage, in 1867.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "glasbolie:familypresence:16"
+       "glasbolie:familypresence:16",
+       "glasbolie:civil:CIV-M-laghey-1867-043:groom"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "glasbolie:family:16",
+      "label": "McCaffrey"
+     }
+    },
+    {
+     "id": "glasbolie:beat:familycivil:16-1867-marriage-civ-m-laghey-1867-043-stated",
+     "kind": "familycivil",
+     "chapter": "glasbolie:ch:family-16",
+     "time": {
+      "label": "22 January 1867",
+      "iso": "1867-01-22",
+      "sort": "1867-01-22",
+      "approximate": false
+     },
+     "place": {
+      "townland": "glasbolie",
+      "name": "Glasbolie",
+      "logainm_id": "13786",
+      "lat": 54.554677,
+      "lon": -8.153732,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "glasbolie:civil:CIV-M-laghey-1867-043:groom"
+     },
+     "caption": "Michael McCafferty married Mary McGinley on 22 January 1867.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "glasbolie:civil:CIV-M-laghey-1867-043:groom"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Laghey district, 1867, entry 43",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "22 January 1867",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "St Brigid, Ballintra",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Michael McCafferty, age Full age, Widower, Farmer, Glasbolly",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "Francis McCafferty, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Mary McGinley, age Full age, Spinster, Trummon",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Hugh McGinley, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "John Ward, P.P.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "James McGonigle and Michael Walsh",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-marriage-08221206-43.jpg",
+        "alt": "Entry 43 in the civil marriage register",
+        "note": "Entry 43 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Marriage Register entry for Michael McCafferty and Mary McGinley, 22 January 1867, Laghey district, Group Registration ID 08221206. Image courtesy of the General Register Office."
+       }
+      ]
+     },
      "thread": {
       "id": "glasbolie:family:16",
       "label": "McCaffrey"
