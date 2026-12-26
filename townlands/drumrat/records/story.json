@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumrat",
  "span": {
-  "from": "1901",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,113 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumrat, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumrat and its six families, from 1901 to 1926.",
+     "caption": "Drumrat, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumrat and its eight families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumrat:census:1901",
+       "drumrat:valuation:griffiths",
        "drumrat:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 10400,
+     "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumrat:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "drumrat:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "drumrat:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:valuation:griffiths"
+     },
+     "caption": "Griffith's Valuation listed the land and its occupiers in the 1850s. Here, 6 plots are numbered for Drumrat. The occupiers included Hammond, Dillon and Spence.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p097-meenabrock+keadew-upper+clarcarricknagun+drumrat.jpg",
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumrat:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumrat",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1A, 1B",
+        "name": "William Hammond",
+        "rent": "£19 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "James Hammond",
+        "rent": "£6 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Hugh Hammond",
+        "rent": "£12 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "James Hammond",
+        "rent": "£2 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "Hugh Hammond",
+        "rent": "£2 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "John H. Dillon",
+        "rent": "£10 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6A a B, 6b, 6c",
+        "name": "Jacob Spence",
+        "rent": "£77 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -349,6 +443,189 @@
    ]
   },
   {
+   "id": "drumrat:ch:family-04",
+   "title": "The Hammond family",
+   "beats": [
+    {
+     "id": "drumrat:beat:familyhead:04",
+     "kind": "familyhead",
+     "chapter": "drumrat:ch:family-04",
+     "time": {
+      "label": "The Hammond family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familypresence:04"
+     },
+     "caption": "The Hammond family appear in the records from 1855 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumrat:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "drumrat:family:04",
+      "label": "Hammond"
+     }
+    },
+    {
+     "id": "drumrat:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "drumrat:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists William Hammond, James Hammond and Hugh Hammond in Drumrat.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p097-meenabrock+keadew-upper+clarcarricknagun+drumrat.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumrat:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5800,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumrat",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1A, 1B",
+        "name": "William Hammond",
+        "rent": "£19 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "James Hammond",
+        "rent": "£6 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Hugh Hammond",
+        "rent": "£12 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "James Hammond",
+        "rent": "£2 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "Hugh Hammond",
+        "rent": "£2 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "drumrat:family:04",
+      "label": "Hammond"
+     }
+    },
+    {
+     "id": "drumrat:beat:familycensus:04-1911",
+     "kind": "familycensus",
+     "chapter": "drumrat:ch:family-04",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familycensus:04:1911"
+     },
+     "caption": "Drumrat had one Hammond household in 1911, headed by Andrew.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumrat:familycensus:04:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Drumrat",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Andrew Hammond",
+        "rent": "76",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Elizabeth Hammond",
+        "rent": "70",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumrat:family:04",
+      "label": "Hammond"
+     }
+    }
+   ]
+  },
+  {
    "id": "drumrat:ch:family-01",
    "title": "The Cairney family",
    "beats": [
@@ -489,6 +766,310 @@
    ]
   },
   {
+   "id": "drumrat:ch:family-03",
+   "title": "The Dillon family",
+   "beats": [
+    {
+     "id": "drumrat:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "drumrat:ch:family-03",
+     "time": {
+      "label": "The Dillon family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familypresence:03"
+     },
+     "caption": "The Dillon family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumrat:familypresence:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumrat:family:03",
+      "label": "Dillon"
+     }
+    },
+    {
+     "id": "drumrat:beat:familyvaluation:03",
+     "kind": "familyvaluation",
+     "chapter": "drumrat:ch:family-03",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familyvaluation:03"
+     },
+     "caption": "Griffith's Valuation lists John H. Dillon in Drumrat.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumrat:familyvaluation:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumrat",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "5",
+        "name": "John H. Dillon",
+        "rent": "£10 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "drumrat:family:03",
+      "label": "Dillon"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumrat:ch:family-07",
+   "title": "The Spence family",
+   "beats": [
+    {
+     "id": "drumrat:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "drumrat:ch:family-07",
+     "time": {
+      "label": "The Spence family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familypresence:07"
+     },
+     "caption": "The Spence family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumrat:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumrat:family:07",
+      "label": "Spence"
+     }
+    },
+    {
+     "id": "drumrat:beat:familyvaluation:07",
+     "kind": "familyvaluation",
+     "chapter": "drumrat:ch:family-07",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familyvaluation:07"
+     },
+     "caption": "Griffith's Valuation lists Jacob Spence in Drumrat.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumrat:familyvaluation:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumrat",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "6A a B, 6b, 6c",
+        "name": "Jacob Spence",
+        "rent": "£77 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "drumrat:family:07",
+      "label": "Spence"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumrat:ch:family-05",
+   "title": "The Hannond family",
+   "beats": [
+    {
+     "id": "drumrat:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "drumrat:ch:family-05",
+     "time": {
+      "label": "The Hannond family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familypresence:05"
+     },
+     "caption": "The Hannond family appear in the records in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumrat:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumrat:family:05",
+      "label": "Hannond"
+     }
+    },
+    {
+     "id": "drumrat:beat:familycensus:05-1901",
+     "kind": "familycensus",
+     "chapter": "drumrat:ch:family-05",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumrat",
+      "name": "Drumrat",
+      "logainm_id": "14035",
+      "lat": 54.652197,
+      "lon": -8.088743,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumrat:familycensus:05:1901"
+     },
+     "caption": "Drumrat had one Hannond household in 1901, headed by Andrew.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumrat:familycensus:05:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Drumrat",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Andrew Hannond",
+        "rent": "56",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Eliza Hannond",
+        "rent": "46",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumrat:family:05",
+      "label": "Hannond"
+     }
+    }
+   ]
+  },
+  {
    "id": "drumrat:ch:family-02",
    "title": "The Devenny family",
    "beats": [
@@ -587,221 +1168,13 @@
    ]
   },
   {
-   "id": "drumrat:ch:family-04",
-   "title": "The Hannond family",
-   "beats": [
-    {
-     "id": "drumrat:beat:familyhead:04",
-     "kind": "familyhead",
-     "chapter": "drumrat:ch:family-04",
-     "time": {
-      "label": "The Hannond family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumrat",
-      "name": "Drumrat",
-      "logainm_id": "14035",
-      "lat": 54.652197,
-      "lon": -8.088743,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumrat:familypresence:04"
-     },
-     "caption": "The Hannond family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumrat:familypresence:04"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "drumrat:family:04",
-      "label": "Hannond"
-     }
-    },
-    {
-     "id": "drumrat:beat:familycensus:04-1901",
-     "kind": "familycensus",
-     "chapter": "drumrat:ch:family-04",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumrat",
-      "name": "Drumrat",
-      "logainm_id": "14035",
-      "lat": 54.652197,
-      "lon": -8.088743,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumrat:familycensus:04:1901"
-     },
-     "caption": "Drumrat had one Hannond household in 1901, headed by Andrew.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumrat:familycensus:04:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Drumrat",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Andrew Hannond",
-        "rent": "56",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Eliza Hannond",
-        "rent": "46",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "drumrat:family:04",
-      "label": "Hannond"
-     }
-    }
-   ]
-  },
-  {
-   "id": "drumrat:ch:family-03",
-   "title": "The Hammond family",
-   "beats": [
-    {
-     "id": "drumrat:beat:familyhead:03",
-     "kind": "familyhead",
-     "chapter": "drumrat:ch:family-03",
-     "time": {
-      "label": "The Hammond family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumrat",
-      "name": "Drumrat",
-      "logainm_id": "14035",
-      "lat": 54.652197,
-      "lon": -8.088743,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumrat:familypresence:03"
-     },
-     "caption": "The Hammond family appear in the records in 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumrat:familypresence:03"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "drumrat:family:03",
-      "label": "Hammond"
-     }
-    },
-    {
-     "id": "drumrat:beat:familycensus:03-1911",
-     "kind": "familycensus",
-     "chapter": "drumrat:ch:family-03",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumrat",
-      "name": "Drumrat",
-      "logainm_id": "14035",
-      "lat": 54.652197,
-      "lon": -8.088743,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumrat:familycensus:03:1911"
-     },
-     "caption": "Drumrat had one Hammond household in 1911, headed by Andrew.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumrat:familycensus:03:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Drumrat",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Andrew Hammond",
-        "rent": "76",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Elizabeth Hammond",
-        "rent": "70",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "drumrat:family:03",
-      "label": "Hammond"
-     }
-    }
-   ]
-  },
-  {
-   "id": "drumrat:ch:family-05",
+   "id": "drumrat:ch:family-06",
    "title": "The McCormick family",
    "beats": [
     {
-     "id": "drumrat:beat:familyhead:05",
+     "id": "drumrat:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "drumrat:ch:family-05",
+     "chapter": "drumrat:ch:family-06",
      "time": {
       "label": "The McCormick family",
       "iso": "1926",
@@ -818,14 +1191,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumrat:familypresence:05"
+      "open_card": "drumrat:familypresence:06"
      },
      "caption": "The McCormick family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumrat:familypresence:05"
+       "drumrat:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -833,14 +1206,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumrat:family:05",
+      "id": "drumrat:family:06",
       "label": "McCormick"
      }
     },
     {
-     "id": "drumrat:beat:familycensus:05-1926",
+     "id": "drumrat:beat:familycensus:06-1926",
      "kind": "familycensus",
-     "chapter": "drumrat:ch:family-05",
+     "chapter": "drumrat:ch:family-06",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -857,14 +1230,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumrat:familycensus:05:1926"
+      "open_card": "drumrat:familycensus:06:1926"
      },
      "caption": "Drumrat had one McCormick household in 1926, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumrat:familycensus:05:1926"
+       "drumrat:familycensus:06:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -898,20 +1271,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumrat:family:05",
+      "id": "drumrat:family:06",
       "label": "McCormick"
      }
     }
    ]
   },
   {
-   "id": "drumrat:ch:family-06",
+   "id": "drumrat:ch:family-08",
    "title": "The Walker family",
    "beats": [
     {
-     "id": "drumrat:beat:familyhead:06",
+     "id": "drumrat:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "drumrat:ch:family-06",
+     "chapter": "drumrat:ch:family-08",
      "time": {
       "label": "The Walker family",
       "iso": "1926",
@@ -928,14 +1301,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumrat:familypresence:06"
+      "open_card": "drumrat:familypresence:08"
      },
      "caption": "The Walker family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumrat:familypresence:06"
+       "drumrat:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -943,14 +1316,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumrat:family:06",
+      "id": "drumrat:family:08",
       "label": "Walker"
      }
     },
     {
-     "id": "drumrat:beat:familycensus:06-1926",
+     "id": "drumrat:beat:familycensus:08-1926",
      "kind": "familycensus",
-     "chapter": "drumrat:ch:family-06",
+     "chapter": "drumrat:ch:family-08",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -967,14 +1340,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumrat:familycensus:06:1926"
+      "open_card": "drumrat:familycensus:08:1926"
      },
      "caption": "Drumrat had one Walker household in 1926, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumrat:familycensus:06:1926"
+       "drumrat:familycensus:08:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1020,7 +1393,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumrat:family:06",
+      "id": "drumrat:family:08",
       "label": "Walker"
      }
     }

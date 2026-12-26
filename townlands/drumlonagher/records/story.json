@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumlonagher",
  "span": {
-  "from": "1901",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,118 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumlonagher, in Irish Droim Lonachair, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumlonagher and its fourteen families, from 1901 to 1926.",
+     "caption": "Drumlonagher, in Irish Droim Lonachair, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Drumlonagher and its sixteen families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:census:1901",
+       "drumlonagher:valuation:griffiths",
        "drumlonagher:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 12000,
+     "duration_ms": 12400,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumlonagher:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "drumlonagher:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "drumlonagher:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:valuation:griffiths"
+     },
+     "caption": "In the 1850s the land was valued and its occupiers listed. In all, 7 plots are numbered for Drumlonagher. The occupiers included Gallagher, Dillon and Hanna.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumlonagher:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumlonagher",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "James Gallagher",
+        "rent": "£6 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "William Gallagher",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Bridget Gallagher",
+        "rent": "£3 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "James Stevenson",
+        "rent": "£9 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "John Hanna",
+        "rent": "£7 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6a",
+        "name": "John H. Dillon",
+        "rent": "£57 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6b",
+        "name": "John McGinty",
+        "rent": "£0 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7",
+        "name": "Anthony McLoone",
+        "rent": "£64 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -919,17 +1018,17 @@
    ]
   },
   {
-   "id": "drumlonagher:ch:family-12",
-   "title": "The Stevenson family",
+   "id": "drumlonagher:ch:family-06",
+   "title": "The Hanna family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:12",
+     "id": "drumlonagher:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-12",
+     "chapter": "drumlonagher:ch:family-06",
      "time": {
-      "label": "The Stevenson family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The Hanna family",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -942,14 +1041,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:12"
+      "open_card": "drumlonagher:familypresence:06"
      },
-     "caption": "The Stevenson family appear in the records from 1901 to 1926.",
+     "caption": "The Hanna family appear in the records from 1855 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:12"
+       "drumlonagher:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -957,14 +1056,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:12",
-      "label": "Stevenson"
+      "id": "drumlonagher:family:06",
+      "label": "Hanna"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:12-1901",
+     "id": "drumlonagher:beat:familyvaluation:06",
+     "kind": "familyvaluation",
+     "chapter": "drumlonagher:ch:family-06",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familyvaluation:06"
+     },
+     "caption": "Griffith's Valuation lists John Hanna in Drumlonagher.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumlonagher:familyvaluation:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumlonagher",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "5",
+        "name": "John Hanna",
+        "rent": "£7 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "drumlonagher:family:06",
+      "label": "Hanna"
+     }
+    },
+    {
+     "id": "drumlonagher:beat:familycensus:06-1901",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-12",
+     "chapter": "drumlonagher:ch:family-06",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -981,14 +1135,292 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:12:1901"
+      "open_card": "drumlonagher:familycensus:06:1901"
+     },
+     "caption": "Drumlonagher had one Hanna household in 1901, headed by George.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumlonagher:familycensus:06:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Drumlonagher",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "George Hanna",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William Hanna",
+        "rent": "27",
+        "note": ""
+       },
+       {
+        "ref": "Son's Wife",
+        "name": "Rebecca Hanna",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "George Hanna",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "John Hanna",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumlonagher:family:06",
+      "label": "Hanna"
+     }
+    },
+    {
+     "id": "drumlonagher:beat:familycensus:06-1911",
+     "kind": "familycensus",
+     "chapter": "drumlonagher:ch:family-06",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familycensus:06:1911"
+     },
+     "caption": "Drumlonagher had one Hanna household in 1911, headed by George.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumlonagher:familycensus:06:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Drumlonagher",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "George Hanna",
+        "rent": "83",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William Hanna",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Daughter in Law",
+        "name": "Rebecca Hanna",
+        "rent": "32",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "George Hanna",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "John Hanna",
+        "rent": "10",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Joseph Hanna",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Elizabeth Hanna",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "William Hanna",
+        "rent": "4",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Samuel Hanna",
+        "rent": "2",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumlonagher:family:06",
+      "label": "Hanna"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumlonagher:ch:family-14",
+   "title": "The Stevenson family",
+   "beats": [
+    {
+     "id": "drumlonagher:beat:familyhead:14",
+     "kind": "familyhead",
+     "chapter": "drumlonagher:ch:family-14",
+     "time": {
+      "label": "The Stevenson family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familypresence:14"
+     },
+     "caption": "The Stevenson family appear in the records from 1855 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumlonagher:familypresence:14"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "drumlonagher:family:14",
+      "label": "Stevenson"
+     }
+    },
+    {
+     "id": "drumlonagher:beat:familyvaluation:14",
+     "kind": "familyvaluation",
+     "chapter": "drumlonagher:ch:family-14",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familyvaluation:14"
+     },
+     "caption": "Griffith's Valuation lists James Stevenson in Drumlonagher.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumlonagher:familyvaluation:14"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumlonagher",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4",
+        "name": "James Stevenson",
+        "rent": "£9 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "drumlonagher:family:14",
+      "label": "Stevenson"
+     }
+    },
+    {
+     "id": "drumlonagher:beat:familycensus:14-1901",
+     "kind": "familycensus",
+     "chapter": "drumlonagher:ch:family-14",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familycensus:14:1901"
      },
      "caption": "Drumlonagher had two Stevenson households in 1901, headed by Andrew and George.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:12:1901"
+       "drumlonagher:familycensus:14:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1066,14 +1498,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:12",
+      "id": "drumlonagher:family:14",
       "label": "Stevenson"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:12-1911",
+     "id": "drumlonagher:beat:familycensus:14-1911",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-12",
+     "chapter": "drumlonagher:ch:family-14",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1090,14 +1522,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:12:1911"
+      "open_card": "drumlonagher:familycensus:14:1911"
      },
      "caption": "Drumlonagher had one Stevenson household in 1911, headed by Andrew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:12:1911"
+       "drumlonagher:familycensus:14:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1143,14 +1575,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:12",
+      "id": "drumlonagher:family:14",
       "label": "Stevenson"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:12-1926",
+     "id": "drumlonagher:beat:familycensus:14-1926",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-12",
+     "chapter": "drumlonagher:ch:family-14",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1167,14 +1599,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:12:1926"
+      "open_card": "drumlonagher:familycensus:14:1926"
      },
      "caption": "Drumlonagher had one Stevenson household in 1926, headed by Alexander.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:12:1926"
+       "drumlonagher:familycensus:14:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1208,24 +1640,24 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:12",
+      "id": "drumlonagher:family:14",
       "label": "Stevenson"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-10",
-   "title": "The McMullin family",
+   "id": "drumlonagher:ch:family-02",
+   "title": "The Dillon family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:10",
+     "id": "drumlonagher:beat:familyhead:02",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-10",
+     "chapter": "drumlonagher:ch:family-02",
      "time": {
-      "label": "The McMullin family",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "label": "The Dillon family",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1238,104 +1670,33 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:10"
+      "open_card": "drumlonagher:familypresence:02"
      },
-     "caption": "The McMullin family appear in the records from 1911 to 1926.",
+     "caption": "The Dillon family appear in the records in 1855.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:10"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "drumlonagher:family:10",
-      "label": "McMullin"
-     }
-    },
-    {
-     "id": "drumlonagher:beat:familycensus:10-1911",
-     "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-10",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumlonagher",
-      "name": "Drumlonagher",
-      "logainm_id": "14034",
-      "lat": 54.660024,
-      "lon": -8.090253,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumlonagher:familycensus:10:1911"
-     },
-     "caption": "Drumlonagher had one McMullin household in 1911, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumlonagher:familycensus:10:1911"
+       "drumlonagher:familypresence:02"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
      "duration_ms": 4000,
      "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Drumlonagher",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James McMullin",
-        "rent": "34",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Margret McMullin",
-        "rent": "25",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Eddie McMullin",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Servant",
-        "name": "Lizzie Doherty",
-        "rent": "21",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
      "thread": {
-      "id": "drumlonagher:family:10",
-      "label": "McMullin"
+      "id": "drumlonagher:family:02",
+      "label": "Dillon"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:10-1926",
-     "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-10",
+     "id": "drumlonagher:beat:familyvaluation:02",
+     "kind": "familyvaluation",
+     "chapter": "drumlonagher:ch:family-02",
      "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -1348,89 +1709,55 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:10:1926"
+      "open_card": "drumlonagher:familyvaluation:02"
      },
-     "caption": "Drumlonagher had one McMullin household in 1926, headed by James.",
+     "caption": "Griffith's Valuation lists John H. Dillon in Drumlonagher.",
      "people": [],
-     "media": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:10:1926"
+       "drumlonagher:familyvaluation:02"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4000,
+     "duration_ms": 5000,
      "audio": null,
      "transcript": {
-      "title": "Census of Ireland 1926, Drumlonagher",
-      "refhead": "Relation to head",
-      "renthead": "Age",
+      "title": "Griffith's Valuation, Drumlonagher",
+      "refhead": "Lot",
+      "renthead": "Valuation",
       "rows": [
        {
-        "ref": "Head",
-        "name": "James McMullin",
-        "rent": "49",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Maggie McMullin",
-        "rent": "40",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Eddie McMullin",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mona McMullin",
-        "rent": "14",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Alice McMullin",
-        "rent": "9",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Jack McMullin",
-        "rent": "6",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Timothy McMullin",
-        "rent": "4",
+        "ref": "6a",
+        "name": "John H. Dillon",
+        "rent": "£57 0s 0d",
         "note": ""
        }
       ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
      },
      "thread": {
-      "id": "drumlonagher:family:10",
-      "label": "McMullin"
+      "id": "drumlonagher:family:02",
+      "label": "Dillon"
      }
     }
    ]
   },
   {
    "id": "drumlonagher:ch:family-05",
-   "title": "The Hanna family",
+   "title": "The Gallagher family",
    "beats": [
     {
      "id": "drumlonagher:beat:familyhead:05",
      "kind": "familyhead",
      "chapter": "drumlonagher:ch:family-05",
      "time": {
-      "label": "The Hanna family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The Gallagher family",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1445,7 +1772,7 @@
       "stage": "map",
       "open_card": "drumlonagher:familypresence:05"
      },
-     "caption": "The Hanna family appear in the records from 1901 to 1911.",
+     "caption": "The Gallagher family appear in the records from 1855 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1459,17 +1786,17 @@
      "audio": null,
      "thread": {
       "id": "drumlonagher:family:05",
-      "label": "Hanna"
+      "label": "Gallagher"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:05-1901",
-     "kind": "familycensus",
+     "id": "drumlonagher:beat:familyvaluation:05",
+     "kind": "familyvaluation",
      "chapter": "drumlonagher:ch:family-05",
      "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -1482,61 +1809,51 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:05:1901"
+      "open_card": "drumlonagher:familyvaluation:05"
      },
-     "caption": "Drumlonagher had one Hanna household in 1901, headed by George.",
+     "caption": "Griffith's Valuation lists James Gallagher, William Gallagher and Bridget Gallagher in Drumlonagher.",
      "people": [],
-     "media": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:05:1901"
+       "drumlonagher:familyvaluation:05"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4000,
+     "duration_ms": 5800,
      "audio": null,
      "transcript": {
-      "title": "Census of Ireland 1901, Drumlonagher",
-      "refhead": "Relation to head",
-      "renthead": "Age",
+      "title": "Griffith's Valuation, Drumlonagher",
+      "refhead": "Lot",
+      "renthead": "Valuation",
       "rows": [
        {
-        "ref": "Head of Family",
-        "name": "George Hanna",
-        "rent": "72",
+        "ref": "1",
+        "name": "James Gallagher",
+        "rent": "£6 10s 0d",
         "note": ""
        },
        {
-        "ref": "Son",
-        "name": "William Hanna",
-        "rent": "27",
+        "ref": "2",
+        "name": "William Gallagher",
+        "rent": "£3 10s 0d",
         "note": ""
        },
        {
-        "ref": "Son's Wife",
-        "name": "Rebecca Hanna",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "George Hanna",
-        "rent": "2",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "John Hanna",
-        "rent": "0",
+        "ref": "3",
+        "name": "Bridget Gallagher",
+        "rent": "£3 0s 0d",
         "note": ""
        }
       ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
      },
      "thread": {
       "id": "drumlonagher:family:05",
-      "label": "Hanna"
+      "label": "Gallagher"
      }
     },
     {
@@ -1561,7 +1878,7 @@
       "stage": "map",
       "open_card": "drumlonagher:familycensus:05:1911"
      },
-     "caption": "Drumlonagher had one Hanna household in 1911, headed by George.",
+     "caption": "Drumlonagher had one Gallagher household in 1911, headed by Patrick.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1580,56 +1897,20 @@
       "rows": [
        {
         "ref": "Head of Family",
-        "name": "George Hanna",
-        "rent": "83",
+        "name": "Patrick Gallagher",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Giles Gallagher",
+        "rent": "65",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "William Hanna",
-        "rent": "39",
-        "note": ""
-       },
-       {
-        "ref": "Daughter in Law",
-        "name": "Rebecca Hanna",
-        "rent": "32",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "George Hanna",
-        "rent": "12",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "John Hanna",
-        "rent": "10",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Joseph Hanna",
-        "rent": "8",
-        "note": ""
-       },
-       {
-        "ref": "Grand Daughter",
-        "name": "Elizabeth Hanna",
-        "rent": "6",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "William Hanna",
-        "rent": "4",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Samuel Hanna",
-        "rent": "2",
+        "name": "Joseph Gallagher",
+        "rent": "17",
         "note": ""
        }
       ],
@@ -1637,23 +1918,23 @@
      },
      "thread": {
       "id": "drumlonagher:family:05",
-      "label": "Hanna"
+      "label": "Gallagher"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-08",
+   "id": "drumlonagher:ch:family-09",
    "title": "The McGinty family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:08",
+     "id": "drumlonagher:beat:familyhead:09",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-08",
+     "chapter": "drumlonagher:ch:family-09",
      "time": {
       "label": "The McGinty family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1666,14 +1947,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:08"
+      "open_card": "drumlonagher:familypresence:09"
      },
-     "caption": "The McGinty family appear in the records from 1901 to 1911.",
+     "caption": "The McGinty family appear in the records from 1855 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:08"
+       "drumlonagher:familypresence:09"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1681,14 +1962,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:08",
+      "id": "drumlonagher:family:09",
       "label": "McGinty"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:08-1901",
+     "id": "drumlonagher:beat:familyvaluation:09",
+     "kind": "familyvaluation",
+     "chapter": "drumlonagher:ch:family-09",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familyvaluation:09"
+     },
+     "caption": "Griffith's Valuation lists John McGinty in Drumlonagher.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumlonagher:familyvaluation:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumlonagher",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "6b",
+        "name": "John McGinty",
+        "rent": "£0 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "drumlonagher:family:09",
+      "label": "McGinty"
+     }
+    },
+    {
+     "id": "drumlonagher:beat:familycensus:09-1901",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-08",
+     "chapter": "drumlonagher:ch:family-09",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1705,14 +2041,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:08:1901"
+      "open_card": "drumlonagher:familycensus:09:1901"
      },
      "caption": "Drumlonagher had one McGinty household in 1901, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:08:1901"
+       "drumlonagher:familycensus:09:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1782,14 +2118,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:08",
+      "id": "drumlonagher:family:09",
       "label": "McGinty"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:08-1911",
+     "id": "drumlonagher:beat:familycensus:09-1911",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-08",
+     "chapter": "drumlonagher:ch:family-09",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1806,14 +2142,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:08:1911"
+      "open_card": "drumlonagher:familycensus:09:1911"
      },
      "caption": "Drumlonagher had one McGinty household in 1911, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:08:1911"
+       "drumlonagher:familycensus:09:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1871,20 +2207,120 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:08",
+      "id": "drumlonagher:family:09",
       "label": "McGinty"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-03",
+   "id": "drumlonagher:ch:family-11",
+   "title": "The McLoone family",
+   "beats": [
+    {
+     "id": "drumlonagher:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "drumlonagher:ch:family-11",
+     "time": {
+      "label": "The McLoone family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familypresence:11"
+     },
+     "caption": "The McLoone family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumlonagher:familypresence:11"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumlonagher:family:11",
+      "label": "McLoone"
+     }
+    },
+    {
+     "id": "drumlonagher:beat:familyvaluation:11",
+     "kind": "familyvaluation",
+     "chapter": "drumlonagher:ch:family-11",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familyvaluation:11"
+     },
+     "caption": "Griffith's Valuation lists Anthony McLoone in Drumlonagher.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p098-drumrat+drumlonagher+drumlaght+donegal.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumlonagher:familyvaluation:11"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Drumlonagher",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "7",
+        "name": "Anthony McLoone",
+        "rent": "£64 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "drumlonagher:family:11",
+      "label": "McLoone"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumlonagher:ch:family-04",
    "title": "The Furey family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:03",
+     "id": "drumlonagher:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-03",
+     "chapter": "drumlonagher:ch:family-04",
      "time": {
       "label": "The Furey family",
       "iso": "1911",
@@ -1901,14 +2337,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:03"
+      "open_card": "drumlonagher:familypresence:04"
      },
      "caption": "The Furey family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:03"
+       "drumlonagher:familypresence:04"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1916,14 +2352,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:03",
+      "id": "drumlonagher:family:04",
       "label": "Furey"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:03-1911",
+     "id": "drumlonagher:beat:familycensus:04-1911",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-03",
+     "chapter": "drumlonagher:ch:family-04",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1940,14 +2376,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:03:1911"
+      "open_card": "drumlonagher:familycensus:04:1911"
      },
      "caption": "Drumlonagher had one Furey household in 1911, headed by Connell.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:03:1911"
+       "drumlonagher:familycensus:04:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1975,130 +2411,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:03",
+      "id": "drumlonagher:family:04",
       "label": "Furey"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-04",
-   "title": "The Gallagher family",
-   "beats": [
-    {
-     "id": "drumlonagher:beat:familyhead:04",
-     "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-04",
-     "time": {
-      "label": "The Gallagher family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumlonagher",
-      "name": "Drumlonagher",
-      "logainm_id": "14034",
-      "lat": 54.660024,
-      "lon": -8.090253,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumlonagher:familypresence:04"
-     },
-     "caption": "The Gallagher family appear in the records in 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumlonagher:familypresence:04"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "drumlonagher:family:04",
-      "label": "Gallagher"
-     }
-    },
-    {
-     "id": "drumlonagher:beat:familycensus:04-1911",
-     "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-04",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "drumlonagher",
-      "name": "Drumlonagher",
-      "logainm_id": "14034",
-      "lat": 54.660024,
-      "lon": -8.090253,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "drumlonagher:familycensus:04:1911"
-     },
-     "caption": "Drumlonagher had one Gallagher household in 1911, headed by Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "drumlonagher:familycensus:04:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Drumlonagher",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Patrick Gallagher",
-        "rent": "70",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Giles Gallagher",
-        "rent": "65",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Joseph Gallagher",
-        "rent": "17",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "drumlonagher:family:04",
-      "label": "Gallagher"
-     }
-    }
-   ]
-  },
-  {
-   "id": "drumlonagher:ch:family-06",
+   "id": "drumlonagher:ch:family-07",
    "title": "The M' Guinness family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:06",
+     "id": "drumlonagher:beat:familyhead:07",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-06",
+     "chapter": "drumlonagher:ch:family-07",
      "time": {
       "label": "The M' Guinness family",
       "iso": "1911",
@@ -2115,14 +2441,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:06"
+      "open_card": "drumlonagher:familypresence:07"
      },
      "caption": "The M' Guinness family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:06"
+       "drumlonagher:familypresence:07"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2130,14 +2456,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:06",
+      "id": "drumlonagher:family:07",
       "label": "M' Guinness"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:06-1911",
+     "id": "drumlonagher:beat:familycensus:07-1911",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-06",
+     "chapter": "drumlonagher:ch:family-07",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2154,14 +2480,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:06:1911"
+      "open_card": "drumlonagher:familycensus:07:1911"
      },
      "caption": "Drumlonagher had one M' Guinness household in 1911, headed by Patrick.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:06:1911"
+       "drumlonagher:familycensus:07:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2195,22 +2521,22 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:06",
+      "id": "drumlonagher:family:07",
       "label": "M' Guinness"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-11",
-   "title": "The Quinton family",
+   "id": "drumlonagher:ch:family-12",
+   "title": "The McMullin family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:11",
+     "id": "drumlonagher:beat:familyhead:12",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-11",
+     "chapter": "drumlonagher:ch:family-12",
      "time": {
-      "label": "The Quinton family",
+      "label": "The McMullin family",
       "iso": "1911",
       "sort": "1911-01-01",
       "approximate": true
@@ -2225,29 +2551,29 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:11"
+      "open_card": "drumlonagher:familypresence:12"
      },
-     "caption": "The Quinton family appear in the records in 1911.",
+     "caption": "The McMullin family appear in the records from 1911 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:11"
+       "drumlonagher:familypresence:12"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:11",
-      "label": "Quinton"
+      "id": "drumlonagher:family:12",
+      "label": "McMullin"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:11-1911",
+     "id": "drumlonagher:beat:familycensus:12-1911",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-11",
+     "chapter": "drumlonagher:ch:family-12",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2264,14 +2590,219 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:11:1911"
+      "open_card": "drumlonagher:familycensus:12:1911"
+     },
+     "caption": "Drumlonagher had one McMullin household in 1911, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumlonagher:familycensus:12:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Drumlonagher",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James McMullin",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margret McMullin",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Eddie McMullin",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Lizzie Doherty",
+        "rent": "21",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumlonagher:family:12",
+      "label": "McMullin"
+     }
+    },
+    {
+     "id": "drumlonagher:beat:familycensus:12-1926",
+     "kind": "familycensus",
+     "chapter": "drumlonagher:ch:family-12",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familycensus:12:1926"
+     },
+     "caption": "Drumlonagher had one McMullin household in 1926, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumlonagher:familycensus:12:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Drumlonagher",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "James McMullin",
+        "rent": "49",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Maggie McMullin",
+        "rent": "40",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Eddie McMullin",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mona McMullin",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Alice McMullin",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Jack McMullin",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Timothy McMullin",
+        "rent": "4",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "drumlonagher:family:12",
+      "label": "McMullin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drumlonagher:ch:family-13",
+   "title": "The Quinton family",
+   "beats": [
+    {
+     "id": "drumlonagher:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "drumlonagher:ch:family-13",
+     "time": {
+      "label": "The Quinton family",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familypresence:13"
+     },
+     "caption": "The Quinton family appear in the records in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumlonagher:familypresence:13"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "drumlonagher:family:13",
+      "label": "Quinton"
+     }
+    },
+    {
+     "id": "drumlonagher:beat:familycensus:13-1911",
+     "kind": "familycensus",
+     "chapter": "drumlonagher:ch:family-13",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumlonagher",
+      "name": "Drumlonagher",
+      "logainm_id": "14034",
+      "lat": 54.660024,
+      "lon": -8.090253,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumlonagher:familycensus:13:1911"
      },
      "caption": "Drumlonagher had one Quinton household in 1911, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:11:1911"
+       "drumlonagher:familycensus:13:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2311,7 +2842,7 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:11",
+      "id": "drumlonagher:family:13",
       "label": "Quinton"
      }
     }
@@ -2440,13 +2971,13 @@
    ]
   },
   {
-   "id": "drumlonagher:ch:family-02",
+   "id": "drumlonagher:ch:family-03",
    "title": "The Diver family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:02",
+     "id": "drumlonagher:beat:familyhead:03",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-02",
+     "chapter": "drumlonagher:ch:family-03",
      "time": {
       "label": "The Diver family",
       "iso": "1926",
@@ -2463,14 +2994,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:02"
+      "open_card": "drumlonagher:familypresence:03"
      },
      "caption": "The Diver family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:02"
+       "drumlonagher:familypresence:03"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2478,14 +3009,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:02",
+      "id": "drumlonagher:family:03",
       "label": "Diver"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:02-1926",
+     "id": "drumlonagher:beat:familycensus:03-1926",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-02",
+     "chapter": "drumlonagher:ch:family-03",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2502,14 +3033,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:02:1926"
+      "open_card": "drumlonagher:familycensus:03:1926"
      },
      "caption": "Drumlonagher had one Diver household in 1926, headed by Anthony.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:02:1926"
+       "drumlonagher:familycensus:03:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2555,20 +3086,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:02",
+      "id": "drumlonagher:family:03",
       "label": "Diver"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-07",
+   "id": "drumlonagher:ch:family-08",
    "title": "The McGarvey family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:07",
+     "id": "drumlonagher:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-07",
+     "chapter": "drumlonagher:ch:family-08",
      "time": {
       "label": "The McGarvey family",
       "iso": "1926",
@@ -2585,14 +3116,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:07"
+      "open_card": "drumlonagher:familypresence:08"
      },
      "caption": "The McGarvey family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:07"
+       "drumlonagher:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2600,14 +3131,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:07",
+      "id": "drumlonagher:family:08",
       "label": "McGarvey"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:07-1926",
+     "id": "drumlonagher:beat:familycensus:08-1926",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-07",
+     "chapter": "drumlonagher:ch:family-08",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2624,14 +3155,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:07:1926"
+      "open_card": "drumlonagher:familycensus:08:1926"
      },
      "caption": "Drumlonagher had one McGarvey household in 1926, headed by Patrick.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:07:1926"
+       "drumlonagher:familycensus:08:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2671,20 +3202,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:07",
+      "id": "drumlonagher:family:08",
       "label": "McGarvey"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-09",
+   "id": "drumlonagher:ch:family-10",
    "title": "The McIntyre family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:09",
+     "id": "drumlonagher:beat:familyhead:10",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-09",
+     "chapter": "drumlonagher:ch:family-10",
      "time": {
       "label": "The McIntyre family",
       "iso": "1926",
@@ -2701,14 +3232,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:09"
+      "open_card": "drumlonagher:familypresence:10"
      },
      "caption": "The McIntyre family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:09"
+       "drumlonagher:familypresence:10"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2716,14 +3247,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:09",
+      "id": "drumlonagher:family:10",
       "label": "McIntyre"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:09-1926",
+     "id": "drumlonagher:beat:familycensus:10-1926",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-09",
+     "chapter": "drumlonagher:ch:family-10",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2740,14 +3271,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:09:1926"
+      "open_card": "drumlonagher:familycensus:10:1926"
      },
      "caption": "Drumlonagher had one McIntyre household in 1926, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:09:1926"
+       "drumlonagher:familycensus:10:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2823,20 +3354,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:09",
+      "id": "drumlonagher:family:10",
       "label": "McIntyre"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-13",
+   "id": "drumlonagher:ch:family-15",
    "title": "The Walsh family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:13",
+     "id": "drumlonagher:beat:familyhead:15",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-13",
+     "chapter": "drumlonagher:ch:family-15",
      "time": {
       "label": "The Walsh family",
       "iso": "1926",
@@ -2853,14 +3384,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:13"
+      "open_card": "drumlonagher:familypresence:15"
      },
      "caption": "The Walsh family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:13"
+       "drumlonagher:familypresence:15"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2868,14 +3399,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:13",
+      "id": "drumlonagher:family:15",
       "label": "Walsh"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:13-1926",
+     "id": "drumlonagher:beat:familycensus:15-1926",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-13",
+     "chapter": "drumlonagher:ch:family-15",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2892,14 +3423,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:13:1926"
+      "open_card": "drumlonagher:familycensus:15:1926"
      },
      "caption": "Drumlonagher had one Walsh household in 1926, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:13:1926"
+       "drumlonagher:familycensus:15:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2951,20 +3482,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:13",
+      "id": "drumlonagher:family:15",
       "label": "Walsh"
      }
     }
    ]
   },
   {
-   "id": "drumlonagher:ch:family-14",
+   "id": "drumlonagher:ch:family-16",
    "title": "The Wray family",
    "beats": [
     {
-     "id": "drumlonagher:beat:familyhead:14",
+     "id": "drumlonagher:beat:familyhead:16",
      "kind": "familyhead",
-     "chapter": "drumlonagher:ch:family-14",
+     "chapter": "drumlonagher:ch:family-16",
      "time": {
       "label": "The Wray family",
       "iso": "1926",
@@ -2981,14 +3512,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familypresence:14"
+      "open_card": "drumlonagher:familypresence:16"
      },
      "caption": "The Wray family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familypresence:14"
+       "drumlonagher:familypresence:16"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2996,14 +3527,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "drumlonagher:family:14",
+      "id": "drumlonagher:family:16",
       "label": "Wray"
      }
     },
     {
-     "id": "drumlonagher:beat:familycensus:14-1926",
+     "id": "drumlonagher:beat:familycensus:16-1926",
      "kind": "familycensus",
-     "chapter": "drumlonagher:ch:family-14",
+     "chapter": "drumlonagher:ch:family-16",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -3020,14 +3551,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "drumlonagher:familycensus:14:1926"
+      "open_card": "drumlonagher:familycensus:16:1926"
      },
      "caption": "Drumlonagher had one Wray household in 1926, headed by Joseph.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumlonagher:familycensus:14:1926"
+       "drumlonagher:familycensus:16:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3085,7 +3616,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "drumlonagher:family:14",
+      "id": "drumlonagher:family:16",
       "label": "Wray"
      }
     }
