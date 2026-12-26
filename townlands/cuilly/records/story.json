@@ -78,7 +78,7 @@
       "stage": "map",
       "open_card": "cuilly:civil:summary"
      },
-     "caption": "The civil records gathered so far name Cuilly in two births, between 1882 and 1912.",
+     "caption": "The civil records gathered so far name Cuilly in two births and one death, between 1882 and 1912.",
      "people": [],
      "media": [],
      "evidence": {
@@ -88,7 +88,7 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 6000,
+     "duration_ms": 7200,
      "audio": null,
      "transcript": {
       "title": "Civil records, Cuilly",
@@ -238,6 +238,95 @@
            "alt": "Entry 369 in the civil birth register",
            "note": "Entry 369 of the register page. Tap the image to enlarge it.",
            "credit": "Civil Birth Register entry for Mary Anne Peery, 6 January 1912, Laghey district, Group Registration ID 01609930. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
+       {
+        "group": true,
+        "ref": "",
+        "name": "Deaths",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1904",
+        "name": "Sarah Graham",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Death register, Laghey district, 1904, entry 421",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Died",
+           "name": "Nineteenth November 1904",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Cullie",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Name",
+           "name": "Sarah Graham",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "F",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Condition",
+           "name": "Widow",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Age",
+           "name": "87 years",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Occupation",
+           "name": "Farmer's widow",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Cause",
+           "name": "Hemiplegia, one week, certified",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "John Graham, Son, present at death, Cullie",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Fourteenth December 1904",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-death-04577786-421.jpg",
+           "alt": "Entry 421 in the civil death register",
+           "note": "Entry 421 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Death Register entry for Sarah Graham, Nineteenth November 1904, Laghey district, Group Registration ID 04577786. Image courtesy of the General Register Office."
           }
          ]
         }
@@ -2454,18 +2543,19 @@
       "stage": "map",
       "open_card": "cuilly:familypresence:03"
      },
-     "caption": "The Graham family appear in the records from 1882 to 1911. The civil registers add one birth, in 1882.",
+     "caption": "The Graham family appear in the records from 1882 to 1911. The civil registers add one birth and one death, from 1882 to 1904.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "cuilly:familypresence:03",
-       "cuilly:civil:CIV-B-laghey-1882-036:child"
+       "cuilly:civil:CIV-B-laghey-1882-036:child",
+       "cuilly:civil:CIV-D-laghey-1904-421:deceased"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 7600,
+     "duration_ms": 9600,
      "audio": null,
      "thread": {
       "id": "cuilly:family:03",
@@ -2696,6 +2786,121 @@
        }
       ],
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "cuilly:family:03",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "cuilly:beat:familycivil:03-1904-death-civ-d-laghey-1904-421-stated",
+     "kind": "familycivil",
+     "chapter": "cuilly:ch:family-03",
+     "time": {
+      "label": "19 November 1904",
+      "iso": "1904-11-19",
+      "sort": "1904-11-19",
+      "approximate": false
+     },
+     "place": {
+      "townland": "cuilly",
+      "name": "Cuilly",
+      "logainm_id": "14292",
+      "lat": 54.6394,
+      "lon": -8.050937,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cuilly:civil:CIV-D-laghey-1904-421:deceased"
+     },
+     "caption": "Sarah Graham died on 19 November 1904.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cuilly:civil:CIV-D-laghey-1904-421:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Death register, Laghey district, 1904, entry 421",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Died",
+        "name": "Nineteenth November 1904",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Cullie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Name",
+        "name": "Sarah Graham",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "F",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Condition",
+        "name": "Widow",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Age",
+        "name": "87 years",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Occupation",
+        "name": "Farmer's widow",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Cause",
+        "name": "Hemiplegia, one week, certified",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "John Graham, Son, present at death, Cullie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Fourteenth December 1904",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-death-04577786-421.jpg",
+        "alt": "Entry 421 in the civil death register",
+        "note": "Entry 421 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Death Register entry for Sarah Graham, Nineteenth November 1904, Laghey district, Group Registration ID 04577786. Image courtesy of the General Register Office."
+       }
+      ]
      },
      "thread": {
       "id": "cuilly:family:03",

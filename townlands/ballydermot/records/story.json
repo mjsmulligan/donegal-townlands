@@ -93,6 +93,144 @@
    ]
   },
   {
+   "id": "ballydermot:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "ballydermot:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ballydermot:ch:civil",
+     "time": {
+      "label": "1904",
+      "iso": "1904",
+      "sort": "1904-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballydermot",
+      "name": "Ballydermot",
+      "logainm_id": "13891",
+      "lat": 54.583634,
+      "lon": -8.067763,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballydermot:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Ballydermot in one death, in 1904.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballydermot:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Civil records, Ballydermot",
+      "refhead": "Year",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Deaths",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1904",
+        "name": "Margaret Dixon",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Death register, Laghey district, 1904, entry 423",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Died",
+           "name": "Twenty Third November 1904",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Ballydermott",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Name",
+           "name": "Margaret Dixon",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "F",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Condition",
+           "name": "Married",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Age",
+           "name": "66 years",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Occupation",
+           "name": "Farmer's wife",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Cause",
+           "name": "Heart disease, one month, no medical attendant",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Robert Dixon, Widower, present at death, his mark, Ballydermott",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Nineteenth December 1904",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-death-04577786-423.jpg",
+           "alt": "Entry 423 in the civil death register",
+           "note": "Entry 423 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Death Register entry for Margaret Dixon, Twenty Third November 1904, Laghey district, Group Registration ID 04577786. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       }
+      ],
+      "credit": "Tap a name to see the record. Civil Records, irishgenealogy.ie."
+     }
+    }
+   ]
+  },
+  {
    "id": "ballydermot:ch:1911",
    "title": "1911",
    "beats": [
@@ -182,8 +320,8 @@
      "chapter": "ballydermot:ch:family-01",
      "time": {
       "label": "The Dixon family",
-      "iso": "1911",
-      "sort": "1911-01-01",
+      "iso": "1904",
+      "sort": "1904-01-01",
       "approximate": true
      },
      "place": {
@@ -198,18 +336,134 @@
       "stage": "map",
       "open_card": "ballydermot:familypresence:01"
      },
-     "caption": "The Dixon family appear in the records in 1911.",
+     "caption": "The Dixon family appear in the records from 1904 to 1911. The civil registers add one death, in 1904.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ballydermot:familypresence:01"
+       "ballydermot:familypresence:01",
+       "ballydermot:civil:CIV-D-laghey-1904-423:deceased"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "ballydermot:family:01",
+      "label": "Dixon"
+     }
+    },
+    {
+     "id": "ballydermot:beat:familycivil:01-1904-death-civ-d-laghey-1904-423-stated",
+     "kind": "familycivil",
+     "chapter": "ballydermot:ch:family-01",
+     "time": {
+      "label": "23 November 1904",
+      "iso": "1904-11-23",
+      "sort": "1904-11-23",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballydermot",
+      "name": "Ballydermot",
+      "logainm_id": "13891",
+      "lat": 54.583634,
+      "lon": -8.067763,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballydermot:civil:CIV-D-laghey-1904-423:deceased"
+     },
+     "caption": "Margaret Dixon died on 23 November 1904.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballydermot:civil:CIV-D-laghey-1904-423:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
      "duration_ms": 4000,
      "audio": null,
+     "transcript": {
+      "title": "Death register, Laghey district, 1904, entry 423",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Died",
+        "name": "Twenty Third November 1904",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ballydermott",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Name",
+        "name": "Margaret Dixon",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "F",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Condition",
+        "name": "Married",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Age",
+        "name": "66 years",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Occupation",
+        "name": "Farmer's wife",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Cause",
+        "name": "Heart disease, one month, no medical attendant",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Robert Dixon, Widower, present at death, his mark, Ballydermott",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Nineteenth December 1904",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-death-04577786-423.jpg",
+        "alt": "Entry 423 in the civil death register",
+        "note": "Entry 423 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Death Register entry for Margaret Dixon, Twenty Third November 1904, Laghey district, Group Registration ID 04577786. Image courtesy of the General Register Office."
+       }
+      ]
+     },
      "thread": {
       "id": "ballydermot:family:01",
       "label": "Dixon"

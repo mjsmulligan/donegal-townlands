@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Carrick West",
  "span": {
-  "from": "1901",
+  "from": "1879",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1879-01-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,158 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Carrick West, in Irish An Charraig Thiar. Here is the story of Carrick West and its nine families, from 1901 to 1926.",
+     "caption": "Carrick West, in Irish An Charraig Thiar. Here is the story of Carrick West and its nine families, from 1879 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "carrick west:census:1901",
-       "carrick west:census:1926"
+       "carrick west:census:1926",
+       "carrick-west:civil:CIV-D-laghey-1880-116:deceased"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "carrick-west:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "carrick-west:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "carrick-west:ch:civil",
+     "time": {
+      "label": "1879",
+      "iso": "1879",
+      "sort": "1879-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "carrick-west",
+      "name": "Carrick West",
+      "logainm_id": "14138",
+      "lat": 54.610703,
+      "lon": -8.110639,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "carrick-west:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Carrick West in one death, in 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "carrick-west:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5600,
+     "audio": null,
+     "transcript": {
+      "title": "Civil records, Carrick West",
+      "refhead": "Year",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Deaths",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1879",
+        "name": "Margaret Harron",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Death register, Laghey district, 1879, entry 116",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Died",
+           "name": "Twenty First December 1879",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Carrick West",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Name",
+           "name": "Margaret Harron",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "F",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Condition",
+           "name": "Married",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Age",
+           "name": "81 years",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Occupation",
+           "name": "Farmer's wife",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Cause",
+           "name": "Natural decay, 12 months, uncertified, no medical attendant",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Henry Harron, Present at death, Carrick West",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Nineteenth January 1880",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-death-04867049-116.jpg",
+           "alt": "Entry 116 in the civil death register",
+           "note": "Entry 116 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Death Register entry for Margaret Harron, Twenty First December 1879, Laghey district, Group Registration ID 04867049. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       }
+      ],
+      "credit": "Tap a name to see the record. Civil Records, irishgenealogy.ie."
+     }
     }
    ]
   },
@@ -1183,8 +1322,8 @@
      "chapter": "carrick-west:ch:family-06",
      "time": {
       "label": "The Harron family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1879",
+      "sort": "1879-01-01",
       "approximate": true
      },
      "place": {
@@ -1199,18 +1338,134 @@
       "stage": "map",
       "open_card": "carrick-west:familypresence:06"
      },
-     "caption": "The Harron family appear in the records from 1901 to 1926.",
+     "caption": "The Harron family appear in the records from 1879 to 1926. The civil registers add one death, in 1879.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "carrick-west:familypresence:06"
+       "carrick-west:familypresence:06",
+       "carrick-west:civil:CIV-D-laghey-1880-116:deceased"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "carrick-west:family:06",
+      "label": "Harron"
+     }
+    },
+    {
+     "id": "carrick-west:beat:familycivil:06-1879-death-civ-d-laghey-1880-116-stated",
+     "kind": "familycivil",
+     "chapter": "carrick-west:ch:family-06",
+     "time": {
+      "label": "21 December 1879",
+      "iso": "1879-12-21",
+      "sort": "1879-12-21",
+      "approximate": false
+     },
+     "place": {
+      "townland": "carrick-west",
+      "name": "Carrick West",
+      "logainm_id": "14138",
+      "lat": 54.610703,
+      "lon": -8.110639,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "carrick-west:civil:CIV-D-laghey-1880-116:deceased"
+     },
+     "caption": "Margaret Harron died on 21 December 1879.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "carrick-west:civil:CIV-D-laghey-1880-116:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Death register, Laghey district, 1879, entry 116",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Died",
+        "name": "Twenty First December 1879",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Carrick West",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Name",
+        "name": "Margaret Harron",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "F",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Condition",
+        "name": "Married",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Age",
+        "name": "81 years",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Occupation",
+        "name": "Farmer's wife",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Cause",
+        "name": "Natural decay, 12 months, uncertified, no medical attendant",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Henry Harron, Present at death, Carrick West",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Nineteenth January 1880",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-death-04867049-116.jpg",
+        "alt": "Entry 116 in the civil death register",
+        "note": "Entry 116 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Death Register entry for Margaret Harron, Twenty First December 1879, Laghey district, Group Registration ID 04867049. Image courtesy of the General Register Office."
+       }
+      ]
+     },
      "thread": {
       "id": "carrick-west:family:06",
       "label": "Harron"

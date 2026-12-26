@@ -118,11 +118,12 @@ class AddTests(unittest.TestCase):
         self.assertIn('only moves up', plan.errors[0])
 
     def test_a_provisional_row_is_renamed_and_the_old_id_is_kept(self):
-        plan = ca.plan_rename('CIV-D-prov-001', self.dir, 'Donegal', '41', '1895', today=TODAY) if (self.dir / 'deaths.csv').read_text().count('CIV-D-prov-001') else None
-        if plan is None:
-            self.skipTest('no provisional death rows are loaded yet')
+        held = [r['row_id'] for r in cr.read(self.dir / 'deaths.csv')[1] if r['row_id'].startswith('CIV-D-prov-')]
+        if not held:
+            self.skipTest('no provisional death rows are loaded')
+        plan = ca.plan_rename(held[0], self.dir, 'Donegal', '41', '1895', today=TODAY)
         self.assertTrue(plan.ok, plan.errors)
-        self.assertEqual(plan.renamed, [('CIV-D-prov-001', 'CIV-D-donegal-1895-041')])
+        self.assertEqual(plan.renamed, [(held[0], 'CIV-D-donegal-1895-041')])
 
     def test_a_marriage_prov_row_is_renamed(self):
         plan = ca.plan_rename('CIV-M-prov-002', self.dir, 'Mountcharles', '7', '1874', today=TODAY)
