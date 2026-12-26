@@ -61,7 +61,7 @@
      "kind": "civil",
      "chapter": "ardatowel:ch:civil",
      "time": {
-      "label": "1868",
+      "label": "1868 to 1896",
       "iso": "1868",
       "sort": "1868-01-01",
       "approximate": true
@@ -78,7 +78,7 @@
       "stage": "map",
       "open_card": "ardatowel:civil:summary"
      },
-     "caption": "The civil records gathered so far name Ardatowel in one birth, in 1868.",
+     "caption": "The civil records gathered so far name Ardatowel in one birth and one marriage, between 1868 and 1896.",
      "people": [],
      "media": [],
      "evidence": {
@@ -88,7 +88,7 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 5200,
+     "duration_ms": 7200,
      "audio": null,
      "transcript": {
       "title": "Civil records, Ardatowel",
@@ -168,6 +168,83 @@
            "alt": "Entry 42 in the civil birth register",
            "note": "Entry 42 of the register page. Tap the image to enlarge it.",
            "credit": "Civil Birth Register entry for John Slavin, Seventeenth February 1868, Donegal district, Group Registration ID 02258546. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
+       {
+        "group": true,
+        "ref": "",
+        "name": "Marriages",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1896",
+        "name": "Peter Bresland and Bridget McNulty",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Marriage register, Donegal district, 1896, entry 194",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Married",
+           "name": "15th February 1896",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Chapel",
+           "name": "Roman Catholic Chapel of Donegal",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Groom",
+           "name": "Peter Bresland, age Full age, Bachelor, Farmer, Townalaghan",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Groom's father",
+           "name": "James Bresland (Deceased), Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Bride",
+           "name": "Bridget McNulty, age ditto mark, Spinster, Ardatole",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Bride's father",
+           "name": "Hugh McNulty, Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Married by",
+           "name": "Hugh McFadden P.P. V.G.",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Witnesses",
+           "name": "Thomas Callaghan and Mary McNulty",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-marriage-05819944-194.jpg",
+           "alt": "Entry 194 in the civil marriage register",
+           "note": "Entry 194 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Marriage Register entry for Peter Bresland and Bridget McNulty, 15th February 1896, Donegal district, Group Registration ID 05819944. Image courtesy of the General Register Office."
           }
          ]
         }
@@ -1902,17 +1979,18 @@
       "stage": "map",
       "open_card": "ardatowel:familypresence:09"
      },
-     "caption": "The McNulty family appear in the records from 1873 to 1926.",
+     "caption": "The McNulty family appear in the records from 1873 to 1926. The civil registers add one marriage, in 1896.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardatowel:familypresence:09"
+       "ardatowel:familypresence:09",
+       "ardatowel:civil:CIV-M-donegal-1896-194:bride"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "ardatowel:family:09",
@@ -2031,6 +2109,109 @@
      },
      "duration_ms": 6400,
      "audio": null,
+     "thread": {
+      "id": "ardatowel:family:09",
+      "label": "McNulty"
+     }
+    },
+    {
+     "id": "ardatowel:beat:familycivil:09-1896-marriage-civ-m-donegal-1896-194-stated",
+     "kind": "familycivil",
+     "chapter": "ardatowel:ch:family-09",
+     "time": {
+      "label": "15 February 1896",
+      "iso": "1896-02-15",
+      "sort": "1896-02-15",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ardatowel",
+      "name": "Ardatowel",
+      "logainm_id": "14235",
+      "lat": 54.698932,
+      "lon": -8.018969,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardatowel:civil:CIV-M-donegal-1896-194:bride"
+     },
+     "caption": "Peter Bresland married Bridget McNulty on 15 February 1896.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardatowel:civil:CIV-M-donegal-1896-194:bride"
+      ],
+      "basis": "civil_residence",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Marriage register, Donegal district, 1896, entry 194",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Married",
+        "name": "15th February 1896",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Chapel",
+        "name": "Roman Catholic Chapel of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Peter Bresland, age Full age, Bachelor, Farmer, Townalaghan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom's father",
+        "name": "James Bresland (Deceased), Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Bridget McNulty, age ditto mark, Spinster, Ardatole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride's father",
+        "name": "Hugh McNulty, Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Married by",
+        "name": "Hugh McFadden P.P. V.G.",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Witnesses",
+        "name": "Thomas Callaghan and Mary McNulty",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-marriage-05819944-194.jpg",
+        "alt": "Entry 194 in the civil marriage register",
+        "note": "Entry 194 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Marriage Register entry for Peter Bresland and Bridget McNulty, 15th February 1896, Donegal district, Group Registration ID 05819944. Image courtesy of the General Register Office."
+       }
+      ]
+     },
      "thread": {
       "id": "ardatowel:family:09",
       "label": "McNulty"
