@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Winterhill",
  "span": {
-  "from": "1901",
+  "from": "1899",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1899-01-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,146 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Winterhill. Here is the story of Winterhill and its three families, from 1901 to 1926.",
+     "caption": "Winterhill. Here is the story of Winterhill and its three families, from 1899 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "winterhill:census:1901",
-       "winterhill:census:1926"
+       "winterhill:census:1926",
+       "winterhill:civil:CIV-B-donegal-1899-357:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 6000,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "winterhill:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "winterhill:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "winterhill:ch:civil",
+     "time": {
+      "label": "1899",
+      "iso": "1899",
+      "sort": "1899-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Winterhill in one birth, in 1899.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Civil records, Winterhill",
+      "refhead": "Year",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Births",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1899",
+        "name": "Percy Hugh Wray",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1899, entry 357",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Seventh February 1899",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Winter Hill",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "Percy Hugh Wray",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "M",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "David Wray, School Teacher, Winter Hill",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Margaret Jane Wray formerly Wark",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Margaret J. Wray, Mother, Winter Hill",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Twenty Eighth February 1899",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-01784810-357.jpg",
+           "alt": "Entry 357 in the civil birth register",
+           "note": "Entry 357 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for Percy Hugh Wray, Seventh February 1899, Donegal district, Group Registration ID 01784810. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       }
+      ],
+      "credit": "Tap a name to see the record. Civil Records, irishgenealogy.ie."
+     }
     }
    ]
   },
@@ -457,8 +584,8 @@
      "chapter": "winterhill:ch:family-03",
      "time": {
       "label": "The Wray family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1899",
+      "sort": "1899-01-01",
       "approximate": true
      },
      "place": {
@@ -473,18 +600,122 @@
       "stage": "map",
       "open_card": "winterhill:familypresence:03"
      },
-     "caption": "The Wray family appear in the records from 1901 to 1926.",
+     "caption": "The Wray family appear in the records from 1899 to 1926. The civil registers add one birth, in 1899.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "winterhill:familypresence:03"
+       "winterhill:familypresence:03",
+       "winterhill:civil:CIV-B-donegal-1899-357:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "winterhill:family:03",
+      "label": "Wray"
+     }
+    },
+    {
+     "id": "winterhill:beat:familycivil:03-1899-birth-civ-b-donegal-1899-357-stated",
+     "kind": "familycivil",
+     "chapter": "winterhill:ch:family-03",
+     "time": {
+      "label": "7 February 1899",
+      "iso": "1899-02-07",
+      "sort": "1899-02-07",
+      "approximate": false
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:civil:CIV-B-donegal-1899-357:child"
+     },
+     "caption": "Percy Hugh Wray was born on 7 February 1899. David Wray and Margaret Jane Wray formerly Wark were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:civil:CIV-B-donegal-1899-357:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 8000,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1899, entry 357",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Seventh February 1899",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Winter Hill",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Percy Hugh Wray",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "M",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "David Wray, School Teacher, Winter Hill",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Margaret Jane Wray formerly Wark",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Margaret J. Wray, Mother, Winter Hill",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Eighth February 1899",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-01784810-357.jpg",
+        "alt": "Entry 357 in the civil birth register",
+        "note": "Entry 357 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for Percy Hugh Wray, Seventh February 1899, Donegal district, Group Registration ID 01784810. Image courtesy of the General Register Office."
+       }
+      ]
+     },
      "thread": {
       "id": "winterhill:family:03",
       "label": "Wray"
