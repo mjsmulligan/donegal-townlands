@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ballydevitt",
  "span": {
-  "from": "1901",
+  "from": "1876",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1876-01-01",
       "approximate": true
      },
      "place": {
@@ -35,13 +35,14 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ballydevitt, in Irish Baile Daibhéid. Here is the story of Ballydevitt and its ten families, from 1901 to 1926.",
+     "caption": "Ballydevitt, in Irish Baile Daibhéid. Here is the story of Ballydevitt and its eleven families, from 1876 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "ballydevitt:census:1901",
-       "ballydevitt:census:1926"
+       "ballydevitt:census:1926",
+       "ballydevitt:civil:CIV-B-donegal-1876-474:child"
       ],
       "basis": "place_record",
       "certainty": "stated"
@@ -60,9 +61,9 @@
      "kind": "civil",
      "chapter": "ballydevitt:ch:civil",
      "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "1876 to 1901",
+      "iso": "1876",
+      "sort": "1876-01-01",
       "approximate": true
      },
      "place": {
@@ -77,7 +78,7 @@
       "stage": "map",
       "open_card": "ballydevitt:civil:summary"
      },
-     "caption": "The civil records gathered so far name Ballydevitt in one death, in 1901.",
+     "caption": "The civil records gathered so far name Ballydevitt in one birth and one death, between 1876 and 1901.",
      "people": [],
      "media": [],
      "evidence": {
@@ -87,13 +88,90 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 5200,
+     "duration_ms": 7200,
      "audio": null,
      "transcript": {
       "title": "Civil records, Ballydevitt",
       "refhead": "Year",
       "renthead": "",
       "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Births",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1876",
+        "name": "Mary Anne Gillespie",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1876, entry 474",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Twenty Sixth May 1876",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Ballydevitt",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "Mary Anne Gillespie",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "F",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "John Gillespie, Farmer, Ballydevitt",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Unity Gillespie formerly Gillespie",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "John Gillespie, Father, Ballydevitt",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Ninth June 1876",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-02120415-474.jpg",
+           "alt": "Entry 474 in the civil birth register",
+           "note": "Entry 474 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for Mary Anne Gillespie, Twenty Sixth May 1876, Donegal district, Group Registration ID 02120415. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
        {
         "group": true,
         "ref": "",
@@ -1958,6 +2036,155 @@
      "thread": {
       "id": "ballydevitt:family:09",
       "label": "Wilson"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ballydevitt:ch:family-11",
+   "title": "The Gillespie family",
+   "beats": [
+    {
+     "id": "ballydevitt:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "ballydevitt:ch:family-11",
+     "time": {
+      "label": "The Gillespie family",
+      "iso": "1876",
+      "sort": "1876-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ballydevitt",
+      "name": "Ballydevitt",
+      "logainm_id": "13999",
+      "lat": 54.668022,
+      "lon": -8.136644,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballydevitt:familypresence:11"
+     },
+     "caption": "The Gillespie family appear in the records in 1876. The civil registers add one birth, in 1876.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballydevitt:familypresence:11",
+       "ballydevitt:civil:CIV-B-donegal-1876-474:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "ballydevitt:family:11",
+      "label": "Gillespie"
+     }
+    },
+    {
+     "id": "ballydevitt:beat:familycivil:11-1876-birth-civ-b-donegal-1876-474-stated",
+     "kind": "familycivil",
+     "chapter": "ballydevitt:ch:family-11",
+     "time": {
+      "label": "26 May 1876",
+      "iso": "1876-05-26",
+      "sort": "1876-05-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ballydevitt",
+      "name": "Ballydevitt",
+      "logainm_id": "13999",
+      "lat": 54.668022,
+      "lon": -8.136644,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ballydevitt:civil:CIV-B-donegal-1876-474:child"
+     },
+     "caption": "Mary Anne Gillespie was born on 26 May 1876. John Gillespie and Unity Gillespie formerly Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ballydevitt:civil:CIV-B-donegal-1876-474:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1876, entry 474",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Twenty Sixth May 1876",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ballydevitt",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Mary Anne Gillespie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "F",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "John Gillespie, Farmer, Ballydevitt",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Unity Gillespie formerly Gillespie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "John Gillespie, Father, Ballydevitt",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Ninth June 1876",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-02120415-474.jpg",
+        "alt": "Entry 474 in the civil birth register",
+        "note": "Entry 474 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for Mary Anne Gillespie, Twenty Sixth May 1876, Donegal district, Group Registration ID 02120415. Image courtesy of the General Register Office."
+       }
+      ]
+     },
+     "thread": {
+      "id": "ballydevitt:family:11",
+      "label": "Gillespie"
      }
     }
    ]
