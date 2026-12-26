@@ -79,7 +79,7 @@
       "stage": "map",
       "open_card": "edergole:civil:summary"
      },
-     "caption": "The civil records gathered so far name Edergole in two marriages and one death, between 1869 and 1948.",
+     "caption": "The civil records gathered so far name Edergole in one birth, two marriages and one death, between 1869 and 1948.",
      "people": [],
      "media": [],
      "evidence": {
@@ -89,13 +89,90 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 7200,
+     "duration_ms": 8000,
      "audio": null,
      "transcript": {
       "title": "Civil records, Edergole",
       "refhead": "Year",
       "renthead": "",
       "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Births",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1872",
+        "name": "Bridget Slevin",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1872, entry 347",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Thirtieth September 1872",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Edergole",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "Bridget Slevin",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "F",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "Laurence Slevin, Farmer, Edergole",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Mary Slevin formerly Dobson",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Laurence Slevin, Father, his mark, Edergole",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Eleventh December 1872",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-02181409-347.jpg",
+           "alt": "Entry 347 in the civil birth register",
+           "note": "Entry 347 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for Bridget Slevin, Thirtieth September 1872, Donegal district, Group Registration ID 02181409. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
        {
         "group": true,
         "ref": "",
@@ -1197,8 +1274,8 @@
      "chapter": "edergole:ch:family-03",
      "time": {
       "label": "The Slevin family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1872",
+      "sort": "1872-01-01",
       "approximate": true
      },
      "place": {
@@ -1213,18 +1290,122 @@
       "stage": "map",
       "open_card": "edergole:familypresence:03"
      },
-     "caption": "The Slevin family appear in the records from 1901 to 1926.",
+     "caption": "The Slevin family appear in the records from 1872 to 1926. The civil registers add one birth, in 1872.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "edergole:familypresence:03"
+       "edergole:familypresence:03",
+       "edergole:civil:CIV-B-donegal-1872-347:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "edergole:family:03",
+      "label": "Slevin"
+     }
+    },
+    {
+     "id": "edergole:beat:familycivil:03-1872-birth-civ-b-donegal-1872-347-stated",
+     "kind": "familycivil",
+     "chapter": "edergole:ch:family-03",
+     "time": {
+      "label": "30 September 1872",
+      "iso": "1872-09-30",
+      "sort": "1872-09-30",
+      "approximate": false
+     },
+     "place": {
+      "townland": "edergole",
+      "name": "Edergole",
+      "logainm_id": "14166",
+      "lat": 54.761648,
+      "lon": -8.035277,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "edergole:civil:CIV-B-donegal-1872-347:child"
+     },
+     "caption": "Bridget Slevin was born on 30 September 1872. Laurence Slevin and Mary Slevin formerly Dobson were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "edergole:civil:CIV-B-donegal-1872-347:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1872, entry 347",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Thirtieth September 1872",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Edergole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Bridget Slevin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "F",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Laurence Slevin, Farmer, Edergole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Mary Slevin formerly Dobson",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Laurence Slevin, Father, his mark, Edergole",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Eleventh December 1872",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-02181409-347.jpg",
+        "alt": "Entry 347 in the civil birth register",
+        "note": "Entry 347 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for Bridget Slevin, Thirtieth September 1872, Donegal district, Group Registration ID 02181409. Image courtesy of the General Register Office."
+       }
+      ]
+     },
      "thread": {
       "id": "edergole:family:03",
       "label": "Slevin"
