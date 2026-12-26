@@ -24,7 +24,10 @@ def test_totals_add_to_the_printed_page():
                               ('clarcam', (135, 5)), ('craigroe', (63, 15)), ('keeldrum', (74, 15)),
                               ('spierstown', (71, 15)), ('drumbarren', (36, 0)), ('clardrumbarren', (51, 0)),
                               ('clardrumnagahan', (27, 0)), ('clarlougheask', (103, 14)),
-                              ('drumnagahan', (45, 5)), ('keadew-lower', (35, 15))):
+                              ('drumnagahan', (45, 5)), ('keadew-lower', (35, 15)),
+                              ('meenabrock', (7, 5)), ('keadew-upper', (50, 15)), ('clarcarricknagun', (79, 13)),
+                              ('drumrat', (130, 0)), ('drumlonagher', (151, 0)), ('drumlaght', (67, 10)),
+                              ('donegal', (1382, 5))):
         assert pence(townland, 'total') == printed[0] * 240 + printed[1] * 12, townland
 
 
@@ -47,6 +50,13 @@ def test_shared_land_is_listed_with_each_holder():
     lots = {r['occ']: r['lot'] for r in gv.load('finnabanes')['rows']}
     assert lots['Margaret Rea'] == '4, 5, 6, 7, 4b'
     assert lots['Danl. McRuddin, jun.'] == '20, 21, 22, 21b'
+
+
+def test_town_lines_are_labelled_by_street():
+    lots = {r['occ']: r['lot'] for r in gv.load('donegal')['rows']}
+    assert lots['Reps. Joseph McGinty'] == 'Main-street 87'
+    assert lots['Alexander Faucett'] == 'Bridge-street 4 a,b'
+    assert "John Rea's lodgers" not in [r['occ'] for r in gv.occupiers('donegal')]
 
 
 def test_exempt_property_and_institutions_are_not_families():

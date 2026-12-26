@@ -2,14 +2,14 @@
 
 Repo location: `docs/methods/source-profiles/griffiths-printed-valuation.md`
 
-Follows the template in `docs/methods/image-only-source-method.md`. Status: in use. Parish of Donegal pages 89 to 99 are transcribed and work continues through page 116. Drumhome will be transcribed separately, using the same structure.
+Follows the template in `docs/methods/image-only-source-method.md`. Status: in use. Parish of Donegal pages 89 to 102 are transcribed and work continues through page 116. Drumhome will be transcribed separately, using the same structure.
 
 | Question | Answer |
 |---|---|
 | Source name and holder | Primary Valuation of Ireland (Griffith's Valuation), printed Valuation of Tenements. Images at Libraries Ireland (formerly askaboutireland.ie) |
 | Reference number and image address pattern | Libraries Ireland: `https://griffiths.librariesireland.ie/gv4/z/pix/066/066103.jpg` is printed page 93, parish of Donegal (for pages 89 to 96, image number is page plus 10). Images are supplied by the user |
-| Date range and pages supplied | Parish of Donegal, pages 89 to 99. The publication year is not printed on the page and is not yet recorded |
-| Pages missing or not supplied | Pages 100 to 116 are not yet transcribed. Drumhome is not yet started |
+| Date range and pages supplied | Parish of Donegal, pages 89 to 102. The publication year is not printed on the page and is not yet recorded |
+| Pages missing or not supplied | Pages 103 to 116 are not yet transcribed. Drumhome is not yet started |
 | Unit of record | A printed valuation line: one occupier and one area or value line |
 | Page layout and printed columns | Map reference (number and letter), townland and occupier, immediate lessor, description of tenement, area (A. R. P.), rateable value of land, of buildings, total. `Ord. S.` under a townland name is the Ordnance Survey sheet, not the page number |
 | Hand and clerk conventions | Printed. `Same` repeats the lessor above. Braces join lines that share a name, an area or a total. A dash means nil |

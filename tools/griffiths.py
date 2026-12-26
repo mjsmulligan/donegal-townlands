@@ -8,7 +8,8 @@ import csv, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANDLORD = 'Earl of Arran'          # listed as occupier of waste and mountain: not a family
-INSTITUTIONS = ('Constabulary Force', 'Wesleyan Methodist Society')
+INSTITUTIONS = ('Constabulary Force', 'Wesleyan Methodist Society', 'J. & D. McDonnell and Company',
+                'Ulster Branch Bank')
 
 
 def _read(path):
@@ -53,7 +54,7 @@ def load(slug, root=ROOT):
     for ln in lines:
         if not ln['occupier_as_printed'] and ln.get('area_group') in named:
             shared.setdefault(ln['area_group'], []).append((ln['plot_as_printed'], ''))
-    rows, last, above = [], None, ('', '')
+    rows, last, above, previous = [], None, ('', ''), ''
     for ln in lines:
         number, letter = ln['plot_as_printed'], ln['letter_as_printed'].strip('-')
         if number == '-' and letter and above[1]:     # 'b' under '1 a' is 1b; after an unlettered plot the dash stays
@@ -61,6 +62,15 @@ def load(slug, root=ROOT):
         if number == '-' and not letter:              # a bare dash repeats the plot above
             number = above[0]
         plot = above = (number, letter)
+        street = ln.get('street_as_printed')
+        if street:      # a town street: the number on it is in the letter column, under one map plot
+            house = ln['letter_as_printed'].strip()
+            if house == '-':
+                house = previous
+            elif house.startswith('-'):                  # '-b' under '26a' is 26b
+                house = previous.rstrip('abcd') + house[1:]
+            previous = house
+            plot = (f'{street} {house}', '')
         held = shared.get(ln.get('area_group'), [])
         if held and not ln['occupier_as_printed']:
             continue
@@ -73,7 +83,7 @@ def load(slug, root=ROOT):
                 rows[-1]['total'] = rows[-1]['total'] or total
                 continue
             rows.append({'plots': held + [plot], 'occ': occ, 'total': total, 'page': ln['page'],
-                         'nofamily': occ in ('', LANDLORD, 'Unoccupied', *INSTITUTIONS)
+                         'nofamily': occ in ('', LANDLORD, 'Unoccupied', *INSTITUTIONS) or occ.endswith('lodgers')
                          or ln.get('lessor_as_printed') == '(See Exemptions)'})
             last = key
     for r in rows:
