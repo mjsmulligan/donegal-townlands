@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Milltown",
  "span": {
-  "from": "1901",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,148 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Milltown, in Irish Baile an Mhuilinn, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Milltown and its eight families, from 1901 to 1926.",
+     "caption": "Milltown, in Irish Baile an Mhuilinn, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Milltown and its sixteen families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown:census:1901",
+       "milltown:valuation:griffiths",
        "milltown:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 12400,
+     "duration_ms": 12800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "milltown-14244:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown:valuation:griffiths"
+     },
+     "caption": "Griffith's Valuation listed the land and its occupiers in the 1850s. Here, 12 plots are numbered for Milltown. The occupiers included Johnston, Tinney and Bogan.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "John McNamee",
+        "rent": "£3 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "Connell Slevin",
+        "rent": "£4 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Denis Martin",
+        "rent": "£1 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4A a, 4B",
+        "name": "Charles Tinny",
+        "rent": "£1 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "Catherine Johnson",
+        "rent": "£3 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6a",
+        "name": "Edward Morrow",
+        "rent": "£1 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6b",
+        "name": "Rebecca Hammond",
+        "rent": "£0 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7",
+        "name": "Mary Tinny",
+        "rent": "£0 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "8",
+        "name": "Thomas Maneely",
+        "rent": "£14 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "9",
+        "name": "Letitia Johnson",
+        "rent": "£1 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "10",
+        "name": "Thomas Bogan",
+        "rent": "£2 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "11",
+        "name": "Margaret Boyce",
+        "rent": "£13 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "12",
+        "name": "Hugh Stevenson",
+        "rent": "£15 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -783,8 +912,8 @@
      "chapter": "milltown-14244:ch:family-01",
      "time": {
       "label": "The Bogan family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -799,7 +928,7 @@
       "stage": "map",
       "open_card": "milltown-14244:familypresence:01"
      },
-     "caption": "The Bogan family appear in the records from 1901 to 1926.",
+     "caption": "The Bogan family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -811,6 +940,61 @@
      },
      "duration_ms": 4400,
      "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:01",
+      "label": "Bogan"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists Thomas Bogan in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "10",
+        "name": "Thomas Bogan",
+        "rent": "£2 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
      "thread": {
       "id": "milltown-14244:family:01",
       "label": "Bogan"
@@ -1038,17 +1222,17 @@
    ]
   },
   {
-   "id": "milltown-14244:ch:family-03",
+   "id": "milltown-14244:ch:family-04",
    "title": "The Hammond family",
    "beats": [
     {
-     "id": "milltown-14244:beat:familyhead:03",
+     "id": "milltown-14244:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "milltown-14244:ch:family-03",
+     "chapter": "milltown-14244:ch:family-04",
      "time": {
       "label": "The Hammond family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1061,14 +1245,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familypresence:03"
+      "open_card": "milltown-14244:familypresence:04"
      },
-     "caption": "The Hammond family appear in the records from 1901 to 1926.",
+     "caption": "The Hammond family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familypresence:03"
+       "milltown-14244:familypresence:04"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1076,14 +1260,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "milltown-14244:family:03",
+      "id": "milltown-14244:family:04",
       "label": "Hammond"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:03-1901",
+     "id": "milltown-14244:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists Rebecca Hammond in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "6b",
+        "name": "Rebecca Hammond",
+        "rent": "£0 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:04",
+      "label": "Hammond"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familycensus:04-1901",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-03",
+     "chapter": "milltown-14244:ch:family-04",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1100,14 +1339,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:03:1901"
+      "open_card": "milltown-14244:familycensus:04:1901"
      },
      "caption": "Milltown had one Hammond household in 1901, headed by Andrew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:03:1901"
+       "milltown-14244:familycensus:04:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1129,14 +1368,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:03",
+      "id": "milltown-14244:family:04",
       "label": "Hammond"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:03-1911",
+     "id": "milltown-14244:beat:familycensus:04-1911",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-03",
+     "chapter": "milltown-14244:ch:family-04",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1153,14 +1392,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:03:1911"
+      "open_card": "milltown-14244:familycensus:04:1911"
      },
      "caption": "Milltown had one Hammond household in 1911, headed by Andrew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:03:1911"
+       "milltown-14244:familycensus:04:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1182,14 +1421,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:03",
+      "id": "milltown-14244:family:04",
       "label": "Hammond"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:03-1926",
+     "id": "milltown-14244:beat:familycensus:04-1926",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-03",
+     "chapter": "milltown-14244:ch:family-04",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1206,14 +1445,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:03:1926"
+      "open_card": "milltown-14244:familycensus:04:1926"
      },
      "caption": "Milltown had one Hammond household in 1926, headed by Andrew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:03:1926"
+       "milltown-14244:familycensus:04:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1241,7 +1480,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:03",
+      "id": "milltown-14244:family:04",
       "label": "Hammond"
      }
     }
@@ -1249,16 +1488,16 @@
   },
   {
    "id": "milltown-14244:ch:family-02",
-   "title": "The Bustard family",
+   "title": "The Boyce family",
    "beats": [
     {
      "id": "milltown-14244:beat:familyhead:02",
      "kind": "familyhead",
      "chapter": "milltown-14244:ch:family-02",
      "time": {
-      "label": "The Bustard family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The Boyce family",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1273,7 +1512,7 @@
       "stage": "map",
       "open_card": "milltown-14244:familypresence:02"
      },
-     "caption": "The Bustard family appear in the records from 1901 to 1911.",
+     "caption": "The Boyce family appear in the records in 1855.",
      "people": [],
      "media": [],
      "evidence": {
@@ -1283,17 +1522,478 @@
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 4000,
      "audio": null,
      "thread": {
       "id": "milltown-14244:family:02",
-      "label": "Bustard"
+      "label": "Boyce"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:02-1901",
-     "kind": "familycensus",
+     "id": "milltown-14244:beat:familyvaluation:02",
+     "kind": "familyvaluation",
      "chapter": "milltown-14244:ch:family-02",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:02"
+     },
+     "caption": "Griffith's Valuation lists Margaret Boyce in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "11",
+        "name": "Margaret Boyce",
+        "rent": "£13 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:02",
+      "label": "Boyce"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-06",
+   "title": "The Johnston family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-06",
+     "time": {
+      "label": "The Johnston family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:06"
+     },
+     "caption": "The Johnston family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:06",
+      "label": "Johnston"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:06",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-06",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:06"
+     },
+     "caption": "Griffith's Valuation lists Catherine Johnson and Letitia Johnson in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "5",
+        "name": "Catherine Johnson",
+        "rent": "£3 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "9",
+        "name": "Letitia Johnson",
+        "rent": "£1 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:06",
+      "label": "Johnston"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-07",
+   "title": "The Maneely family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-07",
+     "time": {
+      "label": "The Maneely family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:07"
+     },
+     "caption": "The Maneely family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:07",
+      "label": "Maneely"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:07",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-07",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:07"
+     },
+     "caption": "Griffith's Valuation lists Thomas Maneely in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "8",
+        "name": "Thomas Maneely",
+        "rent": "£14 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:07",
+      "label": "Maneely"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-08",
+   "title": "The Martin family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-08",
+     "time": {
+      "label": "The Martin family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:08"
+     },
+     "caption": "The Martin family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:08",
+      "label": "Martin"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:08",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-08",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:08"
+     },
+     "caption": "Griffith's Valuation lists Denis Martin in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3",
+        "name": "Denis Martin",
+        "rent": "£1 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:08",
+      "label": "Martin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-10",
+   "title": "The McNamee family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-10",
+     "time": {
+      "label": "The McNamee family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:10"
+     },
+     "caption": "The McNamee family appear in the records from 1855 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:10",
+      "label": "McNamee"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:10",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-10",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:10"
+     },
+     "caption": "Griffith's Valuation lists John McNamee in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "John McNamee",
+        "rent": "£3 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:10",
+      "label": "McNamee"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familycensus:10-1901",
+     "kind": "familycensus",
+     "chapter": "milltown-14244:ch:family-10",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1310,14 +2010,654 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:02:1901"
+      "open_card": "milltown-14244:familycensus:10:1901"
+     },
+     "caption": "Milltown had one McNamee household in 1901, headed by Connell.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familycensus:10:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Milltown",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Connell McNamee",
+        "rent": "80",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Bridget McNamee",
+        "rent": "74",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Edward McNamee",
+        "rent": "31",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "milltown-14244:family:10",
+      "label": "McNamee"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familycensus:10-1911",
+     "kind": "familycensus",
+     "chapter": "milltown-14244:ch:family-10",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familycensus:10:1911"
+     },
+     "caption": "Milltown had one McNamee household in 1911, headed by Edward.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familycensus:10:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Milltown",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Edward McNamee",
+        "rent": "42",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Marge McNamee",
+        "rent": "31",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "milltown-14244:family:10",
+      "label": "McNamee"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familycensus:10-1926",
+     "kind": "familycensus",
+     "chapter": "milltown-14244:ch:family-10",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familycensus:10:1926"
+     },
+     "caption": "Milltown had one McNamee household in 1926, headed by Edward.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familycensus:10:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Milltown",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Edward McNamee",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Madge McNamee",
+        "rent": "49",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary McNamee",
+        "rent": "8",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "milltown-14244:family:10",
+      "label": "McNamee"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-12",
+   "title": "The Morrow family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:12",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-12",
+     "time": {
+      "label": "The Morrow family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:12"
+     },
+     "caption": "The Morrow family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:12"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:12",
+      "label": "Morrow"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:12",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-12",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:12"
+     },
+     "caption": "Griffith's Valuation lists Edward Morrow in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:12"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "6a",
+        "name": "Edward Morrow",
+        "rent": "£1 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:12",
+      "label": "Morrow"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-14",
+   "title": "The Slevin family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:14",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-14",
+     "time": {
+      "label": "The Slevin family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:14"
+     },
+     "caption": "The Slevin family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:14"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:14",
+      "label": "Slevin"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:14",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-14",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:14"
+     },
+     "caption": "Griffith's Valuation lists Connell Slevin in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:14"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "Connell Slevin",
+        "rent": "£4 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:14",
+      "label": "Slevin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-15",
+   "title": "The Stevenson family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-15",
+     "time": {
+      "label": "The Stevenson family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:15"
+     },
+     "caption": "The Stevenson family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:15"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:15",
+      "label": "Stevenson"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:15",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-15",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:15"
+     },
+     "caption": "Griffith's Valuation lists Hugh Stevenson in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:15"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "12",
+        "name": "Hugh Stevenson",
+        "rent": "£15 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:15",
+      "label": "Stevenson"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-16",
+   "title": "The Tinney family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:16",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-16",
+     "time": {
+      "label": "The Tinney family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:16"
+     },
+     "caption": "The Tinney family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:16"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:16",
+      "label": "Tinney"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familyvaluation:16",
+     "kind": "familyvaluation",
+     "chapter": "milltown-14244:ch:family-16",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familyvaluation:16"
+     },
+     "caption": "Griffith's Valuation lists Charles Tinny and Mary Tinny in Milltown.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "milltown-14244:familyvaluation:16"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Milltown",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4A a, 4B",
+        "name": "Charles Tinny",
+        "rent": "£1 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7",
+        "name": "Mary Tinny",
+        "rent": "£0 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "milltown-14244:family:16",
+      "label": "Tinney"
+     }
+    }
+   ]
+  },
+  {
+   "id": "milltown-14244:ch:family-03",
+   "title": "The Bustard family",
+   "beats": [
+    {
+     "id": "milltown-14244:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "milltown-14244:ch:family-03",
+     "time": {
+      "label": "The Bustard family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familypresence:03"
+     },
+     "caption": "The Bustard family appear in the records from 1901 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "milltown-14244:familypresence:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "milltown-14244:family:03",
+      "label": "Bustard"
+     }
+    },
+    {
+     "id": "milltown-14244:beat:familycensus:03-1901",
+     "kind": "familycensus",
+     "chapter": "milltown-14244:ch:family-03",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "milltown-14244",
+      "name": "Milltown",
+      "logainm_id": "14244",
+      "lat": 54.689796,
+      "lon": -8.030244,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "milltown-14244:familycensus:03:1901"
      },
      "caption": "Milltown had two Bustard households in 1901, headed by Adam and George.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:02:1901"
+       "milltown-14244:familycensus:03:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1395,14 +2735,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:02",
+      "id": "milltown-14244:family:03",
       "label": "Bustard"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:02-1911",
+     "id": "milltown-14244:beat:familycensus:03-1911",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-02",
+     "chapter": "milltown-14244:ch:family-03",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1419,14 +2759,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:02:1911"
+      "open_card": "milltown-14244:familycensus:03:1911"
      },
      "caption": "Milltown had one Bustard household in 1911, headed by George.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:02:1911"
+       "milltown-14244:familycensus:03:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1466,20 +2806,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:02",
+      "id": "milltown-14244:family:03",
       "label": "Bustard"
      }
     }
    ]
   },
   {
-   "id": "milltown-14244:ch:family-05",
+   "id": "milltown-14244:ch:family-09",
    "title": "The McElhar family",
    "beats": [
     {
-     "id": "milltown-14244:beat:familyhead:05",
+     "id": "milltown-14244:beat:familyhead:09",
      "kind": "familyhead",
-     "chapter": "milltown-14244:ch:family-05",
+     "chapter": "milltown-14244:ch:family-09",
      "time": {
       "label": "The McElhar family",
       "iso": "1901",
@@ -1496,14 +2836,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familypresence:05"
+      "open_card": "milltown-14244:familypresence:09"
      },
      "caption": "The McElhar family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familypresence:05"
+       "milltown-14244:familypresence:09"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1511,14 +2851,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "milltown-14244:family:05",
+      "id": "milltown-14244:family:09",
       "label": "McElhar"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:05-1901",
+     "id": "milltown-14244:beat:familycensus:09-1901",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-05",
+     "chapter": "milltown-14244:ch:family-09",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1535,14 +2875,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:05:1901"
+      "open_card": "milltown-14244:familycensus:09:1901"
      },
      "caption": "Milltown had one McElhar household in 1901, headed by Lawrence.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:05:1901"
+       "milltown-14244:familycensus:09:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1576,14 +2916,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:05",
+      "id": "milltown-14244:family:09",
       "label": "McElhar"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:05-1911",
+     "id": "milltown-14244:beat:familycensus:09-1911",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-05",
+     "chapter": "milltown-14244:ch:family-09",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1600,14 +2940,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:05:1911"
+      "open_card": "milltown-14244:familycensus:09:1911"
      },
      "caption": "Milltown had one McElhar household in 1911, headed by Laurence.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:05:1911"
+       "milltown-14244:familycensus:09:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1665,14 +3005,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:05",
+      "id": "milltown-14244:family:09",
       "label": "McElhar"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:05-1926",
+     "id": "milltown-14244:beat:familycensus:09-1926",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-05",
+     "chapter": "milltown-14244:ch:family-09",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1689,14 +3029,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:05:1926"
+      "open_card": "milltown-14244:familycensus:09:1926"
      },
      "caption": "Milltown had one McElhar household in 1926, headed by Mary Ellen.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:05:1926"
+       "milltown-14244:familycensus:09:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1772,254 +3112,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:05",
+      "id": "milltown-14244:family:09",
       "label": "McElhar"
      }
     }
    ]
   },
   {
-   "id": "milltown-14244:ch:family-06",
-   "title": "The McNamee family",
-   "beats": [
-    {
-     "id": "milltown-14244:beat:familyhead:06",
-     "kind": "familyhead",
-     "chapter": "milltown-14244:ch:family-06",
-     "time": {
-      "label": "The McNamee family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "milltown-14244",
-      "name": "Milltown",
-      "logainm_id": "14244",
-      "lat": 54.689796,
-      "lon": -8.030244,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "milltown-14244:familypresence:06"
-     },
-     "caption": "The McNamee family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "milltown-14244:familypresence:06"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "milltown-14244:family:06",
-      "label": "McNamee"
-     }
-    },
-    {
-     "id": "milltown-14244:beat:familycensus:06-1901",
-     "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-06",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "milltown-14244",
-      "name": "Milltown",
-      "logainm_id": "14244",
-      "lat": 54.689796,
-      "lon": -8.030244,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "milltown-14244:familycensus:06:1901"
-     },
-     "caption": "Milltown had one McNamee household in 1901, headed by Connell.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "milltown-14244:familycensus:06:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Milltown",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Connell McNamee",
-        "rent": "80",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Bridget McNamee",
-        "rent": "74",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Edward McNamee",
-        "rent": "31",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "milltown-14244:family:06",
-      "label": "McNamee"
-     }
-    },
-    {
-     "id": "milltown-14244:beat:familycensus:06-1911",
-     "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-06",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "milltown-14244",
-      "name": "Milltown",
-      "logainm_id": "14244",
-      "lat": 54.689796,
-      "lon": -8.030244,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "milltown-14244:familycensus:06:1911"
-     },
-     "caption": "Milltown had one McNamee household in 1911, headed by Edward.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "milltown-14244:familycensus:06:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Milltown",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Edward McNamee",
-        "rent": "42",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Marge McNamee",
-        "rent": "31",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "milltown-14244:family:06",
-      "label": "McNamee"
-     }
-    },
-    {
-     "id": "milltown-14244:beat:familycensus:06-1926",
-     "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-06",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "milltown-14244",
-      "name": "Milltown",
-      "logainm_id": "14244",
-      "lat": 54.689796,
-      "lon": -8.030244,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "milltown-14244:familycensus:06:1926"
-     },
-     "caption": "Milltown had one McNamee household in 1926, headed by Edward.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "milltown-14244:familycensus:06:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Milltown",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Edward McNamee",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Madge McNamee",
-        "rent": "49",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary McNamee",
-        "rent": "8",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "milltown-14244:family:06",
-      "label": "McNamee"
-     }
-    }
-   ]
-  },
-  {
-   "id": "milltown-14244:ch:family-07",
+   "id": "milltown-14244:ch:family-11",
    "title": "The McNeely family",
    "beats": [
     {
-     "id": "milltown-14244:beat:familyhead:07",
+     "id": "milltown-14244:beat:familyhead:11",
      "kind": "familyhead",
-     "chapter": "milltown-14244:ch:family-07",
+     "chapter": "milltown-14244:ch:family-11",
      "time": {
       "label": "The McNeely family",
       "iso": "1901",
@@ -2036,14 +3142,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familypresence:07"
+      "open_card": "milltown-14244:familypresence:11"
      },
      "caption": "The McNeely family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familypresence:07"
+       "milltown-14244:familypresence:11"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2051,14 +3157,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "milltown-14244:family:07",
+      "id": "milltown-14244:family:11",
       "label": "McNeely"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:07-1901",
+     "id": "milltown-14244:beat:familycensus:11-1901",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-07",
+     "chapter": "milltown-14244:ch:family-11",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2075,14 +3181,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:07:1901"
+      "open_card": "milltown-14244:familycensus:11:1901"
      },
      "caption": "Milltown had one McNeely household in 1901, headed by Andrew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:07:1901"
+       "milltown-14244:familycensus:11:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2116,14 +3222,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:07",
+      "id": "milltown-14244:family:11",
       "label": "McNeely"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:07-1911",
+     "id": "milltown-14244:beat:familycensus:11-1911",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-07",
+     "chapter": "milltown-14244:ch:family-11",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2140,14 +3246,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:07:1911"
+      "open_card": "milltown-14244:familycensus:11:1911"
      },
      "caption": "Milltown had one McNeely household in 1911, headed by Andrew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:07:1911"
+       "milltown-14244:familycensus:11:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2187,20 +3293,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:07",
+      "id": "milltown-14244:family:11",
       "label": "McNeely"
      }
     }
    ]
   },
   {
-   "id": "milltown-14244:ch:family-08",
+   "id": "milltown-14244:ch:family-13",
    "title": "The Nesbitt family",
    "beats": [
     {
-     "id": "milltown-14244:beat:familyhead:08",
+     "id": "milltown-14244:beat:familyhead:13",
      "kind": "familyhead",
-     "chapter": "milltown-14244:ch:family-08",
+     "chapter": "milltown-14244:ch:family-13",
      "time": {
       "label": "The Nesbitt family",
       "iso": "1901",
@@ -2217,14 +3323,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familypresence:08"
+      "open_card": "milltown-14244:familypresence:13"
      },
      "caption": "The Nesbitt family appear in the records from 1901 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familypresence:08"
+       "milltown-14244:familypresence:13"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2232,14 +3338,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "milltown-14244:family:08",
+      "id": "milltown-14244:family:13",
       "label": "Nesbitt"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:08-1901",
+     "id": "milltown-14244:beat:familycensus:13-1901",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-08",
+     "chapter": "milltown-14244:ch:family-13",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2256,14 +3362,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:08:1901"
+      "open_card": "milltown-14244:familycensus:13:1901"
      },
      "caption": "Milltown had one Nesbitt household in 1901, headed by Marget.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:08:1901"
+       "milltown-14244:familycensus:13:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2291,14 +3397,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:08",
+      "id": "milltown-14244:family:13",
       "label": "Nesbitt"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:08-1911",
+     "id": "milltown-14244:beat:familycensus:13-1911",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-08",
+     "chapter": "milltown-14244:ch:family-13",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2315,14 +3421,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:08:1911"
+      "open_card": "milltown-14244:familycensus:13:1911"
      },
      "caption": "Milltown had one Nesbitt household in 1911, headed by Richard.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:08:1911"
+       "milltown-14244:familycensus:13:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2374,14 +3480,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:08",
+      "id": "milltown-14244:family:13",
       "label": "Nesbitt"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:08-1926",
+     "id": "milltown-14244:beat:familycensus:13-1926",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-08",
+     "chapter": "milltown-14244:ch:family-13",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2398,14 +3504,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:08:1926"
+      "open_card": "milltown-14244:familycensus:13:1926"
      },
      "caption": "Milltown had one Nesbitt household in 1926, headed by Richard.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:08:1926"
+       "milltown-14244:familycensus:13:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2451,20 +3557,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:08",
+      "id": "milltown-14244:family:13",
       "label": "Nesbitt"
      }
     }
    ]
   },
   {
-   "id": "milltown-14244:ch:family-04",
+   "id": "milltown-14244:ch:family-05",
    "title": "The Henderson family",
    "beats": [
     {
-     "id": "milltown-14244:beat:familyhead:04",
+     "id": "milltown-14244:beat:familyhead:05",
      "kind": "familyhead",
-     "chapter": "milltown-14244:ch:family-04",
+     "chapter": "milltown-14244:ch:family-05",
      "time": {
       "label": "The Henderson family",
       "iso": "1926",
@@ -2481,14 +3587,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familypresence:04"
+      "open_card": "milltown-14244:familypresence:05"
      },
      "caption": "The Henderson family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familypresence:04"
+       "milltown-14244:familypresence:05"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2496,14 +3602,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "milltown-14244:family:04",
+      "id": "milltown-14244:family:05",
       "label": "Henderson"
      }
     },
     {
-     "id": "milltown-14244:beat:familycensus:04-1926",
+     "id": "milltown-14244:beat:familycensus:05-1926",
      "kind": "familycensus",
-     "chapter": "milltown-14244:ch:family-04",
+     "chapter": "milltown-14244:ch:family-05",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2520,14 +3626,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "milltown-14244:familycensus:04:1926"
+      "open_card": "milltown-14244:familycensus:05:1926"
      },
      "caption": "Milltown had one Henderson household in 1926, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "milltown-14244:familycensus:04:1926"
+       "milltown-14244:familycensus:05:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2555,7 +3661,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "milltown-14244:family:04",
+      "id": "milltown-14244:family:05",
       "label": "Henderson"
      }
     }

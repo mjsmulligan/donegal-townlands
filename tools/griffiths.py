@@ -50,13 +50,16 @@ def load(slug, root=ROOT):
     # A line with no name, in an area group that has named lines, is land those people hold together:
     # its plot is listed on each of their rows, ahead of their own house plot.
     named = {ln.get('area_group') for ln in lines if ln.get('area_group') and ln['occupier_as_printed']}
-    shared = {}
+    shared, top = {}, ''
     for ln in lines:
+        if ln['plot_as_printed'] != '-':
+            top = ln['plot_as_printed']
         if not ln['occupier_as_printed'] and ln.get('area_group') in named:
-            shared.setdefault(ln['area_group'], []).append((ln['plot_as_printed'], ''))
+            number = top if ln['plot_as_printed'] == '-' else ln['plot_as_printed']
+            shared.setdefault(ln['area_group'], []).append((number, ln['letter_as_printed'].strip(' -')))
     rows, last, above, previous = [], None, ('', ''), ''
     for ln in lines:
-        number, letter = ln['plot_as_printed'], ln['letter_as_printed'].strip('-')
+        number, letter = ln['plot_as_printed'], ln['letter_as_printed'].strip(' -')
         if number == '-' and letter and above[1]:     # 'b' under '1 a' is 1b; after an unlettered plot the dash stays
             number = above[0]
         if number == '-' and not letter:              # a bare dash repeats the plot above
