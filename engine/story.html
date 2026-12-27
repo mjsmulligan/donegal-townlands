@@ -141,9 +141,6 @@ a.zoomable{cursor:zoom-in}
 .card .ch{font:500 12px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
 .card .when{font:300 34px/1.05 var(--display);margin:2px 0 8px}
 .card .caption{font:400 clamp(19px,5vw,24px)/1.32 var(--display)}
-.card details{font-size:14px;margin-top:10px;color:var(--ink2)}
-summary{cursor:pointer;padding:6px 0;min-height:32px}
-details p{margin:4px 0;overflow-wrap:anywhere}
 
 /* the ribbon is the clock: a year that runs forward between moments, and every moment a stop along it */
 .ribbon{position:relative;flex:0 0 auto;height:54px;margin:0 2px;touch-action:pan-y}
@@ -171,7 +168,6 @@ details p{margin:4px 0;overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--ink2)}
 .card .more{margin-top:12px;min-height:44px}
 .card .more[hidden]{display:none}
-details a{overflow-wrap:anywhere}
 /* the exploration hub: where the townland's story ends and the viewer chooses what to look at next */
 .hub{position:fixed;inset:0;z-index:2500;background:rgba(29,47,51,.42);display:flex;align-items:flex-end;justify-content:center;padding:0}
 .hub[hidden]{display:none}
@@ -380,21 +376,6 @@ function boot(D,BASE){
     if(!/\d{4}/.test(b.time.label||'')) c.append(el('h2','when',b.time.label||D.title));   /* a year is on the timeline and in the words */
     c.append(el('p','caption',b.caption));
     if(b.kind==='title'&&D.note) c.append(el('p','note',D.note));   /* a case with no story says so, and offers nothing else */
-    /* the records behind a beat: the named sources, as links where the source has a page of its own. Nothing about how we
-       linked or checked them appears here. */
-    var srcs=[], seenSrc={};
-    b.evidence.events.concat([b.id]).forEach(function(id){((D.sources||{})[id]||[]).forEach(function(r){ if(!seenSrc[r.label]){seenSrc[r.label]=1; srcs.push(r)} })});
-    /* a beat that lists its records needs no second list of where they are from */
-    if(srcs.length&&!(b.transcript&&b.transcript.rows.some(function(r){return r.record}))){
-      var d=el('details',null); d.append(el('summary',null,'The records behind this'));
-      srcs.forEach(function(r){
-        var p=el('p',null);
-        if(r.url){var a=el('a',null,r.label); a.href=r.url; a.target='_blank'; a.rel='noopener'; p.append(a)} else p.textContent=r.label;
-        d.append(p);
-      });
-      if(b.evidence.certainty==='possible') d.append(el('p',null,'This link is possible rather than certain.'));
-      c.append(d);
-    }
     if(hasHub){var mb=el('button','btn more explore-more','Explore more'); mb.hidden=true; mb.type='button'; mb.addEventListener('click',function(e){e.stopPropagation(); openHub()}); c.append(mb)}
     if(b.overlay){var eb=el('button','btn more','Enlarge the map'); eb.type='button'; eb.addEventListener('click',function(e){e.stopPropagation(); if(k===i) openFull(); else go(k)}); c.append(eb)}
     c.addEventListener('click',function(){ if(k!==i) go(k) });

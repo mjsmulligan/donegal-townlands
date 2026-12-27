@@ -68,10 +68,6 @@ Family census captions count households, not head rows. Where a house number hol
 
 Privacy: baptisms must be 100 or more years old; census returns to 1926 are published records. A refused beat is listed in the build output. The user checks photographs.
 
-## Records panel
-
-"The records behind this" names the third-party sources for a beat, with links where they exist. It never shows IDs or certainty bands; a possible link gets one plain sentence.
-
 ## Player
 
 - The reader moves the story: nothing advances by itself. Playback may be revisited later (17 December 2026). Explore opens the hub from the opening view, and "Explore more" from the last card of a family or record arc. The townland story has no closing card: stepping past its last moment, or following an old link to the closing card, opens the hub over that last moment.
