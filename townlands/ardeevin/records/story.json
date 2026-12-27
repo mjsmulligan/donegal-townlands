@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ardeevin",
  "span": {
-  "from": "1868",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1868-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,20 +35,130 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ardeevin, in Irish Ard Aoibhinn, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Ardeevin and its four families, from 1868 to 1926.",
+     "caption": "Ardeevin, in Irish Ard Aoibhinn, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Ardeevin and its eleven families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:baptism:TAW-B-p007-r50",
-       "ardeevin:census:1926",
-       "ardeevin:civil:CIV-B-donegal-1868-037:child"
+       "ardeevin:valuation:griffiths",
+       "ardeevin:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 12000,
+     "duration_ms": 12400,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ardeevin:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "ardeevin:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "ardeevin:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:valuation:griffiths"
+     },
+     "caption": "In the 1850s the land was valued and its occupiers listed. In all, 13 plots are numbered for Ardeevin. The occupiers included Johnston, Boyle and Cleary.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Patrick McGinty",
+        "rent": "£8 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "John Boyle",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "John Cleary",
+        "rent": "£4 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "James Slevin",
+        "rent": "£7 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7",
+        "name": "Margaret Johnson",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "8",
+        "name": "Hugh Stevenson",
+        "rent": "£3 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "9, 12",
+        "name": "Robert Johnson",
+        "rent": "£1 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "10",
+        "name": "Bryan McDermott",
+        "rent": "£4 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "11",
+        "name": "George Perry",
+        "rent": "£4 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "12",
+        "name": "Denis Martin",
+        "rent": "£1 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -758,320 +868,17 @@
    ]
   },
   {
-   "id": "ardeevin:ch:family-02",
-   "title": "The McMenamin family",
-   "beats": [
-    {
-     "id": "ardeevin:beat:familyhead:02",
-     "kind": "familyhead",
-     "chapter": "ardeevin:ch:family-02",
-     "time": {
-      "label": "The McMenamin family",
-      "iso": "1874",
-      "sort": "1874-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ardeevin",
-      "name": "Ardeevin",
-      "logainm_id": "14236",
-      "lat": 54.692639,
-      "lon": -8.021663,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ardeevin:familypresence:02"
-     },
-     "caption": "The McMenamin family appear in the records from 1874 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ardeevin:familypresence:02"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ardeevin:family:02",
-      "label": "McMenamin"
-     }
-    },
-    {
-     "id": "ardeevin:beat:baptism:1874-07-05-TAW-B-p011-r136",
-     "kind": "baptism",
-     "chapter": "ardeevin:ch:family-02",
-     "time": {
-      "label": "5 July 1874",
-      "iso": "1874-07-05",
-      "sort": "1874-07-05",
-      "approximate": false
-     },
-     "place": {
-      "townland": "ardeevin",
-      "name": "Ardeevin",
-      "logainm_id": "14236",
-      "lat": 54.692639,
-      "lon": -8.021663,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ardeevin:baptism:TAW-B-p011-r136"
-     },
-     "caption": "Peter McMenamin was baptised on 5 July 1874. James McMenamin and Brigid Cleary were the parents. The day reads as 5 or 6.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ardeevin:baptism:TAW-B-p011-r136"
-      ],
-      "basis": "page_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 9200,
-     "audio": null,
-     "thread": {
-      "id": "ardeevin:family:02",
-      "label": "McMenamin"
-     }
-    },
-    {
-     "id": "ardeevin:beat:familycensus:02-1901",
-     "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-02",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ardeevin",
-      "name": "Ardeevin",
-      "logainm_id": "14236",
-      "lat": 54.692639,
-      "lon": -8.021663,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ardeevin:familycensus:02:1901"
-     },
-     "caption": "Ardeevin had one McMenamin household in 1901, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ardeevin:familycensus:02:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ardeevin",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James McMenimin",
-        "rent": "68",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Bridget McMenimin",
-        "rent": "66",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Francis McMenimin",
-        "rent": "39",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Ann McMenimin",
-        "rent": "21",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Thomas McMenimin",
-        "rent": "4",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ardeevin:family:02",
-      "label": "McMenamin"
-     }
-    },
-    {
-     "id": "ardeevin:beat:familycensus:02-1911",
-     "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-02",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ardeevin",
-      "name": "Ardeevin",
-      "logainm_id": "14236",
-      "lat": 54.692639,
-      "lon": -8.021663,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ardeevin:familycensus:02:1911"
-     },
-     "caption": "Ardeevin had one McMenamin household in 1911, headed by James.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ardeevin:familycensus:02:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ardeevin",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "James McMenamin",
-        "rent": "80",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Francis McMenamin",
-        "rent": "49",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Anne McMenamin",
-        "rent": "31",
-        "note": ""
-       },
-       {
-        "ref": "Daughter in Law",
-        "name": "Annie McMenamin",
-        "rent": "40",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Thomas McMenamin",
-        "rent": "14",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ardeevin:family:02",
-      "label": "McMenamin"
-     }
-    },
-    {
-     "id": "ardeevin:beat:familycensus:02-1926",
-     "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-02",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ardeevin",
-      "name": "Ardeevin",
-      "logainm_id": "14236",
-      "lat": 54.692639,
-      "lon": -8.021663,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ardeevin:familycensus:02:1926"
-     },
-     "caption": "Ardeevin had one McMenamin household in 1926, headed by Annie.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ardeevin:familycensus:02:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Ardeevin",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Annie McMenamin",
-        "rent": "56",
-        "note": ""
-       },
-       {
-        "ref": "Nephew",
-        "name": "Tommy McMenamin",
-        "rent": "28",
-        "note": ""
-       },
-       {
-        "ref": "Nephew",
-        "name": "John Patrick Gallagher",
-        "rent": "7",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ardeevin:family:02",
-      "label": "McMenamin"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ardeevin:ch:family-01",
+   "id": "ardeevin:ch:family-03",
    "title": "The Johnston family",
    "beats": [
     {
-     "id": "ardeevin:beat:familyhead:01",
+     "id": "ardeevin:beat:familyhead:03",
      "kind": "familyhead",
-     "chapter": "ardeevin:ch:family-01",
+     "chapter": "ardeevin:ch:family-03",
      "time": {
       "label": "The Johnston family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1084,14 +891,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familypresence:01"
+      "open_card": "ardeevin:familypresence:03"
      },
-     "caption": "The Johnston family appear in the records from 1901 to 1926.",
+     "caption": "The Johnston family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familypresence:01"
+       "ardeevin:familypresence:03"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1099,14 +906,75 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "ardeevin:family:01",
+      "id": "ardeevin:family:03",
       "label": "Johnston"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:01-1901",
+     "id": "ardeevin:beat:familyvaluation:03",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-03",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:03"
+     },
+     "caption": "Griffith's Valuation lists Margaret Johnson and Robert Johnson in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "7",
+        "name": "Margaret Johnson",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "9, 12",
+        "name": "Robert Johnson",
+        "rent": "£1 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:03",
+      "label": "Johnston"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familycensus:03-1901",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-01",
+     "chapter": "ardeevin:ch:family-03",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1123,14 +991,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:01:1901"
+      "open_card": "ardeevin:familycensus:03:1901"
      },
      "caption": "Ardeevin had one Johnston household in 1901, headed by Andrew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:01:1901"
+       "ardeevin:familycensus:03:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1164,14 +1032,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:01",
+      "id": "ardeevin:family:03",
       "label": "Johnston"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:01-1911",
+     "id": "ardeevin:beat:familycensus:03-1911",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-01",
+     "chapter": "ardeevin:ch:family-03",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1188,14 +1056,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:01:1911"
+      "open_card": "ardeevin:familycensus:03:1911"
      },
      "caption": "Ardeevin had one Johnston household in 1911, headed by Elizabeth.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:01:1911"
+       "ardeevin:familycensus:03:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1235,14 +1103,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:01",
+      "id": "ardeevin:family:03",
       "label": "Johnston"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:01-1926",
+     "id": "ardeevin:beat:familycensus:03-1926",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-01",
+     "chapter": "ardeevin:ch:family-03",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1259,14 +1127,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:01:1926"
+      "open_card": "ardeevin:familycensus:03:1926"
      },
      "caption": "Ardeevin had one Johnston household in 1926, headed by Andrew.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:01:1926"
+       "ardeevin:familycensus:03:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1300,20 +1168,1111 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:01",
+      "id": "ardeevin:family:03",
       "label": "Johnston"
      }
     }
    ]
   },
   {
+   "id": "ardeevin:ch:family-09",
+   "title": "The Slevin family",
+   "beats": [
+    {
+     "id": "ardeevin:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "ardeevin:ch:family-09",
+     "time": {
+      "label": "The Slevin family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familypresence:09"
+     },
+     "caption": "The Slevin family appear in the records from 1855 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:09",
+      "label": "Slevin"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familyvaluation:09",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-09",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:09"
+     },
+     "caption": "Griffith's Valuation lists James Slevin in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4",
+        "name": "James Slevin",
+        "rent": "£7 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:09",
+      "label": "Slevin"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familycensus:09-1901",
+     "kind": "familycensus",
+     "chapter": "ardeevin:ch:family-09",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familycensus:09:1901"
+     },
+     "caption": "Ardeevin had one Slevin household in 1901, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familycensus:09:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ardeevin",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Slevin",
+        "rent": "75",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Annie Slevin",
+        "rent": "64",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Daniel Slevin",
+        "rent": "29",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Slevin",
+        "rent": "25",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Teresa Slevin",
+        "rent": "24",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Owen Slevin",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "John Patk McNulty",
+        "rent": "4",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Maggie Ann McNulty",
+        "rent": "3",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardeevin:family:09",
+      "label": "Slevin"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familycensus:09-1911",
+     "kind": "familycensus",
+     "chapter": "ardeevin:ch:family-09",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familycensus:09:1911"
+     },
+     "caption": "Ardeevin had one Slevin household in 1911, headed by James.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familycensus:09:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ardeevin",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Slavin",
+        "rent": "84",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Slavin",
+        "rent": "49",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Daniel Slavin",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Owen Slavin",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Daughter in Law",
+        "name": "Maggie Anne Slavin",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Joseph Slavin",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "Patrick Slavin",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "John Patrick McNulty",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Maggie Anne McNulty",
+        "rent": "12",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardeevin:family:09",
+      "label": "Slevin"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familycensus:09-1926",
+     "kind": "familycensus",
+     "chapter": "ardeevin:ch:family-09",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familycensus:09:1926"
+     },
+     "caption": "Ardeevin had one Slevin household in 1926, headed by Owen.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familycensus:09:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Ardeevin",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Owen Slevin",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Anne Slevin",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph Slevin",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Slevin",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Anne Slevin",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Eddie Slevin",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John Slevin",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "Dan Slevin",
+        "rent": "58",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ardeevin:family:09",
+      "label": "Slevin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardeevin:ch:family-01",
+   "title": "The Boyle family",
+   "beats": [
+    {
+     "id": "ardeevin:beat:familyhead:01",
+     "kind": "familyhead",
+     "chapter": "ardeevin:ch:family-01",
+     "time": {
+      "label": "The Boyle family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familypresence:01"
+     },
+     "caption": "The Boyle family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familypresence:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:01",
+      "label": "Boyle"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists John Boyle in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "John Boyle",
+        "rent": "£3 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:01",
+      "label": "Boyle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardeevin:ch:family-02",
+   "title": "The Cleary family",
+   "beats": [
+    {
+     "id": "ardeevin:beat:familyhead:02",
+     "kind": "familyhead",
+     "chapter": "ardeevin:ch:family-02",
+     "time": {
+      "label": "The Cleary family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familypresence:02"
+     },
+     "caption": "The Cleary family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familypresence:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:02",
+      "label": "Cleary"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familyvaluation:02",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-02",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:02"
+     },
+     "caption": "Griffith's Valuation lists John Cleary in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3",
+        "name": "John Cleary",
+        "rent": "£4 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:02",
+      "label": "Cleary"
+     }
+    }
+   ]
+  },
+  {
    "id": "ardeevin:ch:family-04",
-   "title": "The Thomas family",
+   "title": "The Martin family",
    "beats": [
     {
      "id": "ardeevin:beat:familyhead:04",
      "kind": "familyhead",
      "chapter": "ardeevin:ch:family-04",
+     "time": {
+      "label": "The Martin family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familypresence:04"
+     },
+     "caption": "The Martin family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:04",
+      "label": "Martin"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists Denis Martin in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "12",
+        "name": "Denis Martin",
+        "rent": "£1 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:04",
+      "label": "Martin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardeevin:ch:family-05",
+   "title": "The McDermott family",
+   "beats": [
+    {
+     "id": "ardeevin:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "ardeevin:ch:family-05",
+     "time": {
+      "label": "The McDermott family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familypresence:05"
+     },
+     "caption": "The McDermott family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:05",
+      "label": "McDermott"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familyvaluation:05",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-05",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:05"
+     },
+     "caption": "Griffith's Valuation lists Bryan McDermott in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "10",
+        "name": "Bryan McDermott",
+        "rent": "£4 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:05",
+      "label": "McDermott"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardeevin:ch:family-06",
+   "title": "The McGinty family",
+   "beats": [
+    {
+     "id": "ardeevin:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "ardeevin:ch:family-06",
+     "time": {
+      "label": "The McGinty family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familypresence:06"
+     },
+     "caption": "The McGinty family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:06",
+      "label": "McGinty"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familyvaluation:06",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-06",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:06"
+     },
+     "caption": "Griffith's Valuation lists Patrick McGinty in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Patrick McGinty",
+        "rent": "£8 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:06",
+      "label": "McGinty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardeevin:ch:family-08",
+   "title": "The Perry family",
+   "beats": [
+    {
+     "id": "ardeevin:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "ardeevin:ch:family-08",
+     "time": {
+      "label": "The Perry family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familypresence:08"
+     },
+     "caption": "The Perry family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familypresence:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:08",
+      "label": "Perry"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familyvaluation:08",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-08",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:08"
+     },
+     "caption": "Griffith's Valuation lists George Perry in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "11",
+        "name": "George Perry",
+        "rent": "£4 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:08",
+      "label": "Perry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardeevin:ch:family-10",
+   "title": "The Stevenson family",
+   "beats": [
+    {
+     "id": "ardeevin:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "ardeevin:ch:family-10",
+     "time": {
+      "label": "The Stevenson family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familypresence:10"
+     },
+     "caption": "The Stevenson family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:10",
+      "label": "Stevenson"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familyvaluation:10",
+     "kind": "familyvaluation",
+     "chapter": "ardeevin:ch:family-10",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:familyvaluation:10"
+     },
+     "caption": "Griffith's Valuation lists Hugh Stevenson in Ardeevin.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p110-tawnaghlahan+ardeevin+milltown-14244+tawnaghgorm.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardeevin:familyvaluation:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Ardeevin",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "8",
+        "name": "Hugh Stevenson",
+        "rent": "£3 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardeevin:family:10",
+      "label": "Stevenson"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ardeevin:ch:family-11",
+   "title": "The Thomas family",
+   "beats": [
+    {
+     "id": "ardeevin:beat:familyhead:11",
+     "kind": "familyhead",
+     "chapter": "ardeevin:ch:family-11",
      "time": {
       "label": "The Thomas family",
       "iso": "1868",
@@ -1330,14 +2289,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familypresence:04"
+      "open_card": "ardeevin:familypresence:11"
      },
      "caption": "The Thomas family appear in the records from 1868 to 1926. The civil registers add one birth, in 1868.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familypresence:04",
+       "ardeevin:familypresence:11",
        "ardeevin:civil:CIV-B-donegal-1868-037:child"
       ],
       "basis": "census_surname",
@@ -1346,14 +2305,14 @@
      "duration_ms": 7600,
      "audio": null,
      "thread": {
-      "id": "ardeevin:family:04",
+      "id": "ardeevin:family:11",
       "label": "Thomas"
      }
     },
     {
-     "id": "ardeevin:beat:familycivil:04-1868-birth-civ-b-donegal-1868-037-stated",
+     "id": "ardeevin:beat:familycivil:11-1868-birth-civ-b-donegal-1868-037-stated",
      "kind": "familycivil",
-     "chapter": "ardeevin:ch:family-04",
+     "chapter": "ardeevin:ch:family-11",
      "time": {
       "label": "3 May 1868",
       "iso": "1868-05-03",
@@ -1449,14 +2408,14 @@
       ]
      },
      "thread": {
-      "id": "ardeevin:family:04",
+      "id": "ardeevin:family:11",
       "label": "Thomas"
      }
     },
     {
      "id": "ardeevin:beat:baptism:1873-06-08-TAW-B-p007-r50",
      "kind": "baptism",
-     "chapter": "ardeevin:ch:family-04",
+     "chapter": "ardeevin:ch:family-11",
      "time": {
       "label": "8 June 1873",
       "iso": "1873-06-08",
@@ -1488,14 +2447,14 @@
      "duration_ms": 6400,
      "audio": null,
      "thread": {
-      "id": "ardeevin:family:04",
+      "id": "ardeevin:family:11",
       "label": "Thomas"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:04-1901",
+     "id": "ardeevin:beat:familycensus:11-1901",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-04",
+     "chapter": "ardeevin:ch:family-11",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1512,14 +2471,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:04:1901"
+      "open_card": "ardeevin:familycensus:11:1901"
      },
      "caption": "Ardeevin had one Thomas household in 1901, headed by Anne.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:04:1901"
+       "ardeevin:familycensus:11:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1565,14 +2524,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:04",
+      "id": "ardeevin:family:11",
       "label": "Thomas"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:04-1911",
+     "id": "ardeevin:beat:familycensus:11-1911",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-04",
+     "chapter": "ardeevin:ch:family-11",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1589,14 +2548,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:04:1911"
+      "open_card": "ardeevin:familycensus:11:1911"
      },
      "caption": "Ardeevin had one Thomas household in 1911, headed by Anne.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:04:1911"
+       "ardeevin:familycensus:11:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1630,14 +2589,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:04",
+      "id": "ardeevin:family:11",
       "label": "Thomas"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:04-1926",
+     "id": "ardeevin:beat:familycensus:11-1926",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-04",
+     "chapter": "ardeevin:ch:family-11",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1654,14 +2613,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:04:1926"
+      "open_card": "ardeevin:familycensus:11:1926"
      },
      "caption": "Ardeevin had one Thomas household in 1926, headed by Edward.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:04:1926"
+       "ardeevin:familycensus:11:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1689,24 +2648,24 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:04",
+      "id": "ardeevin:family:11",
       "label": "Thomas"
      }
     }
    ]
   },
   {
-   "id": "ardeevin:ch:family-03",
-   "title": "The Slevin family",
+   "id": "ardeevin:ch:family-07",
+   "title": "The McMenamin family",
    "beats": [
     {
-     "id": "ardeevin:beat:familyhead:03",
+     "id": "ardeevin:beat:familyhead:07",
      "kind": "familyhead",
-     "chapter": "ardeevin:ch:family-03",
+     "chapter": "ardeevin:ch:family-07",
      "time": {
-      "label": "The Slevin family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The McMenamin family",
+      "iso": "1874",
+      "sort": "1874-01-01",
       "approximate": true
      },
      "place": {
@@ -1719,14 +2678,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familypresence:03"
+      "open_card": "ardeevin:familypresence:07"
      },
-     "caption": "The Slevin family appear in the records from 1901 to 1926.",
+     "caption": "The McMenamin family appear in the records from 1874 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familypresence:03"
+       "ardeevin:familypresence:07"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1734,14 +2693,53 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "ardeevin:family:03",
-      "label": "Slevin"
+      "id": "ardeevin:family:07",
+      "label": "McMenamin"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:03-1901",
+     "id": "ardeevin:beat:baptism:1874-07-05-TAW-B-p011-r136",
+     "kind": "baptism",
+     "chapter": "ardeevin:ch:family-07",
+     "time": {
+      "label": "5 July 1874",
+      "iso": "1874-07-05",
+      "sort": "1874-07-05",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ardeevin",
+      "name": "Ardeevin",
+      "logainm_id": "14236",
+      "lat": 54.692639,
+      "lon": -8.021663,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardeevin:baptism:TAW-B-p011-r136"
+     },
+     "caption": "Peter McMenamin was baptised on 5 July 1874. James McMenamin and Brigid Cleary were the parents. The day reads as 5 or 6.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardeevin:baptism:TAW-B-p011-r136"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 9200,
+     "audio": null,
+     "thread": {
+      "id": "ardeevin:family:07",
+      "label": "McMenamin"
+     }
+    },
+    {
+     "id": "ardeevin:beat:familycensus:07-1901",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-03",
+     "chapter": "ardeevin:ch:family-07",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1758,14 +2756,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:03:1901"
+      "open_card": "ardeevin:familycensus:07:1901"
      },
-     "caption": "Ardeevin had one Slevin household in 1901, headed by James.",
+     "caption": "Ardeevin had one McMenamin household in 1901, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:03:1901"
+       "ardeevin:familycensus:07:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1779,64 +2777,46 @@
       "rows": [
        {
         "ref": "Head of Family",
-        "name": "James Slevin",
-        "rent": "75",
+        "name": "James McMenimin",
+        "rent": "68",
         "note": ""
        },
        {
         "ref": "Wife",
-        "name": "Annie Slevin",
-        "rent": "64",
+        "name": "Bridget McMenimin",
+        "rent": "66",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "Daniel Slevin",
-        "rent": "29",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Slevin",
-        "rent": "25",
+        "name": "Francis McMenimin",
+        "rent": "39",
         "note": ""
        },
        {
         "ref": "Daughter",
-        "name": "Teresa Slevin",
-        "rent": "24",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Owen Slevin",
-        "rent": "22",
+        "name": "Mary Ann McMenimin",
+        "rent": "21",
         "note": ""
        },
        {
         "ref": "Grand Son",
-        "name": "John Patk McNulty",
+        "name": "Thomas McMenimin",
         "rent": "4",
-        "note": ""
-       },
-       {
-        "ref": "Grand Daughter",
-        "name": "Maggie Ann McNulty",
-        "rent": "3",
         "note": ""
        }
       ],
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:03",
-      "label": "Slevin"
+      "id": "ardeevin:family:07",
+      "label": "McMenamin"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:03-1911",
+     "id": "ardeevin:beat:familycensus:07-1911",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-03",
+     "chapter": "ardeevin:ch:family-07",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1853,14 +2833,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:03:1911"
+      "open_card": "ardeevin:familycensus:07:1911"
      },
-     "caption": "Ardeevin had one Slevin household in 1911, headed by James.",
+     "caption": "Ardeevin had one McMenamin household in 1911, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:03:1911"
+       "ardeevin:familycensus:07:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1874,70 +2854,46 @@
       "rows": [
        {
         "ref": "Head of Family",
-        "name": "James Slavin",
-        "rent": "84",
+        "name": "James McMenamin",
+        "rent": "80",
         "note": ""
        },
        {
         "ref": "Son",
-        "name": "James Slavin",
+        "name": "Francis McMenamin",
         "rent": "49",
         "note": ""
        },
        {
-        "ref": "Son",
-        "name": "Daniel Slavin",
-        "rent": "48",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Owen Slavin",
-        "rent": "34",
+        "ref": "Daughter",
+        "name": "Mary Anne McMenamin",
+        "rent": "31",
         "note": ""
        },
        {
         "ref": "Daughter in Law",
-        "name": "Maggie Anne Slavin",
-        "rent": "34",
+        "name": "Annie McMenamin",
+        "rent": "40",
         "note": ""
        },
        {
         "ref": "Grand Son",
-        "name": "Joseph Slavin",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "Patrick Slavin",
-        "rent": "2",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "John Patrick McNulty",
-        "rent": "13",
-        "note": ""
-       },
-       {
-        "ref": "Grand Daughter",
-        "name": "Maggie Anne McNulty",
-        "rent": "12",
+        "name": "Thomas McMenamin",
+        "rent": "14",
         "note": ""
        }
       ],
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:03",
-      "label": "Slevin"
+      "id": "ardeevin:family:07",
+      "label": "McMenamin"
      }
     },
     {
-     "id": "ardeevin:beat:familycensus:03-1926",
+     "id": "ardeevin:beat:familycensus:07-1926",
      "kind": "familycensus",
-     "chapter": "ardeevin:ch:family-03",
+     "chapter": "ardeevin:ch:family-07",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1954,14 +2910,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardeevin:familycensus:03:1926"
+      "open_card": "ardeevin:familycensus:07:1926"
      },
-     "caption": "Ardeevin had one Slevin household in 1926, headed by Owen.",
+     "caption": "Ardeevin had one McMenamin household in 1926, headed by Annie.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardeevin:familycensus:03:1926"
+       "ardeevin:familycensus:07:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1975,58 +2931,28 @@
       "rows": [
        {
         "ref": "Head",
-        "name": "Owen Slevin",
-        "rent": "45",
+        "name": "Annie McMenamin",
+        "rent": "56",
         "note": ""
        },
        {
-        "ref": "Wife",
-        "name": "Mary Anne Slevin",
-        "rent": "45",
+        "ref": "Nephew",
+        "name": "Tommy McMenamin",
+        "rent": "28",
         "note": ""
        },
        {
-        "ref": "Son",
-        "name": "Joseph Slevin",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Slevin",
-        "rent": "17",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Mary Anne Slevin",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Eddie Slevin",
-        "rent": "9",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John Slevin",
-        "rent": "5",
-        "note": ""
-       },
-       {
-        "ref": "Brother",
-        "name": "Dan Slevin",
-        "rent": "58",
+        "ref": "Nephew",
+        "name": "John Patrick Gallagher",
+        "rent": "7",
         "note": ""
        }
       ],
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "ardeevin:family:03",
-      "label": "Slevin"
+      "id": "ardeevin:family:07",
+      "label": "McMenamin"
      }
     }
    ]

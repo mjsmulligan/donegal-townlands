@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Tawnagh",
  "span": {
-  "from": "1879",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1879-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,20 +35,136 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Tawnagh, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Tawnagh and its four families, from 1879 to 1926.",
+     "caption": "Tawnagh, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Tawnagh and its nine families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:census:1901",
-       "tawnagh:census:1926",
-       "tawnagh:civil:CIV-D-laghey-1880-111:deceased"
+       "tawnagh:valuation:griffiths",
+       "tawnagh:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 10400,
+     "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "tawnagh:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "tawnagh:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:valuation:griffiths"
+     },
+     "caption": "In the 1850s the land was valued and its occupiers listed. In all, 11 plots are numbered for Tawnagh. The occupiers included Rea, Logue and Breen.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p116-druminardagh+drumcroagh+tawnagh+whitehill.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnagh:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tawnagh",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Joseph Rea",
+        "rent": "£8 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "Matthew McIlhenny",
+        "rent": "£0 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "William Little",
+        "rent": "£0 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "James Johnston",
+        "rent": "£5 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "John Rea, sen.",
+        "rent": "£8 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6",
+        "name": "John Rea, jun.",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7",
+        "name": "Francis Rea",
+        "rent": "£4 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "8",
+        "name": "Anne Breen",
+        "rent": "£6 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "9",
+        "name": "Hugh Ward",
+        "rent": "£7 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "10a",
+        "name": "Samuel Logue",
+        "rent": "£22 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "10b",
+        "name": "James Logue",
+        "rent": "£0 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -1517,17 +1633,17 @@
    ]
   },
   {
-   "id": "tawnagh:ch:family-01",
+   "id": "tawnagh:ch:family-04",
    "title": "The Logue family",
    "beats": [
     {
-     "id": "tawnagh:beat:familyhead:01",
+     "id": "tawnagh:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "The Logue family",
-      "iso": "1879",
-      "sort": "1879-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1540,14 +1656,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnagh:familypresence:01"
+      "open_card": "tawnagh:familypresence:04"
      },
-     "caption": "The Logue family appear in the records from 1879 to 1926. The civil registers add one birth, two marriages and three deaths, from 1879 to 1918.",
+     "caption": "The Logue family appear in the records from 1855 to 1926. The civil registers add one birth, two marriages and three deaths, from 1879 to 1918.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:familypresence:01",
+       "tawnagh:familypresence:04",
        "tawnagh:civil:CIV-D-laghey-1880-111:deceased",
        "tawnagh:civil:CIV-D-laghey-1887-124:deceased",
        "tawnagh:civil:CIV-M-laghey-1888-017:groom",
@@ -1561,14 +1677,75 @@
      "duration_ms": 10400,
      "audio": null,
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycivil:01-1879-death-civ-d-laghey-1880-111-stated",
+     "id": "tawnagh:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "tawnagh:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists Samuel Logue and James Logue in Tawnagh.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p116-druminardagh+drumcroagh+tawnagh+whitehill.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnagh:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tawnagh",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "10a",
+        "name": "Samuel Logue",
+        "rent": "£22 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "10b",
+        "name": "James Logue",
+        "rent": "£0 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tawnagh:family:04",
+      "label": "Logue"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familycivil:04-1879-death-civ-d-laghey-1880-111-stated",
      "kind": "familycivil",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "29 December 1879",
       "iso": "1879-12-29",
@@ -1676,14 +1853,14 @@
       ]
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycivil:01-1887-death-civ-d-laghey-1887-124-stated",
+     "id": "tawnagh:beat:familycivil:04-1887-death-civ-d-laghey-1887-124-stated",
      "kind": "familycivil",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "16 December 1887",
       "iso": "1887-12-16",
@@ -1791,14 +1968,14 @@
       ]
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycivil:01-1888-marriage-civ-m-laghey-1888-017-stated",
+     "id": "tawnagh:beat:familycivil:04-1888-marriage-civ-m-laghey-1888-017-stated",
      "kind": "familycivil",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "April 1888",
       "iso": "1888-04",
@@ -1894,14 +2071,14 @@
       ]
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycivil:01-1890-birth-civ-b-laghey-1890-240-stated",
+     "id": "tawnagh:beat:familycivil:04-1890-birth-civ-b-laghey-1890-240-stated",
      "kind": "familycivil",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "23 June 1890",
       "iso": "1890-06-23",
@@ -1997,14 +2174,14 @@
       ]
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycensus:01-1901",
+     "id": "tawnagh:beat:familycensus:04-1901",
      "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2021,14 +2198,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnagh:familycensus:01:1901"
+      "open_card": "tawnagh:familycensus:04:1901"
      },
      "caption": "Tawnagh had two Logue households in 1901, headed by Thomas and Patrick.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:familycensus:01:1901"
+       "tawnagh:familycensus:04:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2112,14 +2289,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycivil:01-1909-marriage-civ-m-donegal-1910-218-stated",
+     "id": "tawnagh:beat:familycivil:04-1909-marriage-civ-m-donegal-1910-218-stated",
      "kind": "familycivil",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "December 1909",
       "iso": "1909-12",
@@ -2215,14 +2392,14 @@
       ]
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycensus:01-1911",
+     "id": "tawnagh:beat:familycensus:04-1911",
      "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2239,14 +2416,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnagh:familycensus:01:1911"
+      "open_card": "tawnagh:familycensus:04:1911"
      },
      "caption": "Tawnagh had three Logue households in 1911, headed by Edward, Thomas and James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:familycensus:01:1911"
+       "tawnagh:familycensus:04:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2385,14 +2562,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycivil:01-1918-death-civ-d-laghey-1918-194-stated",
+     "id": "tawnagh:beat:familycivil:04-1918-death-civ-d-laghey-1918-194-stated",
      "kind": "familycivil",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "24 May 1918",
       "iso": "1918-05-24",
@@ -2500,14 +2677,14 @@
       ]
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     },
     {
-     "id": "tawnagh:beat:familycensus:01-1926",
+     "id": "tawnagh:beat:familycensus:04-1926",
      "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-01",
+     "chapter": "tawnagh:ch:family-04",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2524,14 +2701,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnagh:familycensus:01:1926"
+      "open_card": "tawnagh:familycensus:04:1926"
      },
      "caption": "Tawnagh had two Logue households in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:familycensus:01:1926"
+       "tawnagh:familycensus:04:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2639,24 +2816,24 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tawnagh:family:01",
+      "id": "tawnagh:family:04",
       "label": "Logue"
      }
     }
    ]
   },
   {
-   "id": "tawnagh:ch:family-04",
-   "title": "The Wray family",
+   "id": "tawnagh:ch:family-08",
+   "title": "The Ward family",
    "beats": [
     {
-     "id": "tawnagh:beat:familyhead:04",
+     "id": "tawnagh:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "tawnagh:ch:family-04",
+     "chapter": "tawnagh:ch:family-08",
      "time": {
-      "label": "The Wray family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The Ward family",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -2669,14 +2846,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnagh:familypresence:04"
+      "open_card": "tawnagh:familypresence:08"
      },
-     "caption": "The Wray family appear in the records from 1901 to 1926.",
+     "caption": "The Ward family appear in the records from 1855 to 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:familypresence:04"
+       "tawnagh:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2684,14 +2861,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "tawnagh:family:04",
-      "label": "Wray"
+      "id": "tawnagh:family:08",
+      "label": "Ward"
      }
     },
     {
-     "id": "tawnagh:beat:familycensus:04-1901",
+     "id": "tawnagh:beat:familyvaluation:08",
+     "kind": "familyvaluation",
+     "chapter": "tawnagh:ch:family-08",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familyvaluation:08"
+     },
+     "caption": "Griffith's Valuation lists Hugh Ward in Tawnagh.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p116-druminardagh+drumcroagh+tawnagh+whitehill.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnagh:familyvaluation:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tawnagh",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "9",
+        "name": "Hugh Ward",
+        "rent": "£7 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tawnagh:family:08",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familycensus:08-1901",
      "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-04",
+     "chapter": "tawnagh:ch:family-08",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2708,14 +2940,954 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnagh:familycensus:04:1901"
+      "open_card": "tawnagh:familycensus:08:1901"
+     },
+     "caption": "Tawnagh had one Ward household in 1901, headed by Hugh.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familycensus:08:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Tawnagh",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Hugh Ward",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Anne Ward",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Agnes Ward",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Daniel Hugh Ward",
+        "rent": "1",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Celia Ann Ward",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "tawnagh:family:08",
+      "label": "Ward"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:family-01",
+   "title": "The Breen family",
+   "beats": [
+    {
+     "id": "tawnagh:beat:familyhead:01",
+     "kind": "familyhead",
+     "chapter": "tawnagh:ch:family-01",
+     "time": {
+      "label": "The Breen family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familypresence:01"
+     },
+     "caption": "The Breen family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familypresence:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tawnagh:family:01",
+      "label": "Breen"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "tawnagh:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists Anne Breen in Tawnagh.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p116-druminardagh+drumcroagh+tawnagh+whitehill.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnagh:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tawnagh",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "8",
+        "name": "Anne Breen",
+        "rent": "£6 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tawnagh:family:01",
+      "label": "Breen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:family-02",
+   "title": "The Johnston family",
+   "beats": [
+    {
+     "id": "tawnagh:beat:familyhead:02",
+     "kind": "familyhead",
+     "chapter": "tawnagh:ch:family-02",
+     "time": {
+      "label": "The Johnston family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familypresence:02"
+     },
+     "caption": "The Johnston family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familypresence:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tawnagh:family:02",
+      "label": "Johnston"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familyvaluation:02",
+     "kind": "familyvaluation",
+     "chapter": "tawnagh:ch:family-02",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familyvaluation:02"
+     },
+     "caption": "Griffith's Valuation lists James Johnston in Tawnagh.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p116-druminardagh+drumcroagh+tawnagh+whitehill.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnagh:familyvaluation:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tawnagh",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4",
+        "name": "James Johnston",
+        "rent": "£5 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tawnagh:family:02",
+      "label": "Johnston"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:family-03",
+   "title": "The Little family",
+   "beats": [
+    {
+     "id": "tawnagh:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "tawnagh:ch:family-03",
+     "time": {
+      "label": "The Little family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familypresence:03"
+     },
+     "caption": "The Little family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familypresence:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tawnagh:family:03",
+      "label": "Little"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familyvaluation:03",
+     "kind": "familyvaluation",
+     "chapter": "tawnagh:ch:family-03",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familyvaluation:03"
+     },
+     "caption": "Griffith's Valuation lists William Little in Tawnagh.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p116-druminardagh+drumcroagh+tawnagh+whitehill.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnagh:familyvaluation:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tawnagh",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3",
+        "name": "William Little",
+        "rent": "£0 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tawnagh:family:03",
+      "label": "Little"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:family-05",
+   "title": "The McIlhenny family",
+   "beats": [
+    {
+     "id": "tawnagh:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "tawnagh:ch:family-05",
+     "time": {
+      "label": "The McIlhenny family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familypresence:05"
+     },
+     "caption": "The McIlhenny family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tawnagh:family:05",
+      "label": "McIlhenny"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familyvaluation:05",
+     "kind": "familyvaluation",
+     "chapter": "tawnagh:ch:family-05",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familyvaluation:05"
+     },
+     "caption": "Griffith's Valuation lists Matthew McIlhenny in Tawnagh.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p116-druminardagh+drumcroagh+tawnagh+whitehill.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnagh:familyvaluation:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tawnagh",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "Matthew McIlhenny",
+        "rent": "£0 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tawnagh:family:05",
+      "label": "McIlhenny"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:family-06",
+   "title": "The Rea family",
+   "beats": [
+    {
+     "id": "tawnagh:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "tawnagh:ch:family-06",
+     "time": {
+      "label": "The Rea family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familypresence:06"
+     },
+     "caption": "The Rea family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tawnagh:family:06",
+      "label": "Rea"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familyvaluation:06",
+     "kind": "familyvaluation",
+     "chapter": "tawnagh:ch:family-06",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familyvaluation:06"
+     },
+     "caption": "Griffith's Valuation lists Joseph Rea, John Rea senior, John Rea junior and Francis Rea in Tawnagh.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p116-druminardagh+drumcroagh+tawnagh+whitehill.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnagh:familyvaluation:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7400,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tawnagh",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Joseph Rea",
+        "rent": "£8 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "John Rea, sen.",
+        "rent": "£8 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6",
+        "name": "John Rea, jun.",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "7",
+        "name": "Francis Rea",
+        "rent": "£4 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tawnagh:family:06",
+      "label": "Rea"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:family-07",
+   "title": "The Rose family",
+   "beats": [
+    {
+     "id": "tawnagh:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "tawnagh:ch:family-07",
+     "time": {
+      "label": "The Rose family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familypresence:07"
+     },
+     "caption": "The Rose family appear in the records from 1901 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "tawnagh:family:07",
+      "label": "Rose"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familycensus:07-1901",
+     "kind": "familycensus",
+     "chapter": "tawnagh:ch:family-07",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familycensus:07:1901"
+     },
+     "caption": "Tawnagh had one Rose household in 1901, headed by Thomas.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familycensus:07:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Tawnagh",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Thomas Rose",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Ane Rose",
+        "rent": "58",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Agnes Rose",
+        "rent": "23",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Rose",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Rose",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Ellen Cunningham",
+        "rent": "17",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "tawnagh:family:07",
+      "label": "Rose"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familycensus:07-1911",
+     "kind": "familycensus",
+     "chapter": "tawnagh:ch:family-07",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familycensus:07:1911"
+     },
+     "caption": "Tawnagh had one Rose household in 1911, headed by Patrick.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familycensus:07:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Tawnagh",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Patrick Rose",
+        "rent": "31",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Cassey Rose",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Thomas Joseph Rose",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Cassey Rose",
+        "rent": "1",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patk Rose",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "tawnagh:family:07",
+      "label": "Rose"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familycensus:07-1926",
+     "kind": "familycensus",
+     "chapter": "tawnagh:ch:family-07",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familycensus:07:1926"
+     },
+     "caption": "Tawnagh had one Rose household in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familycensus:07:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Tawnagh",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Daughter",
+        "name": "Patrick Rose",
+        "rent": "48",
+        "note": ""
+       },
+       {
+        "ref": "Head",
+        "name": "Cassie Rose",
+        "rent": "47",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Cassie Rose",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "Head",
+        "name": "Patrick Rose",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Hugh Rose",
+        "rent": "13",
+        "note": ""
+       },
+       {
+        "ref": "Niece",
+        "name": "Joseph Rose",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "Head",
+        "name": "John Rose",
+        "rent": "7",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary A Rose",
+        "rent": "4",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "tawnagh:family:07",
+      "label": "Rose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tawnagh:ch:family-09",
+   "title": "The Wray family",
+   "beats": [
+    {
+     "id": "tawnagh:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "tawnagh:ch:family-09",
+     "time": {
+      "label": "The Wray family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familypresence:09"
+     },
+     "caption": "The Wray family appear in the records from 1901 to 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnagh:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "tawnagh:family:09",
+      "label": "Wray"
+     }
+    },
+    {
+     "id": "tawnagh:beat:familycensus:09-1901",
+     "kind": "familycensus",
+     "chapter": "tawnagh:ch:family-09",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnagh",
+      "name": "Tawnagh",
+      "logainm_id": "14285",
+      "lat": 54.643841,
+      "lon": -8.05547,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnagh:familycensus:09:1901"
      },
      "caption": "Tawnagh had five Wray households in 1901, headed by Francis, Richard, Joseph, Margaret Jane and Sarah.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:familycensus:04:1901"
+       "tawnagh:familycensus:09:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2898,14 +4070,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tawnagh:family:04",
+      "id": "tawnagh:family:09",
       "label": "Wray"
      }
     },
     {
-     "id": "tawnagh:beat:familycensus:04-1911",
+     "id": "tawnagh:beat:familycensus:09-1911",
      "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-04",
+     "chapter": "tawnagh:ch:family-09",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2922,14 +4094,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnagh:familycensus:04:1911"
+      "open_card": "tawnagh:familycensus:09:1911"
      },
      "caption": "Tawnagh had five Wray households in 1911, headed by Joseph, Mary, Prue, Sarah and John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:familycensus:04:1911"
+       "tawnagh:familycensus:09:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3076,14 +4248,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tawnagh:family:04",
+      "id": "tawnagh:family:09",
       "label": "Wray"
      }
     },
     {
-     "id": "tawnagh:beat:familycensus:04-1926",
+     "id": "tawnagh:beat:familycensus:09-1926",
      "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-04",
+     "chapter": "tawnagh:ch:family-09",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -3100,14 +4272,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnagh:familycensus:04:1926"
+      "open_card": "tawnagh:familycensus:09:1926"
      },
      "caption": "Tawnagh had two Wray households in 1926, headed by William and Henry.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnagh:familycensus:04:1926"
+       "tawnagh:familycensus:09:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -3185,430 +4357,8 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tawnagh:family:04",
+      "id": "tawnagh:family:09",
       "label": "Wray"
-     }
-    }
-   ]
-  },
-  {
-   "id": "tawnagh:ch:family-02",
-   "title": "The Rose family",
-   "beats": [
-    {
-     "id": "tawnagh:beat:familyhead:02",
-     "kind": "familyhead",
-     "chapter": "tawnagh:ch:family-02",
-     "time": {
-      "label": "The Rose family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnagh",
-      "name": "Tawnagh",
-      "logainm_id": "14285",
-      "lat": 54.643841,
-      "lon": -8.05547,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnagh:familypresence:02"
-     },
-     "caption": "The Rose family appear in the records from 1901 to 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnagh:familypresence:02"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "tawnagh:family:02",
-      "label": "Rose"
-     }
-    },
-    {
-     "id": "tawnagh:beat:familycensus:02-1901",
-     "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-02",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnagh",
-      "name": "Tawnagh",
-      "logainm_id": "14285",
-      "lat": 54.643841,
-      "lon": -8.05547,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnagh:familycensus:02:1901"
-     },
-     "caption": "Tawnagh had one Rose household in 1901, headed by Thomas.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnagh:familycensus:02:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Tawnagh",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Thomas Rose",
-        "rent": "70",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Ane Rose",
-        "rent": "58",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Agnes Rose",
-        "rent": "23",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patrick Rose",
-        "rent": "21",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie Rose",
-        "rent": "19",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Ellen Cunningham",
-        "rent": "17",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "tawnagh:family:02",
-      "label": "Rose"
-     }
-    },
-    {
-     "id": "tawnagh:beat:familycensus:02-1911",
-     "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-02",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnagh",
-      "name": "Tawnagh",
-      "logainm_id": "14285",
-      "lat": 54.643841,
-      "lon": -8.05547,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnagh:familycensus:02:1911"
-     },
-     "caption": "Tawnagh had one Rose household in 1911, headed by Patrick.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnagh:familycensus:02:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Tawnagh",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Patrick Rose",
-        "rent": "31",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Cassey Rose",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Thomas Joseph Rose",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Cassey Rose",
-        "rent": "1",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Patk Rose",
-        "rent": "0",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "tawnagh:family:02",
-      "label": "Rose"
-     }
-    },
-    {
-     "id": "tawnagh:beat:familycensus:02-1926",
-     "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-02",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnagh",
-      "name": "Tawnagh",
-      "logainm_id": "14285",
-      "lat": 54.643841,
-      "lon": -8.05547,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnagh:familycensus:02:1926"
-     },
-     "caption": "Tawnagh had one Rose household in 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnagh:familycensus:02:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Tawnagh",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Daughter",
-        "name": "Patrick Rose",
-        "rent": "48",
-        "note": ""
-       },
-       {
-        "ref": "Head",
-        "name": "Cassie Rose",
-        "rent": "47",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Cassie Rose",
-        "rent": "16",
-        "note": ""
-       },
-       {
-        "ref": "Head",
-        "name": "Patrick Rose",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Hugh Rose",
-        "rent": "13",
-        "note": ""
-       },
-       {
-        "ref": "Niece",
-        "name": "Joseph Rose",
-        "rent": "9",
-        "note": ""
-       },
-       {
-        "ref": "Head",
-        "name": "John Rose",
-        "rent": "7",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary A Rose",
-        "rent": "4",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "tawnagh:family:02",
-      "label": "Rose"
-     }
-    }
-   ]
-  },
-  {
-   "id": "tawnagh:ch:family-03",
-   "title": "The Ward family",
-   "beats": [
-    {
-     "id": "tawnagh:beat:familyhead:03",
-     "kind": "familyhead",
-     "chapter": "tawnagh:ch:family-03",
-     "time": {
-      "label": "The Ward family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnagh",
-      "name": "Tawnagh",
-      "logainm_id": "14285",
-      "lat": 54.643841,
-      "lon": -8.05547,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnagh:familypresence:03"
-     },
-     "caption": "The Ward family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnagh:familypresence:03"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "tawnagh:family:03",
-      "label": "Ward"
-     }
-    },
-    {
-     "id": "tawnagh:beat:familycensus:03-1901",
-     "kind": "familycensus",
-     "chapter": "tawnagh:ch:family-03",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnagh",
-      "name": "Tawnagh",
-      "logainm_id": "14285",
-      "lat": 54.643841,
-      "lon": -8.05547,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnagh:familycensus:03:1901"
-     },
-     "caption": "Tawnagh had one Ward household in 1901, headed by Hugh.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnagh:familycensus:03:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Tawnagh",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Hugh Ward",
-        "rent": "58",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Mary Anne Ward",
-        "rent": "30",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Bridget Agnes Ward",
-        "rent": "3",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Daniel Hugh Ward",
-        "rent": "1",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Celia Ann Ward",
-        "rent": "0",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "tawnagh:family:03",
-      "label": "Ward"
      }
     }
    ]

@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Lurganboy",
  "span": {
-  "from": "1901",
+  "from": "the 1850s",
   "to": "1934"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,20 +35,107 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Lurganboy, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Lurganboy and its eleven families, from 1901 to 1934.",
+     "caption": "Lurganboy, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Lurganboy and its sixteen families, from the 1850s to 1934.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:census:1901",
+       "lurganboy:valuation:griffiths",
        "lurganboy:census:1926",
        "lurganboy:civil:CIV-D-donegal-1934-076:deceased"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 10400,
+     "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "lurganboy:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "lurganboy:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "lurganboy:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:valuation:griffiths"
+     },
+     "caption": "Griffith's Valuation listed the land and its occupiers in the 1850s. Here, 5 plots are numbered for Lurganboy. The occupiers included Boyle, Hamilton and Harte.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "lurganboy:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Lurganboy",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "William Harte",
+        "rent": "£25 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2A, 2B a",
+        "name": "John Hamilton",
+        "rent": "£81 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2b",
+        "name": "Patrick Boyle",
+        "rent": "£0 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3A a, 3B",
+        "name": "William Scott",
+        "rent": "£8 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "Thomas Kincaid",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "Robert Virtue",
+        "rent": "£14 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -673,17 +760,17 @@
    ]
   },
   {
-   "id": "lurganboy:ch:family-01",
-   "title": "The Crosbie family",
+   "id": "lurganboy:ch:family-09",
+   "title": "The Kincaid family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:01",
+     "id": "lurganboy:beat:familyhead:09",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-01",
+     "chapter": "lurganboy:ch:family-09",
      "time": {
-      "label": "The Crosbie family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The Kincaid family",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -696,33 +783,33 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:01"
+      "open_card": "lurganboy:familypresence:09"
      },
-     "caption": "The Crosbie family appear in the records in 1901.",
+     "caption": "The Kincaid family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:01"
+       "lurganboy:familypresence:09"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4000,
+     "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:01",
-      "label": "Crosbie"
+      "id": "lurganboy:family:09",
+      "label": "Kincaid"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:01-1901",
-     "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-01",
+     "id": "lurganboy:beat:familyvaluation:09",
+     "kind": "familyvaluation",
+     "chapter": "lurganboy:ch:family-09",
      "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -735,14 +822,69 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:01:1901"
+      "open_card": "lurganboy:familyvaluation:09"
      },
-     "caption": "Lurganboy had one Crosbie household in 1901, headed by Howard.",
+     "caption": "Griffith's Valuation lists Thomas Kincaid in Lurganboy.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "lurganboy:familyvaluation:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Lurganboy",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4",
+        "name": "Thomas Kincaid",
+        "rent": "£4 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "lurganboy:family:09",
+      "label": "Kincaid"
+     }
+    },
+    {
+     "id": "lurganboy:beat:familycensus:09-1926",
+     "kind": "familycensus",
+     "chapter": "lurganboy:ch:family-09",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familycensus:09:1926"
+     },
+     "caption": "Lurganboy had one Kincaid household in 1926, headed by Jane.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:01:1901"
+       "lurganboy:familycensus:09:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -750,52 +892,40 @@
      "duration_ms": 4000,
      "audio": null,
      "transcript": {
-      "title": "Census of Ireland 1901, Lurganboy",
+      "title": "Census of Ireland 1926, Lurganboy",
       "refhead": "Relation to head",
       "renthead": "Age",
       "rows": [
        {
-        "ref": "Head of Family",
-        "name": "Howard Crosbie",
-        "rent": "35",
+        "ref": "Head",
+        "name": "Jane Kincaid",
+        "rent": "88",
         "note": ""
        },
        {
-        "ref": "Servant",
-        "name": "James Grover",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Servant",
-        "name": "Elizabeth Dillon",
-        "rent": "39",
-        "note": ""
-       },
-       {
-        "ref": "Servant",
-        "name": "Fredreirck Copping",
-        "rent": "15",
+        "ref": "Visitor",
+        "name": "Marianne Hill",
+        "rent": "28",
         "note": ""
        }
       ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:01",
-      "label": "Crosbie"
+      "id": "lurganboy:family:09",
+      "label": "Kincaid"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-08",
+   "id": "lurganboy:ch:family-11",
    "title": "The Martin family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:08",
+     "id": "lurganboy:beat:familyhead:11",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-08",
+     "chapter": "lurganboy:ch:family-11",
      "time": {
       "label": "The Martin family",
       "iso": "1911",
@@ -812,14 +942,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:08"
+      "open_card": "lurganboy:familypresence:11"
      },
      "caption": "The Martin family appear in the records from 1911 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:08"
+       "lurganboy:familypresence:11"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -827,14 +957,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:08",
+      "id": "lurganboy:family:11",
       "label": "Martin"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:08-1911",
+     "id": "lurganboy:beat:familycensus:11-1911",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-08",
+     "chapter": "lurganboy:ch:family-11",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -851,14 +981,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:08:1911"
+      "open_card": "lurganboy:familycensus:11:1911"
      },
      "caption": "Lurganboy had one Martin household in 1911, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:08:1911"
+       "lurganboy:familycensus:11:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -892,14 +1022,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:08",
+      "id": "lurganboy:family:11",
       "label": "Martin"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:08-1926",
+     "id": "lurganboy:beat:familycensus:11-1926",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-08",
+     "chapter": "lurganboy:ch:family-11",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -916,14 +1046,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:08:1926"
+      "open_card": "lurganboy:familycensus:11:1926"
      },
      "caption": "Lurganboy had one Martin household in 1926, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:08:1926"
+       "lurganboy:familycensus:11:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -963,22 +1093,522 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:08",
+      "id": "lurganboy:family:11",
       "label": "Martin"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-07",
-   "title": "The Kincaide family",
+   "id": "lurganboy:ch:family-01",
+   "title": "The Boyle family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:07",
+     "id": "lurganboy:beat:familyhead:01",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-07",
+     "chapter": "lurganboy:ch:family-01",
      "time": {
-      "label": "The Kincaide family",
+      "label": "The Boyle family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familypresence:01"
+     },
+     "caption": "The Boyle family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurganboy:familypresence:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "lurganboy:family:01",
+      "label": "Boyle"
+     }
+    },
+    {
+     "id": "lurganboy:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "lurganboy:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists Patrick Boyle in Lurganboy.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "lurganboy:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Lurganboy",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2b",
+        "name": "Patrick Boyle",
+        "rent": "£0 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "lurganboy:family:01",
+      "label": "Boyle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lurganboy:ch:family-04",
+   "title": "The Hamilton family",
+   "beats": [
+    {
+     "id": "lurganboy:beat:familyhead:04",
+     "kind": "familyhead",
+     "chapter": "lurganboy:ch:family-04",
+     "time": {
+      "label": "The Hamilton family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familypresence:04"
+     },
+     "caption": "The Hamilton family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurganboy:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "lurganboy:family:04",
+      "label": "Hamilton"
+     }
+    },
+    {
+     "id": "lurganboy:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "lurganboy:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists John Hamilton in Lurganboy.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "lurganboy:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Lurganboy",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2A, 2B a",
+        "name": "John Hamilton",
+        "rent": "£81 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "lurganboy:family:04",
+      "label": "Hamilton"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lurganboy:ch:family-05",
+   "title": "The Harte family",
+   "beats": [
+    {
+     "id": "lurganboy:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "lurganboy:ch:family-05",
+     "time": {
+      "label": "The Harte family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familypresence:05"
+     },
+     "caption": "The Harte family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurganboy:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "lurganboy:family:05",
+      "label": "Harte"
+     }
+    },
+    {
+     "id": "lurganboy:beat:familyvaluation:05",
+     "kind": "familyvaluation",
+     "chapter": "lurganboy:ch:family-05",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familyvaluation:05"
+     },
+     "caption": "Griffith's Valuation lists William Harte in Lurganboy.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "lurganboy:familyvaluation:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Lurganboy",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "William Harte",
+        "rent": "£25 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "lurganboy:family:05",
+      "label": "Harte"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lurganboy:ch:family-13",
+   "title": "The Scott family",
+   "beats": [
+    {
+     "id": "lurganboy:beat:familyhead:13",
+     "kind": "familyhead",
+     "chapter": "lurganboy:ch:family-13",
+     "time": {
+      "label": "The Scott family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familypresence:13"
+     },
+     "caption": "The Scott family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurganboy:familypresence:13"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "lurganboy:family:13",
+      "label": "Scott"
+     }
+    },
+    {
+     "id": "lurganboy:beat:familyvaluation:13",
+     "kind": "familyvaluation",
+     "chapter": "lurganboy:ch:family-13",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familyvaluation:13"
+     },
+     "caption": "Griffith's Valuation lists William Scott in Lurganboy.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "lurganboy:familyvaluation:13"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Lurganboy",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3A a, 3B",
+        "name": "William Scott",
+        "rent": "£8 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "lurganboy:family:13",
+      "label": "Scott"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lurganboy:ch:family-15",
+   "title": "The Virtue family",
+   "beats": [
+    {
+     "id": "lurganboy:beat:familyhead:15",
+     "kind": "familyhead",
+     "chapter": "lurganboy:ch:family-15",
+     "time": {
+      "label": "The Virtue family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familypresence:15"
+     },
+     "caption": "The Virtue family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurganboy:familypresence:15"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "lurganboy:family:15",
+      "label": "Virtue"
+     }
+    },
+    {
+     "id": "lurganboy:beat:familyvaluation:15",
+     "kind": "familyvaluation",
+     "chapter": "lurganboy:ch:family-15",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familyvaluation:15"
+     },
+     "caption": "Griffith's Valuation lists Robert Virtue in Lurganboy.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "lurganboy:familyvaluation:15"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Lurganboy",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "5",
+        "name": "Robert Virtue",
+        "rent": "£14 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "lurganboy:family:15",
+      "label": "Virtue"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lurganboy:ch:family-02",
+   "title": "The Crosbie family",
+   "beats": [
+    {
+     "id": "lurganboy:beat:familyhead:02",
+     "kind": "familyhead",
+     "chapter": "lurganboy:ch:family-02",
+     "time": {
+      "label": "The Crosbie family",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -993,14 +1623,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:07"
+      "open_card": "lurganboy:familypresence:02"
      },
-     "caption": "The Kincaide family appear in the records in 1901.",
+     "caption": "The Crosbie family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:07"
+       "lurganboy:familypresence:02"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1008,14 +1638,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:07",
-      "label": "Kincaide"
+      "id": "lurganboy:family:02",
+      "label": "Crosbie"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:07-1901",
+     "id": "lurganboy:beat:familycensus:02-1901",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-07",
+     "chapter": "lurganboy:ch:family-02",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1032,14 +1662,130 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:07:1901"
+      "open_card": "lurganboy:familycensus:02:1901"
+     },
+     "caption": "Lurganboy had one Crosbie household in 1901, headed by Howard.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurganboy:familycensus:02:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Lurganboy",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Howard Crosbie",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "James Grover",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Elizabeth Dillon",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "Fredreirck Copping",
+        "rent": "15",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "lurganboy:family:02",
+      "label": "Crosbie"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lurganboy:ch:family-10",
+   "title": "The Kincaide family",
+   "beats": [
+    {
+     "id": "lurganboy:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "lurganboy:ch:family-10",
+     "time": {
+      "label": "The Kincaide family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familypresence:10"
+     },
+     "caption": "The Kincaide family appear in the records in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "lurganboy:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "lurganboy:family:10",
+      "label": "Kincaide"
+     }
+    },
+    {
+     "id": "lurganboy:beat:familycensus:10-1901",
+     "kind": "familycensus",
+     "chapter": "lurganboy:ch:family-10",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "lurganboy",
+      "name": "Lurganboy",
+      "logainm_id": "14037",
+      "lat": 54.6386,
+      "lon": -8.117063,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "lurganboy:familycensus:10:1901"
      },
      "caption": "Lurganboy had one Kincaide household in 1901, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:07:1901"
+       "lurganboy:familycensus:10:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1079,20 +1825,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:07",
+      "id": "lurganboy:family:10",
       "label": "Kincaide"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-02",
+   "id": "lurganboy:ch:family-03",
    "title": "The Espey family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:02",
+     "id": "lurganboy:beat:familyhead:03",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-02",
+     "chapter": "lurganboy:ch:family-03",
      "time": {
       "label": "The Espey family",
       "iso": "1911",
@@ -1109,14 +1855,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:02"
+      "open_card": "lurganboy:familypresence:03"
      },
      "caption": "The Espey family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:02"
+       "lurganboy:familypresence:03"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1124,14 +1870,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:02",
+      "id": "lurganboy:family:03",
       "label": "Espey"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:02-1911",
+     "id": "lurganboy:beat:familycensus:03-1911",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-02",
+     "chapter": "lurganboy:ch:family-03",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1148,14 +1894,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:02:1911"
+      "open_card": "lurganboy:familycensus:03:1911"
      },
      "caption": "Lurganboy had one Espey household in 1911, headed by Joseph Cowan.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:02:1911"
+       "lurganboy:familycensus:03:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1207,20 +1953,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:02",
+      "id": "lurganboy:family:03",
       "label": "Espey"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-04",
+   "id": "lurganboy:ch:family-07",
    "title": "The Hurst family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:04",
+     "id": "lurganboy:beat:familyhead:07",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-04",
+     "chapter": "lurganboy:ch:family-07",
      "time": {
       "label": "The Hurst family",
       "iso": "1911",
@@ -1237,14 +1983,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:04"
+      "open_card": "lurganboy:familypresence:07"
      },
      "caption": "The Hurst family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:04"
+       "lurganboy:familypresence:07"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1252,14 +1998,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:04",
+      "id": "lurganboy:family:07",
       "label": "Hurst"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:04-1911",
+     "id": "lurganboy:beat:familycensus:07-1911",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-04",
+     "chapter": "lurganboy:ch:family-07",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1276,14 +2022,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:04:1911"
+      "open_card": "lurganboy:familycensus:07:1911"
      },
      "caption": "Lurganboy had one Hurst household in 1911, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:04:1911"
+       "lurganboy:familycensus:07:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1323,20 +2069,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:04",
+      "id": "lurganboy:family:07",
       "label": "Hurst"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-05",
+   "id": "lurganboy:ch:family-08",
    "title": "The Kenkode family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:05",
+     "id": "lurganboy:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-05",
+     "chapter": "lurganboy:ch:family-08",
      "time": {
       "label": "The Kenkode family",
       "iso": "1911",
@@ -1353,14 +2099,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:05"
+      "open_card": "lurganboy:familypresence:08"
      },
      "caption": "The Kenkode family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:05"
+       "lurganboy:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1368,14 +2114,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:05",
+      "id": "lurganboy:family:08",
       "label": "Kenkode"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:05-1911",
+     "id": "lurganboy:beat:familycensus:08-1911",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-05",
+     "chapter": "lurganboy:ch:family-08",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1392,14 +2138,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:05:1911"
+      "open_card": "lurganboy:familycensus:08:1911"
      },
      "caption": "Lurganboy had one Kenkode household in 1911, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:05:1911"
+       "lurganboy:familycensus:08:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1427,20 +2173,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:05",
+      "id": "lurganboy:family:08",
       "label": "Kenkode"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-10",
+   "id": "lurganboy:ch:family-14",
    "title": "The Steadman family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:10",
+     "id": "lurganboy:beat:familyhead:14",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-10",
+     "chapter": "lurganboy:ch:family-14",
      "time": {
       "label": "The Steadman family",
       "iso": "1911",
@@ -1457,14 +2203,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:10"
+      "open_card": "lurganboy:familypresence:14"
      },
      "caption": "The Steadman family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:10"
+       "lurganboy:familypresence:14"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1472,14 +2218,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:10",
+      "id": "lurganboy:family:14",
       "label": "Steadman"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:10-1911",
+     "id": "lurganboy:beat:familycensus:14-1911",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-10",
+     "chapter": "lurganboy:ch:family-14",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1496,14 +2242,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:10:1911"
+      "open_card": "lurganboy:familycensus:14:1911"
      },
      "caption": "Lurganboy had one Steadman household in 1911, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:10:1911"
+       "lurganboy:familycensus:14:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1567,20 +2313,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:10",
+      "id": "lurganboy:family:14",
       "label": "Steadman"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-03",
+   "id": "lurganboy:ch:family-06",
    "title": "The Hughes family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:03",
+     "id": "lurganboy:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-03",
+     "chapter": "lurganboy:ch:family-06",
      "time": {
       "label": "The Hughes family",
       "iso": "1926",
@@ -1597,14 +2343,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:03"
+      "open_card": "lurganboy:familypresence:06"
      },
      "caption": "The Hughes family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:03"
+       "lurganboy:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1612,14 +2358,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:03",
+      "id": "lurganboy:family:06",
       "label": "Hughes"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:03-1926",
+     "id": "lurganboy:beat:familycensus:06-1926",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-03",
+     "chapter": "lurganboy:ch:family-06",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1636,14 +2382,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:03:1926"
+      "open_card": "lurganboy:familycensus:06:1926"
      },
      "caption": "Lurganboy had one Hughes household in 1926, headed by Joseph.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:03:1926"
+       "lurganboy:familycensus:06:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1707,124 +2453,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:03",
+      "id": "lurganboy:family:06",
       "label": "Hughes"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-06",
-   "title": "The Kincaid family",
-   "beats": [
-    {
-     "id": "lurganboy:beat:familyhead:06",
-     "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-06",
-     "time": {
-      "label": "The Kincaid family",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "lurganboy",
-      "name": "Lurganboy",
-      "logainm_id": "14037",
-      "lat": 54.6386,
-      "lon": -8.117063,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "lurganboy:familypresence:06"
-     },
-     "caption": "The Kincaid family appear in the records in 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "lurganboy:familypresence:06"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "lurganboy:family:06",
-      "label": "Kincaid"
-     }
-    },
-    {
-     "id": "lurganboy:beat:familycensus:06-1926",
-     "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-06",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "lurganboy",
-      "name": "Lurganboy",
-      "logainm_id": "14037",
-      "lat": 54.6386,
-      "lon": -8.117063,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "lurganboy:familycensus:06:1926"
-     },
-     "caption": "Lurganboy had one Kincaid household in 1926, headed by Jane.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "lurganboy:familycensus:06:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Lurganboy",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "Jane Kincaid",
-        "rent": "88",
-        "note": ""
-       },
-       {
-        "ref": "Visitor",
-        "name": "Marianne Hill",
-        "rent": "28",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "lurganboy:family:06",
-      "label": "Kincaid"
-     }
-    }
-   ]
-  },
-  {
-   "id": "lurganboy:ch:family-09",
+   "id": "lurganboy:ch:family-12",
    "title": "The Murray family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:09",
+     "id": "lurganboy:beat:familyhead:12",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-09",
+     "chapter": "lurganboy:ch:family-12",
      "time": {
       "label": "The Murray family",
       "iso": "1926",
@@ -1841,14 +2483,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:09"
+      "open_card": "lurganboy:familypresence:12"
      },
      "caption": "The Murray family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:09"
+       "lurganboy:familypresence:12"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1856,14 +2498,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:09",
+      "id": "lurganboy:family:12",
       "label": "Murray"
      }
     },
     {
-     "id": "lurganboy:beat:familycensus:09-1926",
+     "id": "lurganboy:beat:familycensus:12-1926",
      "kind": "familycensus",
-     "chapter": "lurganboy:ch:family-09",
+     "chapter": "lurganboy:ch:family-12",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1880,14 +2522,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familycensus:09:1926"
+      "open_card": "lurganboy:familycensus:12:1926"
      },
      "caption": "Lurganboy had one Murray household in 1926, headed by George.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familycensus:09:1926"
+       "lurganboy:familycensus:12:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1927,20 +2569,20 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "lurganboy:family:09",
+      "id": "lurganboy:family:12",
       "label": "Murray"
      }
     }
    ]
   },
   {
-   "id": "lurganboy:ch:family-11",
+   "id": "lurganboy:ch:family-16",
    "title": "The Kearney family",
    "beats": [
     {
-     "id": "lurganboy:beat:familyhead:11",
+     "id": "lurganboy:beat:familyhead:16",
      "kind": "familyhead",
-     "chapter": "lurganboy:ch:family-11",
+     "chapter": "lurganboy:ch:family-16",
      "time": {
       "label": "The Kearney family",
       "iso": "1934",
@@ -1957,14 +2599,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "lurganboy:familypresence:11"
+      "open_card": "lurganboy:familypresence:16"
      },
      "caption": "The Kearney family appear in the records in 1934. The civil registers add one death, in 1934.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "lurganboy:familypresence:11",
+       "lurganboy:familypresence:16",
        "lurganboy:civil:CIV-D-donegal-1934-076:deceased"
       ],
       "basis": "census_surname",
@@ -1973,14 +2615,14 @@
      "duration_ms": 6800,
      "audio": null,
      "thread": {
-      "id": "lurganboy:family:11",
+      "id": "lurganboy:family:16",
       "label": "Kearney"
      }
     },
     {
-     "id": "lurganboy:beat:familycivil:11-1934-death-civ-d-donegal-1934-076-stated",
+     "id": "lurganboy:beat:familycivil:16-1934-death-civ-d-donegal-1934-076-stated",
      "kind": "familycivil",
-     "chapter": "lurganboy:ch:family-11",
+     "chapter": "lurganboy:ch:family-16",
      "time": {
       "label": "21 June 1934",
       "iso": "1934-06-21",
@@ -2088,7 +2730,7 @@
       ]
      },
      "thread": {
-      "id": "lurganboy:family:11",
+      "id": "lurganboy:family:16",
       "label": "Kearney"
      }
     }
