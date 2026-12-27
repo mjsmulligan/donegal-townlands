@@ -35,7 +35,11 @@ def test_totals_add_to_the_printed_page():
                               ('ardinawark', (72, 15)), ('tawnawully-mountains', (47, 0)),
                               ('garvagh', (60, 5)), ('ardatowel', (43, 5)), ('ardnableask', (52, 15)), ('tawnaghlahan', (40, 0)),
                               ('ardeevin', (45, 6)), ('milltown-14244', (61, 15)), ('tawnaghgorm', (65, 10)), ('leghawny', (103, 10)),
-                              ('drumnahoul', (76, 10)), ('drumadoney', (46, 10)), ('drummenny-upper', (100, 5))):
+                              ('drumnahoul', (76, 10)), ('drumadoney', (46, 10)), ('drummenny-upper', (100, 5)),
+                              ('drummenny-middle', (88, 6)), ('drummenny-lower', (105, 0)), ('finnadoos', (63, 0)), ('aghlem', (82, 0)),
+                              ('meenadreen', (80, 4)), ('loughcuill', (9, 10)), ('loughkip', (13, 10)), ('tullyloskan', (85, 10)),
+                              ('ardnagassan', (64, 18)), ('druminardagh', (104, 15)), ('drumcroagh', (90, 16)), ('tawnagh', (66, 10)),
+                              ('whitehill', (28, 15))):
         assert pence(townland, 'total') == printed[0] * 240 + printed[1] * 12, townland
 
 

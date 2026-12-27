@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Loughkip",
  "span": {
-  "from": "1873",
+  "from": "the 1850s",
   "to": "1933"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1873-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,20 +35,107 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Loughkip, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Loughkip and its seven families, from 1873 to 1933.",
+     "caption": "Loughkip, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Loughkip and its twelve families, from the 1850s to 1933.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:baptism:TAW-B-p004-r12",
+       "loughkip:valuation:griffiths",
        "loughkip:census:1926",
        "loughkip:civil:CIV-D-prov-020:deceased"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 10400,
+     "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "loughkip:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "loughkip:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "loughkip:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:valuation:griffiths"
+     },
+     "caption": "In the 1850s the land was valued and its occupiers listed. In all, 5 plots are numbered for Loughkip. The occupiers included Elliott, Gallagher and Gildea.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p115-loughkip+tullyloskan+ardnagassan+druminardagh.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "loughkip:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Loughkip",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Robert Scott",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2a",
+        "name": "Patrick McNulty",
+        "rent": "£3 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2b",
+        "name": "Bridget Gildea",
+        "rent": "£0 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Mary Gallagher",
+        "rent": "£1 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4a",
+        "name": "Hugh Mulreny",
+        "rent": "£4 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "Robin Elliott",
+        "rent": "£1 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -1060,17 +1147,17 @@
    ]
   },
   {
-   "id": "loughkip:ch:family-01",
+   "id": "loughkip:ch:family-02",
    "title": "The Gallagher family",
    "beats": [
     {
-     "id": "loughkip:beat:familyhead:01",
+     "id": "loughkip:beat:familyhead:02",
      "kind": "familyhead",
-     "chapter": "loughkip:ch:family-01",
+     "chapter": "loughkip:ch:family-02",
      "time": {
       "label": "The Gallagher family",
-      "iso": "1873",
-      "sort": "1873-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1083,14 +1170,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familypresence:01"
+      "open_card": "loughkip:familypresence:02"
      },
-     "caption": "The Gallagher family appear in the records from 1873 to 1911.",
+     "caption": "The Gallagher family appear in the records from 1855 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familypresence:01"
+       "loughkip:familypresence:02"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1098,14 +1185,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:01",
+      "id": "loughkip:family:02",
+      "label": "Gallagher"
+     }
+    },
+    {
+     "id": "loughkip:beat:familyvaluation:02",
+     "kind": "familyvaluation",
+     "chapter": "loughkip:ch:family-02",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familyvaluation:02"
+     },
+     "caption": "Griffith's Valuation lists Mary Gallagher in Loughkip.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p115-loughkip+tullyloskan+ardnagassan+druminardagh.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "loughkip:familyvaluation:02"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Loughkip",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3",
+        "name": "Mary Gallagher",
+        "rent": "£1 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "loughkip:family:02",
       "label": "Gallagher"
      }
     },
     {
      "id": "loughkip:beat:baptism:1873-01-28-TAW-B-p004-r12",
      "kind": "baptism",
-     "chapter": "loughkip:ch:family-01",
+     "chapter": "loughkip:ch:family-02",
      "time": {
       "label": "28 January 1873",
       "iso": "1873-01-28",
@@ -1137,14 +1279,14 @@
      "duration_ms": 6400,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:01",
+      "id": "loughkip:family:02",
       "label": "Gallagher"
      }
     },
     {
      "id": "loughkip:beat:baptism:1875-02-11-TAW-B-p015-r188",
      "kind": "baptism",
-     "chapter": "loughkip:ch:family-01",
+     "chapter": "loughkip:ch:family-02",
      "time": {
       "label": "11 February 1875",
       "iso": "1875-02-11",
@@ -1176,14 +1318,14 @@
      "duration_ms": 6400,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:01",
+      "id": "loughkip:family:02",
       "label": "Gallagher"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:01-1901",
+     "id": "loughkip:beat:familycensus:02-1901",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-01",
+     "chapter": "loughkip:ch:family-02",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1200,14 +1342,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:01:1901"
+      "open_card": "loughkip:familycensus:02:1901"
      },
      "caption": "Loughkip had one Gallagher household in 1901, headed by Annie.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:01:1901"
+       "loughkip:familycensus:02:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1271,14 +1413,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:01",
+      "id": "loughkip:family:02",
       "label": "Gallagher"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:01-1911",
+     "id": "loughkip:beat:familycensus:02-1911",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-01",
+     "chapter": "loughkip:ch:family-02",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1295,14 +1437,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:01:1911"
+      "open_card": "loughkip:familycensus:02:1911"
      },
      "caption": "Loughkip had one Gallagher household in 1911, headed by Ann.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:01:1911"
+       "loughkip:familycensus:02:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1360,20 +1502,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:01",
+      "id": "loughkip:family:02",
       "label": "Gallagher"
      }
     }
    ]
   },
   {
-   "id": "loughkip:ch:family-02",
+   "id": "loughkip:ch:family-04",
    "title": "The McCadden family",
    "beats": [
     {
-     "id": "loughkip:beat:familyhead:02",
+     "id": "loughkip:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "The McCadden family",
       "iso": "1898",
@@ -1390,14 +1532,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familypresence:02"
+      "open_card": "loughkip:familypresence:04"
      },
      "caption": "The McCadden family appear in the records from 1898 to 1933. The civil registers add four births and five deaths, from 1898 to 1933.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familypresence:02",
+       "loughkip:familypresence:04",
        "loughkip:civil:CIV-B-prov-036:child",
        "loughkip:civil:CIV-D-prov-016:deceased",
        "loughkip:civil:CIV-B-prov-037:child",
@@ -1414,14 +1556,14 @@
      "duration_ms": 9600,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1898-birth-civ-b-prov-036-stated",
+     "id": "loughkip:beat:familycivil:04-1898-birth-civ-b-prov-036-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "7 August 1898",
       "iso": "1898-08-07",
@@ -1491,14 +1633,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1898-death-civ-d-prov-016-stated",
+     "id": "loughkip:beat:familycivil:04-1898-death-civ-d-prov-016-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "7 August 1898",
       "iso": "1898-08-07",
@@ -1568,14 +1710,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1899-birth-civ-b-prov-037-stated",
+     "id": "loughkip:beat:familycivil:04-1899-birth-civ-b-prov-037-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "27 August 1899",
       "iso": "1899-08-27",
@@ -1645,14 +1787,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1900-birth-civ-b-prov-038-stated",
+     "id": "loughkip:beat:familycivil:04-1900-birth-civ-b-prov-038-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "15 October 1900",
       "iso": "1900-10-15",
@@ -1722,14 +1864,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:02-1901",
+     "id": "loughkip:beat:familycensus:04-1901",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1746,14 +1888,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:02:1901"
+      "open_card": "loughkip:familycensus:04:1901"
      },
      "caption": "Loughkip had one McCadden household in 1901, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:02:1901"
+       "loughkip:familycensus:04:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1799,14 +1941,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1903-birth-civ-b-prov-039-stated",
+     "id": "loughkip:beat:familycivil:04-1903-birth-civ-b-prov-039-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "31 December 1903",
       "iso": "1903-12-31",
@@ -1876,14 +2018,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1905-death-civ-d-prov-017-stated",
+     "id": "loughkip:beat:familycivil:04-1905-death-civ-d-prov-017-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "30 November 1905",
       "iso": "1905-11-30",
@@ -1953,14 +2095,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1906-death-civ-d-prov-018-stated",
+     "id": "loughkip:beat:familycivil:04-1906-death-civ-d-prov-018-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "1 January 1906",
       "iso": "1906-01-01",
@@ -2030,14 +2172,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1906-death-civ-d-prov-019-stated",
+     "id": "loughkip:beat:familycivil:04-1906-death-civ-d-prov-019-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "18 January 1906",
       "iso": "1906-01-18",
@@ -2107,14 +2249,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:02-1911",
+     "id": "loughkip:beat:familycensus:04-1911",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2131,14 +2273,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:02:1911"
+      "open_card": "loughkip:familycensus:04:1911"
      },
      "caption": "Loughkip had one McCadden household in 1911, headed by James.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:02:1911"
+       "loughkip:familycensus:04:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2172,14 +2314,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     },
     {
-     "id": "loughkip:beat:familycivil:02-1933-death-civ-d-prov-020-stated",
+     "id": "loughkip:beat:familycivil:04-1933-death-civ-d-prov-020-stated",
      "kind": "familycivil",
-     "chapter": "loughkip:ch:family-02",
+     "chapter": "loughkip:ch:family-04",
      "time": {
       "label": "12 April 1933",
       "iso": "1933-04-12",
@@ -2249,20 +2391,520 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "loughkip:family:02",
+      "id": "loughkip:family:04",
       "label": "McCadden"
      }
     }
    ]
   },
   {
-   "id": "loughkip:ch:family-07",
+   "id": "loughkip:ch:family-01",
+   "title": "The Elliott family",
+   "beats": [
+    {
+     "id": "loughkip:beat:familyhead:01",
+     "kind": "familyhead",
+     "chapter": "loughkip:ch:family-01",
+     "time": {
+      "label": "The Elliott family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familypresence:01"
+     },
+     "caption": "The Elliott family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "loughkip:familypresence:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "loughkip:family:01",
+      "label": "Elliott"
+     }
+    },
+    {
+     "id": "loughkip:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "loughkip:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists Robin Elliott in Loughkip.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p115-loughkip+tullyloskan+ardnagassan+druminardagh.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "loughkip:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Loughkip",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "5",
+        "name": "Robin Elliott",
+        "rent": "£1 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "loughkip:family:01",
+      "label": "Elliott"
+     }
+    }
+   ]
+  },
+  {
+   "id": "loughkip:ch:family-03",
+   "title": "The Gildea family",
+   "beats": [
+    {
+     "id": "loughkip:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "loughkip:ch:family-03",
+     "time": {
+      "label": "The Gildea family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familypresence:03"
+     },
+     "caption": "The Gildea family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "loughkip:familypresence:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "loughkip:family:03",
+      "label": "Gildea"
+     }
+    },
+    {
+     "id": "loughkip:beat:familyvaluation:03",
+     "kind": "familyvaluation",
+     "chapter": "loughkip:ch:family-03",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familyvaluation:03"
+     },
+     "caption": "Griffith's Valuation lists Bridget Gildea in Loughkip.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p115-loughkip+tullyloskan+ardnagassan+druminardagh.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "loughkip:familyvaluation:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Loughkip",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2b",
+        "name": "Bridget Gildea",
+        "rent": "£0 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "loughkip:family:03",
+      "label": "Gildea"
+     }
+    }
+   ]
+  },
+  {
+   "id": "loughkip:ch:family-05",
+   "title": "The McNulty family",
+   "beats": [
+    {
+     "id": "loughkip:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "loughkip:ch:family-05",
+     "time": {
+      "label": "The McNulty family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familypresence:05"
+     },
+     "caption": "The McNulty family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "loughkip:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "loughkip:family:05",
+      "label": "McNulty"
+     }
+    },
+    {
+     "id": "loughkip:beat:familyvaluation:05",
+     "kind": "familyvaluation",
+     "chapter": "loughkip:ch:family-05",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familyvaluation:05"
+     },
+     "caption": "Griffith's Valuation lists Patrick McNulty in Loughkip.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p115-loughkip+tullyloskan+ardnagassan+druminardagh.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "loughkip:familyvaluation:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Loughkip",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2a",
+        "name": "Patrick McNulty",
+        "rent": "£3 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "loughkip:family:05",
+      "label": "McNulty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "loughkip:ch:family-09",
+   "title": "The Mulreny family",
+   "beats": [
+    {
+     "id": "loughkip:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "loughkip:ch:family-09",
+     "time": {
+      "label": "The Mulreny family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familypresence:09"
+     },
+     "caption": "The Mulreny family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "loughkip:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "loughkip:family:09",
+      "label": "Mulreny"
+     }
+    },
+    {
+     "id": "loughkip:beat:familyvaluation:09",
+     "kind": "familyvaluation",
+     "chapter": "loughkip:ch:family-09",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familyvaluation:09"
+     },
+     "caption": "Griffith's Valuation lists Hugh Mulreny in Loughkip.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p115-loughkip+tullyloskan+ardnagassan+druminardagh.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "loughkip:familyvaluation:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Loughkip",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4a",
+        "name": "Hugh Mulreny",
+        "rent": "£4 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "loughkip:family:09",
+      "label": "Mulreny"
+     }
+    }
+   ]
+  },
+  {
+   "id": "loughkip:ch:family-10",
+   "title": "The Scott family",
+   "beats": [
+    {
+     "id": "loughkip:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "loughkip:ch:family-10",
+     "time": {
+      "label": "The Scott family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familypresence:10"
+     },
+     "caption": "The Scott family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "loughkip:familypresence:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "loughkip:family:10",
+      "label": "Scott"
+     }
+    },
+    {
+     "id": "loughkip:beat:familyvaluation:10",
+     "kind": "familyvaluation",
+     "chapter": "loughkip:ch:family-10",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "loughkip",
+      "name": "Loughkip",
+      "logainm_id": "14283",
+      "lat": 54.649977,
+      "lon": -7.995207,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "loughkip:familyvaluation:10"
+     },
+     "caption": "Griffith's Valuation lists Robert Scott in Loughkip.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p115-loughkip+tullyloskan+ardnagassan+druminardagh.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "loughkip:familyvaluation:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Loughkip",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Robert Scott",
+        "rent": "£3 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "loughkip:family:10",
+      "label": "Scott"
+     }
+    }
+   ]
+  },
+  {
+   "id": "loughkip:ch:family-12",
    "title": "The McCaul family",
    "beats": [
     {
-     "id": "loughkip:beat:familyhead:07",
+     "id": "loughkip:beat:familyhead:12",
      "kind": "familyhead",
-     "chapter": "loughkip:ch:family-07",
+     "chapter": "loughkip:ch:family-12",
      "time": {
       "label": "The McCaul family",
       "iso": "1874",
@@ -2279,14 +2921,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familypresence:07"
+      "open_card": "loughkip:familypresence:12"
      },
      "caption": "The McCaul family appear in the records in 1874.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familypresence:07"
+       "loughkip:familypresence:12"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2294,14 +2936,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:07",
+      "id": "loughkip:family:12",
       "label": "McCaul"
      }
     },
     {
      "id": "loughkip:beat:baptism:1874-03-01-TAW-B-p010-r112",
      "kind": "baptism",
-     "chapter": "loughkip:ch:family-07",
+     "chapter": "loughkip:ch:family-12",
      "time": {
       "label": "1 March 1874",
       "iso": "1874-03-01",
@@ -2333,20 +2975,20 @@
      "duration_ms": 6400,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:07",
+      "id": "loughkip:family:12",
       "label": "McCaul"
      }
     }
    ]
   },
   {
-   "id": "loughkip:ch:family-03",
+   "id": "loughkip:ch:family-06",
    "title": "The McShea family",
    "beats": [
     {
-     "id": "loughkip:beat:familyhead:03",
+     "id": "loughkip:beat:familyhead:06",
      "kind": "familyhead",
-     "chapter": "loughkip:ch:family-03",
+     "chapter": "loughkip:ch:family-06",
      "time": {
       "label": "The McShea family",
       "iso": "1901",
@@ -2363,14 +3005,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familypresence:03"
+      "open_card": "loughkip:familypresence:06"
      },
      "caption": "The McShea family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familypresence:03"
+       "loughkip:familypresence:06"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2378,14 +3020,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:03",
+      "id": "loughkip:family:06",
       "label": "McShea"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:03-1901",
+     "id": "loughkip:beat:familycensus:06-1901",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-03",
+     "chapter": "loughkip:ch:family-06",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2402,14 +3044,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:03:1901"
+      "open_card": "loughkip:familycensus:06:1901"
      },
      "caption": "Loughkip had one McShea household in 1901, headed by Susan.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:03:1901"
+       "loughkip:familycensus:06:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2437,20 +3079,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:03",
+      "id": "loughkip:family:06",
       "label": "McShea"
      }
     }
    ]
   },
   {
-   "id": "loughkip:ch:family-05",
+   "id": "loughkip:ch:family-08",
    "title": "The Mulreany family",
    "beats": [
     {
-     "id": "loughkip:beat:familyhead:05",
+     "id": "loughkip:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "loughkip:ch:family-05",
+     "chapter": "loughkip:ch:family-08",
      "time": {
       "label": "The Mulreany family",
       "iso": "1901",
@@ -2467,14 +3109,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familypresence:05"
+      "open_card": "loughkip:familypresence:08"
      },
      "caption": "The Mulreany family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familypresence:05"
+       "loughkip:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2482,14 +3124,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:05",
+      "id": "loughkip:family:08",
       "label": "Mulreany"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:05-1901",
+     "id": "loughkip:beat:familycensus:08-1901",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-05",
+     "chapter": "loughkip:ch:family-08",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2506,14 +3148,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:05:1901"
+      "open_card": "loughkip:familycensus:08:1901"
      },
      "caption": "Loughkip had one Mulreany household in 1901, headed by Neil.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:05:1901"
+       "loughkip:familycensus:08:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2565,14 +3207,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:05",
+      "id": "loughkip:family:08",
       "label": "Mulreany"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:05-1911",
+     "id": "loughkip:beat:familycensus:08-1911",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-05",
+     "chapter": "loughkip:ch:family-08",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2589,14 +3231,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:05:1911"
+      "open_card": "loughkip:familycensus:08:1911"
      },
      "caption": "Loughkip had one Mulreany household in 1911, headed by Neil.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:05:1911"
+       "loughkip:familycensus:08:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2654,20 +3296,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:05",
+      "id": "loughkip:family:08",
       "label": "Mulreany"
      }
     }
    ]
   },
   {
-   "id": "loughkip:ch:family-06",
+   "id": "loughkip:ch:family-11",
    "title": "The Stevenson family",
    "beats": [
     {
-     "id": "loughkip:beat:familyhead:06",
+     "id": "loughkip:beat:familyhead:11",
      "kind": "familyhead",
-     "chapter": "loughkip:ch:family-06",
+     "chapter": "loughkip:ch:family-11",
      "time": {
       "label": "The Stevenson family",
       "iso": "1901",
@@ -2684,14 +3326,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familypresence:06"
+      "open_card": "loughkip:familypresence:11"
      },
      "caption": "The Stevenson family appear in the records from 1901 to 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familypresence:06"
+       "loughkip:familypresence:11"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2699,14 +3341,14 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:06",
+      "id": "loughkip:family:11",
       "label": "Stevenson"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:06-1901",
+     "id": "loughkip:beat:familycensus:11-1901",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-06",
+     "chapter": "loughkip:ch:family-11",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2723,14 +3365,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:06:1901"
+      "open_card": "loughkip:familycensus:11:1901"
      },
      "caption": "Loughkip had one Stevenson household in 1901, headed by Thomas.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:06:1901"
+       "loughkip:familycensus:11:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2758,14 +3400,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:06",
+      "id": "loughkip:family:11",
       "label": "Stevenson"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:06-1911",
+     "id": "loughkip:beat:familycensus:11-1911",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-06",
+     "chapter": "loughkip:ch:family-11",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2782,14 +3424,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:06:1911"
+      "open_card": "loughkip:familycensus:11:1911"
      },
      "caption": "Loughkip had one Stevenson household in 1911, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:06:1911"
+       "loughkip:familycensus:11:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2823,20 +3465,20 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:06",
+      "id": "loughkip:family:11",
       "label": "Stevenson"
      }
     }
    ]
   },
   {
-   "id": "loughkip:ch:family-04",
+   "id": "loughkip:ch:family-07",
    "title": "The McShee family",
    "beats": [
     {
-     "id": "loughkip:beat:familyhead:04",
+     "id": "loughkip:beat:familyhead:07",
      "kind": "familyhead",
-     "chapter": "loughkip:ch:family-04",
+     "chapter": "loughkip:ch:family-07",
      "time": {
       "label": "The McShee family",
       "iso": "1911",
@@ -2853,14 +3495,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familypresence:04"
+      "open_card": "loughkip:familypresence:07"
      },
      "caption": "The McShee family appear in the records in 1911.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familypresence:04"
+       "loughkip:familypresence:07"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2868,14 +3510,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "loughkip:family:04",
+      "id": "loughkip:family:07",
       "label": "McShee"
      }
     },
     {
-     "id": "loughkip:beat:familycensus:04-1911",
+     "id": "loughkip:beat:familycensus:07-1911",
      "kind": "familycensus",
-     "chapter": "loughkip:ch:family-04",
+     "chapter": "loughkip:ch:family-07",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -2892,14 +3534,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "loughkip:familycensus:04:1911"
+      "open_card": "loughkip:familycensus:07:1911"
      },
      "caption": "Loughkip had one McShee household in 1911, headed by Susan.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "loughkip:familycensus:04:1911"
+       "loughkip:familycensus:07:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2927,7 +3569,7 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "loughkip:family:04",
+      "id": "loughkip:family:07",
       "label": "McShee"
      }
     }
