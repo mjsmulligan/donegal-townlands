@@ -50,7 +50,7 @@ body.introing .app,body.introing .bg{opacity:0}
 .photo figure>*{transition:opacity .7s}
 .photo.swap figure>*{opacity:0}
 .photo img{display:block;flex:1 1 auto;min-height:0;width:100%;object-fit:contain;border-radius:4px}
-/* record forms: a page pager, a zoom button and the credit line under the image. Only these take taps. */
+/* record forms: a page pager and the credit line under the image. Only these take taps. */
 .pbar{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:6px;flex-wrap:wrap}
 .pbar[hidden],.pcredit[hidden],.pbar [hidden]{display:none}
 .pbtn{appearance:none;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 15px var(--body);min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;cursor:pointer}
@@ -58,6 +58,7 @@ body.introing .app,body.introing .bg{opacity:0}
 #pnum{font-size:13px;color:var(--ink2);min-width:84px;text-align:center}
 .pcredit{font-size:11px;color:var(--ink2);text-align:center;padding-top:4px}
 .linkbtn{appearance:none;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 4px}
+.pnote{margin:0 0 6px;font-size:11px;color:var(--ink2);text-align:center}
 .photo.on .pctl,.photo.on a.zoomable{pointer-events:auto}
 a.zoomable{cursor:zoom-in}
 /* the zoom view: the form at its own size, scrolled to the names, and panned by hand */
@@ -251,12 +252,11 @@ body.mapfull .app,body.mapfull .hub{display:none}
     <div class="dots" id="dots" aria-hidden="true"><div class="dotnum" id="dotnum"></div><div class="dotgrid" id="dotgrid"></div><div class="dotrow" id="dotrow"></div></div>
     <div class="sheet" id="sheet" aria-hidden="true"></div>
     <div class="pips" id="pips" aria-hidden="true" hidden></div>
-    <div class="photo" id="photo"><figure><a id="photolink" href="#" target="_blank" rel="noopener" style="display:flex;flex:1 1 auto;min-height:0" title="Open the full size image"><img id="photoimg" alt=""></a>
+    <div class="photo" id="photo"><figure><p class="pnote">Tap the image to enlarge it.</p><a id="photolink" class="zoomable" href="#" target="_blank" rel="noopener" style="display:flex;flex:1 1 auto;min-height:0" title="Enlarge the image"><img id="photoimg" alt=""></a>
       <div class="pbar pctl" id="pbar" hidden>
         <button class="pbtn" id="pprev" type="button" aria-label="Previous page">&#8249;</button>
         <span id="pnum" aria-live="polite"></span>
         <button class="pbtn" id="pnext" type="button" aria-label="Next page">&#8250;</button>
-        <button class="pbtn" id="pzoom" type="button">Zoom in</button>
       </div>
       <p class="pcredit pctl" id="pcredit" hidden><span id="pcredtext"></span> <button class="linkbtn" id="pcredbtn" type="button">Credits and licences</button></p>
     </figure></div>
@@ -479,14 +479,11 @@ function boot(D,BASE){
   function fillPhoto(f){
     var m=(D.media||{})[f]||{}, a=$('photolink'), multi=curFiles.length>1, cr=m.credit&&D.credits&&D.credits[m.credit];
     $('photoimg').src=mpath(f); a.href=mpath(f); $('photoimg').alt=m.alt||m.caption||'';
-    var zooms=!!(m.focus||m.zoom);
-    a.classList.toggle('zoomable',zooms);
-    /* a record form or printed page: the pages, a zoom, and the custodian's credit line under the image */
+    /* every image is enlarged by tapping it; under it, the pages and the custodian's credit line */
     var pager=multi||dual;
-    $('pbar').hidden=!(pager||zooms);
+    $('pbar').hidden=!pager;
     $('pprev').hidden=$('pnum').hidden=!pager; $('pnext').hidden=!multi;
-    if(pager){$('pnum').textContent=(nL?'Form ':'Page ')+(pageIdx-nL+1)+' of '+curFiles.length; $('pprev').disabled=pageIdx===(dual?-1:0); $('pnext').disabled=pageIdx===nL+curFiles.length-1}
-    $('pzoom').hidden=!zooms;
+    if(pager){$('pnum').textContent=(nL&&!m.zoom?'Form ':'Page ')+(pageIdx-nL+1)+' of '+curFiles.length; $('pprev').disabled=pageIdx===(dual?-1:0); $('pnext').disabled=pageIdx===nL+curFiles.length-1}
     $('pcredit').hidden=!cr;
     if(cr) $('pcredtext').textContent=cr.short+(m.reference?' \u00b7 '+m.reference:'');
     shownPhoto=f;
@@ -516,7 +513,7 @@ function boot(D,BASE){
   function setPage(n){ showPage(n) }
   function openZoom(){
     var f=curFiles[pageIdx-nL]||shownPhoto, m=(D.media||{})[f]||{};
-    if(!m.focus){ if(m.zoom) openPage({file:f, alt:m.alt||m.caption||''}); return }
+    if(!m.focus){ openPage({file:f, alt:m.alt||m.caption||''}); return }
     zoomFrom=document.activeElement;
     var img=$('zimg'), p=m.focus.split(','), fx=parseFloat(p[0]), fy=parseFloat(p[1]);
     img.className='';
@@ -555,7 +552,6 @@ function boot(D,BASE){
     $('credits').addEventListener('click',function(e){ if(e.target===$('credits')) closeCredits() });
     $('pprev').addEventListener('click',function(){setPage(pageIdx-1)});
     $('pnext').addEventListener('click',function(){setPage(pageIdx+1)});
-    $('pzoom').addEventListener('click',openZoom);
     /* a swipe across the stage turns its pages: the people, then each form */
     var sx=null, sy=0, stg=document.querySelector('.stage');
     stg.addEventListener('touchstart',function(e){sx=e.touches[0].clientX; sy=e.touches[0].clientY},{passive:true});
@@ -565,7 +561,7 @@ function boot(D,BASE){
       if(!paged&&np()+(dual?1:0)<2) return;
       if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){ if(paged) paged.turn(paged.at+(dx<0?1:-1)); else setPage(pageIdx+(dx<0?1:-1)) }
     },{passive:true});
-    $('photolink').addEventListener('click',function(e){ if($('photolink').classList.contains('zoomable')){e.preventDefault(); openZoom()} });
+    $('photolink').addEventListener('click',function(e){ e.preventDefault(); openZoom() });
     $('zclose').addEventListener('click',closeZoom);
   })();
   var swapTimer=null;

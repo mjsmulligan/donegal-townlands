@@ -128,7 +128,7 @@ def register_images(rows):
     for p in pages.values():
         n = p['numbers']
         where = ('Entry ' if len(n) == 1 else 'Entries ') + ', '.join(n) + ' on this page. ' if n else ''
-        alt, note = f"Page of the civil {p['kind']} register", where + 'Tap the page to enlarge it.'
+        alt, note = f"Page of the civil {p['kind']} register", where + 'Tap the image to enlarge it.'
         if p['crop']:
             alt = f"Entry {n[0]} in the civil {p['kind']} register"
             note = f'Entry {n[0]} of the register page. Tap the image to enlarge it.'
@@ -269,7 +269,7 @@ def events_for(name, today=None, observations=None, questions=None):
                 first, second = (civil['spouse'], subject) if role == 'bride' and civil['spouse'] else (subject, civil['spouse'])
                 who = first + (' married ' + second if second else ' married')
                 title = 'Marriage of ' + first + (' and ' + second if second else '')
-                parts = [f'{who} on {date["label"]}.' if precise else f'{subject} married in {date["label"]}.']
+                parts = [f'{who} on {date["label"]}.' if precise else f'{who} in {date["label"]}.']
             if question:
                 basis = 'civil_place_question'
             else:
