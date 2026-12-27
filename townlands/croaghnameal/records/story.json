@@ -586,7 +586,7 @@
           {
            "r": "Son",
            "name": "John McGroary",
-           "age": "None"
+           "age": ""
           }
          ]
         },
@@ -629,7 +629,7 @@
           {
            "r": "Daughter",
            "name": "Mary J Gallagher",
-           "age": "None"
+           "age": ""
           }
          ]
         }
@@ -1562,7 +1562,7 @@
        {
         "ref": "Daughter",
         "name": "Mary J Gallagher",
-        "rent": "None",
+        "rent": "",
         "note": ""
        }
       ],
@@ -1894,7 +1894,7 @@
        {
         "ref": "Son",
         "name": "John McGroary",
-        "rent": "None",
+        "rent": "",
         "note": ""
        }
       ],
@@ -2611,6 +2611,820 @@
      "thread": {
       "id": "croaghnameal:source:census1901",
       "label": "1901 census"
+     }
+    }
+   ]
+  },
+  {
+   "id": "croaghnameal:ch:census1911",
+   "title": "1911 census",
+   "beats": [
+    {
+     "id": "croaghnameal:beat:householdindex:1911",
+     "kind": "householdindex",
+     "chapter": "croaghnameal:ch:census1911",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1911:1"
+     },
+     "caption": "Here are the four households of Croaghnameal in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1911:1",
+       "croaghnameal:household:1911:2",
+       "croaghnameal:household:1911:3",
+       "croaghnameal:household:1911:4"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Croaghnameal, 1911: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Patrick Gallagher",
+        "rent": "6",
+        "note": "",
+        "to": "croaghnameal:beat:household:1911-1"
+       },
+       {
+        "ref": "2",
+        "name": "Henry McGrory",
+        "rent": "6",
+        "note": "",
+        "to": "croaghnameal:beat:household:1911-2"
+       },
+       {
+        "ref": "3",
+        "name": "James Gallagher",
+        "rent": "6",
+        "note": "",
+        "to": "croaghnameal:beat:household:1911-3"
+       },
+       {
+        "ref": "4",
+        "name": "Neil Gallagher",
+        "rent": "7",
+        "note": "",
+        "to": "croaghnameal:beat:household:1911-4"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1911 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1911",
+      "label": "1911 census"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:household:1911-1",
+     "kind": "household",
+     "chapter": "croaghnameal:ch:census1911",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1911:1"
+     },
+     "caption": "Patrick Gallagher headed a household of six in Croaghnameal in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1911:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Croaghnameal, 1911",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Patrick Gallagher",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Gallagher",
+        "rent": "72",
+        "note": ""
+       },
+       {
+        "ref": "Nephew",
+        "name": "Thomas Mullan",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Niece in Law",
+        "name": "Mary Anne Mullan",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Maggie Anne Mullan",
+        "rent": "12",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Mary Kate Mullan",
+        "rent": "4",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1911",
+      "label": "1911 census"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:household:1911-2",
+     "kind": "household",
+     "chapter": "croaghnameal:ch:census1911",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1911:2"
+     },
+     "caption": "Henry McGrory headed a household of six in Croaghnameal in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1911:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Croaghnameal, 1911",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Henry McGrory",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Anne McGrory",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Mother in Law",
+        "name": "Anne Gallagher",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Brother In Law",
+        "name": "Joseph John Gallagher",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph Harry McGrory",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary Kate McGrory",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1911",
+      "label": "1911 census"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:household:1911-3",
+     "kind": "household",
+     "chapter": "croaghnameal:ch:census1911",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1911:3"
+     },
+     "caption": "James Gallagher headed a household of six in Croaghnameal in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1911:3"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 3, Croaghnameal, 1911",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "James Gallagher",
+        "rent": "65",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Catherine Gallagher",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick Gallagher",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget Gallagher",
+        "rent": "23",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Gallagher",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Lizzie Gallagher",
+        "rent": "15",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1911",
+      "label": "1911 census"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:household:1911-4",
+     "kind": "household",
+     "chapter": "croaghnameal:ch:census1911",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1911:4"
+     },
+     "caption": "Neil Gallagher headed a household of seven in Croaghnameal in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1911:4"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 4, Croaghnameal, 1911",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Neil Gallagher",
+        "rent": "70",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Bridget Gallagher",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Celia Gallagher",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Gallagher",
+        "rent": "27",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Neil Joseph Gallagher",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah Jane Gallagher",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "Grand Daughter",
+        "name": "Catherine Teresa Devlin",
+        "rent": "7",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1911",
+      "label": "1911 census"
+     }
+    }
+   ]
+  },
+  {
+   "id": "croaghnameal:ch:census1926",
+   "title": "1926 census",
+   "beats": [
+    {
+     "id": "croaghnameal:beat:householdindex:1926",
+     "kind": "householdindex",
+     "chapter": "croaghnameal:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1926:0002"
+     },
+     "caption": "Here are the four households of Croaghnameal in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1926:0002",
+       "croaghnameal:household:1926:0003",
+       "croaghnameal:household:1926:0004",
+       "croaghnameal:household:1926:0005"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Croaghnameal, 1926: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "Bridget Gallagher",
+        "rent": "3",
+        "note": "",
+        "to": "croaghnameal:beat:household:1926-0002"
+       },
+       {
+        "ref": "3",
+        "name": "Thomas Mullen",
+        "rent": "3",
+        "note": "",
+        "to": "croaghnameal:beat:household:1926-0003"
+       },
+       {
+        "ref": "4",
+        "name": "Henry McGroary",
+        "rent": "7",
+        "note": "",
+        "to": "croaghnameal:beat:household:1926-0004"
+       },
+       {
+        "ref": "5",
+        "name": "Patrick Gallagher",
+        "rent": "7",
+        "note": "",
+        "to": "croaghnameal:beat:household:1926-0005"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1926 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:household:1926-0002",
+     "kind": "household",
+     "chapter": "croaghnameal:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1926:0002"
+     },
+     "caption": "Bridget Gallagher headed a household of three in Croaghnameal in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1926:0002"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Croaghnameal, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Bridget Gallagher",
+        "rent": "75",
+        "note": ""
+       },
+       {
+        "ref": "aliece",
+        "name": "Teresa Gallagher",
+        "rent": "23",
+        "note": ""
+       },
+       {
+        "ref": "Vice",
+        "name": "Catheelin A McGroary",
+        "rent": "14",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:household:1926-0003",
+     "kind": "household",
+     "chapter": "croaghnameal:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1926:0003"
+     },
+     "caption": "Thomas Mullen headed a household of three in Croaghnameal in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1926:0003"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 3, Croaghnameal, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Thomas Mullen",
+        "rent": "68",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary A Mullen",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Ceila A Mullen",
+        "rent": "14",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:household:1926-0004",
+     "kind": "household",
+     "chapter": "croaghnameal:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1926:0004"
+     },
+     "caption": "Henry McGroary headed a household of seven in Croaghnameal in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1926:0004"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 4, Croaghnameal, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Henry McGroary",
+        "rent": "43",
+        "note": ""
+       },
+       {
+        "ref": "Duff Daughter.",
+        "name": "Annie McGroary",
+        "rent": "30",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Joseph H McGroary",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Sarah A McGroary",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick F McGroary",
+        "rent": "11",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Denis P McGroary",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John McGroary",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "croaghnameal:beat:household:1926-0005",
+     "kind": "household",
+     "chapter": "croaghnameal:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "croaghnameal",
+      "name": "Croaghnameal",
+      "logainm_id": "14291",
+      "lat": 54.651531,
+      "lon": -7.95902,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "croaghnameal:household:1926:0005"
+     },
+     "caption": "Patrick Gallagher headed a household of seven in Croaghnameal in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "croaghnameal:household:1926:0005"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 5, Croaghnameal, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Patrick Gallagher",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Dife",
+        "name": "Mary A Gallagher",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Catheelin Gallagher",
+        "rent": "8",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Patrick J Gallagher",
+        "rent": "6",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Bridget C Gallagher",
+        "rent": "5",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Gallagher",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Mary J Gallagher",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "croaghnameal:source:census1926",
+      "label": "1926 census"
      }
     }
    ]

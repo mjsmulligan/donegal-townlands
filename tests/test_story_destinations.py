@@ -64,16 +64,23 @@ class AvailabilityTests(unittest.TestCase):
         doc, _ = story(BOTH, HELD)
         self.assertNotIn('family', kinds(doc))
 
-    def test_1901_is_offered_with_a_household_moment_each(self):
+    def test_each_return_is_offered_with_a_household_moment_each(self):
         doc, events = story(BOTH, HELD)
         found = [d for d in bd.explore_block(doc)['destinations'] if d['type'] == 'census']
-        self.assertEqual([d['label'] for d in found], ['1901 census, house by house'])   # not 1911 yet
+        self.assertEqual([d['label'] for d in found], ['1901 census, house by house', '1911 census, house by house'])
         self.assertEqual(len(found[0]['beats']), 3)                                      # the list and two houses
         self.assertEqual(bd.check_document(doc, events, 0), [])
 
-    def test_no_1901_return_means_no_1901_destination(self):
+    def test_a_year_with_no_return_has_no_destination(self):
         doc, _ = story([counted(1911, [4]), counted(1926, [2])], {'1911': rows([4]), '1926': rows([2])})
-        self.assertNotIn('census', kinds(doc))
+        found = [d['label'] for d in bd.explore_block(doc)['destinations'] if d['type'] == 'census']
+        self.assertEqual(found, ['1911 census, house by house', '1926 census, house by house'])
+
+    def test_a_missing_age_is_left_blank(self):
+        held = rows([2])
+        held[1]['a'] = None
+        ev = bd.sd.household_events('x', counted(1901, [2]), held)[0]
+        self.assertEqual(bd.sd.household_transcript(ev, 'X')['rows'][1]['rent'], '')
 
     def test_empty_or_incomplete_returns_are_not_offered(self):
         unnamed = rows([3, 2])

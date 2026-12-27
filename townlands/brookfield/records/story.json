@@ -1956,6 +1956,216 @@
      }
     }
    ]
+  },
+  {
+   "id": "brookfield:ch:census1926",
+   "title": "1926 census",
+   "beats": [
+    {
+     "id": "brookfield:beat:householdindex:1926",
+     "kind": "householdindex",
+     "chapter": "brookfield:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:household:1926:0002"
+     },
+     "caption": "Here are the two households of Brookfield in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:household:1926:0002",
+       "brookfield:household:1926:0003"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Brookfield, 1926: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "George Logan",
+        "rent": "5",
+        "note": "",
+        "to": "brookfield:beat:household:1926-0002"
+       },
+       {
+        "ref": "3",
+        "name": "William Weir",
+        "rent": "3",
+        "note": "",
+        "to": "brookfield:beat:household:1926-0003"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1926 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "brookfield:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "brookfield:beat:household:1926-0002",
+     "kind": "household",
+     "chapter": "brookfield:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:household:1926:0002"
+     },
+     "caption": "George Logan headed a household of five in Brookfield in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:household:1926:0002"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Brookfield, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "George Logan",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Fanny Logan",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "John Eillis",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "[Aida] Ellis",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Mathew George Logan",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "brookfield:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "brookfield:beat:household:1926-0003",
+     "kind": "household",
+     "chapter": "brookfield:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:household:1926:0003"
+     },
+     "caption": "William Weir headed a household of three in Brookfield in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:household:1926:0003"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 3, Brookfield, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "William Weir",
+        "rent": "55",
+        "note": ""
+       },
+       {
+        "ref": "Brother",
+        "name": "James Weir",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Annie Weir",
+        "rent": "43",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "brookfield:source:census1926",
+      "label": "1926 census"
+     }
+    }
+   ]
   }
  ]
 }

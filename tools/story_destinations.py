@@ -11,9 +11,9 @@ Two things live here, both pure:
 The player draws the hub from this and holds no availability rule of its own."""
 import re
 
-# The census years that have a household exploration. 1901 is the first (proof of concept). 1911 and 1926
-# differ in what they return, so each is added only once it has been looked at on the page.
-CENSUS_EXPLORATIONS = ('1901',)
+# The census years that have a household exploration. A year is offered for a townland only when its held return
+# is complete enough to walk through (usable, below).
+CENSUS_EXPLORATIONS = ('1901', '1911', '1926')
 
 GROUPS = (('people', 'People and families', 'the families who lived here'),
           ('records', 'Historical records', 'the historical records that survive'),
@@ -45,6 +45,17 @@ def _name(p):
     return f"{str(p.get('f', '')).strip()} {str(p.get('s', '')).strip()}".strip()
 
 
+def _age(p):
+    """The age as returned, or nothing where the return gives none."""
+    a = p.get('a')
+    return '' if a is None else str(a)
+
+
+def _house(number):
+    """A house number as shown: 1926 pads it with noughts."""
+    return str(number).lstrip('0') or '0'
+
+
 def _head_of(members):
     return next((p for p in members if str(p.get('r', '')).lower().startswith('head')), None)
 
@@ -62,18 +73,18 @@ def household_events(slug, event, rows):
         n = len(members)
         out.append({'id': f'{slug}:household:{y}:{number}', 'type': 'household', 'milestone': False,
                     'date': event['date'], 'sort': event['sort'], 'approximate_sort': event.get('approximate_sort', False),
-                    'title': f'Household {number} in {y}',
+                    'title': f'Household {_house(number)} in {y}',
                     'text': f"A household of {n} {'person' if n == 1 else 'people'}{who}.",
                     'people': [], 'media': [], 'number': number, 'head': _name(head) if head else '',
-                    'age': str(head.get('a', '')) if head else '', 'members': members,
+                    'age': _age(head) if head else '', 'members': members,
                     'association': event['association'], 'source': event.get('source') or {}})
     return out
 
 
 def household_transcript(ev, town):
     y = ev['date']['label']
-    return {'title': f"Household {ev['number']}, {town}, {y}", 'refhead': 'Relation to head', 'renthead': 'Age',
-            'rows': [{'ref': m.get('r', ''), 'name': _name(m), 'rent': str(m.get('a', '')), 'note': ''}
+    return {'title': f"Household {_house(ev['number'])}, {town}, {y}", 'refhead': 'Relation to head', 'renthead': 'Age',
+            'rows': [{'ref': m.get('r', ''), 'name': _name(m), 'rent': _age(m), 'note': ''}
                      for m in ev['members']],
             'credit': f'As returned in the {y} census, spellings as recorded. National Archives of Ireland.'}
 
@@ -82,7 +93,7 @@ def index_transcript(events, ids, town):
     """The households as a list to choose from. `to` names the beat a row opens."""
     y = events[0]['date']['label']
     return {'title': f'Households of {town}, {y}: choose one', 'refhead': 'House', 'renthead': 'People',
-            'rows': [{'ref': str(e['number']), 'name': e['head'] or 'No head returned', 'rent': str(len(e['members'])),
+            'rows': [{'ref': _house(e['number']), 'name': e['head'] or 'No head returned', 'rent': str(len(e['members'])),
                       'note': '', 'to': i} for e, i in zip(events, ids)],
             'credit': f'Heads of household as returned in the {y} census. National Archives of Ireland.'}
 

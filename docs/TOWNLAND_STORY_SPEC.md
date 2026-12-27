@@ -31,7 +31,7 @@ A beat is one moment with a caption, a time, a place, evidence and a certainty (
 
 ## Exploration hub
 
-Destinations (family threads, record sources, the 1825 map, photographs) are derived from the published beats by `tools/story_destinations.py`. Nothing is listed by hand and empty groups are not drawn. Household by household exploration exists for 1901 only.
+Destinations (family threads, record sources, the 1825 map, photographs) are derived from the published beats by `tools/story_destinations.py`. Nothing is listed by hand and empty groups are not drawn. Household by household exploration covers 1901, 1911 and 1926, for each year whose held return is complete.
 
 ## Captions
 
