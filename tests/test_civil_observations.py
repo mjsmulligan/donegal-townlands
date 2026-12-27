@@ -20,6 +20,9 @@ DEFAULTS = {'B-1': dict(batch_id='B-1', surname='McCadden', basis='the study hea
 class DateTests(unittest.TestCase):
     def test_dates_as_written(self):
         p = co.parse_date
+        self.assertEqual(p('November 27th 1906'), ('1906-11-27', 'day'))
+        self.assertEqual(p('Dec. 30th 1909'), ('1909-12-30', 'day'))
+        self.assertEqual(p('Wednesday sixth day of March 1889'), ('1889-03-06', 'day'))
         self.assertEqual(p('16th February 1878'), ('1878-02-16', 'day'))
         self.assertEqual(p('20 Sept 1879'), ('1879-09-20', 'day'))
         self.assertEqual(p('7 Feb 1890'), ('1890-02-07', 'day'))

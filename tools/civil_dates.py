@@ -41,7 +41,12 @@ def _parts(text):
     if nums and len(nums[0]) <= 2:
         day = int(nums[0])
     else:
-        day = day_from_words([t for t in before if t.isalpha() and t.lower() not in ('st', 'nd', 'rd', 'th')])
+        skip = ('st', 'nd', 'rd', 'th', 'day', 'of', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
+        day = day_from_words([t for t in before if t.isalpha() and t.lower() not in skip])
+        if not day and not before:           # month first, as a register writes it: 'November 27th 1906'
+            after = tokens[len(before) + 1:len(before) + 2]
+            if after and after[0].isdigit() and len(after[0]) <= 2:
+                day = int(after[0])
     return year, month, day, tokens
 
 
