@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Tully",
  "span": {
-  "from": "1869",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1869-02-07",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,149 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Tully, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Tully and its ten families, from 1869 to 1926.",
+     "caption": "Tully, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Tully and its sixteen families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:marriage:DRH-M-p007-r54",
+       "tully:valuation:griffiths",
        "tully:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
-     "duration_ms": 10400,
+     "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "tully:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "tully:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "tully:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:valuation:griffiths"
+     },
+     "caption": "Griffith's Valuation listed the land and its occupiers in the 1850s. Here, 14 plots are numbered for Tully. The occupiers included Hammond, Cassidy and Brogan.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p103-donegal+tullaghcullion+glebe+tully.jpg",
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1A, 1B, 2b",
+        "name": "Francis Cassidy",
+        "rent": "£20 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2a",
+        "name": "Thomas Monaghan",
+        "rent": "£15 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Hugh Hammond",
+        "rent": "£6 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "Richard Gregory",
+        "rent": "£6 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "John Kearney",
+        "rent": "£5 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6, 7",
+        "name": "Anthony Martin",
+        "rent": "£12 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "8",
+        "name": "Francis Cassidy",
+        "rent": "£7 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "9",
+        "name": "Patrick Brogan",
+        "rent": "£18 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "10",
+        "name": "Allen Curry",
+        "rent": "£6 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "11",
+        "name": "Hugh Graham",
+        "rent": "£8 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "12",
+        "name": "Mary Dunleavy",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "13, 2c",
+        "name": "Andrew Hammond",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "14",
+        "name": "James Hammond",
+        "rent": "£4 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -801,8 +931,8 @@
      "chapter": "tully:ch:family-01",
      "time": {
       "label": "The Brogan family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -817,7 +947,7 @@
       "stage": "map",
       "open_card": "tully:familypresence:01"
      },
-     "caption": "The Brogan family appear in the records from 1901 to 1926.",
+     "caption": "The Brogan family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -829,6 +959,61 @@
      },
      "duration_ms": 4400,
      "audio": null,
+     "thread": {
+      "id": "tully:family:01",
+      "label": "Brogan"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists Patrick Brogan in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "9",
+        "name": "Patrick Brogan",
+        "rent": "£18 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
      "thread": {
       "id": "tully:family:01",
       "label": "Brogan"
@@ -1074,17 +1259,17 @@
    ]
   },
   {
-   "id": "tully:ch:family-04",
+   "id": "tully:ch:family-10",
    "title": "The Martin family",
    "beats": [
     {
-     "id": "tully:beat:familyhead:04",
+     "id": "tully:beat:familyhead:10",
      "kind": "familyhead",
-     "chapter": "tully:ch:family-04",
+     "chapter": "tully:ch:family-10",
      "time": {
       "label": "The Martin family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -1097,14 +1282,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familypresence:04"
+      "open_card": "tully:familypresence:10"
      },
-     "caption": "The Martin family appear in the records from 1901 to 1926.",
+     "caption": "The Martin family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familypresence:04"
+       "tully:familypresence:10"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1112,14 +1297,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "tully:family:04",
+      "id": "tully:family:10",
       "label": "Martin"
      }
     },
     {
-     "id": "tully:beat:familycensus:04-1901",
+     "id": "tully:beat:familyvaluation:10",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-10",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:10"
+     },
+     "caption": "Griffith's Valuation lists Anthony Martin in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:10"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "6, 7",
+        "name": "Anthony Martin",
+        "rent": "£12 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:10",
+      "label": "Martin"
+     }
+    },
+    {
+     "id": "tully:beat:familycensus:10-1901",
      "kind": "familycensus",
-     "chapter": "tully:ch:family-04",
+     "chapter": "tully:ch:family-10",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1136,14 +1376,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familycensus:04:1901"
+      "open_card": "tully:familycensus:10:1901"
      },
      "caption": "Tully had one Martin household in 1901, headed by Mary.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familycensus:04:1901"
+       "tully:familycensus:10:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1183,14 +1423,14 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tully:family:04",
+      "id": "tully:family:10",
       "label": "Martin"
      }
     },
     {
-     "id": "tully:beat:familycensus:04-1911",
+     "id": "tully:beat:familycensus:10-1911",
      "kind": "familycensus",
-     "chapter": "tully:ch:family-04",
+     "chapter": "tully:ch:family-10",
      "time": {
       "label": "1911",
       "iso": "1911",
@@ -1207,14 +1447,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familycensus:04:1911"
+      "open_card": "tully:familycensus:10:1911"
      },
      "caption": "Tully had one Martin household in 1911, headed by Mary.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familycensus:04:1911"
+       "tully:familycensus:10:1911"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1248,14 +1488,14 @@
       "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tully:family:04",
+      "id": "tully:family:10",
       "label": "Martin"
      }
     },
     {
-     "id": "tully:beat:familycensus:04-1926",
+     "id": "tully:beat:familycensus:10-1926",
      "kind": "familycensus",
-     "chapter": "tully:ch:family-04",
+     "chapter": "tully:ch:family-10",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -1272,14 +1512,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familycensus:04:1926"
+      "open_card": "tully:familycensus:10:1926"
      },
      "caption": "Tully had one Martin household in 1926, headed by Anne.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familycensus:04:1926"
+       "tully:familycensus:10:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1307,20 +1547,1034 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tully:family:04",
+      "id": "tully:family:10",
       "label": "Martin"
      }
     }
    ]
   },
   {
+   "id": "tully:ch:family-03",
+   "title": "The Cassidy family",
+   "beats": [
+    {
+     "id": "tully:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "tully:ch:family-03",
+     "time": {
+      "label": "The Cassidy family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familypresence:03"
+     },
+     "caption": "The Cassidy family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familypresence:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:03",
+      "label": "Cassidy"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:03",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-03",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:03"
+     },
+     "caption": "Griffith's Valuation lists Francis Cassidy in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p103-donegal+tullaghcullion+glebe+tully.jpg",
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1A, 1B, 2b",
+        "name": "Francis Cassidy",
+        "rent": "£20 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "8",
+        "name": "Francis Cassidy",
+        "rent": "£7 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:03",
+      "label": "Cassidy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tully:ch:family-04",
+   "title": "The Curry family",
+   "beats": [
+    {
+     "id": "tully:beat:familyhead:04",
+     "kind": "familyhead",
+     "chapter": "tully:ch:family-04",
+     "time": {
+      "label": "The Curry family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familypresence:04"
+     },
+     "caption": "The Curry family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:04",
+      "label": "Curry"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists Allen Curry in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "10",
+        "name": "Allen Curry",
+        "rent": "£6 0s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:04",
+      "label": "Curry"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tully:ch:family-05",
+   "title": "The Dunlevy family",
+   "beats": [
+    {
+     "id": "tully:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "tully:ch:family-05",
+     "time": {
+      "label": "The Dunlevy family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familypresence:05"
+     },
+     "caption": "The Dunlevy family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:05",
+      "label": "Dunlevy"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:05",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-05",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:05"
+     },
+     "caption": "Griffith's Valuation lists Mary Dunleavy in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "12",
+        "name": "Mary Dunleavy",
+        "rent": "£4 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:05",
+      "label": "Dunlevy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tully:ch:family-06",
+   "title": "The Graham family",
+   "beats": [
+    {
+     "id": "tully:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "tully:ch:family-06",
+     "time": {
+      "label": "The Graham family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familypresence:06"
+     },
+     "caption": "The Graham family appear in the records from 1855 to 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:06",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:06",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-06",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:06"
+     },
+     "caption": "Griffith's Valuation lists Hugh Graham in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "11",
+        "name": "Hugh Graham",
+        "rent": "£8 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:06",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "tully:beat:familycensus:06-1901",
+     "kind": "familycensus",
+     "chapter": "tully:ch:family-06",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familycensus:06:1901"
+     },
+     "caption": "Tully had one Graham household in 1901, headed by Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familycensus:06:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Tully",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Mary Graham",
+        "rent": "74",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "James Graham",
+        "rent": "35",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Cassie Graham",
+        "rent": "29",
+        "note": ""
+       },
+       {
+        "ref": "Grand Son",
+        "name": "James Wray",
+        "rent": "14",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "tully:family:06",
+      "label": "Graham"
+     }
+    },
+    {
+     "id": "tully:beat:familycensus:06-1911",
+     "kind": "familycensus",
+     "chapter": "tully:ch:family-06",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familycensus:06:1911"
+     },
+     "caption": "Tully had two Graham households in 1911, headed by James and Mary.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familycensus:06:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Tully",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "James Graham",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret Graham",
+        "rent": "46",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Mary Graham",
+        "rent": "85",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Cassie Graham",
+        "rent": "39",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "tully:family:06",
+      "label": "Graham"
+     }
+    }
+   ]
+  },
+  {
    "id": "tully:ch:family-07",
-   "title": "The Magee family",
+   "title": "The Gregory family",
    "beats": [
     {
      "id": "tully:beat:familyhead:07",
      "kind": "familyhead",
      "chapter": "tully:ch:family-07",
+     "time": {
+      "label": "The Gregory family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familypresence:07"
+     },
+     "caption": "The Gregory family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:07",
+      "label": "Gregory"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:07",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-07",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:07"
+     },
+     "caption": "Griffith's Valuation lists Richard Gregory in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4",
+        "name": "Richard Gregory",
+        "rent": "£6 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:07",
+      "label": "Gregory"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tully:ch:family-08",
+   "title": "The Hammond family",
+   "beats": [
+    {
+     "id": "tully:beat:familyhead:08",
+     "kind": "familyhead",
+     "chapter": "tully:ch:family-08",
+     "time": {
+      "label": "The Hammond family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familypresence:08"
+     },
+     "caption": "The Hammond family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familypresence:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:08",
+      "label": "Hammond"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:08",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-08",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:08"
+     },
+     "caption": "Griffith's Valuation lists Hugh Hammond, Andrew Hammond and James Hammond in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5800,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3",
+        "name": "Hugh Hammond",
+        "rent": "£6 10s 0d",
+        "note": ""
+       },
+       {
+        "ref": "13, 2c",
+        "name": "Andrew Hammond",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "14",
+        "name": "James Hammond",
+        "rent": "£4 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:08",
+      "label": "Hammond"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tully:ch:family-09",
+   "title": "The Kearney family",
+   "beats": [
+    {
+     "id": "tully:beat:familyhead:09",
+     "kind": "familyhead",
+     "chapter": "tully:ch:family-09",
+     "time": {
+      "label": "The Kearney family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familypresence:09"
+     },
+     "caption": "The Kearney family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familypresence:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:09",
+      "label": "Kearney"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:09",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-09",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:09"
+     },
+     "caption": "Griffith's Valuation lists John Kearney in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:09"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "5",
+        "name": "John Kearney",
+        "rent": "£5 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:09",
+      "label": "Kearney"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tully:ch:family-12",
+   "title": "The Monaghan family",
+   "beats": [
+    {
+     "id": "tully:beat:familyhead:12",
+     "kind": "familyhead",
+     "chapter": "tully:ch:family-12",
+     "time": {
+      "label": "The Monaghan family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familypresence:12"
+     },
+     "caption": "The Monaghan family appear in the records from 1855 to 1874.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:familypresence:12"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:12",
+      "label": "Monaghan"
+     }
+    },
+    {
+     "id": "tully:beat:familyvaluation:12",
+     "kind": "familyvaluation",
+     "chapter": "tully:ch:family-12",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:familyvaluation:12"
+     },
+     "caption": "Griffith's Valuation lists Thomas Monaghan in Tully.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p104-tully+ardeskin+drumgowan+tawnalary.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tully:familyvaluation:12"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Tully",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2a",
+        "name": "Thomas Monaghan",
+        "rent": "£15 10s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "tully:family:12",
+      "label": "Monaghan"
+     }
+    },
+    {
+     "id": "tully:beat:baptism:1874-06-01-TAW-B-p011-r134",
+     "kind": "baptism",
+     "chapter": "tully:ch:family-12",
+     "time": {
+      "label": "June 1874",
+      "iso": "1874-06",
+      "sort": "1874-06-01",
+      "approximate": false
+     },
+     "place": {
+      "townland": "tully",
+      "name": "Tully",
+      "logainm_id": "14043",
+      "lat": 54.646111,
+      "lon": -8.078972,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tully:baptism:TAW-B-p011-r134"
+     },
+     "caption": "John Monaghan was baptised in June 1874. Thomas Monaghan and Ellen O'Donnell were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tully:baptism:TAW-B-p011-r134"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6000,
+     "audio": null,
+     "thread": {
+      "id": "tully:family:12",
+      "label": "Monaghan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tully:ch:family-14",
+   "title": "The Magee family",
+   "beats": [
+    {
+     "id": "tully:beat:familyhead:14",
+     "kind": "familyhead",
+     "chapter": "tully:ch:family-14",
      "time": {
       "label": "The Magee family",
       "iso": "1869",
@@ -1337,14 +2591,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familypresence:07"
+      "open_card": "tully:familypresence:14"
      },
      "caption": "The Magee family appear in the records in 1869.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familypresence:07"
+       "tully:familypresence:14"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1352,14 +2606,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "tully:family:07",
+      "id": "tully:family:14",
       "label": "Magee"
      }
     },
     {
      "id": "tully:beat:marriage:1869-02-07-DRH-M-p007-r54",
      "kind": "marriage",
-     "chapter": "tully:ch:family-07",
+     "chapter": "tully:ch:family-14",
      "time": {
       "label": "7 February 1869",
       "iso": "1869-02-07",
@@ -1391,14 +2645,14 @@
      "duration_ms": 10400,
      "audio": null,
      "thread": {
-      "id": "tully:family:07",
+      "id": "tully:family:14",
       "label": "Magee"
      }
     },
     {
      "id": "tully:beat:marriage:1869-12-26-DRH-M-p007-r62",
      "kind": "marriage",
-     "chapter": "tully:ch:family-07",
+     "chapter": "tully:ch:family-14",
      "time": {
       "label": "26 December 1869",
       "iso": "1869-12-26",
@@ -1430,20 +2684,20 @@
      "duration_ms": 9200,
      "audio": null,
      "thread": {
-      "id": "tully:family:07",
+      "id": "tully:family:14",
       "label": "Magee"
      }
     }
    ]
   },
   {
-   "id": "tully:ch:family-08",
+   "id": "tully:ch:family-15",
    "title": "The McKinney family",
    "beats": [
     {
-     "id": "tully:beat:familyhead:08",
+     "id": "tully:beat:familyhead:15",
      "kind": "familyhead",
-     "chapter": "tully:ch:family-08",
+     "chapter": "tully:ch:family-15",
      "time": {
       "label": "The McKinney family",
       "iso": "1872",
@@ -1460,14 +2714,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familypresence:08"
+      "open_card": "tully:familypresence:15"
      },
      "caption": "The McKinney family appear in the records in 1872.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familypresence:08"
+       "tully:familypresence:15"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1475,14 +2729,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "tully:family:08",
+      "id": "tully:family:15",
       "label": "McKinney"
      }
     },
     {
      "id": "tully:beat:marriage:1872-02-11-DRH-M-p011-r111",
      "kind": "marriage",
-     "chapter": "tully:ch:family-08",
+     "chapter": "tully:ch:family-15",
      "time": {
       "label": "11 February 1872",
       "iso": "1872-02-11",
@@ -1514,20 +2768,20 @@
      "duration_ms": 10400,
      "audio": null,
      "thread": {
-      "id": "tully:family:08",
+      "id": "tully:family:15",
       "label": "McKinney"
      }
     }
    ]
   },
   {
-   "id": "tully:ch:family-09",
+   "id": "tully:ch:family-16",
    "title": "The McCadden family",
    "beats": [
     {
-     "id": "tully:beat:familyhead:09",
+     "id": "tully:beat:familyhead:16",
      "kind": "familyhead",
-     "chapter": "tully:ch:family-09",
+     "chapter": "tully:ch:family-16",
      "time": {
       "label": "The McCadden family",
       "iso": "1874",
@@ -1544,14 +2798,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familypresence:09"
+      "open_card": "tully:familypresence:16"
      },
      "caption": "The McCadden family appear in the records from 1874 to 1913. The civil registers add five marriages, from 1874 to 1913.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familypresence:09",
+       "tully:familypresence:16",
        "tully:civil:CIV-M-prov-016:bride",
        "tully:civil:CIV-M-prov-020:groom",
        "tully:civil:CIV-M-prov-017:bride",
@@ -1564,14 +2818,14 @@
      "duration_ms": 8400,
      "audio": null,
      "thread": {
-      "id": "tully:family:09",
+      "id": "tully:family:16",
       "label": "McCadden"
      }
     },
     {
-     "id": "tully:beat:familycivil:09-1874-marriage-civ-m-prov-016-stated",
+     "id": "tully:beat:familycivil:16-1874-marriage-civ-m-prov-016-stated",
      "kind": "familycivil",
-     "chapter": "tully:ch:family-09",
+     "chapter": "tully:ch:family-16",
      "time": {
       "label": "12 February 1874",
       "iso": "1874-02-12",
@@ -1635,14 +2889,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "tully:family:09",
+      "id": "tully:family:16",
       "label": "McCadden"
      }
     },
     {
      "id": "tully:beat:marriage:1874-02-12-DRH-M-p013-r140",
      "kind": "marriage",
-     "chapter": "tully:ch:family-09",
+     "chapter": "tully:ch:family-16",
      "time": {
       "label": "12 February 1874",
       "iso": "1874-02-12",
@@ -1674,14 +2928,14 @@
      "duration_ms": 6000,
      "audio": null,
      "thread": {
-      "id": "tully:family:09",
+      "id": "tully:family:16",
       "label": "McCadden"
      }
     },
     {
-     "id": "tully:beat:familycivil:09-1874-marriage-civ-m-prov-020-stated",
+     "id": "tully:beat:familycivil:16-1874-marriage-civ-m-prov-020-stated",
      "kind": "familycivil",
-     "chapter": "tully:ch:family-09",
+     "chapter": "tully:ch:family-16",
      "time": {
       "label": "16 February 1874",
       "iso": "1874-02-16",
@@ -1745,14 +2999,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "tully:family:09",
+      "id": "tully:family:16",
       "label": "McCadden"
      }
     },
     {
-     "id": "tully:beat:familycivil:09-1903-marriage-civ-m-prov-017-stated",
+     "id": "tully:beat:familycivil:16-1903-marriage-civ-m-prov-017-stated",
      "kind": "familycivil",
-     "chapter": "tully:ch:family-09",
+     "chapter": "tully:ch:family-16",
      "time": {
       "label": "19 May 1903",
       "iso": "1903-05-19",
@@ -1816,14 +3070,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "tully:family:09",
+      "id": "tully:family:16",
       "label": "McCadden"
      }
     },
     {
-     "id": "tully:beat:familycivil:09-1906-marriage-civ-m-prov-018-stated",
+     "id": "tully:beat:familycivil:16-1906-marriage-civ-m-prov-018-stated",
      "kind": "familycivil",
-     "chapter": "tully:ch:family-09",
+     "chapter": "tully:ch:family-16",
      "time": {
       "label": "28 June 1906",
       "iso": "1906-06-28",
@@ -1887,14 +3141,14 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "tully:family:09",
+      "id": "tully:family:16",
       "label": "McCadden"
      }
     },
     {
-     "id": "tully:beat:familycivil:09-1913-marriage-civ-m-prov-019-stated",
+     "id": "tully:beat:familycivil:16-1913-marriage-civ-m-prov-019-stated",
      "kind": "familycivil",
-     "chapter": "tully:ch:family-09",
+     "chapter": "tully:ch:family-16",
      "time": {
       "label": "24 July 1913",
       "iso": "1913-07-24",
@@ -1958,92 +3212,8 @@
       "credit": "From earlier research notes, not a transcription of the register entry. Only what the notes hold is shown."
      },
      "thread": {
-      "id": "tully:family:09",
+      "id": "tully:family:16",
       "label": "McCadden"
-     }
-    }
-   ]
-  },
-  {
-   "id": "tully:ch:family-10",
-   "title": "The Monaghan family",
-   "beats": [
-    {
-     "id": "tully:beat:familyhead:10",
-     "kind": "familyhead",
-     "chapter": "tully:ch:family-10",
-     "time": {
-      "label": "The Monaghan family",
-      "iso": "1874",
-      "sort": "1874-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tully",
-      "name": "Tully",
-      "logainm_id": "14043",
-      "lat": 54.646111,
-      "lon": -8.078972,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tully:familypresence:10"
-     },
-     "caption": "The Monaghan family appear in the records in 1874.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tully:familypresence:10"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "tully:family:10",
-      "label": "Monaghan"
-     }
-    },
-    {
-     "id": "tully:beat:baptism:1874-06-01-TAW-B-p011-r134",
-     "kind": "baptism",
-     "chapter": "tully:ch:family-10",
-     "time": {
-      "label": "June 1874",
-      "iso": "1874-06",
-      "sort": "1874-06-01",
-      "approximate": false
-     },
-     "place": {
-      "townland": "tully",
-      "name": "Tully",
-      "logainm_id": "14043",
-      "lat": 54.646111,
-      "lon": -8.078972,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tully:baptism:TAW-B-p011-r134"
-     },
-     "caption": "John Monaghan was baptised in June 1874. Thomas Monaghan and Ellen O'Donnell were the parents.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tully:baptism:TAW-B-p011-r134"
-      ],
-      "basis": "page_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 6000,
-     "audio": null,
-     "thread": {
-      "id": "tully:family:10",
-      "label": "Monaghan"
      }
     }
    ]
@@ -2153,214 +3323,13 @@
    ]
   },
   {
-   "id": "tully:ch:family-03",
-   "title": "The Graham family",
-   "beats": [
-    {
-     "id": "tully:beat:familyhead:03",
-     "kind": "familyhead",
-     "chapter": "tully:ch:family-03",
-     "time": {
-      "label": "The Graham family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tully",
-      "name": "Tully",
-      "logainm_id": "14043",
-      "lat": 54.646111,
-      "lon": -8.078972,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tully:familypresence:03"
-     },
-     "caption": "The Graham family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tully:familypresence:03"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "tully:family:03",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "tully:beat:familycensus:03-1901",
-     "kind": "familycensus",
-     "chapter": "tully:ch:family-03",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tully",
-      "name": "Tully",
-      "logainm_id": "14043",
-      "lat": 54.646111,
-      "lon": -8.078972,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tully:familycensus:03:1901"
-     },
-     "caption": "Tully had one Graham household in 1901, headed by Mary.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tully:familycensus:03:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Tully",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Mary Graham",
-        "rent": "74",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "James Graham",
-        "rent": "35",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Cassie Graham",
-        "rent": "29",
-        "note": ""
-       },
-       {
-        "ref": "Grand Son",
-        "name": "James Wray",
-        "rent": "14",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "tully:family:03",
-      "label": "Graham"
-     }
-    },
-    {
-     "id": "tully:beat:familycensus:03-1911",
-     "kind": "familycensus",
-     "chapter": "tully:ch:family-03",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tully",
-      "name": "Tully",
-      "logainm_id": "14043",
-      "lat": 54.646111,
-      "lon": -8.078972,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tully:familycensus:03:1911"
-     },
-     "caption": "Tully had two Graham households in 1911, headed by James and Mary.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tully:familycensus:03:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Tully",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "James Graham",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Margaret Graham",
-        "rent": "46",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Mary Graham",
-        "rent": "85",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Cassie Graham",
-        "rent": "39",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "tully:family:03",
-      "label": "Graham"
-     }
-    }
-   ]
-  },
-  {
-   "id": "tully:ch:family-06",
+   "id": "tully:ch:family-13",
    "title": "The Stevenson family",
    "beats": [
     {
-     "id": "tully:beat:familyhead:06",
+     "id": "tully:beat:familyhead:13",
      "kind": "familyhead",
-     "chapter": "tully:ch:family-06",
+     "chapter": "tully:ch:family-13",
      "time": {
       "label": "The Stevenson family",
       "iso": "1901",
@@ -2377,14 +3346,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familypresence:06"
+      "open_card": "tully:familypresence:13"
      },
      "caption": "The Stevenson family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familypresence:06"
+       "tully:familypresence:13"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2392,14 +3361,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "tully:family:06",
+      "id": "tully:family:13",
       "label": "Stevenson"
      }
     },
     {
-     "id": "tully:beat:familycensus:06-1901",
+     "id": "tully:beat:familycensus:13-1901",
      "kind": "familycensus",
-     "chapter": "tully:ch:family-06",
+     "chapter": "tully:ch:family-13",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -2416,14 +3385,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familycensus:06:1901"
+      "open_card": "tully:familycensus:13:1901"
      },
      "caption": "Tully had one Stevenson household in 1901, headed by George.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familycensus:06:1901"
+       "tully:familycensus:13:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2451,20 +3420,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tully:family:06",
+      "id": "tully:family:13",
       "label": "Stevenson"
      }
     }
    ]
   },
   {
-   "id": "tully:ch:family-05",
+   "id": "tully:ch:family-11",
    "title": "The McMullin family",
    "beats": [
     {
-     "id": "tully:beat:familyhead:05",
+     "id": "tully:beat:familyhead:11",
      "kind": "familyhead",
-     "chapter": "tully:ch:family-05",
+     "chapter": "tully:ch:family-11",
      "time": {
       "label": "The McMullin family",
       "iso": "1926",
@@ -2481,14 +3450,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familypresence:05"
+      "open_card": "tully:familypresence:11"
      },
      "caption": "The McMullin family appear in the records in 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familypresence:05"
+       "tully:familypresence:11"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2496,14 +3465,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "tully:family:05",
+      "id": "tully:family:11",
       "label": "McMullin"
      }
     },
     {
-     "id": "tully:beat:familycensus:05-1926",
+     "id": "tully:beat:familycensus:11-1926",
      "kind": "familycensus",
-     "chapter": "tully:ch:family-05",
+     "chapter": "tully:ch:family-11",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -2520,14 +3489,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tully:familycensus:05:1926"
+      "open_card": "tully:familycensus:11:1926"
      },
      "caption": "Tully had one McMullin household in 1926, headed by John.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tully:familycensus:05:1926"
+       "tully:familycensus:11:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -2567,7 +3536,7 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "tully:family:05",
+      "id": "tully:family:11",
       "label": "McMullin"
      }
     }

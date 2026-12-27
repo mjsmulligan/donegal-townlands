@@ -9,7 +9,7 @@ import csv, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANDLORD = 'Earl of Arran'          # listed as occupier of waste and mountain: not a family
 INSTITUTIONS = ('Constabulary Force', 'Wesleyan Methodist Society', 'J. & D. McDonnell and Company',
-                'Ulster Branch Bank')
+                'Ulster Branch Bank', 'Commissioners of Endowed Schools')
 
 
 def _read(path):

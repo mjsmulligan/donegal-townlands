@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Brookfield",
  "span": {
-  "from": "January 1874",
+  "from": "the 1850s",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1874-01-01",
+      "sort": "1855-07-01",
       "approximate": true
      },
      "place": {
@@ -35,12 +35,12 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Brookfield, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Brookfield and its five families, from January 1874 to 1926.",
+     "caption": "Brookfield, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Brookfield and its nine families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "brookfield:baptism:TAW-B-p009-r92",
+       "brookfield:valuation:griffiths",
        "brookfield:census:1926"
       ],
       "basis": "place_record",
@@ -48,6 +48,93 @@
      },
      "duration_ms": 10800,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "brookfield:ch:1850s",
+   "title": "The land",
+   "beats": [
+    {
+     "id": "brookfield:beat:valuation:griffiths",
+     "kind": "valuation",
+     "chapter": "brookfield:ch:1850s",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:valuation:griffiths"
+     },
+     "caption": "Griffith's Valuation listed the land and its occupiers in the 1850s. Here, 6 plots are numbered for Brookfield. The occupiers included Brogan, Devlin and Flaherty.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "brookfield:valuation:griffiths"
+      ],
+      "basis": "townland_entry",
+      "certainty": "stated"
+     },
+     "duration_ms": 11000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Brookfield",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Patrick Devlin",
+        "rent": "£6 5s 0d",
+        "note": ""
+       },
+       {
+        "ref": "2",
+        "name": "James Weir",
+        "rent": "£4 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "3",
+        "name": "Francis Flaherty",
+        "rent": "£18 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "4",
+        "name": "Robert Brogan",
+        "rent": "£9 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "5",
+        "name": "Rev. Saml. Thompson",
+        "rent": "£30 15s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6",
+        "name": "Patrick Brogan",
+        "rent": "£15 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     }
     }
    ]
   },
@@ -391,249 +478,17 @@
    ]
   },
   {
-   "id": "brookfield:ch:family-01",
-   "title": "The Connolly family",
-   "beats": [
-    {
-     "id": "brookfield:beat:familyhead:01",
-     "kind": "familyhead",
-     "chapter": "brookfield:ch:family-01",
-     "time": {
-      "label": "The Connolly family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "brookfield",
-      "name": "Brookfield",
-      "logainm_id": "14028",
-      "lat": 54.642493,
-      "lon": -8.097397,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "brookfield:familypresence:01"
-     },
-     "caption": "The Connolly family appear in the records in 1901.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "brookfield:familypresence:01"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "brookfield:family:01",
-      "label": "Connolly"
-     }
-    },
-    {
-     "id": "brookfield:beat:familycensus:01-1901",
-     "kind": "familycensus",
-     "chapter": "brookfield:ch:family-01",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "brookfield",
-      "name": "Brookfield",
-      "logainm_id": "14028",
-      "lat": 54.642493,
-      "lon": -8.097397,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "brookfield:familycensus:01:1901"
-     },
-     "caption": "Brookfield had one Connolly household in 1901, headed by Francis.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "brookfield:familycensus:01:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Brookfield",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Francis Connolly",
-        "rent": "28",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Lizzie Connolly",
-        "rent": "29",
-        "note": ""
-       },
-       {
-        "ref": "Sister",
-        "name": "Maggie Connolly",
-        "rent": "29",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "brookfield:family:01",
-      "label": "Connolly"
-     }
-    }
-   ]
-  },
-  {
-   "id": "brookfield:ch:family-02",
-   "title": "The Logan family",
-   "beats": [
-    {
-     "id": "brookfield:beat:familyhead:02",
-     "kind": "familyhead",
-     "chapter": "brookfield:ch:family-02",
-     "time": {
-      "label": "The Logan family",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "brookfield",
-      "name": "Brookfield",
-      "logainm_id": "14028",
-      "lat": 54.642493,
-      "lon": -8.097397,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "brookfield:familypresence:02"
-     },
-     "caption": "The Logan family appear in the records in 1926.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "brookfield:familypresence:02"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "brookfield:family:02",
-      "label": "Logan"
-     }
-    },
-    {
-     "id": "brookfield:beat:familycensus:02-1926",
-     "kind": "familycensus",
-     "chapter": "brookfield:ch:family-02",
-     "time": {
-      "label": "1926",
-      "iso": "1926",
-      "sort": "1926-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "brookfield",
-      "name": "Brookfield",
-      "logainm_id": "14028",
-      "lat": 54.642493,
-      "lon": -8.097397,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "brookfield:familycensus:02:1926"
-     },
-     "caption": "Brookfield had one Logan household in 1926, headed by George.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "brookfield:familycensus:02:1926"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1926, Brookfield",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head",
-        "name": "George Logan",
-        "rent": "45",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Fanny Logan",
-        "rent": "36",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "John Eillis",
-        "rent": "26",
-        "note": ""
-       },
-       {
-        "ref": "Boarder",
-        "name": "[Aida] Ellis",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Mathew George Logan",
-        "rent": "0",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "brookfield:family:02",
-      "label": "Logan"
-     }
-    }
-   ]
-  },
-  {
-   "id": "brookfield:ch:family-04",
+   "id": "brookfield:ch:family-08",
    "title": "The Weir family",
    "beats": [
     {
-     "id": "brookfield:beat:familyhead:04",
+     "id": "brookfield:beat:familyhead:08",
      "kind": "familyhead",
-     "chapter": "brookfield:ch:family-04",
+     "chapter": "brookfield:ch:family-08",
      "time": {
       "label": "The Weir family",
-      "iso": "1874",
-      "sort": "1874-01-01",
+      "iso": "1855",
+      "sort": "1855-01-01",
       "approximate": true
      },
      "place": {
@@ -646,14 +501,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "brookfield:familypresence:04"
+      "open_card": "brookfield:familypresence:08"
      },
-     "caption": "The Weir family appear in the records from 1874 to 1926.",
+     "caption": "The Weir family appear in the records from 1855 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "brookfield:familypresence:04"
+       "brookfield:familypresence:08"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -661,14 +516,69 @@
      "duration_ms": 4400,
      "audio": null,
      "thread": {
-      "id": "brookfield:family:04",
+      "id": "brookfield:family:08",
+      "label": "Weir"
+     }
+    },
+    {
+     "id": "brookfield:beat:familyvaluation:08",
+     "kind": "familyvaluation",
+     "chapter": "brookfield:ch:family-08",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familyvaluation:08"
+     },
+     "caption": "Griffith's Valuation lists James Weir in Brookfield.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "brookfield:familyvaluation:08"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Brookfield",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "James Weir",
+        "rent": "£4 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "brookfield:family:08",
       "label": "Weir"
      }
     },
     {
      "id": "brookfield:beat:baptism:1874-01-01-TAW-B-p009-r92",
      "kind": "baptism",
-     "chapter": "brookfield:ch:family-04",
+     "chapter": "brookfield:ch:family-08",
      "time": {
       "label": "January 1874",
       "iso": "1874-01",
@@ -700,14 +610,14 @@
      "duration_ms": 6000,
      "audio": null,
      "thread": {
-      "id": "brookfield:family:04",
+      "id": "brookfield:family:08",
       "label": "Weir"
      }
     },
     {
      "id": "brookfield:beat:baptism:1875-06-19-TAW-B-p018-r226",
      "kind": "baptism",
-     "chapter": "brookfield:ch:family-04",
+     "chapter": "brookfield:ch:family-08",
      "time": {
       "label": "19 June 1875",
       "iso": "1875-06-19",
@@ -739,14 +649,14 @@
      "duration_ms": 6400,
      "audio": null,
      "thread": {
-      "id": "brookfield:family:04",
+      "id": "brookfield:family:08",
       "label": "Weir"
      }
     },
     {
-     "id": "brookfield:beat:familycensus:04-1926",
+     "id": "brookfield:beat:familycensus:08-1926",
      "kind": "familycensus",
-     "chapter": "brookfield:ch:family-04",
+     "chapter": "brookfield:ch:family-08",
      "time": {
       "label": "1926",
       "iso": "1926",
@@ -763,14 +673,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "brookfield:familycensus:04:1926"
+      "open_card": "brookfield:familycensus:08:1926"
      },
      "caption": "Brookfield had one Weir household in 1926, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "brookfield:familycensus:04:1926"
+       "brookfield:familycensus:08:1926"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -804,22 +714,22 @@
       "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "brookfield:family:04",
+      "id": "brookfield:family:08",
       "label": "Weir"
      }
     }
    ]
   },
   {
-   "id": "brookfield:ch:family-03",
-   "title": "The Stevenson family",
+   "id": "brookfield:ch:family-02",
+   "title": "The Connolly family",
    "beats": [
     {
-     "id": "brookfield:beat:familyhead:03",
+     "id": "brookfield:beat:familyhead:02",
      "kind": "familyhead",
-     "chapter": "brookfield:ch:family-03",
+     "chapter": "brookfield:ch:family-02",
      "time": {
-      "label": "The Stevenson family",
+      "label": "The Connolly family",
       "iso": "1901",
       "sort": "1901-01-01",
       "approximate": true
@@ -834,14 +744,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "brookfield:familypresence:03"
+      "open_card": "brookfield:familypresence:02"
      },
-     "caption": "The Stevenson family appear in the records in 1901.",
+     "caption": "The Connolly family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "brookfield:familypresence:03"
+       "brookfield:familypresence:02"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -849,14 +759,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "brookfield:family:03",
-      "label": "Stevenson"
+      "id": "brookfield:family:02",
+      "label": "Connolly"
      }
     },
     {
-     "id": "brookfield:beat:familycensus:03-1901",
+     "id": "brookfield:beat:familycensus:02-1901",
      "kind": "familycensus",
-     "chapter": "brookfield:ch:family-03",
+     "chapter": "brookfield:ch:family-02",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -873,14 +783,530 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "brookfield:familycensus:03:1901"
+      "open_card": "brookfield:familycensus:02:1901"
+     },
+     "caption": "Brookfield had one Connolly household in 1901, headed by Francis.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:familycensus:02:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Brookfield",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Francis Connolly",
+        "rent": "28",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Lizzie Connolly",
+        "rent": "29",
+        "note": ""
+       },
+       {
+        "ref": "Sister",
+        "name": "Maggie Connolly",
+        "rent": "29",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "brookfield:family:02",
+      "label": "Connolly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brookfield:ch:family-01",
+   "title": "The Brogan family",
+   "beats": [
+    {
+     "id": "brookfield:beat:familyhead:01",
+     "kind": "familyhead",
+     "chapter": "brookfield:ch:family-01",
+     "time": {
+      "label": "The Brogan family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familypresence:01"
+     },
+     "caption": "The Brogan family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:familypresence:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "brookfield:family:01",
+      "label": "Brogan"
+     }
+    },
+    {
+     "id": "brookfield:beat:familyvaluation:01",
+     "kind": "familyvaluation",
+     "chapter": "brookfield:ch:family-01",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familyvaluation:01"
+     },
+     "caption": "Griffith's Valuation lists Robert Brogan and Patrick Brogan in Brookfield.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "brookfield:familyvaluation:01"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Brookfield",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "4",
+        "name": "Robert Brogan",
+        "rent": "£9 0s 0d",
+        "note": ""
+       },
+       {
+        "ref": "6",
+        "name": "Patrick Brogan",
+        "rent": "£15 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "brookfield:family:01",
+      "label": "Brogan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brookfield:ch:family-03",
+   "title": "The Devlin family",
+   "beats": [
+    {
+     "id": "brookfield:beat:familyhead:03",
+     "kind": "familyhead",
+     "chapter": "brookfield:ch:family-03",
+     "time": {
+      "label": "The Devlin family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familypresence:03"
+     },
+     "caption": "The Devlin family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:familypresence:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "brookfield:family:03",
+      "label": "Devlin"
+     }
+    },
+    {
+     "id": "brookfield:beat:familyvaluation:03",
+     "kind": "familyvaluation",
+     "chapter": "brookfield:ch:family-03",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familyvaluation:03"
+     },
+     "caption": "Griffith's Valuation lists Patrick Devlin in Brookfield.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "brookfield:familyvaluation:03"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Brookfield",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "Patrick Devlin",
+        "rent": "£6 5s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "brookfield:family:03",
+      "label": "Devlin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brookfield:ch:family-04",
+   "title": "The Flaherty family",
+   "beats": [
+    {
+     "id": "brookfield:beat:familyhead:04",
+     "kind": "familyhead",
+     "chapter": "brookfield:ch:family-04",
+     "time": {
+      "label": "The Flaherty family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familypresence:04"
+     },
+     "caption": "The Flaherty family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:familypresence:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "brookfield:family:04",
+      "label": "Flaherty"
+     }
+    },
+    {
+     "id": "brookfield:beat:familyvaluation:04",
+     "kind": "familyvaluation",
+     "chapter": "brookfield:ch:family-04",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familyvaluation:04"
+     },
+     "caption": "Griffith's Valuation lists Francis Flaherty in Brookfield.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "brookfield:familyvaluation:04"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Brookfield",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "3",
+        "name": "Francis Flaherty",
+        "rent": "£18 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "brookfield:family:04",
+      "label": "Flaherty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brookfield:ch:family-07",
+   "title": "The Thompson family",
+   "beats": [
+    {
+     "id": "brookfield:beat:familyhead:07",
+     "kind": "familyhead",
+     "chapter": "brookfield:ch:family-07",
+     "time": {
+      "label": "The Thompson family",
+      "iso": "1855",
+      "sort": "1855-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familypresence:07"
+     },
+     "caption": "The Thompson family appear in the records in 1855.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:familypresence:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "brookfield:family:07",
+      "label": "Thompson"
+     }
+    },
+    {
+     "id": "brookfield:beat:familyvaluation:07",
+     "kind": "familyvaluation",
+     "chapter": "brookfield:ch:family-07",
+     "time": {
+      "label": "The 1850s",
+      "iso": "1850/1859",
+      "sort": "1855-07-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familyvaluation:07"
+     },
+     "caption": "Griffith's Valuation lists Rev. Saml. Thompson in Brookfield.",
+     "people": [],
+     "media": [
+      "sources/griffiths/griffiths-donegal-p105-rarooey+raforker+brookfield+drumbar+ardlenagh+lurganboy.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "brookfield:familyvaluation:07"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 5000,
+     "audio": null,
+     "transcript": {
+      "title": "Griffith's Valuation, Brookfield",
+      "refhead": "Lot",
+      "renthead": "Valuation",
+      "rows": [
+       {
+        "ref": "5",
+        "name": "Rev. Saml. Thompson",
+        "rent": "£30 15s 0d",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "brookfield:family:07",
+      "label": "Thompson"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brookfield:ch:family-06",
+   "title": "The Stevenson family",
+   "beats": [
+    {
+     "id": "brookfield:beat:familyhead:06",
+     "kind": "familyhead",
+     "chapter": "brookfield:ch:family-06",
+     "time": {
+      "label": "The Stevenson family",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familypresence:06"
+     },
+     "caption": "The Stevenson family appear in the records in 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:familypresence:06"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "brookfield:family:06",
+      "label": "Stevenson"
+     }
+    },
+    {
+     "id": "brookfield:beat:familycensus:06-1901",
+     "kind": "familycensus",
+     "chapter": "brookfield:ch:family-06",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familycensus:06:1901"
      },
      "caption": "Brookfield had one Stevenson household in 1901, headed by Samuel.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "brookfield:familycensus:03:1901"
+       "brookfield:familycensus:06:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -944,20 +1370,20 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "brookfield:family:03",
+      "id": "brookfield:family:06",
       "label": "Stevenson"
      }
     }
    ]
   },
   {
-   "id": "brookfield:ch:family-05",
+   "id": "brookfield:ch:family-09",
    "title": "The Wier family",
    "beats": [
     {
-     "id": "brookfield:beat:familyhead:05",
+     "id": "brookfield:beat:familyhead:09",
      "kind": "familyhead",
-     "chapter": "brookfield:ch:family-05",
+     "chapter": "brookfield:ch:family-09",
      "time": {
       "label": "The Wier family",
       "iso": "1901",
@@ -974,14 +1400,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "brookfield:familypresence:05"
+      "open_card": "brookfield:familypresence:09"
      },
      "caption": "The Wier family appear in the records in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "brookfield:familypresence:05"
+       "brookfield:familypresence:09"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -989,14 +1415,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "brookfield:family:05",
+      "id": "brookfield:family:09",
       "label": "Wier"
      }
     },
     {
-     "id": "brookfield:beat:familycensus:05-1901",
+     "id": "brookfield:beat:familycensus:09-1901",
      "kind": "familycensus",
-     "chapter": "brookfield:ch:family-05",
+     "chapter": "brookfield:ch:family-09",
      "time": {
       "label": "1901",
       "iso": "1901",
@@ -1013,14 +1439,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "brookfield:familycensus:05:1901"
+      "open_card": "brookfield:familycensus:09:1901"
      },
      "caption": "Brookfield had one Wier household in 1901, headed by William.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "brookfield:familycensus:05:1901"
+       "brookfield:familycensus:09:1901"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -1078,8 +1504,130 @@
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
      },
      "thread": {
-      "id": "brookfield:family:05",
+      "id": "brookfield:family:09",
       "label": "Wier"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brookfield:ch:family-05",
+   "title": "The Logan family",
+   "beats": [
+    {
+     "id": "brookfield:beat:familyhead:05",
+     "kind": "familyhead",
+     "chapter": "brookfield:ch:family-05",
+     "time": {
+      "label": "The Logan family",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familypresence:05"
+     },
+     "caption": "The Logan family appear in the records in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:familypresence:05"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "thread": {
+      "id": "brookfield:family:05",
+      "label": "Logan"
+     }
+    },
+    {
+     "id": "brookfield:beat:familycensus:05-1926",
+     "kind": "familycensus",
+     "chapter": "brookfield:ch:family-05",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "brookfield",
+      "name": "Brookfield",
+      "logainm_id": "14028",
+      "lat": 54.642493,
+      "lon": -8.097397,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "brookfield:familycensus:05:1926"
+     },
+     "caption": "Brookfield had one Logan household in 1926, headed by George.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "brookfield:familycensus:05:1926"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1926, Brookfield",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "George Logan",
+        "rent": "45",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Fanny Logan",
+        "rent": "36",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "John Eillis",
+        "rent": "26",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "[Aida] Ellis",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Mathew George Logan",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "brookfield:family:05",
+      "label": "Logan"
      }
     }
    ]
