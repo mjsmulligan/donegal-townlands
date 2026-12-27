@@ -269,7 +269,7 @@ def events_for(name, today=None, observations=None, questions=None):
                 first, second = (civil['spouse'], subject) if role == 'bride' and civil['spouse'] else (subject, civil['spouse'])
                 who = first + (' married ' + second if second else ' married')
                 title = 'Marriage of ' + first + (' and ' + second if second else '')
-                parts = [f'{who} on {date["label"]}.' if precise else f'{subject} married in {date["label"]}.']
+                parts = [f'{who} on {date["label"]}.' if precise else f'{who} in {date["label"]}.']
             if question:
                 basis = 'civil_place_question'
             else:
