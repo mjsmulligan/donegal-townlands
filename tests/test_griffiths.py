@@ -27,7 +27,7 @@ def test_totals_add_to_the_printed_page():
                               ('drumnagahan', (45, 5)), ('keadew-lower', (35, 15)),
                               ('meenabrock', (7, 5)), ('keadew-upper', (50, 15)), ('clarcarricknagun', (79, 13)),
                               ('drumrat', (130, 0)), ('drumlonagher', (151, 0)), ('drumlaght', (67, 10)),
-                              ('donegal', (1382, 5))):
+                              ('donegal', (1382, 5)), ('tullaghcullion', (77, 15)), ('glebe', (93, 10))):
         assert pence(townland, 'total') == printed[0] * 240 + printed[1] * 12, townland
 
 
