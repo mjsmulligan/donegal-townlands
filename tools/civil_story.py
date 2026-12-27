@@ -128,7 +128,7 @@ def register_images(rows):
     for p in pages.values():
         n = p['numbers']
         where = ('Entry ' if len(n) == 1 else 'Entries ') + ', '.join(n) + ' on this page. ' if n else ''
-        alt, note = f"Page of the civil {p['kind']} register", where + 'Tap the page to enlarge it.'
+        alt, note = f"Page of the civil {p['kind']} register", where + 'Tap the image to enlarge it.'
         if p['crop']:
             alt = f"Entry {n[0]} in the civil {p['kind']} register"
             note = f'Entry {n[0]} of the register page. Tap the image to enlarge it.'
