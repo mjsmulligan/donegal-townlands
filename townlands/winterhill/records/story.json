@@ -1582,6 +1582,541 @@
      }
     }
    ]
+  },
+  {
+   "id": "winterhill:ch:census1911",
+   "title": "1911 census",
+   "beats": [
+    {
+     "id": "winterhill:beat:householdindex:1911",
+     "kind": "householdindex",
+     "chapter": "winterhill:ch:census1911",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:household:1911:1"
+     },
+     "caption": "Here are the two households of Winterhill in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:household:1911:1",
+       "winterhill:household:1911:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Winterhill, 1911: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "1",
+        "name": "David Wray",
+        "rent": "6",
+        "note": "",
+        "to": "winterhill:beat:household:1911-1"
+       },
+       {
+        "ref": "2",
+        "name": "William Perry",
+        "rent": "4",
+        "note": "",
+        "to": "winterhill:beat:household:1911-2"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1911 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "winterhill:source:census1911",
+      "label": "1911 census"
+     }
+    },
+    {
+     "id": "winterhill:beat:household:1911-1",
+     "kind": "household",
+     "chapter": "winterhill:ch:census1911",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:household:1911:1"
+     },
+     "caption": "David Wray headed a household of six in Winterhill in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:household:1911:1"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 1, Winterhill, 1911",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "David Wray",
+        "rent": "49",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Margaret J Wray",
+        "rent": "39",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "David A Wray",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Wray",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Roland Wray",
+        "rent": "16",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Percy H Wray",
+        "rent": "12",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "winterhill:source:census1911",
+      "label": "1911 census"
+     }
+    },
+    {
+     "id": "winterhill:beat:household:1911-2",
+     "kind": "household",
+     "chapter": "winterhill:ch:census1911",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:household:1911:2"
+     },
+     "caption": "William Perry headed a household of four in Winterhill in 1911.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:household:1911:2"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Winterhill, 1911",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "William Perry",
+        "rent": "38",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rebecca Jane Perry",
+        "rent": "31",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Annie Perry",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Andie Perry",
+        "rent": "0",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "winterhill:source:census1911",
+      "label": "1911 census"
+     }
+    }
+   ]
+  },
+  {
+   "id": "winterhill:ch:census1926",
+   "title": "1926 census",
+   "beats": [
+    {
+     "id": "winterhill:beat:householdindex:1926",
+     "kind": "householdindex",
+     "chapter": "winterhill:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:household:1926:0002"
+     },
+     "caption": "Here are the three households of Winterhill in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:household:1926:0002",
+       "winterhill:household:1926:0003",
+       "winterhill:household:1926:0004"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Households of Winterhill, 1926: choose one",
+      "refhead": "House",
+      "renthead": "People",
+      "rows": [
+       {
+        "ref": "2",
+        "name": "Robert Wray",
+        "rent": "7",
+        "note": "",
+        "to": "winterhill:beat:household:1926-0002"
+       },
+       {
+        "ref": "3",
+        "name": "William Perry",
+        "rent": "8",
+        "note": "",
+        "to": "winterhill:beat:household:1926-0003"
+       },
+       {
+        "ref": "4",
+        "name": "David Alfred Wray",
+        "rent": "1",
+        "note": "",
+        "to": "winterhill:beat:household:1926-0004"
+       }
+      ],
+      "credit": "Heads of household as returned in the 1926 census. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "winterhill:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "winterhill:beat:household:1926-0002",
+     "kind": "household",
+     "chapter": "winterhill:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:household:1926:0002"
+     },
+     "caption": "Robert Wray headed a household of seven in Winterhill in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:household:1926:0002"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 2, Winterhill, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "Robert Wray",
+        "rent": "34",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Mary Jane Wray",
+        "rent": "23",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Katie Jane Vida",
+        "rent": "3",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "David Wray",
+        "rent": "2",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margaret Wray",
+        "rent": "21",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Anne Elizabeth Wray",
+        "rent": "0",
+        "note": ""
+       },
+       {
+        "ref": "Boarder",
+        "name": "Annie O'Sullivan",
+        "rent": "26",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "winterhill:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "winterhill:beat:household:1926-0003",
+     "kind": "household",
+     "chapter": "winterhill:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:household:1926:0003"
+     },
+     "caption": "William Perry headed a household of eight in Winterhill in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:household:1926:0003"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4400,
+     "audio": null,
+     "transcript": {
+      "title": "Household 3, Winterhill, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "William Perry",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Rebecca Jane Perry",
+        "rent": "47",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Annie Perry",
+        "rent": "17",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Andrew Perry",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert S Perry",
+        "rent": "14",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John James Perry",
+        "rent": "11",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Willie Sam Perry",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Thomas A Perry",
+        "rent": "6",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "winterhill:source:census1926",
+      "label": "1926 census"
+     }
+    },
+    {
+     "id": "winterhill:beat:household:1926-0004",
+     "kind": "household",
+     "chapter": "winterhill:ch:census1926",
+     "time": {
+      "label": "1926",
+      "iso": "1926",
+      "sort": "1926-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "winterhill",
+      "name": "Winterhill",
+      "logainm_id": "14101",
+      "lat": 54.6807,
+      "lon": -8.101979,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "winterhill:household:1926:0004"
+     },
+     "caption": "David Alfred Wray headed a household of one in Winterhill in 1926.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "winterhill:household:1926:0004"
+      ],
+      "basis": "return_for_townland",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Household 4, Winterhill, 1926",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head",
+        "name": "David Alfred Wray",
+        "rent": "38",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1926 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "winterhill:source:census1926",
+      "label": "1926 census"
+     }
+    }
+   ]
   }
  ]
 }

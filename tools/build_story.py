@@ -602,8 +602,8 @@ def heads_transcript(ev, town):
         return None
     y = ev['date']['label']
     return {'title': f'Heads of household, {y}, {town}', 'refhead': 'Household', 'renthead': 'Age', 'year': y,
-            'rows': [{'ref': str(n), 'name': f"{h['f']} {h['s']}".strip(), 'rent': str(h['a']), 'note': '',
-                      'people': [{'r': m['r'], 'name': f"{m['f']} {m['s']}".strip(), 'age': str(m['a'])} for m in h.get('members') or []]}
+            'rows': [{'ref': str(n), 'name': f"{h['f']} {h['s']}".strip(), 'rent': '' if h['a'] is None else str(h['a']), 'note': '',
+                      'people': [{'r': m['r'], 'name': f"{m['f']} {m['s']}".strip(), 'age': '' if m['a'] is None else str(m['a'])} for m in h.get('members') or []]}
                      for n, h in enumerate(heads, 1)],
             'credit': f'As returned in the {y} census, spellings as recorded. National Archives of Ireland.'}
 
@@ -752,7 +752,7 @@ def census_household_transcript(ev, town):
     for n, h in enumerate(houses, 1):
         if len(houses) > 1:
             rows.append({'ref': '', 'name': f'Household {n}', 'rent': '', 'note': '', 'group': True})
-        rows += [{'ref': m['r'], 'name': f"{m['f']} {m['s']}".strip(), 'rent': str(m['a']), 'note': ''} for m in h]
+        rows += [{'ref': m['r'], 'name': f"{m['f']} {m['s']}".strip(), 'rent': '' if m['a'] is None else str(m['a']), 'note': ''} for m in h]
     y = ev['date']['label']
     return {'title': f'Census of Ireland {y}, {town}', 'refhead': 'Relation to head', 'renthead': 'Age', 'rows': rows,
             'credit': f'As returned in the {y} census, spellings as recorded. National Archives of Ireland.'}
