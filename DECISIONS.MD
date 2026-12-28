@@ -47,7 +47,7 @@ See "docs/DATA_ARCHITECTURE.md" and "docs/TOWNLAND_STORY_SPEC.md".
 - Do not silently resolve disputed evidence or turn a plausible association into an established identity.
 - Presentation should make the history accessible while keeping the underlying evidence available for readers who want to examine it.
 
-- A register marriage that records no townland may be placed from another record of the same couple. The card says what the townland rests on. Where the civil and parish registers hold the same marriage, they share one card and any difference stays visible (28 December 2026, piloted on Cullionboy).
+- A register marriage that records no townland may be placed from another record of the same couple. The card says what the townland rests on. Where the civil and parish registers hold the same marriage, they share one card, which leaves out witnesses (28 December 2026, piloted on Cullionboy).
 
 See "docs/TOWNLAND_STORY_SPEC.md" and the relevant source specifications.
 

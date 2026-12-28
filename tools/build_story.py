@@ -451,7 +451,7 @@ def marriage_beats(events, place, media=(), chapter=None, evidence=None):
 
 def marriage_composite(b, e, town):
     """One card for a marriage held in both the civil and the parish register: the civil beat, with the parish
-    entry set beside it. Where the two differ, both readings stay as they are."""
+    entry set beside it, without witnesses."""
     link = e['linked'][0]
     who = {r['party'] for r in e['linked']}
     lived = {('bride',): 'She', ('groom',): 'He'}.get(tuple(sorted(who)), 'Both')
@@ -463,11 +463,12 @@ def marriage_composite(b, e, town):
     line = lambda ref, name: {'ref': ref, 'name': name, 'rent': '', 'note': ''}
     head = lambda name: dict(line('', name), group=True)
     t = b['transcript']
-    rows = t['rows'] if any(r.get('group') for r in t['rows']) else [head(t['title'])] + t['rows']
-    people = {role: [p['name'] for p in e['people'] if p['role'] == role] for role in ('groom', 'bride', 'witness')}
+    rows = [r for r in t['rows'] if r['ref'] != 'Witnesses']       # witnesses are left off the shared card
+    if not any(r.get('group') for r in rows):
+        rows = [head(t['title'])] + rows
+    people = {role: [p['name'] for p in e['people'] if p['role'] == role] for role in ('groom', 'bride')}
     t['rows'] = rows + [head('Parish register, ' + e['date']['label']), line('Married', e['date']['label']),
-                        line('Groom', people['groom'][0]), line('Bride', people['bride'][0]),
-                        line('Witnesses', ' and '.join(people['witness']))]
+                        line('Groom', people['groom'][0]), line('Bride', people['bride'][0])]
     t['title'] = 'Marriage records'
     t['credit'] += ' The parish entry is from the ' + bt.REGISTERS[e['register']]['label'] + '.'
 

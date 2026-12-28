@@ -27,6 +27,7 @@ def test_civil_and_parish_entries_share_one_card():
     assert len(cards) == 1 and cards[0]['kind'] == 'familycivil'
     assert 'both the civil and parish registers' in cards[0]['caption']
     assert cards[0]['transcript']['title'] == 'Marriage records'
+    assert not any(r['ref'] == 'Witnesses' for r in cards[0]['transcript']['rows'])
 
 
 def test_only_listed_townlands_get_register_marriages():
