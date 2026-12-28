@@ -120,6 +120,12 @@ EVENT = {'births': ('date_born', 'place_born', 'born'), 'marriages': ('date_marr
          'deaths': ('date_died', 'place_died', 'died')}
 
 
+# A civil entry that gives only "Donegal" as a place means the town, not the townland of the same name (decided by the
+# user on 2026-12-28). "Townland, Donegal" still resolves to the townland named first.
+DONEGAL_TOWN = ('1414072', 'Donegal Town')
+BARE_TOWN = {pm.key('Donegal'), pm.key('Donegal Town')}
+
+
 def observations(directory=None, places=None, alias_rows=None, family_rows=None, defaults=None):
     """Every observation, as dicts keyed by FIELDS, in file then row order. Reads files and writes none."""
     data = cr.load(directory or cr.DIR)
@@ -167,7 +173,10 @@ def observations(directory=None, places=None, alias_rows=None, family_rows=None,
                 pr = place_role if role in ('groom', 'bride') or kind != 'marriages' else ''
                 if kind == 'deaths' and role == 'informant':
                     pr = 'residence'
-                lid, town, pstatus = pm.resolve(place, held, alias_rows, first_segment=True)
+                if pm.key(place) in BARE_TOWN:
+                    lid, town, pstatus = *DONEGAL_TOWN, 'alias'
+                else:
+                    lid, town, pstatus = pm.resolve(place, held, alias_rows, first_segment=True)
                 prev = (r.get('previous_row_id') or '').strip()
                 out.append({
                     'obs_id': f"civil:{r['row_id']}:{role}", 'previous_obs_id': f'civil:{prev}:{role}' if prev else '',
