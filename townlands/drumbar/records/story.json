@@ -212,6 +212,132 @@
    ]
   },
   {
+   "id": "drumbar:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "drumbar:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "drumbar:ch:civil",
+     "time": {
+      "label": "1888",
+      "iso": "1888",
+      "sort": "1888-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumbar",
+      "name": "Drumbar",
+      "logainm_id": "14031",
+      "lat": 54.640452,
+      "lon": -8.087593,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumbar:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Drumbar in one birth, in 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumbar:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 5200,
+     "audio": null,
+     "transcript": {
+      "title": "Civil records, Drumbar",
+      "refhead": "Year",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Births",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1888",
+        "name": "Mary Agnes Cassidy",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1888, entry 246",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Sixteenth May 1888",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Drumbar",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "Mary Agnes Cassidy",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "F",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "Francis Cassidy, Farmer, Drumbar",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Anne Cassidy formerly Kelly",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Francis Cassidy, Father, Drumbar",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Twenty Sixth May 1888",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-01932423-246.jpg",
+           "alt": "Entry 246 in the civil birth register",
+           "note": "Entry 246 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for Mary Agnes Cassidy, Sixteenth May 1888, Donegal district, Group Registration ID 01932423. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       }
+      ],
+      "credit": "Tap a name to see the record. Civil Records, irishgenealogy.ie."
+     }
+    }
+   ]
+  },
+  {
    "id": "drumbar:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -1661,17 +1787,18 @@
       "stage": "map",
       "open_card": "drumbar:familypresence:03"
      },
-     "caption": "The Cassidy family appear in the records from 1855 to 1926.",
+     "caption": "The Cassidy family appear in the records from 1855 to 1926. The civil registers add one birth, in 1888.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumbar:familypresence:03"
+       "drumbar:familypresence:03",
+       "drumbar:civil:CIV-B-donegal-1888-246:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "drumbar:family:03",
@@ -1818,6 +1945,109 @@
      },
      "duration_ms": 6400,
      "audio": null,
+     "thread": {
+      "id": "drumbar:family:03",
+      "label": "Cassidy"
+     }
+    },
+    {
+     "id": "drumbar:beat:familycivil:03-1888-birth-civ-b-donegal-1888-246-stated",
+     "kind": "familycivil",
+     "chapter": "drumbar:ch:family-03",
+     "time": {
+      "label": "16 May 1888",
+      "iso": "1888-05-16",
+      "sort": "1888-05-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumbar",
+      "name": "Drumbar",
+      "logainm_id": "14031",
+      "lat": 54.640452,
+      "lon": -8.087593,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumbar:civil:CIV-B-donegal-1888-246:child"
+     },
+     "caption": "Mary Agnes Cassidy was born on 16 May 1888. Francis Cassidy and Anne Cassidy formerly Kelly were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumbar:civil:CIV-B-donegal-1888-246:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1888, entry 246",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Sixteenth May 1888",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Drumbar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Mary Agnes Cassidy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "F",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Francis Cassidy, Farmer, Drumbar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Anne Cassidy formerly Kelly",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Francis Cassidy, Father, Drumbar",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Sixth May 1888",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-01932423-246.jpg",
+        "alt": "Entry 246 in the civil birth register",
+        "note": "Entry 246 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for Mary Agnes Cassidy, Sixteenth May 1888, Donegal district, Group Registration ID 01932423. Image courtesy of the General Register Office."
+       }
+      ]
+     },
      "thread": {
       "id": "drumbar:family:03",
       "label": "Cassidy"

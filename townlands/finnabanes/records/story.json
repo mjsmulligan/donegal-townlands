@@ -248,7 +248,7 @@
       "stage": "map",
       "open_card": "finnabanes:civil:summary"
      },
-     "caption": "The civil records gathered so far name Finnabanes in one marriage and one death, between 1869 and 1925.",
+     "caption": "The civil records gathered so far name Finnabanes in one birth, one marriage and one death, between 1869 and 1925.",
      "people": [],
      "media": [],
      "evidence": {
@@ -258,13 +258,90 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 7200,
+     "duration_ms": 8000,
      "audio": null,
      "transcript": {
       "title": "Civil records, Finnabanes",
       "refhead": "Year",
       "renthead": "",
       "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Births",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1877",
+        "name": "Bartley Thomas",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1877, entry 73",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Fourth January 1877",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Finabanes",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "Bartley Thomas",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "M",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "William Thomas, Farmer, Finabanes",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Bridget Thomas formerly Dunion",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "William Thomas, Father, his mark, Clogher",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Sixteenth January 1877",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-02107665-73.jpg",
+           "alt": "Entry 73 in the civil birth register",
+           "note": "Entry 73 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for Bartley Thomas, Fourth January 1877, Donegal district, Group Registration ID 02107665. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
        {
         "group": true,
         "ref": "",
@@ -2484,17 +2561,18 @@
       "stage": "map",
       "open_card": "finnabanes:familypresence:16"
      },
-     "caption": "The Thomas family appear in the records from 1855 to 1926.",
+     "caption": "The Thomas family appear in the records from 1855 to 1926. The civil registers add one birth, in 1877.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "finnabanes:familypresence:16"
+       "finnabanes:familypresence:16",
+       "finnabanes:civil:CIV-B-donegal-1877-073:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "finnabanes:family:16",
@@ -2556,6 +2634,109 @@
        }
       ],
       "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "finnabanes:family:16",
+      "label": "Thomas"
+     }
+    },
+    {
+     "id": "finnabanes:beat:familycivil:16-1877-birth-civ-b-donegal-1877-073-stated",
+     "kind": "familycivil",
+     "chapter": "finnabanes:ch:family-16",
+     "time": {
+      "label": "4 January 1877",
+      "iso": "1877-01-04",
+      "sort": "1877-01-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "finnabanes",
+      "name": "Finnabanes",
+      "logainm_id": "13971",
+      "lat": 54.671751,
+      "lon": -8.037353,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "finnabanes:civil:CIV-B-donegal-1877-073:child"
+     },
+     "caption": "Bartley Thomas was born on 4 January 1877. William Thomas and Bridget Thomas formerly Dunion were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "finnabanes:civil:CIV-B-donegal-1877-073:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1877, entry 73",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Fourth January 1877",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Finabanes",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Bartley Thomas",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "M",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "William Thomas, Farmer, Finabanes",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Bridget Thomas formerly Dunion",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "William Thomas, Father, his mark, Clogher",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Sixteenth January 1877",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-02107665-73.jpg",
+        "alt": "Entry 73 in the civil birth register",
+        "note": "Entry 73 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for Bartley Thomas, Fourth January 1877, Donegal district, Group Registration ID 02107665. Image courtesy of the General Register Office."
+       }
+      ]
      },
      "thread": {
       "id": "finnabanes:family:16",
