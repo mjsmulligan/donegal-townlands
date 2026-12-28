@@ -416,12 +416,14 @@ def _register_milestone(key, cfg, name, today, display, place_id):
         y = (n.get('date_iso') or '')[:4]
         if y.isdigit() and today.year - int(y) >= bt.BAPTISM_MIN_AGE:
             years.append(int(y))
-    marriages, placed, marry_years = 0, False, []
+    marriages, placed, linked, marry_years = 0, False, False, []
     if cfg['marriages'].is_file():
-        rows = bt.read_rows(cfg['marriages'])
+        rows = bt.marriage_rows(cfg)
         if rows and 'groom_logainm_id' in rows[0]:          # a register whose marriage entries carry residences
             placed = True
             found = [e for e in bt.marriage_events(display or name, today, place_id)[0] if e['register'] == key]
+            placed = bool(found) or not cfg.get('residences')
+            linked = any('linked' in e for e in found)
             marriages = len(found)
             marry_years = [int(e['sort'][:4]) for e in found]
     if not years and not marry_years:
@@ -434,7 +436,7 @@ def _register_milestone(key, cfg, name, today, display, place_id):
         'parish': cfg['parish'], 'cover': cfg['cover'],
         'date': {'kind': 'range', 'label': label, 'iso': str(a)}, 'sort': f'{a}-01-01', 'approximate_sort': True,
         'title': f"The {cfg['parish']} parish register", 'text': text, 'people': [], 'media': [],
-        'baptisms': len(years), 'marriages': marriages, 'marriages_placed': placed,
+        'baptisms': len(years), 'marriages': marriages, 'marriages_placed': placed, 'marriages_linked': linked,
         'association': {'basis': 'page_place', 'label': 'The place is written on the page.'},
         'source': {'label': cfg['label'], 'url': cfg['url'], 'reference': 'baptisms'},
     }

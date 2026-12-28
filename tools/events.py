@@ -42,7 +42,10 @@ REGISTERS = {
         'parish': 'Tawnawilly', 'label': REGISTER_LABEL, 'url': 'https://registers.nli.ie/registers/vtls000631954',
         'raw': REGISTER, 'normalised': NORMALISED,
         'marriages': _NLI / 'tawnawilly' / 'normalised' / 'tawnawilly_marriages_normalised.csv',
-        'readings': PUBLISHED_READINGS, 'stated': PLACE_STATED, 'doubtful': PLACE_DOUBTFUL, 'cover': True},
+        'readings': PUBLISHED_READINGS, 'stated': PLACE_STATED, 'doubtful': PLACE_DOUBTFUL, 'cover': True,
+        'marriages_raw': _NLI / 'tawnawilly' / 'raw' / 'tawnawilly_marriages_raw.csv',
+        # the register's marriages give no townland: these are taken from other records, one row for each party
+        'residences': _NLI / 'tawnawilly' / 'normalised' / 'residences.csv'},
     'drumhome': {
         'parish': 'Drumhome', 'label': 'Drumholm parish register (Raphoe), NLI microfilm 04599/06',
         'url': 'https://registers.nli.ie/parishes/1005',
@@ -275,6 +278,25 @@ def register_baptisms(key, cfg, name, today, logainm_id=''):
     return events, skipped
 
 
+def marriage_rows(cfg):
+    """The normalised marriages of a register. Where its entries give no townland, the residences taken from other
+    records (cfg['residences']) are joined on, and each row that has one carries them in `linked`."""
+    rows = read_rows(cfg['marriages'])
+    path = cfg.get('residences')
+    if not path or not path.is_file():
+        return rows
+    found = {}
+    for r in read_rows(path):
+        found.setdefault(r['row_id'], []).append(r)
+    for n in rows:
+        for who, _ in MARRIAGE_RESIDENCES[:2]:
+            n[who + '_logainm_id'] = n[who + '_townland'] = ''
+        for r in found.get(n['row_id'], []):
+            n[r['party'] + '_townland'], n[r['party'] + '_logainm_id'] = r['townland'], r['logainm_id']
+        n['linked'] = found.get(n['row_id'], [])
+    return rows
+
+
 def marriage_events(name, today, logainm_id=''):
     """Return (events, skipped), the marriages of every register that records residences (REGISTERS) and that
     belong to this townland. A marriage belongs to a townland where the couple's own residence, or their parents',
@@ -286,7 +308,7 @@ def marriage_events(name, today, logainm_id=''):
         path = cfg['marriages']
         if not path.is_file():
             continue
-        rows = read_rows(path)
+        rows = marriage_rows(cfg)
         if not rows or 'groom_logainm_id' not in rows[0]:
             continue                     # this register's marriage file carries no residences
         raw = {r['row_id']: r for r in read_rows(cfg['marriages_raw'])} if cfg.get('marriages_raw') and cfg['marriages_raw'].is_file() else {}
@@ -345,6 +367,10 @@ def marriage_events(name, today, logainm_id=''):
                            'url': raw.get(n['row_id'], {}).get('image_url', ''), 'reference': n['row_id']},
                 'recorded': (raw.get(n['row_id'], {}).get('resolved_reading') or raw.get(n['row_id'], {}).get('reading_1', '')),
             })
+            if n.get('linked'):
+                linked = [r for r in n['linked'] if r['party'] in via]
+                events[-1]['linked'] = linked
+                events[-1]['association'] = {'basis': 'linked_record', 'label': 'The residence is taken from another record.'}
             unclear = [DOUBT_WORDS[f] for f in ('date', 'groom', 'bride') if f in marked]
             if unclear:
                 events[-1]['unclear'] = unclear
