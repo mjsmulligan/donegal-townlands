@@ -421,7 +421,7 @@ def lived_sentence(e, town):
     return ' '.join(out)
 
 
-def marriage_beats(events, place, media=(), chapter=None):
+def marriage_beats(events, place, media=(), chapter=None, evidence=None):
     """One beat for each register marriage placed at the townland. Told as stated unless every residence that placed
     it was marked doubtful, when it is told with 'possibly'. What the reader marked unclear is named."""
     out = []
@@ -430,14 +430,47 @@ def marriage_beats(events, place, media=(), chapter=None):
         groom = next(p['name'] for p in e['people'] if p['role'] == 'groom')
         bride = next(p['name'] for p in e['people'] if p['role'] == 'bride')
         doubt = e['association']['basis'] == 'page_place_doubtful'
-        cap = f"{groom} and {bride} were married {baptised_when(e['date'])}. {lived_sentence(e, town)}"
+        ids = [e['id']]
+        if e.get('linked'):          # the townland comes from a child's record: say so, with that record's date
+            link = e['linked'][0]
+            kind, verb = {'child_baptism': ('baptism', 'baptised'), 'child_birth': ('civil', 'born')}[link['source']]
+            child = evidence[link['evidence_row_id']]
+            ids.append(child['id'])
+            cap = (f"{groom} and {bride} were married {baptised_when(e['date'])}. They were living at {town} "
+                   f"when a child was {verb} {baptised_when(child['date'])}.")
+        else:
+            cap = f"{groom} and {bride} were married {baptised_when(e['date'])}. {lived_sentence(e, town)}"
         if e.get('unclear'):
             cap += ' ' + unclear_sentence(e)
         out.append(beat('marriage', e['sort'] + '-' + e['id'].split(':')[-1],
                         chapter or f"{place['townland']}:ch:marriages", e, cap, place, media=media,
                         certainty='possible' if doubt else 'stated', basis=e['association']['basis'],
-                        events=[e['id']]))
+                        events=ids))
     return out
+
+
+def marriage_composite(b, e, town):
+    """One card for a marriage held in both the civil and the parish register: the civil beat, with the parish
+    entry set beside it, without witnesses."""
+    link = e['linked'][0]
+    who = {r['party'] for r in e['linked']}
+    lived = {('bride',): 'She', ('groom',): 'He'}.get(tuple(sorted(who)), 'Both')
+    cap = f"{b['caption'].rstrip('.')}, entered in both the civil and parish registers. {lived} lived at {town}."
+    if link['note']:
+        cap += ' ' + link['note']
+    b['caption'], b['duration_ms'] = cap, duration_ms(cap, False)
+    b['evidence']['events'] = b['evidence']['events'] + [e['id']]
+    line = lambda ref, name: {'ref': ref, 'name': name, 'rent': '', 'note': ''}
+    head = lambda name: dict(line('', name), group=True)
+    t = b['transcript']
+    rows = [r for r in t['rows'] if r['ref'] != 'Witnesses']       # witnesses are left off the shared card
+    if not any(r.get('group') for r in rows):
+        rows = [head(t['title'])] + rows
+    people = {role: [p['name'] for p in e['people'] if p['role'] == role] for role in ('groom', 'bride')}
+    t['rows'] = rows + [head('Parish register, ' + e['date']['label']), line('Married', e['date']['label']),
+                        line('Groom', people['groom'][0]), line('Bride', people['bride'][0])]
+    t['title'] = 'Marriage records'
+    t['credit'] += ' The parish entry is from the ' + bt.REGISTERS[e['register']]['label'] + '.'
 
 
 def civil_beats(thread, place):
@@ -622,6 +655,8 @@ def register_beat(ev, place, names=()):
     when = 'between ' + lab.replace(' to ', ' and ') if ' to ' in lab else 'in ' + lab
     if ev['marriages_placed']:
         cap += f" at {town} {when}."
+        if ev.get('marriages_linked'):
+            cap += ' Its marriage entries give no townland, so the marriages are placed from other records.'
     else:
         cap += f" at {town} {when}. Its marriage entries give no townland, so none are placed here."
     return beat('register', ev.get('register', 'tawnawilly'), f"{place['townland']}:ch:register", ev, cap, place,
@@ -1018,6 +1053,14 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                 tbeats[t['id']] = ([family_head_beat(t, place)] + family_valuation_beat(t, place, griffiths_files or ())
                                    + [family_census_beat(x, place, t) for x in t['events']])
         # a baptism joins the thread of the family named by the father's surname; the rest stay in the townland story
+        # a register marriage placed by its own civil entry is told on the civil card, not as a second card
+        held = {c['civil']['row_id'] for t in threads if t['id'] in tbeats for c in t.get('civil', [])}
+        both = {e['linked'][0]['evidence_row_id']: e for e in mars if e.get('linked')
+                and e['linked'][0]['source'] == 'civil_marriage' and e['linked'][0]['evidence_row_id'] in held}
+        mars = [e for e in mars if e not in both.values()]
+        evidence = {x['source']['reference']: x for x in baps}
+        evidence.update({c['civil']['row_id']: c for t in threads for c in t.get('civil', [])
+                         if c['civil']['kind'] == 'birth'})
         left = []
         for e in baps + mars:
             if e['type'] == 'marriage':
@@ -1027,21 +1070,26 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
             home = next((t for t in threads if t['id'] in tbeats and father and
                          vr_key(father.split()[-1]) in set(t.get('spellings', ()))), None)
             if home:
-                for bb in (marriage_beats if e['type'] == 'marriage' else baptism_beats)([e], place, parish_files or ()):
+                for bb in (marriage_beats([e], place, parish_files or (), evidence=evidence) if e['type'] == 'marriage'
+                           else baptism_beats([e], place, parish_files or ())):
                     bb['chapter'] = f"{slug}:ch:{home['key']}"
                     tbeats[home['id']].append(bb)
             else:
                 left.append(e)
         for t in threads:
             if t['id'] in tbeats and t.get('civil'):
-                tbeats[t['id']] += civil_beats(t, place)
+                for b in civil_beats(t, place):
+                    for row_id, e in both.items():
+                        if any(i.split(':')[2:3] == [row_id] for i in b['evidence']['events']):
+                            marriage_composite(b, e, display)
+                    tbeats[t['id']].append(b)
         reg = fam.get('register')
         if reg:
             beats.append(register_beat(reg, place))
         if fam.get('civil_summary'):
             beats.append(civil_summary_beat(fam['civil_summary'], place, fam.get('civil') or ()))
         beats += baptism_beats([e for e in left if e['type'] == 'baptism'], place, parish_files or ())
-        beats += marriage_beats([e for e in left if e['type'] == 'marriage'], place, parish_files or ())
+        beats += marriage_beats([e for e in left if e['type'] == 'marriage'], place, parish_files or (), evidence=evidence)
         if len(cens) > 1 and threads:
             seen = list(dict.fromkeys(x for e in cens for x in (nm.get('census') or {}).get(e['date']['label'], ())))
             # the milestone for all the returns shows the forms of the latest return that has them
