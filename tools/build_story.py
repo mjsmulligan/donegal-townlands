@@ -429,14 +429,14 @@ def marriage_beats(events, place, media=(), chapter=None, evidence=None):
     for e in events:
         groom = next(p['name'] for p in e['people'] if p['role'] == 'groom')
         bride = next(p['name'] for p in e['people'] if p['role'] == 'bride')
-        doubt = e['association']['basis'] == 'page_place_doubtful'
+        doubt = e['association']['basis'] in ('page_place_doubtful', 'linked_record_doubtful')
         ids = [e['id']]
-        if e.get('linked'):          # the townland comes from a child's record: say so, with that record's date
+        if e.get('linked') and e['linked'][0]['source'] != 'civil_marriage':          # the townland comes from a child's record: say so, with that record's date
             link = e['linked'][0]
             kind, verb = {'child_baptism': ('baptism', 'baptised'), 'child_birth': ('civil', 'born')}[link['source']]
-            child = evidence[link['evidence_row_id']]
+            child = (evidence or {})[link['evidence_row_id']]
             ids.append(child['id'])
-            cap = (f"{groom} and {bride} were married {baptised_when(e['date'])}. They were living at {town} "
+            cap = (f"{groom} and {bride} were married {baptised_when(e['date'])}. They were {'possibly ' if doubt else ''}living at {town} "
                    f"when a child was {verb} {baptised_when(child['date'])}.")
         else:
             cap = f"{groom} and {bride} were married {baptised_when(e['date'])}. {lived_sentence(e, town)}"
@@ -452,12 +452,9 @@ def marriage_beats(events, place, media=(), chapter=None, evidence=None):
 def marriage_composite(b, e, town):
     """One card for a marriage held in both the civil and the parish register: the civil beat, with the parish
     entry set beside it, without witnesses."""
-    link = e['linked'][0]
     who = {r['party'] for r in e['linked']}
     lived = {('bride',): 'She', ('groom',): 'He'}.get(tuple(sorted(who)), 'Both')
     cap = f"{b['caption'].rstrip('.')}, entered in both the civil and parish registers. {lived} lived at {town}."
-    if link['note']:
-        cap += ' ' + link['note']
     b['caption'], b['duration_ms'] = cap, duration_ms(cap, False)
     b['evidence']['events'] = b['evidence']['events'] + [e['id']]
     line = lambda ref, name: {'ref': ref, 'name': name, 'rent': '', 'note': ''}
@@ -1061,6 +1058,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
         evidence = {x['source']['reference']: x for x in baps}
         evidence.update({c['civil']['row_id']: c for t in threads for c in t.get('civil', [])
                          if c['civil']['kind'] == 'birth'})
+        evidence.update({c['civil']['row_id']: c for c in fam.get('civil') or () if c['civil']['kind'] == 'birth'})
         left = []
         for e in baps + mars:
             if e['type'] == 'marriage':

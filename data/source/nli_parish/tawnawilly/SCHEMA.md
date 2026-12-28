@@ -157,7 +157,7 @@ In `normalised/`, next to the build script, and read by it.
 
 Shared reference data (surname dictionary, given-name variants, Logainm place layer) is in `data/reference/` and `data/processed/places/`. A rule moves from here to there only when agreed with the user.
 
-`residences.csv` (`row_id, party, townland, logainm_id, source, evidence_row_id, confidence, note`) holds marriage residences taken from other records, one row for each party, since the register gives none. `source` is `civil_marriage`, `child_baptism` or `child_birth`, and `evidence_row_id` is that record's row. A townland here is never used as fresh evidence for another inference. `note` is a sentence added to the story card, where one is needed. The story reads this file directly; the normalised files are unchanged.
+`links.csv` (`anchor_row_id, linked_row_id, relationship, basis, confidence, decided_by`) joins records, one pair to a row. The anchor is normally the parish marriage, which can collect any number of records: `same_event` (the civil entry of the marriage) and `child_of_couple` (a child's baptism or birth). The same child in two records is a `same_event` row between them. Records sharing an anchor belong together; nothing is followed from one anchor to another, and no person record is made. A confidence other than `certain` is told with "possibly". Since the register gives no townland, the story reads one from the linked records and never stores it. The normalised files are unchanged.
 
 ## 8. Build and versioning
 

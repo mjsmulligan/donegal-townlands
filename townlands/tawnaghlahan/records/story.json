@@ -524,6 +524,49 @@
    ]
   },
   {
+   "id": "tawnaghlahan:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "tawnaghlahan:beat:register:tawnawilly",
+     "kind": "register",
+     "chapter": "tawnaghlahan:ch:register",
+     "time": {
+      "label": "1875",
+      "iso": "1875",
+      "sort": "1875-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnaghlahan",
+      "name": "Tawnaghlahan",
+      "logainm_id": "14247",
+      "lat": 54.700853,
+      "lon": -7.999736,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnaghlahan:register:tawnawilly"
+     },
+     "caption": "The parish register of Tawnawilly records one marriage at Tawnaghlahan in 1875. Its marriage entries give no townland, so the marriages are placed from other records.",
+     "people": [],
+     "media": [
+      "parishes/tawnawilly/register-cover.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "tawnaghlahan:register:tawnawilly"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "tawnaghlahan:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -1981,23 +2024,31 @@
       "stage": "map",
       "open_card": "tawnaghlahan:civil:CIV-M-donegal-1875-002:groom"
      },
-     "caption": "Edwd. Dunion married Margt Callaghan on 9 February 1875.",
+     "caption": "Edwd. Dunion married Margt Callaghan on 9 February 1875, entered in both the civil and parish registers. He lived at Tawnaghlahan.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnaghlahan:civil:CIV-M-donegal-1875-002:groom"
+       "tawnaghlahan:civil:CIV-M-donegal-1875-002:groom",
+       "tawnaghlahan:marriage:TAW-M-p039-r35"
       ],
       "basis": "civil_residence",
       "certainty": "stated"
      },
-     "duration_ms": 4000,
+     "duration_ms": 8400,
      "audio": null,
      "transcript": {
-      "title": "Marriage register, Donegal district, 1875, entry 2",
+      "title": "Marriage records",
       "refhead": "Entry",
       "renthead": "",
       "rows": [
+       {
+        "ref": "",
+        "name": "Marriage register, Donegal district, 1875, entry 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
        {
         "ref": "Married",
         "name": "9th Feby 1875",
@@ -2041,13 +2092,32 @@
         "note": ""
        },
        {
-        "ref": "Witnesses",
-        "name": "Pat Meehan and Isabella McElhar",
+        "ref": "",
+        "name": "Parish register, 9 February 1875",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Married",
+        "name": "9 February 1875",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Groom",
+        "name": "Edward Dunnion",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Bride",
+        "name": "Margaret Callaghan",
         "rent": "",
         "note": ""
        }
       ],
-      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie. The parish entry is from the Tawnawilly parish register (Raphoe), NLI microfilm 04599/04.",
       "images": [
        {
         "file": "sources/civil-registers/civil-marriage-08101672-2.jpg",

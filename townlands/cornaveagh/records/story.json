@@ -472,6 +472,49 @@
    ]
   },
   {
+   "id": "cornaveagh:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "cornaveagh:beat:register:tawnawilly",
+     "kind": "register",
+     "chapter": "cornaveagh:ch:register",
+     "time": {
+      "label": "1881",
+      "iso": "1881",
+      "sort": "1881-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "cornaveagh",
+      "name": "Cornaveagh",
+      "logainm_id": "14239",
+      "lat": 54.724235,
+      "lon": -8.033047,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cornaveagh:register:tawnawilly"
+     },
+     "caption": "The parish register of Tawnawilly records one marriage at Cornaveagh in 1881. Its marriage entries give no townland, so the marriages are placed from other records.",
+     "people": [],
+     "media": [
+      "parishes/tawnawilly/register-cover.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "cornaveagh:register:tawnawilly"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 11400,
+     "audio": null
+    }
+   ]
+  },
+  {
    "id": "cornaveagh:ch:census",
    "title": "1901 to 1926",
    "beats": [
@@ -3298,6 +3341,46 @@
       ],
       "credit": "Transcribed from the printed page of Griffith's Valuation."
      },
+     "thread": {
+      "id": "cornaveagh:family:05",
+      "label": "Martin"
+     }
+    },
+    {
+     "id": "cornaveagh:beat:marriage:1881-02-26-TAW-M-p043-r100",
+     "kind": "marriage",
+     "chapter": "cornaveagh:ch:family-05",
+     "time": {
+      "label": "26 February 1881",
+      "iso": "1881-02-26",
+      "sort": "1881-02-26",
+      "approximate": false
+     },
+     "place": {
+      "townland": "cornaveagh",
+      "name": "Cornaveagh",
+      "logainm_id": "14239",
+      "lat": 54.724235,
+      "lon": -8.033047,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "cornaveagh:marriage:TAW-M-p043-r100"
+     },
+     "caption": "Thomas Martin and Anne Timmony were married on 26 February 1881. They were living at Cornaveagh when a child was born on 29 May 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "cornaveagh:marriage:TAW-M-p043-r100",
+       "cornaveagh:civil:CIV-B-donegal-1888-250:child"
+      ],
+      "basis": "linked_record",
+      "certainty": "stated"
+     },
+     "duration_ms": 10000,
+     "audio": null,
      "thread": {
       "id": "cornaveagh:family:05",
       "label": "Martin"

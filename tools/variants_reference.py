@@ -17,6 +17,7 @@ it is added, so every row applies to every townland: the build gives each page t
 holds. An assistant never adds a row without that agreement. A spelling may sit in only one family.
 Matching ignores case, spaces and punctuation."""
 import csv
+import functools
 import pathlib
 import re
 
@@ -25,6 +26,7 @@ PATH = ROOT / 'data' / 'reference' / 'surname_variants.csv'
 FIELDS = ['family_id', 'label', 'spellings', 'authority', 'basis', 'observed_in', 'added', 'notes']
 
 
+@functools.lru_cache(maxsize=None)      # pure, and called hundreds of thousands of times in a check
 def key(spelling):
     """A comparison key for a surname: lower case letters only, with the Irish prefix written one way.
 
