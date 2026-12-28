@@ -418,11 +418,11 @@ def _register_milestone(key, cfg, name, today, display, place_id):
             years.append(int(y))
     marriages, placed, linked, marry_years = 0, False, False, []
     if cfg['marriages'].is_file():
-        rows = bt.marriage_rows(cfg)
-        if rows and 'groom_logainm_id' in rows[0]:          # a register whose marriage entries carry residences
+        rows = bt.read_rows(cfg['marriages'])
+        if rows and (cfg.get('links') or 'groom_logainm_id' in rows[0]):     # residences on the page, or from linked records
             placed = True
             found = [e for e in bt.marriage_events(display or name, today, place_id)[0] if e['register'] == key]
-            placed = bool(found) or not cfg.get('residences')
+            placed = bool(found) or not cfg.get('links')
             linked = any('linked' in e for e in found)
             marriages = len(found)
             marry_years = [int(e['sort'][:4]) for e in found]

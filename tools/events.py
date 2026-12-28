@@ -44,8 +44,8 @@ REGISTERS = {
         'marriages': _NLI / 'tawnawilly' / 'normalised' / 'tawnawilly_marriages_normalised.csv',
         'readings': PUBLISHED_READINGS, 'stated': PLACE_STATED, 'doubtful': PLACE_DOUBTFUL, 'cover': True,
         'marriages_raw': _NLI / 'tawnawilly' / 'raw' / 'tawnawilly_marriages_raw.csv',
-        # the register's marriages give no townland: these are taken from other records, one row for each party
-        'residences': _NLI / 'tawnawilly' / 'normalised' / 'residences.csv'},
+        # the register's marriages give no townland: it is taken from the records linked to each marriage
+        'links': _NLI / 'tawnawilly' / 'normalised' / 'links.csv'},
     'drumhome': {
         'parish': 'Drumhome', 'label': 'Drumholm parish register (Raphoe), NLI microfilm 04599/06',
         'url': 'https://registers.nli.ie/parishes/1005',
@@ -278,23 +278,50 @@ def register_baptisms(key, cfg, name, today, logainm_id=''):
     return events, skipped
 
 
-def marriage_rows(cfg):
-    """The normalised marriages of a register. Where its entries give no townland, the residences taken from other
-    records (cfg['residences']) are joined on, and each row that has one carries them in `linked`."""
-    rows = read_rows(cfg['marriages'])
-    path = cfg.get('residences')
+def linked_places(cfg):
+    """Where the records linked to each marriage (cfg['links']) place the couple: {marriage row_id: [place]}. The
+    anchor of a link is the parish marriage. A civil marriage linked as the same event gives each party's residence;
+    a child's baptism or birth gives where the couple were living on that date. Nothing is followed from one anchor to
+    another, and a townland is never stored: it is read from the linked record each time."""
+    path = cfg.get('links')
     if not path or not path.is_file():
-        return rows
-    found = {}
-    for r in read_rows(path):
-        found.setdefault(r['row_id'], []).append(r)
-    for n in rows:
-        for who, _ in MARRIAGE_RESIDENCES[:2]:
-            n[who + '_logainm_id'] = n[who + '_townland'] = ''
-        for r in found.get(n['row_id'], []):
-            n[r['party'] + '_townland'], n[r['party'] + '_logainm_id'] = r['townland'], r['logainm_id']
-        n['linked'] = found.get(n['row_id'], [])
-    return rows
+        return {}
+    try:
+        from tools import civil_story as cs
+    except ImportError:
+        import civil_story as cs
+    civil = {}
+    for o in cs._observations():      # read once and held; reading them for every marriage is slow
+        civil[(o['row_id'], o['role'])] = o
+    baptisms = {r['row_id']: r for r in read_rows(cfg['normalised'])}
+    out = {}
+    for link in read_rows(path):
+        ref, found = link['linked_row_id'], []
+        if link['relationship'] == 'same_event':
+            for party in ('groom', 'bride'):
+                if o := civil.get((ref, party)):
+                    found.append((party, 'civil_marriage', o['logainm_id'], o['event_date_iso'], False))
+        elif link['relationship'] == 'child_of_couple':
+            if o := civil.get((ref, 'child')):
+                found.append(('couple', 'child_birth', o['logainm_id'], o['event_date_iso'], False))
+            elif (b := baptisms.get(ref)) and b['raw_status'] in cfg['readings']:
+                status = b['townland_status']
+                if status in cfg['stated'] + cfg['doubtful']:
+                    found.append(('couple', 'child_baptism', b['logainm_id'], b['date_iso'], status in cfg['doubtful']))
+        for party, source, lid, iso, doubtful in found:
+            if lid and iso:
+                out.setdefault(link['anchor_row_id'], []).append(
+                    {'party': party, 'source': source, 'logainm_id': str(lid), 'iso': iso, 'evidence_row_id': ref,
+                     'doubtful': doubtful or link['confidence'] != 'certain'})
+    return out
+
+
+def places_here(places, logainm_id):
+    """The places of one marriage that are this townland: its own civil entry where that names it, otherwise the
+    earliest child's record that does."""
+    here = [p for p in places if p['logainm_id'] == str(logainm_id)]
+    return ([p for p in here if p['source'] == 'civil_marriage']
+            or sorted(here, key=lambda p: (p['iso'], p['evidence_row_id']))[:1])
 
 
 def marriage_events(name, today, logainm_id=''):
@@ -308,15 +335,20 @@ def marriage_events(name, today, logainm_id=''):
         path = cfg['marriages']
         if not path.is_file():
             continue
-        rows = marriage_rows(cfg)
-        if not rows or 'groom_logainm_id' not in rows[0]:
+        rows, links = read_rows(path), linked_places(cfg)
+        if not rows or not (cfg.get('links') or 'groom_logainm_id' in rows[0]):
             continue                     # this register's marriage file carries no residences
         raw = {r['row_id']: r for r in read_rows(cfg['marriages_raw'])} if cfg.get('marriages_raw') and cfg['marriages_raw'].is_file() else {}
         for n in rows:
-            via = [who for who, _ in MARRIAGE_RESIDENCES
-                   if (n.get(who + '_townland') or n.get(who + '_residence_as_written')) and
-                   at_townland({'logainm_id': n.get(who + '_logainm_id', ''), 'townland': n.get(who + '_townland', '')},
-                               name, logainm_id)]
+            linked = places_here(links.get(n['row_id'], []), logainm_id) if cfg.get('links') else []
+            if cfg.get('links'):
+                parties = {p['party'] for p in linked}
+                via = [who for who in ('groom', 'bride') if who in parties or 'couple' in parties]
+            else:
+                via = [who for who, _ in MARRIAGE_RESIDENCES
+                       if (n.get(who + '_townland') or n.get(who + '_residence_as_written')) and
+                       at_townland({'logainm_id': n.get(who + '_logainm_id', ''), 'townland': n.get(who + '_townland', '')},
+                                   name, logainm_id)]
             if not via:
                 continue
             reading = n.get('raw_status')
@@ -367,10 +399,11 @@ def marriage_events(name, today, logainm_id=''):
                            'url': raw.get(n['row_id'], {}).get('image_url', ''), 'reference': n['row_id']},
                 'recorded': (raw.get(n['row_id'], {}).get('resolved_reading') or raw.get(n['row_id'], {}).get('reading_1', '')),
             })
-            if n.get('linked'):
-                linked = [r for r in n['linked'] if r['party'] in via]
+            if linked:
                 events[-1]['linked'] = linked
-                events[-1]['association'] = {'basis': 'linked_record', 'label': 'The residence is taken from another record.'}
+                events[-1]['association'] = {
+                    'basis': 'linked_record_doubtful' if all(p['doubtful'] for p in linked) else 'linked_record',
+                    'label': 'The residence is taken from a linked record.'}
             unclear = [DOUBT_WORDS[f] for f in ('date', 'groom', 'bride') if f in marked]
             if unclear:
                 events[-1]['unclear'] = unclear

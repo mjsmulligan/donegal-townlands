@@ -1,4 +1,4 @@
-"""Register marriages placed from other records (data/source/nli_parish/tawnawilly/normalised/residences.csv)."""
+"""Register marriages placed from other records (data/source/nli_parish/tawnawilly/normalised/links.csv)."""
 import datetime
 
 from tools import build_story as bs, events as bt
@@ -30,5 +30,8 @@ def test_civil_and_parish_entries_share_one_card():
     assert not any(r['ref'] == 'Witnesses' for r in cards[0]['transcript']['rows'])
 
 
-def test_only_listed_townlands_get_register_marriages():
-    assert not bt.marriage_events('Druminnin', TODAY, '13969')[0]
+def test_places_come_from_the_linked_records():
+    places = bt.linked_places(bt.REGISTERS['tawnawilly'])['TAW-M-p041-r75']
+    assert {p['source'] for p in places} >= {'civil_marriage', 'child_birth'}
+    (first,) = bt.places_here(places, '14271')     # Aghlem: the earliest child born there, not every child
+    assert first['source'] == 'child_birth' and first['iso'].startswith('1882')
