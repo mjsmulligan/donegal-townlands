@@ -200,15 +200,15 @@
    ]
   },
   {
-   "id": "ardnableask:ch:register",
-   "title": "The parish register",
+   "id": "ardnableask:ch:civil",
+   "title": "Civil records",
    "beats": [
     {
-     "id": "ardnableask:beat:register:tawnawilly",
-     "kind": "register",
-     "chapter": "ardnableask:ch:register",
+     "id": "ardnableask:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ardnableask:ch:civil",
      "time": {
-      "label": "1874",
+      "label": "1874 to 1954",
       "iso": "1874",
       "sort": "1874-01-01",
       "approximate": true
@@ -223,52 +223,9 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "ardnableask:register:tawnawilly"
-     },
-     "caption": "The parish register of Tawnawilly records one baptism at Ardnableask in 1874. Its marriage entries give no townland, so none are placed here.",
-     "people": [],
-     "media": [
-      "parishes/tawnawilly/register-cover.jpg"
-     ],
-     "evidence": {
-      "events": [
-       "ardnableask:register:tawnawilly"
-      ],
-      "basis": "page_place",
-      "certainty": "stated"
-     },
-     "duration_ms": 10200,
-     "audio": null
-    }
-   ]
-  },
-  {
-   "id": "ardnableask:ch:civil",
-   "title": "Civil records",
-   "beats": [
-    {
-     "id": "ardnableask:beat:civil:summary",
-     "kind": "civil",
-     "chapter": "ardnableask:ch:civil",
-     "time": {
-      "label": "1891 to 1954",
-      "iso": "1891",
-      "sort": "1891-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ardnableask",
-      "name": "Ardnableask",
-      "logainm_id": "14238",
-      "lat": 54.696229,
-      "lon": -8.010488,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
       "open_card": "ardnableask:civil:summary"
      },
-     "caption": "The civil records gathered so far name Ardnableask in one marriage and one death, between 1891 and 1954.",
+     "caption": "The civil records gathered so far name Ardnableask in one birth, one marriage and one death, between 1874 and 1954.",
      "people": [],
      "media": [],
      "evidence": {
@@ -278,13 +235,90 @@
       "basis": "civil_place",
       "certainty": "stated"
      },
-     "duration_ms": 7200,
+     "duration_ms": 8000,
      "audio": null,
      "transcript": {
       "title": "Civil records, Ardnableask",
       "refhead": "Year",
       "renthead": "",
       "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Births",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1874",
+        "name": "Owen McGinty",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1874, entry 78",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Tenth January 1874",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Ardnablesk",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "Owen McGinty",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "M",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "Daniel McGinty, Farmer, Ardnablesk parish of Donegal",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Cisley McGinty formerly Monaghan",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Daniel McGinty, Father, his mark, Ardnablesk",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Third February 1874",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-02159396-78.jpg",
+           "alt": "Entry 78 in the civil birth register",
+           "note": "Entry 78 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for Owen McGinty, Tenth January 1874, Donegal district, Group Registration ID 02159396. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
        {
         "group": true,
         "ref": "",
@@ -454,6 +488,49 @@
       ],
       "credit": "Tap a name to see the record. Civil Records, irishgenealogy.ie."
      }
+    }
+   ]
+  },
+  {
+   "id": "ardnableask:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "ardnableask:beat:register:tawnawilly",
+     "kind": "register",
+     "chapter": "ardnableask:ch:register",
+     "time": {
+      "label": "1874",
+      "iso": "1874",
+      "sort": "1874-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ardnableask",
+      "name": "Ardnableask",
+      "logainm_id": "14238",
+      "lat": 54.696229,
+      "lon": -8.010488,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardnableask:register:tawnawilly"
+     },
+     "caption": "The parish register of Tawnawilly records one baptism at Ardnableask in 1874. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [
+      "parishes/tawnawilly/register-cover.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "ardnableask:register:tawnawilly"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10200,
+     "audio": null
     }
    ]
   },
@@ -3739,17 +3816,18 @@
       "stage": "map",
       "open_card": "ardnableask:familypresence:09"
      },
-     "caption": "The McGinty family appear in the records from 1855 to 1926.",
+     "caption": "The McGinty family appear in the records from 1855 to 1926. The civil registers add one birth, in 1874.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ardnableask:familypresence:09"
+       "ardnableask:familypresence:09",
+       "ardnableask:civil:CIV-B-donegal-1874-078:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "ardnableask:family:09",
@@ -3817,6 +3895,109 @@
        }
       ],
       "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "ardnableask:family:09",
+      "label": "McGinty"
+     }
+    },
+    {
+     "id": "ardnableask:beat:familycivil:09-1874-birth-civ-b-donegal-1874-078-stated",
+     "kind": "familycivil",
+     "chapter": "ardnableask:ch:family-09",
+     "time": {
+      "label": "10 January 1874",
+      "iso": "1874-01-10",
+      "sort": "1874-01-10",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ardnableask",
+      "name": "Ardnableask",
+      "logainm_id": "14238",
+      "lat": 54.696229,
+      "lon": -8.010488,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ardnableask:civil:CIV-B-donegal-1874-078:child"
+     },
+     "caption": "Owen McGinty was born on 10 January 1874. Daniel McGinty and Cisley McGinty formerly Monaghan were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ardnableask:civil:CIV-B-donegal-1874-078:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1874, entry 78",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Tenth January 1874",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Ardnablesk",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Owen McGinty",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "M",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Daniel McGinty, Farmer, Ardnablesk parish of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Cisley McGinty formerly Monaghan",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Daniel McGinty, Father, his mark, Ardnablesk",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Third February 1874",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-02159396-78.jpg",
+        "alt": "Entry 78 in the civil birth register",
+        "note": "Entry 78 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for Owen McGinty, Tenth January 1874, Donegal district, Group Registration ID 02159396. Image courtesy of the General Register Office."
+       }
+      ]
      },
      "thread": {
       "id": "ardnableask:family:09",

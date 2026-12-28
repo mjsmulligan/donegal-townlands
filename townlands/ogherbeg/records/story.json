@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Ogherbeg",
  "span": {
-  "from": "1901",
+  "from": "1878",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1878-01-01",
       "approximate": true
      },
      "place": {
@@ -35,19 +35,387 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Ogherbeg, in Irish An Eochair Bheag. Here is the story of Ogherbeg and its 25 families, from 1901 to 1926.",
+     "caption": "Ogherbeg, in Irish An Eochair Bheag. Here is the story of Ogherbeg and its 26 families, from 1878 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
        "ogherbeg:census:1901",
-       "ogherbeg:census:1926"
+       "ogherbeg:census:1926",
+       "ogherbeg:civil:CIV-D-donegal-1878-190:deceased"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 8000,
      "audio": null
+    }
+   ]
+  },
+  {
+   "id": "ogherbeg:ch:civil",
+   "title": "Civil records",
+   "beats": [
+    {
+     "id": "ogherbeg:beat:civil:summary",
+     "kind": "civil",
+     "chapter": "ogherbeg:ch:civil",
+     "time": {
+      "label": "1878 to 1901",
+      "iso": "1878",
+      "sort": "1878-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:civil:summary"
+     },
+     "caption": "The civil records gathered so far name Ogherbeg in two births and two deaths, between 1878 and 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:civil:summary"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Civil records, Ogherbeg",
+      "refhead": "Year",
+      "renthead": "",
+      "rows": [
+       {
+        "group": true,
+        "ref": "",
+        "name": "Births",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1881",
+        "name": "Edward Diver",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1881, entry 126",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Second October 1881",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "Edward Diver",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "M",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "Neil Diver, Farmer, Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Anne Diver formerly Gallagher",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Maggie Diver, Present at Birth, her mark, Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Eleventh October 1881",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-02029249-126.jpg",
+           "alt": "Entry 126 in the civil birth register",
+           "note": "Entry 126 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for Edward Diver, Second October 1881, Donegal district, Group Registration ID 02029249. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
+       {
+        "ref": "1888",
+        "name": "Hugh Edward Robert Hamilton",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1888, entry 252",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Eighth June 1888",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "Hugh Edward Robert Hamilton",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "M",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "John Hamilton, Farmer, Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Catherine Hamilton formerly Mecredy",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "John Hamilton, Father, Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Thirteenth June 1888",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-01932423-252.jpg",
+           "alt": "Entry 252 in the civil birth register",
+           "note": "Entry 252 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for Hugh Edward Robert Hamilton, Eighth June 1888, Donegal district, Group Registration ID 01932423. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
+       {
+        "group": true,
+        "ref": "",
+        "name": "Deaths",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "1878",
+        "name": "William McCready",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Death register, Donegal district, 1878, entry 190",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Died",
+           "name": "Thirty First August 1878",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Name",
+           "name": "William McCready",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "M",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Condition",
+           "name": "Married",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Age",
+           "name": "57 years",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Occupation",
+           "name": "Farmer",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Cause",
+           "name": "Decline, 3 weeks, uncertified, no medical attendant",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Catherine McCready, Present at death, Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Twenty First September 1878",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-death-07194535-190.jpg",
+           "alt": "Entry 190 in the civil death register",
+           "note": "Entry 190 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Death Register entry for William McCready, Thirty First August 1878, Donegal district, Group Registration ID 07194535. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       },
+       {
+        "ref": "1901",
+        "name": "Annie Ward",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Death register, Donegal district, 1901, entry 375",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Died",
+           "name": "Sixteenth February 1901",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Name",
+           "name": "Annie Ward",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "F",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Condition",
+           "name": "Spinster",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Age",
+           "name": "12 years",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Occupation",
+           "name": "Farmers daughter",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Cause",
+           "name": "Acute rheumatism, 1 month, certified",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Denis Ward, Father, present at death, his mark, Orbeg",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Twenty Seventh March 1901",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-death-04619253-375.jpg",
+           "alt": "Entry 375 in the civil death register",
+           "note": "Entry 375 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Death Register entry for Annie Ward, Sixteenth February 1901, Donegal district, Group Registration ID 04619253. Image courtesy of the General Register Office."
+          }
+         ]
+        }
+       }
+      ],
+      "credit": "Tap a name to see the record. Civil Records, irishgenealogy.ie."
+     }
     }
    ]
   },
@@ -2029,17 +2397,18 @@
       "stage": "map",
       "open_card": "ogherbeg:familypresence:24"
      },
-     "caption": "The Ward family appear in the records from 1901 to 1926.",
+     "caption": "The Ward family appear in the records from 1901 to 1926. The civil registers add one death, in 1901.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ogherbeg:familypresence:24"
+       "ogherbeg:familypresence:24",
+       "ogherbeg:civil:CIV-D-donegal-1901-375:deceased"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "ogherbeg:family:24",
@@ -2141,6 +2510,121 @@
        }
       ],
       "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ogherbeg:family:24",
+      "label": "Ward"
+     }
+    },
+    {
+     "id": "ogherbeg:beat:familycivil:24-1901-death-civ-d-donegal-1901-375-stated",
+     "kind": "familycivil",
+     "chapter": "ogherbeg:ch:family-24",
+     "time": {
+      "label": "16 February 1901",
+      "iso": "1901-02-16",
+      "sort": "1901-02-16",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:civil:CIV-D-donegal-1901-375:deceased"
+     },
+     "caption": "Annie Ward died on 16 February 1901.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:civil:CIV-D-donegal-1901-375:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Death register, Donegal district, 1901, entry 375",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Died",
+        "name": "Sixteenth February 1901",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Name",
+        "name": "Annie Ward",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "F",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Condition",
+        "name": "Spinster",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Age",
+        "name": "12 years",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Occupation",
+        "name": "Farmers daughter",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Cause",
+        "name": "Acute rheumatism, 1 month, certified",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Denis Ward, Father, present at death, his mark, Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty Seventh March 1901",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-death-04619253-375.jpg",
+        "alt": "Entry 375 in the civil death register",
+        "note": "Entry 375 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Death Register entry for Annie Ward, Sixteenth February 1901, Donegal district, Group Registration ID 04619253. Image courtesy of the General Register Office."
+       }
+      ]
      },
      "thread": {
       "id": "ogherbeg:family:24",
@@ -2717,6 +3201,167 @@
    ]
   },
   {
+   "id": "ogherbeg:ch:family-26",
+   "title": "The McCready family",
+   "beats": [
+    {
+     "id": "ogherbeg:beat:familyhead:26",
+     "kind": "familyhead",
+     "chapter": "ogherbeg:ch:family-26",
+     "time": {
+      "label": "The McCready family",
+      "iso": "1878",
+      "sort": "1878-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:familypresence:26"
+     },
+     "caption": "The McCready family appear in the records in 1878. The civil registers add one death, in 1878.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:familypresence:26",
+       "ogherbeg:civil:CIV-D-donegal-1878-190:deceased"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 6800,
+     "audio": null,
+     "thread": {
+      "id": "ogherbeg:family:26",
+      "label": "McCready"
+     }
+    },
+    {
+     "id": "ogherbeg:beat:familycivil:26-1878-death-civ-d-donegal-1878-190-stated",
+     "kind": "familycivil",
+     "chapter": "ogherbeg:ch:family-26",
+     "time": {
+      "label": "31 August 1878",
+      "iso": "1878-08-31",
+      "sort": "1878-08-31",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:civil:CIV-D-donegal-1878-190:deceased"
+     },
+     "caption": "William McCready died on 31 August 1878.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:civil:CIV-D-donegal-1878-190:deceased"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 4000,
+     "audio": null,
+     "transcript": {
+      "title": "Death register, Donegal district, 1878, entry 190",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Died",
+        "name": "Thirty First August 1878",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Name",
+        "name": "William McCready",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "M",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Condition",
+        "name": "Married",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Age",
+        "name": "57 years",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Occupation",
+        "name": "Farmer",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Cause",
+        "name": "Decline, 3 weeks, uncertified, no medical attendant",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Catherine McCready, Present at death, Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Twenty First September 1878",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-death-07194535-190.jpg",
+        "alt": "Entry 190 in the civil death register",
+        "note": "Entry 190 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Death Register entry for William McCready, Thirty First August 1878, Donegal district, Group Registration ID 07194535. Image courtesy of the General Register Office."
+       }
+      ]
+     },
+     "thread": {
+      "id": "ogherbeg:family:26",
+      "label": "McCready"
+     }
+    }
+   ]
+  },
+  {
    "id": "ogherbeg:ch:family-05",
    "title": "The Diver family",
    "beats": [
@@ -2726,8 +3371,8 @@
      "chapter": "ogherbeg:ch:family-05",
      "time": {
       "label": "The Diver family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1881",
+      "sort": "1881-01-01",
       "approximate": true
      },
      "place": {
@@ -2742,18 +3387,122 @@
       "stage": "map",
       "open_card": "ogherbeg:familypresence:05"
      },
-     "caption": "The Diver family appear in the records from 1901 to 1911.",
+     "caption": "The Diver family appear in the records from 1881 to 1911. The civil registers add one birth, in 1881.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "ogherbeg:familypresence:05"
+       "ogherbeg:familypresence:05",
+       "ogherbeg:civil:CIV-B-donegal-1881-126:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
+     "thread": {
+      "id": "ogherbeg:family:05",
+      "label": "Diver"
+     }
+    },
+    {
+     "id": "ogherbeg:beat:familycivil:05-1881-birth-civ-b-donegal-1881-126-stated",
+     "kind": "familycivil",
+     "chapter": "ogherbeg:ch:family-05",
+     "time": {
+      "label": "2 October 1881",
+      "iso": "1881-10-02",
+      "sort": "1881-10-02",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:civil:CIV-B-donegal-1881-126:child"
+     },
+     "caption": "Edward Diver was born on 2 October 1881. Neil Diver and Anne Diver formerly Gallagher were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:civil:CIV-B-donegal-1881-126:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1881, entry 126",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Second October 1881",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Edward Diver",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "M",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Neil Diver, Farmer, Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Anne Diver formerly Gallagher",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Maggie Diver, Present at Birth, her mark, Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Eleventh October 1881",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-02029249-126.jpg",
+        "alt": "Entry 126 in the civil birth register",
+        "note": "Entry 126 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for Edward Diver, Second October 1881, Donegal district, Group Registration ID 02029249. Image courtesy of the General Register Office."
+       }
+      ]
+     },
      "thread": {
       "id": "ogherbeg:family:05",
       "label": "Diver"
@@ -3005,6 +3754,373 @@
      "thread": {
       "id": "ogherbeg:family:05",
       "label": "Diver"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ogherbeg:ch:family-10",
+   "title": "The Hamilton family",
+   "beats": [
+    {
+     "id": "ogherbeg:beat:familyhead:10",
+     "kind": "familyhead",
+     "chapter": "ogherbeg:ch:family-10",
+     "time": {
+      "label": "The Hamilton family",
+      "iso": "1888",
+      "sort": "1888-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:familypresence:10"
+     },
+     "caption": "The Hamilton family appear in the records from 1888 to 1911. The civil registers add one birth, in 1888.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:familypresence:10",
+       "ogherbeg:civil:CIV-B-donegal-1888-252:child"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 7600,
+     "audio": null,
+     "thread": {
+      "id": "ogherbeg:family:10",
+      "label": "Hamilton"
+     }
+    },
+    {
+     "id": "ogherbeg:beat:familycivil:10-1888-birth-civ-b-donegal-1888-252-stated",
+     "kind": "familycivil",
+     "chapter": "ogherbeg:ch:family-10",
+     "time": {
+      "label": "8 June 1888",
+      "iso": "1888-06-08",
+      "sort": "1888-06-08",
+      "approximate": false
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:civil:CIV-B-donegal-1888-252:child"
+     },
+     "caption": "Hugh Edward Robert Hamilton was born on 8 June 1888. John Hamilton and Catherine Hamilton formerly Mecredy were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:civil:CIV-B-donegal-1888-252:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 8000,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1888, entry 252",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Eighth June 1888",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Hugh Edward Robert Hamilton",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "M",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "John Hamilton, Farmer, Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Catherine Hamilton formerly Mecredy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "John Hamilton, Father, Orbeg",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Thirteenth June 1888",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-01932423-252.jpg",
+        "alt": "Entry 252 in the civil birth register",
+        "note": "Entry 252 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for Hugh Edward Robert Hamilton, Eighth June 1888, Donegal district, Group Registration ID 01932423. Image courtesy of the General Register Office."
+       }
+      ]
+     },
+     "thread": {
+      "id": "ogherbeg:family:10",
+      "label": "Hamilton"
+     }
+    },
+    {
+     "id": "ogherbeg:beat:familycensus:10-1901",
+     "kind": "familycensus",
+     "chapter": "ogherbeg:ch:family-10",
+     "time": {
+      "label": "1901",
+      "iso": "1901",
+      "sort": "1901-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:familycensus:10:1901"
+     },
+     "caption": "Ogherbeg had two Hamilton households in 1901, headed by John and Martha.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:familycensus:10:1901"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1901, Ogherbeg",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "John Hamilton",
+        "rent": "50",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Catherine Hamilton",
+        "rent": "44",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "John A Hamilton",
+        "rent": "20",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Ernest C Hamilton",
+        "rent": "15",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Hugh Ed Hamilton",
+        "rent": "11",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Maggie Hamilton",
+        "rent": "9",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Fredrick Hamilton",
+        "rent": "1",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Martha Hamilton",
+        "rent": "76",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Robert Hamilton",
+        "rent": "53",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ogherbeg:family:10",
+      "label": "Hamilton"
+     }
+    },
+    {
+     "id": "ogherbeg:beat:familycensus:10-1911",
+     "kind": "familycensus",
+     "chapter": "ogherbeg:ch:family-10",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "ogherbeg",
+      "name": "Ogherbeg",
+      "logainm_id": "14099",
+      "lat": 54.690622,
+      "lon": -8.119205,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "ogherbeg:familycensus:10:1911"
+     },
+     "caption": "Ogherbeg had two Hamilton households in 1911, headed by Robert and John.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "ogherbeg:familycensus:10:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
+     "duration_ms": 4800,
+     "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Ogherbeg",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "",
+        "name": "Household 1",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "Robert Hamilton",
+        "rent": "62",
+        "note": ""
+       },
+       {
+        "ref": "",
+        "name": "Household 2",
+        "rent": "",
+        "note": "",
+        "group": true
+       },
+       {
+        "ref": "Head of Family",
+        "name": "John Hamilton",
+        "rent": "60",
+        "note": ""
+       },
+       {
+        "ref": "Wife",
+        "name": "Catherine Hamilton",
+        "rent": "53",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William Alex Hamilton",
+        "rent": "32",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Hugh Ewd Hamilton",
+        "rent": "22",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Margaret Hamilton",
+        "rent": "18",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "Alfred Hamilton",
+        "rent": "11",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
+     "thread": {
+      "id": "ogherbeg:family:10",
+      "label": "Hamilton"
      }
     }
    ]
@@ -3981,269 +5097,6 @@
      "thread": {
       "id": "ogherbeg:family:09",
       "label": "Gallagher"
-     }
-    }
-   ]
-  },
-  {
-   "id": "ogherbeg:ch:family-10",
-   "title": "The Hamilton family",
-   "beats": [
-    {
-     "id": "ogherbeg:beat:familyhead:10",
-     "kind": "familyhead",
-     "chapter": "ogherbeg:ch:family-10",
-     "time": {
-      "label": "The Hamilton family",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ogherbeg",
-      "name": "Ogherbeg",
-      "logainm_id": "14099",
-      "lat": 54.690622,
-      "lon": -8.119205,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ogherbeg:familypresence:10"
-     },
-     "caption": "The Hamilton family appear in the records from 1901 to 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ogherbeg:familypresence:10"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4400,
-     "audio": null,
-     "thread": {
-      "id": "ogherbeg:family:10",
-      "label": "Hamilton"
-     }
-    },
-    {
-     "id": "ogherbeg:beat:familycensus:10-1901",
-     "kind": "familycensus",
-     "chapter": "ogherbeg:ch:family-10",
-     "time": {
-      "label": "1901",
-      "iso": "1901",
-      "sort": "1901-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ogherbeg",
-      "name": "Ogherbeg",
-      "logainm_id": "14099",
-      "lat": 54.690622,
-      "lon": -8.119205,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ogherbeg:familycensus:10:1901"
-     },
-     "caption": "Ogherbeg had two Hamilton households in 1901, headed by John and Martha.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ogherbeg:familycensus:10:1901"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1901, Ogherbeg",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "John Hamilton",
-        "rent": "50",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Catherine Hamilton",
-        "rent": "44",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "John A Hamilton",
-        "rent": "20",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Ernest C Hamilton",
-        "rent": "15",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Hugh Ed Hamilton",
-        "rent": "11",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Maggie Hamilton",
-        "rent": "9",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Fredrick Hamilton",
-        "rent": "1",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Martha Hamilton",
-        "rent": "76",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Robert Hamilton",
-        "rent": "53",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1901 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ogherbeg:family:10",
-      "label": "Hamilton"
-     }
-    },
-    {
-     "id": "ogherbeg:beat:familycensus:10-1911",
-     "kind": "familycensus",
-     "chapter": "ogherbeg:ch:family-10",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "ogherbeg",
-      "name": "Ogherbeg",
-      "logainm_id": "14099",
-      "lat": 54.690622,
-      "lon": -8.119205,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "ogherbeg:familycensus:10:1911"
-     },
-     "caption": "Ogherbeg had two Hamilton households in 1911, headed by Robert and John.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "ogherbeg:familycensus:10:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4800,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Ogherbeg",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "",
-        "name": "Household 1",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "Robert Hamilton",
-        "rent": "62",
-        "note": ""
-       },
-       {
-        "ref": "",
-        "name": "Household 2",
-        "rent": "",
-        "note": "",
-        "group": true
-       },
-       {
-        "ref": "Head of Family",
-        "name": "John Hamilton",
-        "rent": "60",
-        "note": ""
-       },
-       {
-        "ref": "Wife",
-        "name": "Catherine Hamilton",
-        "rent": "53",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "William Alex Hamilton",
-        "rent": "32",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Hugh Ewd Hamilton",
-        "rent": "22",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Margaret Hamilton",
-        "rent": "18",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "Alfred Hamilton",
-        "rent": "11",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "ogherbeg:family:10",
-      "label": "Hamilton"
      }
     }
    ]
