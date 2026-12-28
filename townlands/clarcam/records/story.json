@@ -300,9 +300,9 @@
      "kind": "civil",
      "chapter": "clarcam:ch:civil",
      "time": {
-      "label": "1875 to 1934",
-      "iso": "1875",
-      "sort": "1875-01-01",
+      "label": "1874 to 1934",
+      "iso": "1874",
+      "sort": "1874-01-01",
       "approximate": true
      },
      "place": {
@@ -317,7 +317,7 @@
       "stage": "map",
       "open_card": "clarcam:civil:summary"
      },
-     "caption": "The civil records gathered so far name Clarcam in one birth and one death, between 1875 and 1934.",
+     "caption": "The civil records gathered so far name Clarcam in two births and one death, between 1874 and 1934.",
      "people": [],
      "media": [],
      "evidence": {
@@ -340,6 +340,76 @@
         "name": "Births",
         "rent": "",
         "note": ""
+       },
+       {
+        "ref": "1874",
+        "name": "George Morrow",
+        "rent": "",
+        "note": "",
+        "record": {
+         "title": "Birth register, Donegal district, 1874, entry 84",
+         "refhead": "Entry",
+         "renthead": "",
+         "rows": [
+          {
+           "ref": "Born",
+           "name": "Fourth February 1874",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Place",
+           "name": "Clarcam",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Child",
+           "name": "George Morrow",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Sex",
+           "name": "M",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Father",
+           "name": "Thomas Morrow, Farmer, Clarcam parish of Donegal",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Mother",
+           "name": "Dorinda Morrow formerly Hanna",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Informant",
+           "name": "Thomas Morrow, Father, his mark, Clarcam",
+           "rent": "",
+           "note": ""
+          },
+          {
+           "ref": "Registered",
+           "name": "Sixteenth February 1874",
+           "rent": "",
+           "note": ""
+          }
+         ],
+         "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+         "images": [
+          {
+           "file": "sources/civil-registers/civil-birth-02159396-84.jpg",
+           "alt": "Entry 84 in the civil birth register",
+           "note": "Entry 84 of the register page. Tap the image to enlarge it.",
+           "credit": "Civil Birth Register entry for George Morrow, Fourth February 1874, Donegal district, Group Registration ID 02159396. Image courtesy of the General Register Office."
+          }
+         ]
+        }
        },
        {
         "ref": "1875",
@@ -2948,17 +3018,18 @@
       "stage": "map",
       "open_card": "clarcam:familypresence:17"
      },
-     "caption": "The Morrow family appear in the records from 1855 to 1926.",
+     "caption": "The Morrow family appear in the records from 1855 to 1926. The civil registers add one birth, in 1874.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "clarcam:familypresence:17"
+       "clarcam:familypresence:17",
+       "clarcam:civil:CIV-B-donegal-1874-084:child"
       ],
       "basis": "census_surname",
       "certainty": "stated"
      },
-     "duration_ms": 4400,
+     "duration_ms": 7600,
      "audio": null,
      "thread": {
       "id": "clarcam:family:17",
@@ -3039,6 +3110,109 @@
        }
       ],
       "credit": "Transcribed from the printed page of Griffith's Valuation."
+     },
+     "thread": {
+      "id": "clarcam:family:17",
+      "label": "Morrow"
+     }
+    },
+    {
+     "id": "clarcam:beat:familycivil:17-1874-birth-civ-b-donegal-1874-084-stated",
+     "kind": "familycivil",
+     "chapter": "clarcam:ch:family-17",
+     "time": {
+      "label": "4 February 1874",
+      "iso": "1874-02-04",
+      "sort": "1874-02-04",
+      "approximate": false
+     },
+     "place": {
+      "townland": "clarcam",
+      "name": "Clarcam",
+      "logainm_id": "13960",
+      "lat": 54.666169,
+      "lon": -8.054174,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "clarcam:civil:CIV-B-donegal-1874-084:child"
+     },
+     "caption": "George Morrow was born on 4 February 1874. Thomas Morrow and Dorinda Morrow formerly Hanna were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "clarcam:civil:CIV-B-donegal-1874-084:child"
+      ],
+      "basis": "civil_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 7200,
+     "audio": null,
+     "transcript": {
+      "title": "Birth register, Donegal district, 1874, entry 84",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Born",
+        "name": "Fourth February 1874",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Place",
+        "name": "Clarcam",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "George Morrow",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sex",
+        "name": "M",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "Thomas Morrow, Farmer, Clarcam parish of Donegal",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Dorinda Morrow formerly Hanna",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Informant",
+        "name": "Thomas Morrow, Father, his mark, Clarcam",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Registered",
+        "name": "Sixteenth February 1874",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed as written from the register entry; spellings are the clerk's. Civil Records, irishgenealogy.ie.",
+      "images": [
+       {
+        "file": "sources/civil-registers/civil-birth-02159396-84.jpg",
+        "alt": "Entry 84 in the civil birth register",
+        "note": "Entry 84 of the register page. Tap the image to enlarge it.",
+        "credit": "Civil Birth Register entry for George Morrow, Fourth February 1874, Donegal district, Group Registration ID 02159396. Image courtesy of the General Register Office."
+       }
+      ]
      },
      "thread": {
       "id": "clarcam:family:17",
