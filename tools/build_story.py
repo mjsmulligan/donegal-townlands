@@ -421,6 +421,42 @@ def lived_sentence(e, town):
     return ' '.join(out)
 
 
+def register_entry_image(e):
+    """The image of one parish register marriage entry, where its crop is held in the media library
+    (sources/<register>-register/marriage-<row_id>.jpg), in the form the transcription panel shows; else None."""
+    register, ref = e.get('register'), (e.get('source') or {}).get('reference')
+    if not register or not ref:
+        return None
+    file = f"sources/{register}-register/marriage-{ref.lower()}.jpg"
+    if not (ROOT / 'docs' / 'media' / file).is_file():
+        return None
+    nli = credits.CREDITS['nli']
+    return {'file': file, 'alt': 'The marriage entry in the parish register',
+            'note': 'The entry, cut from the register page. Tap the image to enlarge it.',
+            'credit': (f"{e['source']['label']}. {nli['text']} at {nli['link']}. "
+                       'Cropped to one entry, converted to greyscale and contrast adjusted.')}
+
+
+def register_transcript(e):
+    """The panel of a parish register marriage: the entry as transcribed, with its image as the second page. None
+    where no image is held."""
+    image = register_entry_image(e)
+    if not image:
+        return None
+    parts = [p.strip() for p in e['recorded'].split('|')]
+    fields = [('Married', parts[0])]
+    for part in parts[1:]:
+        if part.startswith('W:'):
+            fields += [('Witness', w.strip()) for w in part[2:].split(';') if w.strip()]
+        elif ' x ' in part:
+            fields += list(zip(('Groom', 'Bride'), (n.strip() for n in part.split(' x ', 1))))
+        elif part:
+            fields.append(('Priest', part))
+    return {'title': 'Marriage register entry', 'refhead': 'Entry', 'renthead': '',
+            'rows': [{'ref': a, 'name': b, 'rent': '', 'note': ''} for a, b in fields if b],
+            'credit': 'Transcribed from the image of the register; spellings are as read.', 'images': [image]}
+
+
 def marriage_beats(events, place, media=(), chapter=None, evidence=None):
     """One beat for each register marriage placed at the townland. Told as stated unless every residence that placed
     it was marked doubtful, when it is told with 'possibly'. What the reader marked unclear is named."""
@@ -442,10 +478,14 @@ def marriage_beats(events, place, media=(), chapter=None, evidence=None):
             cap = f"{groom} and {bride} were married {baptised_when(e['date'])}. {lived_sentence(e, town)}"
         if e.get('unclear'):
             cap += ' ' + unclear_sentence(e)
-        out.append(beat('marriage', e['sort'] + '-' + e['id'].split(':')[-1],
-                        chapter or f"{place['townland']}:ch:marriages", e, cap, place, media=media,
-                        certainty='possible' if doubt else 'stated', basis=e['association']['basis'],
-                        events=ids))
+        entry = register_transcript(e)
+        b = beat('marriage', e['sort'] + '-' + e['id'].split(':')[-1],
+                 chapter or f"{place['townland']}:ch:marriages", e, cap, place, media=() if entry else media,
+                 certainty='possible' if doubt else 'stated', basis=e['association']['basis'],
+                 events=ids)
+        if entry:
+            b['transcript'] = entry
+        out.append(b)
     return out
 
 
@@ -467,6 +507,8 @@ def marriage_composite(b, e, town):
     t['rows'] = rows + [head('Parish register, ' + e['date']['label']), line('Married', e['date']['label']),
                         line('Groom', people['groom'][0]), line('Bride', people['bride'][0])]
     t['title'] = 'Marriage records'
+    if image := register_entry_image(e):
+        t['images'] = t.get('images', []) + [image]
     t['credit'] += ' The parish entry is from the ' + bt.REGISTERS[e['register']]['label'] + '.'
 
 
@@ -1250,6 +1292,8 @@ def _payload(doc, found, outline=None, events=None):
     keys = sorted({m['credit'] for f, m in media.items() if f in used and m.get('credit')})
     if any(has_register_image(b) for c in doc['chapters'] for b in c['beats']):
         keys = sorted(set(keys) | {'gro'})
+    if any('-register/marriage-' in i['file'] for c in doc['chapters'] for b in c['beats'] for i in register_page_images(b)):
+        keys = sorted(set(keys) | {'nli'})
     payload = dict(doc, media=media, foot='', credits={k: credits.credit_block(k) for k in keys})
     if events is not None:
         payload['sources'] = page_sources(doc, events)
@@ -1292,8 +1336,13 @@ def copy_player():
 
 def has_register_image(b):
     """Whether a beat's panel, or a record its list opens, shows a civil register page."""
+    return any('sources/civil-registers/' in i['file'] for i in register_page_images(b))
+
+
+def register_page_images(b):
+    """The register images of a beat's panel and of the records its list opens."""
     t = b.get('transcript') or {}
-    return bool(t.get('images') or any((r.get('record') or {}).get('images') for r in t.get('rows') or ()))
+    return list(t.get('images') or ()) + [i for r in t.get('rows') or () for i in (r.get('record') or {}).get('images') or ()]
 
 
 def write_page(name, doc, found, events=None):

@@ -1610,6 +1610,24 @@ class RegisterStoryRuleTests(unittest.TestCase):
         self.assertEqual(bd.unclear_sentence({}), '')
 
 
+class RegisterEntryImageTests(unittest.TestCase):
+    """A parish marriage with a crop in the library is shown as transcription and image, like a civil record."""
+    EVENT = {'register': 'tawnawilly', 'source': {'label': 'Register, page 37', 'reference': 'TAW-M-p037-r1'},
+             'recorded': '9 Jan 1873 | A Griffith x B Cassidy | W: C Meehan; D Meehan | P. Kelly'}
+
+    def test_the_entry_is_transcribed_beside_its_image(self):
+        panel = bd.register_transcript(self.EVENT)
+        self.assertEqual([(r['ref'], r['name']) for r in panel['rows']],
+                         [('Married', '9 Jan 1873'), ('Groom', 'A Griffith'), ('Bride', 'B Cassidy'),
+                          ('Witness', 'C Meehan'), ('Witness', 'D Meehan'), ('Priest', 'P. Kelly')])
+        self.assertEqual(panel['images'][0]['file'], 'sources/tawnawilly-register/marriage-taw-m-p037-r1.jpg')
+        self.assertIn('NLI Licence', panel['images'][0]['credit'])
+
+    def test_no_panel_without_an_image(self):
+        event = dict(self.EVENT, source={'label': 'Register', 'reference': 'TAW-M-p999-r1'})
+        self.assertIsNone(bd.register_transcript(event))
+
+
 class MarriageBeatTests(unittest.TestCase):
     PLACE = {'townland': 'x', 'name': 'Rossilly', 'logainm_id': '', 'lat': None, 'lon': None}
 
