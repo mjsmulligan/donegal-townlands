@@ -132,6 +132,7 @@ a.zoomable{cursor:zoom-in}
 .sheet td.r{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sheet td.g{font-weight:600;color:var(--ink2);padding-top:8px}
 .sheet .scredit{margin:6px 0 0;font-size:11px;color:var(--ink2)}
+  .sheet .smore{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;pointer-events:auto}
 
 /* cards travel along a track; the one in view is clear, the ones either side wait in the haze */
 .cards{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
@@ -673,7 +674,8 @@ function boot(D,BASE){
         var go=document.createElement('button'), img=document.createElement('img');
         go.type='button'; go.className='spage'; img.src=mpath(im.file); img.alt=im.alt; go.append(img);
         go.addEventListener('click',function(){ openPage(im) }); pg.append(go);
-        var cr=document.createElement('p'); cr.className='scredit'; cr.textContent=im.credit; pg.append(cr) }) }
+        var cr=document.createElement('p'); cr.className='scredit'; cr.textContent=im.credit; pg.append(cr);
+        if(im.more){ var mo=el('button','smore','Credits'); mo.type='button'; mo.addEventListener('click',openCredits); cr.append(' ',mo) } }) }
       sc.hidden=k===1; credit.hidden=k===1; pg.hidden=k!==1;
       paged.at=k; pips();
     }

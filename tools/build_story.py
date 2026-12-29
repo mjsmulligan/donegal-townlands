@@ -430,11 +430,11 @@ def register_entry_image(e):
     file = f"sources/{register}-register/marriage-{ref.lower()}.jpg"
     if not (ROOT / 'docs' / 'media' / file).is_file():
         return None
-    nli = credits.CREDITS['nli']
+    name, _, page = e['source']['label'].rpartition(', page ')
+    where = f"{e['register'].capitalize()} parish register, page {page}. " if name else ''
     return {'file': file, 'alt': 'The marriage entry in the parish register',
             'note': 'The entry, cut from the register page. Tap the image to enlarge it.',
-            'credit': (f"{e['source']['label']}. {nli['text']} at {nli['link']}. "
-                       'Cropped to one entry, converted to greyscale and contrast adjusted.')}
+            'credit': where + credits.CREDITS['nli']['image_line'], 'more': True}
 
 
 def register_transcript(e):
