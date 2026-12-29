@@ -433,7 +433,7 @@ def register_entry_image(e):
     name, _, page = e['source']['label'].rpartition(', page ')
     where = f"{e['register'].capitalize()} parish register, page {page}. " if name else ''
     return {'file': file, 'alt': 'The marriage entry in the parish register',
-            'note': 'The entry, cut from the register page. Tap the image to enlarge it.',
+            'note': 'Tap the image to enlarge it.',
             'credit': where + credits.CREDITS['nli']['image_line'], 'more': True}
 
 
