@@ -24,6 +24,17 @@ Follows the template in `docs/methods/image-only-source-method.md`. Written as a
 | Position in the source hierarchy | Primary record of the event, but the spelling layer is interpretive. Civil and census evidence take precedence where they conflict on dates |
 | Repo location | Raw files under `data/source/nli_parish/tawnawilly/` with `SCHEMA.md`. Normalised file is derived from raw and regenerated as transcription improves |
 
+## Re-reading protocol (from 2026-12-29)
+
+Tested on marriage pages 37 to 40.
+
+- **Image.** The full-resolution page in `data/source/nli_parish/tawnawilly/images/`, never an overview.
+- **Cut.** By column, each column in two overlapping halves (marriages). Make a wider crop where a date or signature is clipped. Baptism cuts are still to be tested.
+- **Enhancement.** Greyscale and autocontrast on the crop only. Originals untouched.
+- **Context first.** Parish surname counts from `tools/surname_evidence.py` with the register being read left out, and the variant families.
+- **Fresh read, then compare.** The reader does not see the stored strings. Each difference that matters is checked on the crop before anything changes.
+- **Record.** Changes go in `resolved_reading` with `resolution_basis` `image`. Existing readings are never overwritten.
+
 ## How it was run (earlier method, historical)
 
 This is a record of how the Tawnawilly transcription was made in November 2026, under the earlier blind independent reading method. It is not the method for new work: future re-reading of these pages, and every new source, uses companion reading (method section 3B). The second readings and adjudications below stand as they were made, and are not companion reviews.
