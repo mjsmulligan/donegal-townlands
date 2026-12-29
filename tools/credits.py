@@ -36,7 +36,9 @@ CREDITS = {
                  'connected with, or endorsed by, the National Library of Ireland. Please see the terms of use'),
         'link_word': 'here',
         'link': 'https://registers.nli.ie/terms_of_use_en.pdf',
-        'modified': 'Images converted to greyscale JPEG and resized for display.',
+        'modified': 'Images adapted for display.',
+        # the line under one image; the full notice is in the page's credits
+        'image_line': 'National Library of Ireland, NLI Licence.',
     },
     'gro': {
         'short': 'Image courtesy of the General Register Office',
