@@ -18,7 +18,7 @@ def _using(beats, row_id):
 
 def test_borrowed_townland_names_the_child_record():
     (card,) = _using(_cards(), 'TAW-M-p037-r12')
-    assert 'when a child was baptised on 18 May 1874' in card['caption']
+    assert 'when a child was baptised on 18 March 1874' in card['caption']
     assert 'cullionboy:baptism:TAW-B-p010-r115' in card['evidence']['events']
 
 

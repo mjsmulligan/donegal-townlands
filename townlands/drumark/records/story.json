@@ -5,7 +5,7 @@
  "generated_by": "donegal-townlands.build_story",
  "title": "Drumark",
  "span": {
-  "from": "1901",
+  "from": "1874",
   "to": "1926"
  },
  "chapters": [
@@ -20,7 +20,7 @@
      "time": {
       "label": "",
       "iso": "",
-      "sort": "1901-01-01",
+      "sort": "1874-01-01",
       "approximate": true
      },
      "place": {
@@ -35,18 +35,61 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Drumark, in Irish Droim Arc. Here is the story of Drumark and its fourteen families, from 1901 to 1926.",
+     "caption": "Drumark, in Irish Droim Arc. Here is the story of Drumark and its fourteen families, from 1874 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "drumark:census:1901",
+       "drumark:baptism:TAW-B-p012-r155",
        "drumark:census:1926"
       ],
       "basis": "place_record",
       "certainty": "stated"
      },
      "duration_ms": 7600,
+     "audio": null
+    }
+   ]
+  },
+  {
+   "id": "drumark:ch:register",
+   "title": "The parish register",
+   "beats": [
+    {
+     "id": "drumark:beat:register:tawnawilly",
+     "kind": "register",
+     "chapter": "drumark:ch:register",
+     "time": {
+      "label": "1874",
+      "iso": "1874",
+      "sort": "1874-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "drumark",
+      "name": "Drumark",
+      "logainm_id": "14005",
+      "lat": 54.655111,
+      "lon": -8.140329,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumark:register:tawnawilly"
+     },
+     "caption": "The parish register of Tawnawilly records one baptism at Drumark in 1874. Its marriage entries give no townland, so none are placed here.",
+     "people": [],
+     "media": [
+      "parishes/tawnawilly/register-cover.jpg"
+     ],
+     "evidence": {
+      "events": [
+       "drumark:register:tawnawilly"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 10200,
      "audio": null
     }
    ]
@@ -930,8 +973,8 @@
      "chapter": "drumark:ch:family-07",
      "time": {
       "label": "The Kennedy family",
-      "iso": "1901",
-      "sort": "1901-01-01",
+      "iso": "1874",
+      "sort": "1874-01-01",
       "approximate": true
      },
      "place": {
@@ -946,7 +989,7 @@
       "stage": "map",
       "open_card": "drumark:familypresence:07"
      },
-     "caption": "The Kennedy family appear in the records from 1901 to 1926.",
+     "caption": "The Kennedy family appear in the records from 1874 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -958,6 +1001,110 @@
      },
      "duration_ms": 4400,
      "audio": null,
+     "thread": {
+      "id": "drumark:family:07",
+      "label": "Kennedy"
+     }
+    },
+    {
+     "id": "drumark:beat:baptism:1874-10-15-TAW-B-p012-r155",
+     "kind": "baptism",
+     "chapter": "drumark:ch:family-07",
+     "time": {
+      "label": "15 October 1874",
+      "iso": "1874-10-15",
+      "sort": "1874-10-15",
+      "approximate": false
+     },
+     "place": {
+      "townland": "drumark",
+      "name": "Drumark",
+      "logainm_id": "14005",
+      "lat": 54.655111,
+      "lon": -8.140329,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "drumark:baptism:TAW-B-p012-r155"
+     },
+     "caption": "Catherine Kennedy was baptised on 15 October 1874. John Kennedy and Margaret Gillespie were the parents.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "drumark:baptism:TAW-B-p012-r155"
+      ],
+      "basis": "page_place",
+      "certainty": "stated"
+     },
+     "duration_ms": 6400,
+     "audio": null,
+     "transcript": {
+      "title": "Baptism register entry",
+      "refhead": "Entry",
+      "renthead": "",
+      "rows": [
+       {
+        "ref": "Baptised",
+        "name": "15 Oct 1874",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Child",
+        "name": "Catherine",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Father",
+        "name": "John Kennedy",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Mother",
+        "name": "Margaret Gillespie",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Townland",
+        "name": "Drimark",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sponsor",
+        "name": "Edwd. Flaherty",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Sponsor",
+        "name": "Widow McCoughlin",
+        "rent": "",
+        "note": ""
+       },
+       {
+        "ref": "Priest",
+        "name": "James Walker",
+        "rent": "",
+        "note": ""
+       }
+      ],
+      "credit": "Transcribed from the image of the register; spellings are as read.",
+      "images": [
+       {
+        "file": "sources/tawnawilly-register/baptism-taw-b-p012-r155.jpg",
+        "alt": "The baptism entry in the parish register",
+        "note": "Tap the image to enlarge it.",
+        "credit": "Tawnawilly parish register, page 12. National Library of Ireland, NLI Licence.",
+        "more": true
+       }
+      ]
+     },
      "thread": {
       "id": "drumark:family:07",
       "label": "Kennedy"
