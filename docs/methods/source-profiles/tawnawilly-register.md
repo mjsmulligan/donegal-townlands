@@ -28,12 +28,25 @@ Follows the template in `docs/methods/image-only-source-method.md`. Written as a
 
 Tested on marriage pages 37 to 40.
 
-- **Image.** The full-resolution page in `data/source/nli_parish/tawnawilly/images/`, never an overview.
-- **Cut.** By column, each column in two overlapping halves (marriages). Make a wider crop where a date or signature is clipped. Baptism cuts are still to be tested.
+- **Image.** The full-resolution page in `data/source/nli_parish/tawnawilly/images/`, never an overview. The 700 px entry images in `docs/media/` are for display, not for deciding a reading.
+- **Cut.** By column, each column in two overlapping halves (marriages), or one entry (baptisms). Make a wider crop where a date or signature is clipped.
 - **Enhancement.** Greyscale and autocontrast on the crop only. Originals untouched.
-- **Context first.** Parish surname counts from `tools/surname_evidence.py` with the register being read left out, and the variant families.
+- **Context first.** Both kinds of method section 3D: parish surname counts from `tools/surname_evidence.py` with the register being read left out, the variant families, and the place pack from `tools/place_context.py Donegal`.
 - **Fresh read, then compare.** The reader does not see the stored strings. Each difference that matters is checked on the crop before anything changes.
-- **Record.** Changes go in `resolved_reading` with `resolution_basis` `image`. Existing readings are never overwritten.
+- **Record.** Changes go in `resolved_reading` with `resolution_basis` `image`. `reading_1` and `reading_2` are never overwritten.
+
+### Before a stored reading is changed
+
+All of these, for every change to a name, townland or date:
+
+1. **Cross-source check.** Run `python tools/register_cross_check.py <row_id>` for a baptism, and search the civil, census and Griffith's files for the person and the written place. A match that says something different is cited by its row ID in `comment`.
+2. **Compare the hand.** For a townland, look at another entry by the same clerk where the old reading and the new one are written out.
+3. **Give the reason.** `resolution_note` names every earlier reading and says why the new one is better. "Re-read from the entry image" alone is not a reason.
+4. **Weigh a third reading.** A value that matches neither earlier reading needs a visible comparison in the note. Without one it carries `[?]` and the stored reading stays.
+5. **Leave the user's rulings.** A row with `resolution_by` `user` is not changed. The proposed reading goes to the user.
+6. **Do not lose a link silently.** If a change would turn a linked townland into an unmapped one, either record other evidence for the link in `overrides.csv` or ask the user before committing.
+
+The register string says what is written. A townland known from another record goes in `overrides.csv`, citing that record, and never replaces the written word. A `status` of `agreed` does not show that the two readings matched on the townland, so compare both strings.
 
 ## How it was run (earlier method, historical)
 
