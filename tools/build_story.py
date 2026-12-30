@@ -346,6 +346,27 @@ def baptised_when(date):
     return ('in ' if date.get('kind') == 'month' else 'on ') + date['label']
 
 
+def child_name(e):
+    return e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
+
+
+def baptism_panel(group):
+    """The transcription panel of the baptisms a beat tells: the entry and its image for one, and for several a list
+    of the children, each opening its own entry. None where no image is held."""
+    if len(group) == 1:
+        return register_transcript(group[0])
+    rows = []
+    for e in group:
+        row = {'ref': e['date']['label'].rsplit(' ', 1)[0], 'name': child_name(e), 'rent': '', 'note': ''}
+        if record := register_transcript(e):
+            row['record'] = record
+        rows.append(row)
+    if not any('record' in r for r in rows):
+        return None
+    return {'title': 'Baptism register entries', 'refhead': 'Date', 'renthead': '', 'rows': rows,
+            'credit': f"Tap a name to see the entry. {group[0]['register'].capitalize()} parish register."}
+
+
 def baptism_beats(events, place, media=()):
     out = []
     by_year = {}
@@ -360,7 +381,7 @@ def baptism_beats(events, place, media=()):
         chapter = f"{place['townland']}:ch:baptisms"
         if len(group) == 1:
             e = group[0]
-            child = e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
+            child = child_name(e)
             father = next((p['name'] for p in e['people'] if p['role'] == 'father'), '')
             mother = next((p['name'] for p in e['people'] if p['role'] == 'mother'), '')
             parents = ' and '.join(x for x in (father, mother) if x)
@@ -373,8 +394,11 @@ def baptism_beats(events, place, media=()):
                 cap += ' ' + unclear_sentence(e)
             if doubtful:
                 cap += f' The family was possibly from {town}.'
-            out.append(beat('baptism', e['sort'] + '-' + e['id'].split(':')[-1], chapter, e, cap, place, media=media,
-                            certainty=cert, basis=e['association']['basis'], events=ids))
+            entry = baptism_panel(group)
+            out.append(beat('baptism', e['sort'] + '-' + e['id'].split(':')[-1], chapter, e, cap, place,
+                            media=() if entry else media, certainty=cert, basis=e['association']['basis'], events=ids))
+            if entry:
+                out[-1]['transcript'] = entry
         else:
             shown = group[:4]
             bits = []
@@ -399,8 +423,11 @@ def baptism_beats(events, place, media=()):
                          for e in doubtful]
                 who = ' and '.join(names) if len(names) < 3 else ', '.join(names[:-1]) + ' and ' + names[-1]
                 cap += f' {who} {"was" if len(names) == 1 else "were"} possibly from {town}.'
-            out.append(beat('baptism', f'{year}', chapter, group[0], cap, place, certainty=cert, media=media,
-                            basis=group[0]['association']['basis'], events=ids))
+            entry = baptism_panel(group)
+            out.append(beat('baptism', f'{year}', chapter, group[0], cap, place, certainty=cert,
+                            media=() if entry else media, basis=group[0]['association']['basis'], events=ids))
+            if entry:
+                out[-1]['transcript'] = entry
     return out
 
 
@@ -422,28 +449,23 @@ def lived_sentence(e, town):
 
 
 def register_entry_image(e):
-    """The image of one parish register marriage entry, where its crop is held in the media library
-    (sources/<register>-register/marriage-<row_id>.jpg), in the form the transcription panel shows; else None."""
-    register, ref = e.get('register'), (e.get('source') or {}).get('reference')
+    """The image of one parish register entry, where it is held in the media library
+    (sources/<register>-register/<baptism|marriage>-<row_id>.jpg), in the form the transcription panel shows; else
+    None."""
+    register, ref, kind = e.get('register'), (e.get('source') or {}).get('reference'), e.get('type', 'marriage')
     if not register or not ref:
         return None
-    file = f"sources/{register}-register/marriage-{ref.lower()}.jpg"
+    file = f"sources/{register}-register/{kind}-{ref.lower()}.jpg"
     if not (ROOT / 'docs' / 'media' / file).is_file():
         return None
     name, _, page = e['source']['label'].rpartition(', page ')
-    where = f"{e['register'].capitalize()} parish register, page {page}. " if name else ''
-    return {'file': file, 'alt': 'The marriage entry in the parish register',
+    where = f"{register.capitalize()} parish register, page {page}. " if name else ''
+    return {'file': file, 'alt': f'The {kind} entry in the parish register',
             'note': 'Tap the image to enlarge it.',
             'credit': where + credits.CREDITS['nli']['image_line'], 'more': True}
 
 
-def register_transcript(e):
-    """The panel of a parish register marriage: the entry as transcribed, with its image as the second page. None
-    where no image is held."""
-    image = register_entry_image(e)
-    if not image:
-        return None
-    parts = [p.strip() for p in e['recorded'].split('|')]
+def marriage_fields(parts):
     fields = [('Married', parts[0])]
     for part in parts[1:]:
         if part.startswith('W:'):
@@ -452,7 +474,28 @@ def register_transcript(e):
             fields += list(zip(('Groom', 'Bride'), (n.strip() for n in part.split(' x ', 1))))
         elif part:
             fields.append(('Priest', part))
-    return {'title': 'Marriage register entry', 'refhead': 'Entry', 'renthead': '',
+    return fields
+
+
+def baptism_fields(parts):
+    """'date | child | F: name | M: name | townland | S: a; b | priest', as the register's verbatim reading is kept."""
+    date, child, father, mother, townland, sponsors, priest = parts
+    fields = [('Baptised', date), ('Child', child), ('Father', father.removeprefix('F:').strip()),
+              ('Mother', mother.removeprefix('M:').strip()), ('Townland', townland)]
+    fields += [('Sponsor', x.strip()) for x in sponsors.removeprefix('S:').split(';')]
+    return fields + [('Priest', priest)]
+
+
+def register_transcript(e):
+    """The panel of one parish register entry: the entry as transcribed, with its image as the second page. None
+    where no image is held."""
+    image = register_entry_image(e)
+    if not image:
+        return None
+    kind = e.get('type', 'marriage')
+    parts = [p.strip() for p in e['recorded'].split('|')]
+    fields = (baptism_fields if kind == 'baptism' else marriage_fields)(parts)
+    return {'title': f'{kind.capitalize()} register entry', 'refhead': 'Entry', 'renthead': '',
             'rows': [{'ref': a, 'name': b, 'rent': '', 'note': ''} for a, b in fields if b],
             'credit': 'Transcribed from the image of the register; spellings are as read.', 'images': [image]}
 
@@ -1292,7 +1335,7 @@ def _payload(doc, found, outline=None, events=None):
     keys = sorted({m['credit'] for f, m in media.items() if f in used and m.get('credit')})
     if any(has_register_image(b) for c in doc['chapters'] for b in c['beats']):
         keys = sorted(set(keys) | {'gro'})
-    if any('-register/marriage-' in i['file'] for c in doc['chapters'] for b in c['beats'] for i in register_page_images(b)):
+    if any('-register/' in i['file'] for c in doc['chapters'] for b in c['beats'] for i in register_page_images(b)):
         keys = sorted(set(keys) | {'nli'})
     payload = dict(doc, media=media, foot='', credits={k: credits.credit_block(k) for k in keys})
     if events is not None:

@@ -121,7 +121,7 @@ Images that belong to a source are described by the folder they are filed in. Ea
 - "source.json": what the collection is. It gives the scope ("griffiths", "census", "civil", "register"), the source text, an optional credit key from "tools/credits.py", an optional default year, and optionally a "filename" pattern with "caption", "alt" and "reference" templates.
 - "media.csv": one row per image. "file" is the name inside the folder, "townlands" lists the townland slugs that show it, separated by ";", and the other columns (caption, alt, reference, date, year, focus) describe the image. A row may state its own scope, source or credit to override the folder's.
 
-A "register" collection ("tawnawilly-register") holds one cropped image for each entry of a parish register, named "marriage-<row_id>.jpg" in lower case. Its "townlands" may be left empty: the story finds the image by the entry and shows it as the second page of that marriage's transcription, with the NLI licence credit.
+A "register" collection ("tawnawilly-register") holds one cropped image for each entry of a parish register, named "baptism-<row_id>.jpg" or "marriage-<row_id>.jpg" in lower case. Its "townlands" may be left empty: the story finds the image by the entry and shows it as the second page of that entry's transcription, with the NLI licence credit. A card that tells several baptisms lists the children, and each opens its own entry.
 
 A townland page shows the rows that name it. One page of a book therefore serves several townlands with one row. A source image no longer has a row in any townland's own "media.csv".
 

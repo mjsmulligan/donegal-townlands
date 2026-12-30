@@ -1628,6 +1628,30 @@ class RegisterEntryImageTests(unittest.TestCase):
         self.assertIsNone(bd.register_transcript(event))
 
 
+class RegisterBaptismImageTests(unittest.TestCase):
+    """A parish baptism with an image is transcribed beside it; several in one year are listed, each opening its own."""
+    PLACE = {'townland': 'x', 'name': 'Rossilly', 'logainm_id': '', 'lat': None, 'lon': None}
+
+    def event(self, ref, child):
+        return {'id': f'rossilly:baptism:{ref}', 'type': 'baptism', 'register': 'tawnawilly', 'sort': '1875-07-10',
+                'title': f'Baptism of {child}', 'date': {'label': '10 Jul 1875', 'iso': '1875-07-10'},
+                'people': [], 'association': {'basis': 'page_place'},
+                'source': {'label': 'Register, page 9', 'reference': ref},
+                'recorded': f'10 Jul 1875 | {child} | F: A Meehan | M: B Cassidy | Rossilly | S: C Gallagher; D Doherty | P.K.'}
+
+    def test_one_baptism_shows_its_entry(self):
+        [b] = bd.baptism_beats([self.event('TAW-B-p004-r1', 'Ann')], self.PLACE, media=('cover.jpg',))
+        self.assertEqual([r['ref'] for r in b['transcript']['rows']],
+                         ['Baptised', 'Child', 'Father', 'Mother', 'Townland', 'Sponsor', 'Sponsor', 'Priest'])
+        self.assertEqual(b['transcript']['images'][0]['file'], 'sources/tawnawilly-register/baptism-taw-b-p004-r1.jpg')
+        self.assertEqual(b['media'], [])
+
+    def test_several_in_a_year_are_listed_and_each_opens_its_own(self):
+        [b] = bd.baptism_beats([self.event('TAW-B-p004-r1', 'Ann'), self.event('TAW-B-p004-r2', 'John')], self.PLACE)
+        self.assertEqual([(r['ref'], r['name']) for r in b['transcript']['rows']], [('10 Jul', 'Ann'), ('10 Jul', 'John')])
+        self.assertIn('p004-r2', b['transcript']['rows'][1]['record']['images'][0]['file'])
+
+
 class MarriageBeatTests(unittest.TestCase):
     PLACE = {'townland': 'x', 'name': 'Rossilly', 'logainm_id': '', 'lat': None, 'lon': None}
 
