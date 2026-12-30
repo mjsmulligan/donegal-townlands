@@ -35,11 +35,20 @@ Tested on marriage pages 37 to 40.
 - **Fresh read, then compare.** The reader does not see the stored strings. Each difference that matters is checked on the crop before anything changes.
 - **Record.** Changes go in `resolved_reading` with `resolution_basis` `image`. `reading_1` and `reading_2` are never overwritten.
 
+### Civil record check (every baptism and marriage)
+
+`python tools/register_cross_check.py` matches baptisms to civil births (place) and marriages to civil marriages (date, surnames, witnesses). It reads only.
+
+- Run it for every entry on a page after the fresh read and before anything is committed, whether or not a reading changes: `python tools/register_cross_check.py <row_id> ...`.
+- A re-read row with a civil match cites the civil row ID in `comment` or `resolution_note`, saying whether it agrees or what differs. A test fails otherwise.
+- A difference does not rewrite the register string. It is recorded, and any townland taken from the civil record goes in `overrides.csv`.
+- No match only means that none is held. Say nothing more than that.
+
 ### Before a stored reading is changed
 
 All of these, for every change to a name, townland or date:
 
-1. **Cross-source check.** Run `python tools/register_cross_check.py <row_id>` for a baptism, and search the civil, census and Griffith's files for the person and the written place. A match that says something different is cited by its row ID in `comment`.
+1. **Cross-source check.** Run the civil record check above for the baptism or marriage, and search the civil, census and Griffith's files for the person and the written place. A match that says something different is cited by its row ID in `comment`.
 2. **Compare the hand.** For a townland, look at another entry by the same clerk where the old reading and the new one are written out.
 3. **Give the reason.** `resolution_note` names every earlier reading and says why the new one is better. "Re-read from the entry image" alone is not a reason.
 4. **Weigh a third reading.** A value that matches neither earlier reading needs a visible comparison in the note. Without one it carries `[?]` and the stored reading stays.

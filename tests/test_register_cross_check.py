@@ -6,10 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import place_match  # noqa: E402
 import register_cross_check as check  # noqa: E402
 
-RAW = ROOT / "data/source/nli_parish/tawnawilly/raw/tawnawilly_baptisms_raw.csv"
 
 
 class RegisterCrossCheckTests(unittest.TestCase):
@@ -23,16 +21,21 @@ class RegisterCrossCheckTests(unittest.TestCase):
         self.assertEqual(found["civil_id"], "CIV-B-donegal-1874-075")
         self.assertEqual((found["as_written"], found["townland"]), ("Barness", "Ardinawark"))
 
-    def test_a_re_read_row_that_differs_from_a_civil_birth_cites_it(self):
+    def test_marriage_differences(self):
+        found = {m["row_id"]: m for m in check.marriage_matches()}["TAW-M-p042-r93"]
+        self.assertEqual(found["civil_id"], "CIV-M-donegal-1880-095")
+        self.assertIn("date: register 1880-02-07, civil 1880-02-08", found["differs"])
+
+    def test_a_re_read_row_with_a_civil_record_cites_it(self):
         """The gate that was missing when p009 no. 94 was changed without looking at the civil birth held."""
-        with open(RAW, encoding="utf-8-sig", newline="") as handle:
-            raw = {r["row_id"]: r for r in csv.DictReader(handle)}
-        held, aliases = place_match.townlands(), place_match.aliases()
-        for m in check.matches():
-            row = raw[m["row_id"]]
-            named = place_match.resolve(m["civil_place"], held, aliases, first_segment=True)[0]
-            if row["resolution_by"] == "claude" and named and not m["written_agrees"]:
-                self.assertIn(m["civil_id"], row["comment"] + row["resolution_note"], m["row_id"])
+        for kind, found in (("baptisms", check.matches()), ("marriages", check.marriage_matches())):
+            path = ROOT / f"data/source/nli_parish/tawnawilly/raw/tawnawilly_{kind}_raw.csv"
+            with open(path, encoding="utf-8-sig", newline="") as handle:
+                raw = {r["row_id"]: r for r in csv.DictReader(handle)}
+            for m in found:
+                row = raw[m["row_id"]]
+                if row["resolution_by"] == "claude":
+                    self.assertIn(m["civil_id"], row["comment"] + row["resolution_note"], m["row_id"])
 
 
 if __name__ == "__main__":

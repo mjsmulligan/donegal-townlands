@@ -58,7 +58,7 @@ class Outputs(unittest.TestCase):
         raw = {r["row_id"]: r for r in rows(RAW / "tawnawilly_baptisms_raw.csv")}
         norm = {r["row_id"]: r for r in rows(NORM / "tawnawilly_baptisms_normalised.csv")}
         self.assertEqual(norm["TAW-B-p008-r76"]["date_iso"], "1873-10-05")
-        self.assertEqual(norm["TAW-B-p008-r76"]["sponsor1"], "Bernard McGolrick")
+        self.assertEqual(norm["TAW-B-p008-r76"]["sponsor1"], "Bernard McGoldrick")
         self.assertEqual(norm["TAW-B-p008-r76"]["raw_status"], "resolved")
         self.assertTrue(raw["TAW-B-p008-r76"]["resolved_reading"])
 

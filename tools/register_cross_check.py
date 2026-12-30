@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Match parish-register baptisms to civil births already held, and compare the places.
+"""Match parish-register baptisms and marriages to civil records already held, and show what differs.
 
 Run before changing a stored register reading (docs/methods/source-profiles/tawnawilly-register.md).
 It reads only. A match is evidence to weigh and cite, never a reason to rewrite the register string.
 
   python tools/register_cross_check.py TAW-B-p009-r94    # named rows
-  python tools/register_cross_check.py --differences     # every match where the places differ
+  python tools/register_cross_check.py --differences     # only the matches where something differs
+  python tools/register_cross_check.py                   # every match
 """
 import csv
 import datetime as dt
@@ -20,6 +21,8 @@ import place_match  # noqa: E402
 
 NORMALISED = ROOT / "data/source/nli_parish/tawnawilly/normalised/tawnawilly_baptisms_normalised.csv"
 BIRTHS = ROOT / "data/source/civil_records/births.csv"
+MARRIAGE_ROWS = NORMALISED.with_name("tawnawilly_marriages_normalised.csv")
+MARRIAGES = ROOT / "data/source/civil_records/marriages.csv"
 MONTHS = "january february march april may june july august september october november december".split()
 DAYS = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
         "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth").split()
@@ -36,8 +39,9 @@ def civil_date(text: str) -> dt.date | None:
     day = month = year = None
     for word in words:
         number = re.fullmatch(r"(\d+)(st|nd|rd|th)?", word)
-        if word in MONTHS:
-            month = MONTHS.index(word) + 1
+        short = [i for i, name in enumerate(MONTHS, 1) if word in (name, name[:3])]
+        if short:
+            month = short[0]
         elif number and len(number[1]) == 4:
             year = int(number[1])
         elif number:
@@ -107,17 +111,64 @@ def matches(rows: list[dict] | None = None, births: list[dict] | None = None) ->
     return out
 
 
-def main(argv: list[str]) -> int:
-    found = matches()
-    if argv and argv != ["--differences"]:
-        found = [m for m in found if m["row_id"] in argv]
-    else:
-        print(f"{len(found)} baptism and civil birth matches")
-        if argv:
-            found = [m for m in found if m["as_written"] and not m["written_agrees"]]
+def same(a: str, b: str) -> bool:
+    a, b = (re.sub(r"[^a-z]", "", s.lower()) for s in (a, b))
+    return a == b
+
+
+def marriage_matches(rows: list[dict] | None = None, civil: list[dict] | None = None) -> list[dict]:
+    """Register marriages with a civil record of the same couple within six weeks."""
+    rows = read(MARRIAGE_ROWS) if rows is None else rows
+    civil = read(MARRIAGES) if civil is None else civil
+    out = []
+    for record in civil:
+        married = civil_date(record["date_married"])
+        groom, bride = record["groom_name"].split(), record["bride_name"].split()
+        if record["provenance"] != "image_read" or not married or len(groom) < 2 or len(bride) < 2:
+            continue
+        for row in rows:
+            try:
+                date = dt.date.fromisoformat(row["date_iso"])
+            except ValueError:
+                continue
+            if not (abs((married - date).days) <= 45
+                    and close(groom[0], row["groom_forename"]) and close(groom[-1], row["groom_surname"])
+                    and close(bride[0], row["bride_forename"]) and close(bride[-1], row["bride_surname"])):
+                continue
+            differs = []
+            if married != date:
+                differs.append(f"date: register {date}, civil {married}")
+            for label, written, other in (
+                    ("groom surname", row["groom_surname"], groom[-1]),
+                    ("bride surname", row["bride_surname"], bride[-1]),
+                    ("witness 1", row["witness1"], record["witness_1"]),
+                    ("witness 2", row["witness2"], record["witness_2"])):
+                if written and other and not same(written, other):
+                    differs.append(f'{label}: register "{written}", civil "{other}"')
+            out.append({"row_id": row["row_id"], "civil_id": record["row_id"], "differs": differs})
+    return out
+
+
+def baptism_differences(found: list[dict]) -> list[dict]:
+    """The baptism matches in the same shape as the marriage ones: what the written place says against civil."""
     for m in found:
-        print(f'{m["row_id"]} {m["civil_id"]}: register "{m["as_written"]}" '
-              f'(townland "{m["townland"]}"), civil "{m["civil_place"]}"')
+        m["differs"] = ([f'place: register "{m["as_written"]}", civil "{m["civil_place"]}"']
+                        if m["as_written"] and not m["written_agrees"] else [])
+    return found
+
+
+def main(argv: list[str]) -> int:
+    found = baptism_differences(matches()) + marriage_matches()
+    named = [a for a in argv if a != "--differences"]
+    if named:
+        found = [m for m in found if m["row_id"] in named]
+        for row_id in named:
+            if not any(m["row_id"] == row_id for m in found):
+                print(f"{row_id}: no civil record matched")
+    if "--differences" in argv:
+        found = [m for m in found if m["differs"]]
+    for m in found:
+        print(f'{m["row_id"]} {m["civil_id"]}: {"; ".join(m["differs"]) or "agrees"}')
     return 0
 
 
