@@ -1,6 +1,6 @@
 """The Credits page and review pages: every source row is shown once, and images and links resolve."""
 import csv, re, unittest
-from tools import build_review as br
+from tools import build_review as br, review_evidence as ev
 
 
 class ReviewPageTests(unittest.TestCase):
@@ -39,6 +39,30 @@ class ReviewPageTests(unittest.TestCase):
             self.assertIn(br.e(c['text']), page)
             self.assertIn(br.e(c['modified']), page)
             self.assertIn(c['link'], page)
+
+    def test_evidence_links_a_register_baptism_to_its_civil_birth_and_shows_what_differs(self):
+        page = next(t for n, t in self.pages.items() if 'id="TAW-B-p017-r215"' in t)
+        card = page.split('id="TAW-B-p017-r215"')[1].split('</article>')[0]
+        self.assertIn('civil-births.html#CIV-B-donegal-1875-304', card)
+        self.assertIn('DIFFERS on father surname: Meelly here, Kelly there', card)
+
+    def test_every_record_has_an_evidence_panel_and_evidence_links_resolve(self):
+        ids = {}
+        for name, text in self.pages.items():
+            for i in re.findall(r'<article class="rec" id="([^"]+)"', text):
+                ids[i] = name.split('/')[1].rsplit('-', 1)[0]
+        for name, text in self.pages.items():
+            if name.startswith('review/'):
+                self.assertEqual(text.count('<article class="rec"'), text.count('<section class="ev">'), name)
+            for slug, i in re.findall(r'href="([a-z-]+)\.html#([^"]+)"', text):
+                if name.startswith('review/') and slug in ids.values():
+                    self.assertEqual(ids.get(i), slug, (name, i))
+
+    def test_names_are_matched_through_variants_and_latin_forms(self):
+        names = ev.Names()
+        self.assertEqual(names.given('Joannes'), names.given('John'))
+        self.assertEqual(names.surname('MacGinty'), names.surname('McGinty'))
+        self.assertEqual(ev.split_name('Margaret Jane Thompson formerly Freeburn'), ('Margaret', 'Thompson', 'Freeburn'))
 
 
 if __name__ == '__main__':
