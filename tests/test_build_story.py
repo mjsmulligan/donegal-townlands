@@ -745,11 +745,7 @@ class CensusFormPlayerTests(unittest.TestCase):
             pg.keyboard.press('Escape')
             seen['zoom_closed'] = pg.locator('#zoom').is_hidden()
             seen['credit_href'] = pg.get_attribute('#pcredbtn', 'href')
-            pg.click('#footbtn')
-            seen['credits'] = pg.locator('#credlist').inner_text()
-            seen['credits_open'] = pg.locator('#credits').is_visible()
-            pg.keyboard.press('Escape')
-            seen['credits_closed'] = pg.locator('#credits').is_hidden()
+            seen['foot_href'] = pg.get_attribute('#footbtn', 'href')
             seen['scrollW'] = pg.evaluate('document.documentElement.scrollWidth')
             return seen
         for width in (360, 1440):
@@ -759,9 +755,8 @@ class CensusFormPlayerTests(unittest.TestCase):
             self.assertEqual(s['src2'], 'media/f2.png', width)
             self.assertIn('CC BY 4.0', s['credit'], width)
             self.assertEqual(s['credit_href'], 'credits.html', width)
-            self.assertTrue(s['zoom'] and s['zoom_closed'] and s['credits_open'] and s['credits_closed'], width)
-            self.assertIn('Please see further here.', s['credits'], width)
-            self.assertIn('Images converted and resized for display.', s['credits'], width)
+            self.assertTrue(s['zoom'] and s['zoom_closed'], width)
+            self.assertEqual(s['foot_href'], 'credits.html', width)
             self.assertLessEqual(s['scrollW'], width, width)
 
 
