@@ -10,7 +10,7 @@ link (the custodian's page, or ''), text (list of lines as read), normalised (li
 townlands (list of text), flags (list of text), notes (list of text), who (names, date and townlands for
 matching), reasoning (list of recorded text) and linked (recorded links to other rows). Standard library only.
 """
-import csv, html, pathlib
+import csv, html, json, pathlib
 try:
     from tools import credits, civil_story, review_evidence as ev
 except ImportError:
@@ -71,7 +71,8 @@ def register(parish, kind, root):
                                             'rules_applied', 'doubtful_fields', 'open_points', 'annotations')
                   and not c.endswith(('townland', '_logainm_id', 'townland_status', 'as_written'))]
         notes = [v for v in (n.get('annotations'), r.get('comment')) if v]
-        reasoning = [v for v in (r.get('resolution_note'), n.get('open_points')) if v] + bases.get(r['row_id'], [])
+        still_open = [f"Still open, {o['what']}: {o['a']} or {o['b']}" for o in json.loads(n.get('open_points') or '[]')]
+        reasoning = [v for v in (r.get('resolution_note'),) if v] + still_open + bases.get(r['row_id'], [])
         ids = {}
         for prefix in ('', 'groom_', 'bride_'):
             if (n.get(prefix + 'logainm_id') or '').strip():
@@ -214,12 +215,12 @@ def card(record, shared):
     tags = [f'<span class="tag">Townland: {e(t)}</span>' for t in r['townlands']] or \
            ['<span class="tag no">No townland recorded</span>']
     tags += [f'<span class="tag flag">{e(f)}</span>' for f in r['flags']]
-    link = f'<a href="{e(r["link"])}" target="_blank" rel="noopener">Source page</a>' if r['link'] else ''
+    link = f'<a href="{e(r["link"])}" target="_blank" rel="noopener">Open the full register page on the National Library of Ireland site</a>' if r['link'] else ''
     if r['image']:
         src = '../media/' + r['image']
         short = credits.CREDITS[r['credit']]['short']
         figure = (f'<a href="{e(src)}" target="_blank"><img loading="lazy" src="{e(src)}" alt="Register image for {e(r["id"])}"></a>'
-                  f'<p class="small"><a href="../credits.html#{r["credit"]}">{e(short)}</a> {link}</p>')
+                  f'<p>{link}</p><p class="small"><a href="../credits.html#{r["credit"]}">{e(short)}</a></p>')
         if shared:
             figure += '<p class="small">Same image: ' + ', '.join(e(i) for i in shared) + '</p>'
     else:
