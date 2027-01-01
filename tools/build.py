@@ -324,6 +324,11 @@ def main(argv):
         sys.exit(__doc__)
     entries = index_entries()
     write_index(entries)
+    try:   # imported here: the review pages read modules that import this one
+        from tools import build_review
+    except ImportError:
+        import build_review
+    build_review.write()
     print('%d of %d places have a story page.' % (sum(1 for e in entries if e.get('doc')), len(entries)))
 
 
