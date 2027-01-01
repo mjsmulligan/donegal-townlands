@@ -35,7 +35,7 @@
       "stage": "map",
       "open_card": ""
      },
-     "caption": "Tawnalary, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Tawnalary and its five families, from the 1850s to 1926.",
+     "caption": "Tawnalary, in the civil parish of Donegal and the barony of Tirhugh. Here is the story of Tawnalary and its four families, from the 1850s to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -140,7 +140,7 @@
       "stage": "map",
       "open_card": "tawnalary:census:1911"
      },
-     "caption": "The censuses of 1911 and 1926 counted 6 and 3 people in Tawnalary, in 2 and 2 households. Heads of household included Elliott, Freebourn and Freeborn.",
+     "caption": "The censuses of 1911 and 1926 counted 6 and 3 people in Tawnalary, in 2 and 2 households. Heads of household included Elliott and Freeborn.",
      "people": [],
      "media": [],
      "evidence": {
@@ -151,7 +151,7 @@
       "basis": "return_for_townland",
       "certainty": "stated"
      },
-     "duration_ms": 12400,
+     "duration_ms": 12000,
      "audio": null,
      "counts": {
       "returns": [
@@ -477,8 +477,8 @@
      "chapter": "tawnalary:ch:family-02",
      "time": {
       "label": "The Freeborn family",
-      "iso": "1926",
-      "sort": "1926-01-01",
+      "iso": "1911",
+      "sort": "1911-01-01",
       "approximate": true
      },
      "place": {
@@ -493,7 +493,7 @@
       "stage": "map",
       "open_card": "tawnalary:familypresence:02"
      },
-     "caption": "The Freeborn family appear in the records in 1926.",
+     "caption": "The Freeborn family appear in the records from 1911 to 1926.",
      "people": [],
      "media": [],
      "evidence": {
@@ -503,8 +503,85 @@
       "basis": "census_surname",
       "certainty": "stated"
      },
+     "duration_ms": 4400,
+     "audio": null,
+     "thread": {
+      "id": "tawnalary:family:02",
+      "label": "Freeborn"
+     }
+    },
+    {
+     "id": "tawnalary:beat:familycensus:02-1911",
+     "kind": "familycensus",
+     "chapter": "tawnalary:ch:family-02",
+     "time": {
+      "label": "1911",
+      "iso": "1911",
+      "sort": "1911-01-01",
+      "approximate": true
+     },
+     "place": {
+      "townland": "tawnalary",
+      "name": "Tawnalary",
+      "logainm_id": "14041",
+      "lat": 54.637679,
+      "lon": -8.106871,
+      "camera": "townland"
+     },
+     "scene": {
+      "stage": "map",
+      "open_card": "tawnalary:familycensus:02:1911"
+     },
+     "caption": "Tawnalary had one Freeborn household in 1911, headed by Elleanor.",
+     "people": [],
+     "media": [],
+     "evidence": {
+      "events": [
+       "tawnalary:familycensus:02:1911"
+      ],
+      "basis": "census_surname",
+      "certainty": "stated"
+     },
      "duration_ms": 4000,
      "audio": null,
+     "transcript": {
+      "title": "Census of Ireland 1911, Tawnalary",
+      "refhead": "Relation to head",
+      "renthead": "Age",
+      "rows": [
+       {
+        "ref": "Head of Family",
+        "name": "Elleanor Freebourn",
+        "rent": "84",
+        "note": ""
+       },
+       {
+        "ref": "Son",
+        "name": "William Freebourn",
+        "rent": "52",
+        "note": ""
+       },
+       {
+        "ref": "Daughter",
+        "name": "Isabella Freebourn",
+        "rent": "44",
+        "note": ""
+       },
+       {
+        "ref": "Grandaughter",
+        "name": "Isabella Harron",
+        "rent": "19",
+        "note": ""
+       },
+       {
+        "ref": "Servant",
+        "name": "John Gallenagh",
+        "rent": "67",
+        "note": ""
+       }
+      ],
+      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
+     },
      "thread": {
       "id": "tawnalary:family:02",
       "label": "Freeborn"
@@ -672,13 +749,13 @@
    ]
   },
   {
-   "id": "tawnalary:ch:family-05",
+   "id": "tawnalary:ch:family-04",
    "title": "The Fyffe family",
    "beats": [
     {
-     "id": "tawnalary:beat:familyhead:05",
+     "id": "tawnalary:beat:familyhead:04",
      "kind": "familyhead",
-     "chapter": "tawnalary:ch:family-05",
+     "chapter": "tawnalary:ch:family-04",
      "time": {
       "label": "The Fyffe family",
       "iso": "1855",
@@ -695,14 +772,14 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnalary:familypresence:05"
+      "open_card": "tawnalary:familypresence:04"
      },
      "caption": "The Fyffe family appear in the records in 1855.",
      "people": [],
      "media": [],
      "evidence": {
       "events": [
-       "tawnalary:familypresence:05"
+       "tawnalary:familypresence:04"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -710,14 +787,14 @@
      "duration_ms": 4000,
      "audio": null,
      "thread": {
-      "id": "tawnalary:family:05",
+      "id": "tawnalary:family:04",
       "label": "Fyffe"
      }
     },
     {
-     "id": "tawnalary:beat:familyvaluation:05",
+     "id": "tawnalary:beat:familyvaluation:04",
      "kind": "familyvaluation",
-     "chapter": "tawnalary:ch:family-05",
+     "chapter": "tawnalary:ch:family-04",
      "time": {
       "label": "The 1850s",
       "iso": "1850/1859",
@@ -734,7 +811,7 @@
      },
      "scene": {
       "stage": "map",
-      "open_card": "tawnalary:familyvaluation:05"
+      "open_card": "tawnalary:familyvaluation:04"
      },
      "caption": "Griffith's Valuation lists William Fyffe in Tawnalary.",
      "people": [],
@@ -743,7 +820,7 @@
      ],
      "evidence": {
       "events": [
-       "tawnalary:familyvaluation:05"
+       "tawnalary:familyvaluation:04"
       ],
       "basis": "census_surname",
       "certainty": "stated"
@@ -765,130 +842,8 @@
       "credit": "Transcribed from the printed page of Griffith's Valuation."
      },
      "thread": {
-      "id": "tawnalary:family:05",
+      "id": "tawnalary:family:04",
       "label": "Fyffe"
-     }
-    }
-   ]
-  },
-  {
-   "id": "tawnalary:ch:family-04",
-   "title": "The Freebourn family",
-   "beats": [
-    {
-     "id": "tawnalary:beat:familyhead:04",
-     "kind": "familyhead",
-     "chapter": "tawnalary:ch:family-04",
-     "time": {
-      "label": "The Freebourn family",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnalary",
-      "name": "Tawnalary",
-      "logainm_id": "14041",
-      "lat": 54.637679,
-      "lon": -8.106871,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnalary:familypresence:04"
-     },
-     "caption": "The Freebourn family appear in the records in 1911.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnalary:familypresence:04"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "thread": {
-      "id": "tawnalary:family:04",
-      "label": "Freebourn"
-     }
-    },
-    {
-     "id": "tawnalary:beat:familycensus:04-1911",
-     "kind": "familycensus",
-     "chapter": "tawnalary:ch:family-04",
-     "time": {
-      "label": "1911",
-      "iso": "1911",
-      "sort": "1911-01-01",
-      "approximate": true
-     },
-     "place": {
-      "townland": "tawnalary",
-      "name": "Tawnalary",
-      "logainm_id": "14041",
-      "lat": 54.637679,
-      "lon": -8.106871,
-      "camera": "townland"
-     },
-     "scene": {
-      "stage": "map",
-      "open_card": "tawnalary:familycensus:04:1911"
-     },
-     "caption": "Tawnalary had one Freebourn household in 1911, headed by Elleanor.",
-     "people": [],
-     "media": [],
-     "evidence": {
-      "events": [
-       "tawnalary:familycensus:04:1911"
-      ],
-      "basis": "census_surname",
-      "certainty": "stated"
-     },
-     "duration_ms": 4000,
-     "audio": null,
-     "transcript": {
-      "title": "Census of Ireland 1911, Tawnalary",
-      "refhead": "Relation to head",
-      "renthead": "Age",
-      "rows": [
-       {
-        "ref": "Head of Family",
-        "name": "Elleanor Freebourn",
-        "rent": "84",
-        "note": ""
-       },
-       {
-        "ref": "Son",
-        "name": "William Freebourn",
-        "rent": "52",
-        "note": ""
-       },
-       {
-        "ref": "Daughter",
-        "name": "Isabella Freebourn",
-        "rent": "44",
-        "note": ""
-       },
-       {
-        "ref": "Grandaughter",
-        "name": "Isabella Harron",
-        "rent": "19",
-        "note": ""
-       },
-       {
-        "ref": "Servant",
-        "name": "John Gallenagh",
-        "rent": "67",
-        "note": ""
-       }
-      ],
-      "credit": "As returned in the 1911 census, spellings as recorded. National Archives of Ireland."
-     },
-     "thread": {
-      "id": "tawnalary:family:04",
-      "label": "Freebourn"
      }
     }
    ]
