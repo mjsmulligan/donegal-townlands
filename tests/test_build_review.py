@@ -32,6 +32,14 @@ class ReviewPageTests(unittest.TestCase):
                 self.assertIn(str((folder / link).resolve().relative_to(br.ROOT / 'docs')),
                               set(self.pages) | {'index.html'}, (name, link))
 
+    def test_the_credits_page_carries_every_custodians_wording(self):
+        # the stories link here instead of listing credits themselves, so nothing may be missing
+        page = self.pages['credits.html']
+        for c in br.credits.CREDITS.values():
+            self.assertIn(br.e(c['text']), page)
+            self.assertIn(br.e(c['modified']), page)
+            self.assertIn(c['link'], page)
+
 
 if __name__ == '__main__':
     unittest.main()

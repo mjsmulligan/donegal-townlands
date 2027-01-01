@@ -69,8 +69,6 @@ a.zoomable{cursor:zoom-in}
 .zscroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#0e2a36}
 .zscroll img{display:block;max-width:none;width:auto;min-width:1200px}
 .zscroll img.regpage{width:1000px;min-width:0}
-.credit{font-size:14px;margin:0 0 12px}
-.credit a{overflow-wrap:anywhere}
 
 /* the people: one dot for every person counted */
 .dots{position:absolute;inset:0;z-index:850;background:rgba(243,246,244,.86);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 12px 12px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .9s}
@@ -270,7 +268,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
   </div>
   <button class="btn arrow" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <nav class="foot" id="foot" aria-label="Page"><a class="pill" id="home" href="./" aria-label="Back to the map">&#8592; Map</a><span class="pill" id="place"></span><button class="pill" id="footbtn" type="button" aria-label="Credits and licences">Credits</button></nav>
+  <nav class="foot" id="foot" aria-label="Page"><a class="pill" id="home" href="./" aria-label="Back to the map">&#8592; Map</a><span class="pill" id="place"></span><a class="pill" id="footbtn" href="credits.html" target="_blank" rel="noopener">Credits</a></nav>
   <p class="sr" id="live" aria-live="polite" tabindex="-1"></p>
 </div>
 <div class="hub" id="hub" role="dialog" aria-modal="true" aria-labelledby="hubtitle" hidden>
@@ -280,13 +278,6 @@ body.mapfull .app,body.mapfull .hub{display:none}
     <div id="hubgroups"></div>
     <button class="btn back" id="hubhome" type="button">Back to the townland story</button>
     <button class="btn close" id="hubclose" type="button">Close</button>
-  </div>
-</div>
-<div class="hub" id="credits" role="dialog" aria-modal="true" aria-labelledby="credtitle" hidden>
-  <div class="hubbox">
-    <h2 id="credtitle">Credits and licences</h2>
-    <div id="credlist"></div>
-    <button class="btn close" id="credclose" type="button">Close</button>
   </div>
 </div>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Zoomed view of the page" hidden>
@@ -476,7 +467,7 @@ function boot(D,BASE){
 
   /* an image's address: a CDN address when the data names one, otherwise its place in the library, docs/media/ (the page is docs/story.html) */
   function mpath(f){ var m=(D.media||{})[f]; return (m&&m.url)||'media/'+f }
-  var shownPhoto=null, curFiles=[], pageIdx=0, zoomFrom=null, credFrom=null;
+  var shownPhoto=null, curFiles=[], pageIdx=0, zoomFrom=null;
   function fillPhoto(f){
     var m=(D.media||{})[f]||{}, a=$('photolink'), multi=curFiles.length>1, cr=m.credit&&D.credits&&D.credits[m.credit];
     $('photoimg').src=mpath(f); a.href=mpath(f); $('photoimg').alt=m.alt||m.caption||'';
@@ -532,25 +523,7 @@ function boot(D,BASE){
     $('zclose').focus();
   }
   function closeZoom(){ $('zoom').hidden=true; if(zoomFrom&&zoomFrom.focus) zoomFrom.focus() }
-  function openCredits(){
-    credFrom=document.activeElement;
-    /* the credit for any drawing laid over the map (the 1825 sketch), once for each */
-    $('credlist').querySelectorAll('.ovc').forEach(function(n){n.remove()});
-    var seen={}; beats.forEach(function(b){ var c=b.overlay&&b.overlay.credit; if(c&&!seen[c]){seen[c]=1; var p=el('p','credit',c); p.classList.add('ovc'); $('credlist').append(p)} }); $('credits').hidden=false; $('credclose').focus() }
-  function closeCredits(){ $('credits').hidden=true; if(credFrom&&credFrom.focus) credFrom.focus() }
-  /* every credit the page owes: the map imagery, the boundaries, and the custodian's own words for each image used */
   (function(){
-    var box=$('credlist'), add=function(t){box.append(el('p','credit',t))};
-    if(hasMap){ add('Imagery: Esri, Maxar, Earthstar Geographics'); if(D.outline_credit) add(D.outline_credit) }
-    Object.keys(D.credits||{}).forEach(function(k){
-      var c=D.credits[k], p=el('p','credit'), a=el('a',null,c.link_word);
-      a.href=c.link; a.target='_blank'; a.rel='noopener';
-      p.append(c.text+' ',a,'. '+(c.modified||'')); box.append(p);
-    });
-    if(!box.childNodes.length){ $('footbtn').hidden=true }
-    $('footbtn').addEventListener('click',openCredits); 
-    $('credclose').addEventListener('click',closeCredits);
-    $('credits').addEventListener('click',function(e){ if(e.target===$('credits')) closeCredits() });
     $('pprev').addEventListener('click',function(){setPage(pageIdx-1)});
     $('pnext').addEventListener('click',function(){setPage(pageIdx+1)});
     /* a swipe across the stage turns its pages: the people, then each form */
@@ -864,8 +837,8 @@ function boot(D,BASE){
   $('prev').addEventListener('click',function(){step(-1)});
   document.addEventListener('keydown',function(e){
     if(full){ if(e.key==='Escape') closeFull(); return }
-    if(!$('zoom').hidden||!$('credits').hidden){   /* a dialog is open: Escape closes it, nothing else moves the story */
-      if(e.key==='Escape'){ if(!$('zoom').hidden) closeZoom(); else closeCredits() }
+    if(!$('zoom').hidden){   /* a dialog is open: Escape closes it, nothing else moves the story */
+      if(e.key==='Escape') closeZoom()
       return;
     }
     if(!$('hub').hidden){ if(e.key==='Escape') closeHub(); return }
