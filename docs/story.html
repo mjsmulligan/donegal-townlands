@@ -259,7 +259,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
         <span id="pnum" aria-live="polite"></span>
         <button class="pbtn" id="pnext" type="button" aria-label="Next page">&#8250;</button>
       </div>
-      <p class="pcredit pctl" id="pcredit" hidden><span id="pcredtext"></span> <button class="linkbtn" id="pcredbtn" type="button">Credits and licences</button></p>
+      <p class="pcredit pctl" id="pcredit" hidden><span id="pcredtext"></span> <a class="linkbtn" id="pcredbtn" href="credits.html" target="_blank" rel="noopener">Credits and licences</a></p>
     </figure></div>
   </section>
   <section class="cards" aria-label="The story, in order"><div class="track" id="track"></div></section>
@@ -548,7 +548,7 @@ function boot(D,BASE){
       p.append(c.text+' ',a,'. '+(c.modified||'')); box.append(p);
     });
     if(!box.childNodes.length){ $('footbtn').hidden=true }
-    $('footbtn').addEventListener('click',openCredits); $('pcredbtn').addEventListener('click',openCredits);
+    $('footbtn').addEventListener('click',openCredits); 
     $('credclose').addEventListener('click',closeCredits);
     $('credits').addEventListener('click',function(e){ if(e.target===$('credits')) closeCredits() });
     $('pprev').addEventListener('click',function(){setPage(pageIdx-1)});
@@ -675,7 +675,7 @@ function boot(D,BASE){
         go.type='button'; go.className='spage'; img.src=mpath(im.file); img.alt=im.alt; go.append(img);
         go.addEventListener('click',function(){ openPage(im) }); pg.append(go);
         var cr=document.createElement('p'); cr.className='scredit'; cr.textContent=im.credit; pg.append(cr);
-        if(im.more){ var mo=el('button','smore','Credits'); mo.type='button'; mo.addEventListener('click',openCredits); cr.append(' ',mo) } }) }
+        if(im.more){ var mo=el('a','smore','Credits'); mo.href='credits.html'; mo.target='_blank'; mo.rel='noopener'; cr.append(' ',mo) } }) }
       sc.hidden=k===1; credit.hidden=k===1; pg.hidden=k!==1;
       paged.at=k; pips();
     }
