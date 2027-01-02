@@ -117,6 +117,14 @@ def valuation_event(name, i, fams, spellings):
                        'reference': 'data/source/griffiths/printed'}}
 
 
+def written(base):
+    """Every surname as the estate, Griffith's and census records of a case write it."""
+    census = _census(base)
+    return ([(r.get('surname_as_written') or '').strip() or r.get('interpreted_surname', '') for r in _estate_rows(base)]
+            + [r.get('surname', '') for r in _griffiths_rows(base)]
+            + [p.get('s', '') for y in census for p in census[y]])
+
+
 def _top(counter, n=3):
     return [k for k, _ in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0].casefold()))[:n]]
 

@@ -29,6 +29,8 @@ A beat is one moment with a caption, a time, a place, evidence and a certainty (
 - Where the register page of a civil record is in the media library, its panel has a second tab showing the page, with the General Register Office credit, so the transcription can be checked against it. This holds in the overview and in the family's own beat (the user, 2026-12-22).
 - A civil marriage is worded the same way in both families' stories: the groom first, then the bride.
 
+- The townland title card and each family header slide end with "Also found in records under ..." when there are other spellings (the user, 2027-01-02). For a townland these are its agreed aliases and accepted census spellings; for a family, the spellings its dictionary row groups that this townland's own records use.
+
 ## Exploration hub
 
 Destinations (family threads, record sources, the 1825 map, photographs) are derived from the published beats by `tools/story_destinations.py`. Nothing is listed by hand and empty groups are not drawn. Household by household exploration covers 1901, 1911 and 1926, for each year whose held return is complete.
