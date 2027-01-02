@@ -179,7 +179,54 @@ def widen_span(a, z, years):
     return a, z
 
 
-def title_beat(display, name_ga, events, place, header, end_label='', families=0, parish='', barony='', start_label='', span_ids=()):
+def also_found(spellings):
+    """The sentence naming the other spellings a place or a family is recorded under; empty when there are none."""
+    return f' Also found in records under {name_list(spellings)}.' if spellings else ''
+
+
+def _csv_rows(path):
+    import csv
+    if not path.is_file():
+        return []
+    with open(path, encoding='utf-8-sig', newline='') as h:
+        return list(csv.DictReader(h))
+
+
+def townland_spellings(logainm_id, display):
+    """The other spellings of a townland's name found in records: the agreed aliases (place_aliases.csv) and the
+    census spellings the user accepted. A parish written after the name, a ditto mark and "(part of)" are not part of
+    the name, and an entry cut down to initials is not shown."""
+    lid = str(logainm_id)
+    found = [r['alias'] for r in _csv_rows(ROOT / 'data' / 'reference' / 'place_aliases.csv') if r['logainm_id'] == lid]
+    found += [r['census_spelling'] for r in _csv_rows(ROOT / 'data' / 'processed' / 'places' / 'census_spelling_review.csv')
+              if r['accepted_logainm_id'] == lid and r['status'].startswith('accepted')]
+    letters = lambda s: re.sub(r'[^a-z]', '', s.casefold())
+    seen, out = {letters(display)}, []
+    for s in found:
+        s = re.sub(r'\s*\(part of\)|\s+(Tawnawilly|Killymard|Donegal|Do)$', '', s.strip())
+        if '.' in s or ',' in s or any(len(w) == 1 for w in s.split()) or letters(s) in seen:
+            continue
+        seen.add(letters(s))
+        out.append(s)
+    return sorted(out, key=str.casefold)
+
+
+def family_spellings(thread, written):
+    """The spellings of a family's surname, other than its own label, that this townland's records use. `written`
+    is every surname as the records hold it; only those the family's thread already stands for are named, so
+    nothing is grouped here that the surname dictionary does not group."""
+    seen = {vr_key(x) for label in thread.get('labels', [thread['label']]) for x in re.split(r'[()]', label)}
+    ours, shown = set(thread.get('spellings', ())), {}
+    for s in written:
+        s = str(s).strip()
+        k = vr_key(s)
+        if k in ours and k not in seen and (k not in shown or shown[k].isupper()):
+            shown[k] = s
+    return sorted((re.sub(r'\bMc([a-z])', lambda m: 'Mc' + m.group(1).upper(), s.title()) if s.isupper() else s
+                   for s in shown.values()), key=str.casefold)
+
+
+def title_beat(display, name_ga, events, place, header, end_label='', families=0, parish='', barony='', start_label='', span_ids=(), also=()):
     held = bool(events or start_label)        # civil records alone give the story its years
     if held:
         a, b = start_label or span_label(events[0]), end_label or span_label(events[-1])
@@ -198,6 +245,7 @@ def title_beat(display, name_ga, events, place, header, end_label='', families=0
         caption = f'{display}{irish}{where}. Here is the story of {display} and its {num(families)} families, {tail}'
     else:
         caption = (f'{display}{irish}{where}. {runs}').strip() if runs else f'This is {display}{irish}{where}.'
+    caption += also_found(list(also))
     first = events[0] if events else {'date': {'label': '', 'iso': ''}, 'sort': '0000-01-01'}
     ids = ([events[0]['id'], events[-1]['id']] if events else []) + list(span_ids)
     b = beat('title', 'title', f"{place['townland']}:ch:intro", first, caption, place,
@@ -809,12 +857,12 @@ def civil_sentence(t):
     return f' The civil registers add {listed}, {when}.'
 
 
-def family_head_beat(t, place):
+def family_head_beat(t, place, written=()):
     """The header slide of a family: where it appears in the records, from first to last."""
     pe = t['presence']
     first, last = pe['first'], pe['last']
     span = f'from {first} to {last}' if first != last else f'in {first}'
-    cap = f"The {t['label']} family appear in the records {span}." + civil_sentence(t)
+    cap = f"The {t['label']} family appear in the records {span}." + civil_sentence(t) + also_found(family_spellings(t, written))
     b = beat('familyhead', t['id'].rsplit(':', 1)[1], f"{place['townland']}:ch:{t['key']}", pe,
              cap, place, certainty='stated',
              basis='census_surname', events=[pe['id']] + [e['id'] for e in t.get('civil', []) if not e['civil']['doubt']])
@@ -1095,7 +1143,12 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
     civil_evs = sorted((e for t in threads for e in t.get('civil', [])), key=lambda e: (e['sort'], e['id']))
     span_ids = ([civil_evs[0]['id']] if span_a != a0 else []) + ([civil_evs[-1]['id']] if span_z != z0 else [])
     beats = [title_beat(display, place_record.get('name_ga', ''), events, place, header,
-                        span_z, nm.get('families', 0), parish, barony, span_a, span_ids)]
+                        span_z, nm.get('families', 0), parish, barony, span_a, span_ids,
+                        townland_spellings(place['logainm_id'], display))]
+    # every surname as the townland's records write it, for the family header slides
+    written = list(fam.get('written') or ())
+    written += [parent_name(e).split()[-1] for e in events if e['type'] in ('baptism', 'marriage') and parent_name(e)]
+    written += [e['civil']['surname'] for t in threads for e in t.get('civil', [])]
     tbeats = {}
     note = ''
     if not enough_for_story(events + list(fam.get('civil') or ())):
@@ -1126,13 +1179,13 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                 fb['time']['label'] = f"The {t['label']} family"
                 if t['start_sort'] < fb['time']['sort']:
                     fb['time']['sort'] = t['start_sort']
-                head = [family_head_beat(t, place)] if t.get('presence') else []
+                head = [family_head_beat(t, place, written)] if t.get('presence') else []
                 tbeats[t['id']] = head + [fb] + family_valuation_beat(t, place, griffiths_files or ()) + [family_census_beat(x, place, t) for x in t['events']]
             elif e['type'] == 'family':
                 beats.append(family_beat(e, place))
         for t in threads:       # a family told by the records alone (a surname), with no authored caption
             if t.get('auto') and t.get('presence') and t['id'] not in tbeats:
-                tbeats[t['id']] = ([family_head_beat(t, place)] + family_valuation_beat(t, place, griffiths_files or ())
+                tbeats[t['id']] = ([family_head_beat(t, place, written)] + family_valuation_beat(t, place, griffiths_files or ())
                                    + [family_census_beat(x, place, t) for x in t['events']])
         # a baptism joins the thread of the family named by the father's surname; the rest stay in the townland story
         # a register marriage placed by its own civil entry is told on the civil card, not as a second card
@@ -1415,7 +1468,7 @@ def family_inputs(base, name, today=None, display=None):
     reg = sf.register_event(name, today or datetime.date.today(), display or name.title())
     civil = cs.events_for(name, today or datetime.date.today())
     return {'names': sf.names(base), 'threads': found, 'highlights': sf.highlights(found, base) if found else [],
-            'register': reg, 'civil': civil, 'civil_summary': cs.summary_event(name, civil, display or name.title())}
+            'register': reg, 'civil': civil, 'written': sf.written(base), 'civil_summary': cs.summary_event(name, civil, display or name.title())}
 
 
 def join_civil(threads, civil_events, labels=None, slug=None):
