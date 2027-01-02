@@ -278,8 +278,7 @@ def overlay_beat(ev, place, ov):
     boundary (tools/lough_overlay.py). It is a moment of its own with no panel, so the map is the picture. The caption
     says it is a sketch and an approximate fit; the fit figures stay in overlay.json."""
     town = place['name']
-    cap = (f"Here is the 1825 map of {town}, drawn as a sketch of its plots and laid over the townland boundary as it is "
-           f"today. The fit is approximate.")
+    cap = f"The 1825 map of {town}, sketched over today's boundary. The fit is approximate."
     out = beat('estate', ov['year'] + '-map', f"{place['townland']}:ch:{ov['year']}", ev, cap, place,
                basis=ev['association']['basis'], events=[ev['id']])
     b = ov['bounds']
