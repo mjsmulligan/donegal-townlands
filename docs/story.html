@@ -197,7 +197,9 @@ a.zoomable{cursor:zoom-in}
 .pill{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:0;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:rgba(251,252,250,.9);color:var(--ink);font:400 13px var(--body);text-decoration:none;white-space:nowrap}
 a.pill,button.pill{cursor:pointer;position:relative}
 a.pill::after,button.pill::after{content:"";position:absolute;inset:-6px 0}
-span.pill{display:block;line-height:34px;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+#place{flex:0 1 auto}   /* the townland's name: it opens Explore more, and a long name is cut short */
+#place:disabled{cursor:default;color:var(--ink);opacity:1}
+#placename{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .pill[hidden]{display:none}
 
 /* the opening: a satellite view that falls from far above Ireland to the townland, then lifts away */
@@ -275,7 +277,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
   </div>
   <button class="btn arrow" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <nav class="foot" id="foot" aria-label="Page"><a class="pill" id="home" href="./" aria-label="Back to the map">&#8592; Map</a><span class="pill" id="place"></span><a class="pill" id="footbtn" href="credits.html" target="_blank" rel="noopener">Credits</a></nav>
+  <nav class="foot" id="foot" aria-label="Page"><a class="pill" id="home" href="./" aria-label="Back to the map">&#8592; Map</a><button class="pill" id="place" type="button" disabled><span id="placename"></span></button><a class="pill" id="footbtn" href="credits.html" target="_blank" rel="noopener">Credits</a></nav>
   <p class="sr" id="live" aria-live="polite" tabindex="-1"></p>
 </div>
 <div class="hub" id="hub" role="dialog" aria-modal="true" aria-labelledby="hubtitle" hidden>
@@ -298,7 +300,7 @@ body.mapfull .app,body.mapfull .hub{display:none}
 <script>
 function boot(D,BASE){
   document.title=D.townland+' story';
-  document.getElementById('place').textContent=D.townland;
+  document.getElementById('placename').textContent=D.townland;
   document.getElementById('home').href=BASE?'./':'../';
   var $=function(id){return document.getElementById(id)};
   var beats=[], chapters={};
@@ -818,6 +820,7 @@ function boot(D,BASE){
   if(hasHub){
     drawHub();
     $('iexplore').hidden=false; $('iexplore').addEventListener('click',openHub);
+    $('place').disabled=false; $('place').setAttribute('aria-label','Explore '+D.townland); $('place').addEventListener('click',openHub);
     $('hubclose').addEventListener('click',function(){closeHub()});
     $('hubhome').addEventListener('click',function(){closeHub(true); if(leaveOpening) leaveOpening(); dest=null; view=[]; go(0); place(true); $('live').focus({preventScroll:true})});
     $('hub').addEventListener('click',function(e){ if(e.target===$('hub')) closeHub() });
