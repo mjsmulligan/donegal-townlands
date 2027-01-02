@@ -136,6 +136,11 @@ a.zoomable{cursor:zoom-in}
 .cards{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
 .track{display:flex;gap:14px;align-items:center;height:100%;will-change:transform;transition:transform 1.2s var(--ease)}
 .card{flex:0 0 min(86vw,420px);max-height:100%;overflow:auto;background:rgba(251,252,250,.9);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;backdrop-filter:blur(8px);opacity:.28;transform:scale(.93);transition:opacity .7s,transform 1.2s var(--ease)}
+/* a card shown with a drawing on the map sits at the top, so the map never has to move out from under it */
+.card.onmap{align-self:flex-start}
+.card .maplink{display:inline-block;margin:2px 18px -8px 0;padding:8px 0;font-size:15px}
+.card .maplink[hidden]{display:none}
+.card.onmap{padding:12px 16px}
 /* a moment dims quickly as it leaves and the next rises after a short pause, so the change reads as a dissolve */
 .card.cur{opacity:1;transform:none;transition:opacity 1.5s .5s,transform 1.2s var(--ease)}
 .card .ch{font:500 12px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
@@ -202,7 +207,7 @@ span.pill{display:block;line-height:34px;overflow:hidden;text-overflow:ellipsis;
 #intro.bgmode .iname,#intro.bgmode .iskip,#intro.bgmode .iact,#intro.bgmode .leaflet-control-container{display:none}
 #intro.bgmode #imap{animation:drift 90s ease-in-out infinite alternate}
 #imap{position:absolute;inset:0;background:#0e2a36}
-/* the full-screen map: the 1825 map larger, to pan and zoom, opened from a card's Enlarge the map button */
+/* the full-screen map: the 1825 map larger, to pan and zoom, opened from a card's Enlarge the map link */
 body.mapfull .app,body.mapfull .hub{display:none}
 #intro.bgmode.full{z-index:3000;pointer-events:auto}
 #intro.bgmode.full #imap{animation:none}
@@ -242,6 +247,8 @@ body.mapfull .app,body.mapfull .hub{display:none}
 @media (prefers-reduced-motion:reduce){
   .bg{animation:none}.track,.card,.card.cur,.stage,.stop,.photo,.photo figure>*,.dots,.dotgrid i,#intro,.iname,.app,.bg{transition:none}.bg.photo::before,#intro.bgmode #imap{animation:none}
 }
+.card.onmap .when{font-size:22px;margin:0 0 4px}
+.card.onmap .caption{font-size:17px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -363,13 +370,13 @@ function boot(D,BASE){
   /* cards */
   var cardEls=[];
   beats.forEach(function(b,k){
-    var c=el('article','card'); c.setAttribute('aria-hidden','true');
+    var c=el('article','card'+(b.overlay?' onmap':'')); c.setAttribute('aria-hidden','true');
     if((chapters[b.chapter]||'')!==(b.time.label||D.title)) c.append(el('div','ch',chapters[b.chapter]||''));
     if(!/\d{4}/.test(b.time.label||'')) c.append(el('h2','when',b.time.label||D.title));   /* a year is on the timeline and in the words */
     c.append(el('p','caption',b.caption));
     if(b.kind==='title'&&D.note) c.append(el('p','note',D.note));   /* a case with no story says so, and offers nothing else */
-    if(hasHub){var mb=el('button','btn more explore-more','Explore more'); mb.hidden=true; mb.type='button'; mb.addEventListener('click',function(e){e.stopPropagation(); openHub()}); c.append(mb)}
-    if(b.overlay){var eb=el('button','btn more','Enlarge the map'); eb.type='button'; eb.addEventListener('click',function(e){e.stopPropagation(); if(k===i) openFull(); else go(k)}); c.append(eb)}
+    if(hasHub){var mb=el('button',(b.overlay?'linkbtn maplink':'btn more')+' explore-more','Explore more'); mb.hidden=true; mb.type='button'; mb.addEventListener('click',function(e){e.stopPropagation(); openHub()}); c.append(mb)}
+    if(b.overlay){var eb=el('button','linkbtn maplink','Enlarge the map'); eb.type='button'; eb.addEventListener('click',function(e){e.stopPropagation(); if(k===i) openFull(); else go(k)}); c.append(eb)}
     c.addEventListener('click',function(){ if(k!==i) go(k) });
     c.hidden=!!b.thread;
     $('track').append(c); cardEls.push(c);
@@ -688,32 +695,14 @@ function boot(D,BASE){
   }
 
   /* overlay: a drawing laid over the map (the 1825 map of the townland), faded in on its own moment and removed on the next */
-  var ovLayer=null, ovFile='', ovShown=false, ovTimers=[], shadeLayer=null, full=false;
+  var ovLayer=null, ovFile='', ovTimers=[], shadeLayer=null, full=false;
   /* the family's own plots on the 1825 map, shaded while its beat shows (a soft teal, never brown) */
   function shade(o){
     if(shadeLayer){ bmap.removeLayer(shadeLayer); shadeLayer=null }
     if(o&&o.shade&&o.shade.length) shadeLayer=L.layerGroup(o.shade.map(function(p){ return L.polygon(p,{stroke:false,fillColor:'#4FB3A5',fillOpacity:.5,interactive:false}) })).addTo(bmap)
   }
-  /* frame the drawing in the larger free gap on the page: above the caption card, or between the card and the timeline.
-     The card moves for a moment while the window above it closes, so the drawing is placed only once that has
-     finished: measuring sooner picks the wrong gap and the drawing jumps. */
-  var SETTLE_MS=950;   /* a little longer than the stage's .9s transition */
-  function frameOverlay(o,animate){
-    if(!bmap||full) return;
-    bmap.invalidateSize({animate:false});
-    var sz=bmap.getSize(), mt=$('imap').getBoundingClientRect().top, R=function(e){return e?e.getBoundingClientRect():null};
-    var card=R(cardEls[i]), ribbon=R($('ribbon'));
-    var t0=8-mt;
-    var above=card?[t0,card.top-mt-8]:[t0,sz.y*.5];
-    var below=card?[card.bottom-mt+8,(ribbon&&ribbon.height?ribbon.top-mt:sz.y)-8]:above;
-    var gap=(below[1]-below[0])>(above[1]-above[0])?below:above, top=gap[0], bot=Math.max(top+60,gap[1]);
-    var bb=L.latLngBounds(o.bounds), p0=bmap.project(bb.getSouthWest(),15), p1=bmap.project(bb.getNorthEast(),15);
-    var f=Math.min((sz.x-16)/Math.abs(p1.x-p0.x),(bot-top)/Math.abs(p1.y-p0.y)), z=Math.min(18,Math.floor((15+Math.log(f)/Math.LN2)*4)/4);
-    var ry=(top+bot)/2, c=bmap.unproject(bmap.project(bb.getCenter(),z).add([0,sz.y/2-ry]),z);
-    var snap=bmap.options.zoomSnap; bmap.options.zoomSnap=.25;          /* quarter steps for this view only */
-    bmap.setView(c,z,{animate:animate&&!reduce});
-    bmap.options.zoomSnap=snap;
-  }
+  /* the drawing is laid over the map where it already is. The imagery never moves for it: the card makes room. */
+  function settleMap(){ var v=finalView(bmap); bmap.setView(v.c,v.z,{animate:false}) }
   function overlay(b){
     var o=b.overlay;
     if(!bmap) return;
@@ -727,21 +716,12 @@ function boot(D,BASE){
       }
       return
     }
-    if(ovLayer&&ovFile===o.file&&ovShown){ shade(o); return }
+    if(ovLayer&&ovFile===o.file){ shade(o); return }
     if(ovLayer) bmap.removeLayer(ovLayer);
-    ovFile=o.file; ovShown=false;
+    ovFile=o.file;
     ovLayer=L.imageOverlay(BASE+'overlay/'+o.file,o.bounds,{opacity:0,interactive:false,alt:'The 1825 map of the townland, as a sketch',className:'ovimg'}).addTo(bmap);
-    shade(o); frameLater(o);
-  }
-  /* place the drawing once the card has come to rest, then fade it in */
-  function frameLater(o){
-    var layer=ovLayer;
-    ovTimers.push(setTimeout(function(){
-      if(ovLayer!==layer||full) return;
-      frameOverlay(o,true);
-      /* shown only when the map's own zoom has finished, so the drawing is never seen moving */
-      ovTimers.push(setTimeout(function(){ if(ovLayer!==layer) return; ovShown=true; if(layer.getElement()) layer.getElement().style.opacity=.95 },reduce?0:350));
-    },reduce?60:SETTLE_MS));
+    var layer=ovLayer; shade(o);
+    ovTimers.push(setTimeout(function(){ if(layer.getElement()) layer.getElement().style.opacity=.95 },60));
   }
   /* the full-screen map: the whole story steps aside, the map can be dragged and pinched, and Close map (or Escape) returns */
   var zoomCtl=null;
@@ -766,10 +746,10 @@ function boot(D,BASE){
     ['dragging','touchZoom','scrollWheelZoom','doubleClickZoom','boxZoom'].forEach(function(h){ bmap[h].disable() });
     if(zoomCtl){ bmap.removeControl(zoomCtl); zoomCtl=null }
     document.body.classList.remove('mapfull'); $('intro').classList.remove('full'); $('intro').setAttribute('aria-hidden','true');
-    var o=beats[cur]&&beats[cur].overlay; if(o){ frameOverlay(o,false); frameLater(o) }
+    settleMap();
   }
   $('mapclose').addEventListener('click',closeFull);
-  window.addEventListener('resize',function(){ if(full){ fitFull(false); return } var b=beats[cur]; if(b&&b.overlay&&ovLayer&&ovShown) frameOverlay(b.overlay,false) });
+  window.addEventListener('resize',function(){ if(full){ fitFull(false); return } var b=beats[cur]; if(b&&b.overlay&&ovLayer) settleMap() });
 
   function show(n,fromHash){
     /* the townland story has no closing card: arriving at its end opens the Explore panel over the last moment */
