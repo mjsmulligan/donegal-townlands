@@ -512,11 +512,32 @@ def register_entry_image(e):
             'credit': where + credits.CREDITS['nli']['image_line'], 'more': True}
 
 
+def _split(value):
+    return [x.strip() for x in value.split(';') if x.strip()]
+
+
+def _prefixed(part):
+    """('W', 'a; b') for a part written 'W: a; b', else ('', part)."""
+    m = re.match(r'(B|F|M|S|R|PR|Par|Imp|W|WR|Banns|Rem):\s*(.*)$', part)
+    return (m.group(1), m.group(2)) if m else ('', part)
+
+
 def marriage_fields(parts):
+    """'date | groom x bride | ... | priest'. Both registers keep witnesses as 'W: a; b'; the Drumhome entries also
+    give residences, parents and notes, each under its own prefix."""
     fields = [('Married', parts[0])]
+    pairs = {'R': ('Groom of', 'Bride of'), 'Par': ("Groom's parents", "Bride's parents"),
+             'PR': ("Groom's parents of", "Bride's parents of")}
     for part in parts[1:]:
-        if part.startswith('W:'):
-            fields += [('Witness', w.strip()) for w in part[2:].split(';') if w.strip()]
+        tag, value = _prefixed(part)
+        if tag == 'W':
+            fields += [('Witness', w) for w in _split(value)]
+        elif tag == 'WR':
+            fields += [('Witnesses of', value)]
+        elif tag in pairs:
+            fields += list(zip(pairs[tag], _split(value)))
+        elif tag:
+            fields.append(('Note', value))
         elif ' x ' in part:
             fields += list(zip(('Groom', 'Bride'), (n.strip() for n in part.split(' x ', 1))))
         elif part:
@@ -525,26 +546,35 @@ def marriage_fields(parts):
 
 
 def baptism_fields(parts):
-    """'date | child | F: name | M: name | townland | S: a; b | priest', as the register's verbatim reading is kept."""
-    date, child, father, mother, townland, sponsors, priest = parts
-    fields = [('Baptised', date), ('Child', child), ('Father', father.removeprefix('F:').strip()),
-              ('Mother', mother.removeprefix('M:').strip()), ('Townland', townland)]
-    fields += [('Sponsor', x.strip()) for x in sponsors.removeprefix('S:').split(';')]
-    return fields + [('Priest', priest)]
+    """'date | child | F: name | M: name | townland | S: a; b | priest', as the register's verbatim reading is kept.
+    The Drumhome entries add the birth date ('B:') and sometimes a remark."""
+    fields = [('Baptised', parts[0]), ('Child', parts[1])]
+    sponsors = False
+    for part in parts[2:]:
+        tag, value = _prefixed(part)
+        if tag == 'S':
+            sponsors = True
+            fields += [('Sponsor', x) for x in _split(value)]
+        elif tag:
+            fields.append(({'B': 'Born', 'F': 'Father', 'M': 'Mother', 'Rem': 'Note'}.get(tag, 'Note'), value))
+        elif part:
+            fields.append(('Priest' if sponsors else 'Townland', part))
+    return fields
 
 
-def register_transcript(e):
+def register_transcript(e, need_image=True):
     """The panel of one parish register entry: the entry as transcribed, with its image as the second page. None
-    where no image is held."""
+    where no image is held, unless `need_image` is off (the register list shows every entry)."""
     image = register_entry_image(e)
-    if not image:
+    if not image and need_image:
         return None
     kind = e.get('type', 'marriage')
     parts = [p.strip() for p in e['recorded'].split('|')]
     fields = (baptism_fields if kind == 'baptism' else marriage_fields)(parts)
     return {'title': f'{kind.capitalize()} register entry', 'refhead': 'Entry', 'renthead': '',
             'rows': [{'ref': a, 'name': b, 'rent': '', 'note': ''} for a, b in fields if b],
-            'credit': 'Transcribed from the image of the register; spellings are as read.', 'images': [image]}
+            'credit': 'Transcribed from the image of the register; spellings are as read.',
+            **({'images': [image]} if image else {})}
 
 
 def marriage_beats(events, place, media=(), chapter=None, evidence=None):
@@ -770,7 +800,36 @@ def heads_transcript(ev, town):
             'credit': f'As returned in the {y} census, spellings as recorded. National Archives of Ireland.'}
 
 
-def register_beat(ev, place, names=()):
+def register_index_transcript(events, register, town):
+    """The entries behind the register milestone, one line each, baptisms then marriages in time order. A line opens
+    the entry as transcribed, with its register page where held: the civil records list, for the parish register."""
+    rows = []
+    found = sorted((e for e in events if e.get('register') == register), key=lambda e: (e['sort'], e['id']))
+    for kind, heading in (('baptism', 'Baptisms'), ('marriage', 'Marriages')):
+        group = [e for e in found if e['type'] == kind]
+        if not group:
+            continue
+        rows.append({'group': True, 'ref': '', 'name': heading, 'rent': '', 'note': ''})
+        for e in group:
+            if kind == 'baptism':
+                name = e['title'][len('Baptism of '):] if e['title'].startswith('Baptism of ') else e['title']
+            else:
+                name = ' and '.join(p['name'] for role in ('groom', 'bride') for p in e['people'] if p['role'] == role)
+            if e['association']['basis'] in ('page_place_doubtful', 'linked_record_doubtful'):
+                name += ' (possibly here)'
+            record = register_transcript(e, need_image=False)
+            if e.get('linked'):
+                record['credit'] += ' The entry gives no townland: it is placed from another record of the couple.'
+            rows.append({'ref': str(year_of(e)), 'name': name, 'rent': '', 'note': '', 'record': record})
+    if not rows:
+        return None
+    credit = f'Tap a name to see the entry. {register.capitalize()} parish register, National Library of Ireland.'
+    if any(e.get('linked') for e in found):
+        credit += ' Marriages are placed from other records.'
+    return {'title': f'Parish register, {town}', 'refhead': 'Year', 'renthead': '', 'rows': rows, 'credit': credit}
+
+
+def register_beat(ev, place, names=(), events=()):
     """The parish register as one milestone: how many baptisms and marriages it holds for the townland."""
     town = place['name']
     n, m = ev['baptisms'], ev['marriages']
@@ -779,17 +838,22 @@ def register_beat(ev, place, names=()):
         counted.append(f"{num(n)} {'baptism' if n == 1 else 'baptisms'}")
     if ev['marriages_placed'] and m:
         counted.append(f"{num(m)} {'marriage' if m == 1 else 'marriages'}")
+    entries = register_index_transcript(events, ev.get('register', 'tawnawilly'), town)
     cap = f"The parish register of {ev.get('parish', 'Tawnawilly')} records {' and '.join(counted)}"
     lab = ev['date']['label']
     when = 'between ' + lab.replace(' to ', ' and ') if ' to ' in lab else 'in ' + lab
     if ev['marriages_placed']:
         cap += f" at {town} {when}."
-        if ev.get('marriages_linked'):
+        if ev.get('marriages_linked') and not entries:      # with the list, its foot says this
             cap += ' Its marriage entries give no townland, so the marriages are placed from other records.'
     else:
         cap += f" at {town} {when}. Its marriage entries give no townland, so none are placed here."
-    return beat('register', ev.get('register', 'tawnawilly'), f"{place['townland']}:ch:register", ev, cap, place,
-                basis=ev['association']['basis'], events=[ev['id']], media=[COVER_FILE] if ev.get('cover', True) else [])
+    b = beat('register', ev.get('register', 'tawnawilly'), f"{place['townland']}:ch:register", ev, cap, place,
+             basis=ev['association']['basis'], events=[ev['id']],
+             media=[COVER_FILE] if ev.get('cover', True) and not entries else [])
+    if entries:
+        b['transcript'] = entries
+    return b
 
 
 def parent_name(e):
@@ -1220,7 +1284,7 @@ def generate(display, slug, place_record, events, by_event=None, header=None, to
                     tbeats[t['id']].append(b)
         reg = fam.get('register')
         if reg:
-            beats.append(register_beat(reg, place))
+            beats.append(register_beat(reg, place, events=events))
         if fam.get('civil_summary'):
             beats.append(civil_summary_beat(fam['civil_summary'], place, fam.get('civil') or ()))
         beats += baptism_beats([e for e in left if e['type'] == 'baptism'], place, parish_files or ())
