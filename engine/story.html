@@ -428,6 +428,14 @@ function boot(D,BASE){
     var h=raw&&JSON.parse(raw);
     if(h&&typeof h.zoom==='number'&&isFinite(h.zoom)&&Date.now()-h.t<120000) HAND=h;
   }catch(e){}
+  /* both Map buttons ask the index to open on this townland at the level where townlands show. Where the reader
+     came from the index, that is the view they left; otherwise a zoom of 0, which the index raises to that level. */
+  function keepPlace(){
+    if(!here.lat) return;
+    var at=HAND||{lat:here.lat,lng:here.lon,zoom:0};
+    try{ sessionStorage.setItem('dt-return',JSON.stringify({lat:at.lat,lng:at.lng,zoom:at.zoom,t:Date.now()})) }catch(e){}
+  }
+  $('home').addEventListener('click',keepPlace);
   function startZoom(){
     var z=HAND?HAND.zoom:HOME_ZOOM;
     return Math.max(5,Math.min(z,14));
@@ -460,11 +468,11 @@ function boot(D,BASE){
       $('iact').classList.remove('on'); $('iname').classList.remove('on');
       /* the map opens where this zoom-out ended (the townland centred, townlands still showing), not back at the districts */
       function home(){
-        if(HAND){ try{ sessionStorage.setItem('dt-return',JSON.stringify({lat:HAND.lat,lng:HAND.lng,zoom:z0,t:Date.now()})) }catch(e){} }
+        keepPlace();
         window.location.href='./';
       }
       if(reduce){ home(); return }
-      m.flyTo(from,z0,{duration:1.6}); m.once('moveend',function(){ setTimeout(home,150) });
+      m.flyTo(from,HAND?z0:fv.z-2,{duration:1.6});   /* without a view to return to, only a short way out */ m.once('moveend',function(){ setTimeout(home,150) });
       setTimeout(home,2600);
     }
     leaveOpening=end; box.onclick=null; $('iskip').onclick=settle; $('istart').onclick=end; $('iback').onclick=back;
